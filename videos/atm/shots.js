@@ -130,7 +130,7 @@ shot(3, function (u, d) { return [320, 640, lerp(1, 1.06, u / d)]; }, function (
   var code = ""; for (var i = 0; i < 8; i++) { code += "0123456789ABCDEF"[Math.floor(hash(i + Math.floor(t * 1.6) * 9) * 16)]; if (i === 3) code += "-"; }
   s += numBox(code, 320, 820, (u - 1.2) / 0.4, 34);
   s += T("كود جديد كل عملية", 320, 885, 24, BLUE, 800);
-  if (u > 3.6) s += cardFlat(320, 1010, 0.7, -6 + Math.sin(t * 3) * 3, "#9a9c98") + T("نسخة", 320, 1018, 24, INK, 900) + crossMark(320, 1010, 1.6, (u - 4) / 0.4);
+  if (u > 3.6) s += cardFlat(320, 1010, 0.7, -6 + Math.sin(t * 3) * 3, "#9a9c98") + T("نسخة", 345, 1022, 24, INK, 900) + crossMark(320, 1010, 1.6, (u - 4) / 0.4);
   return s;
 });
 // 4 لوحة الأرقام بتشفّر الرقم السري في نفس اللحظة (3D)

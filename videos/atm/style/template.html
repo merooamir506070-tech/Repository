@@ -10,7 +10,7 @@
   .frame { position: absolute; inset: 7px; border: 1.2px solid #2b2b2b; pointer-events: none; }
   .frame::after { content: ""; position: absolute; inset: 2.5px; border: .6px solid #2b2b2b; }
   .capbox { position: absolute; left: 16px; right: 16px; top: 26px; padding: 7px 10px 9px; background: rgba(244,239,224,.94); border: 1.2px solid #2b2b2b; border-radius: 4px; box-shadow: 3px 3px 0 rgba(43,43,43,.18); }
-  .cap { text-align: center; font: 800 17.5px/1.75 "Noto Sans Arabic", sans-serif; }
+  .cap { white-space: nowrap; text-align: center; font: 800 17.5px/1.75 "Noto Sans Arabic", sans-serif; }
   .cap span { padding: 0 2px; border-radius: 4px; }
   .cap .o { color: #c4532c; } .cap .b { color: #46698a; } .cap .g { color: #6b7d3c; }
   .cap .now { background: #2b2b2b; color: #f4efe0 !important; box-shadow: 0 0 0 2px #2b2b2b; }
@@ -41,21 +41,25 @@
 <script src="scenes.js"></script>
 <script>
   (function () {
-    var LN = TIMING.lines, cap = document.getElementById("cap"), box = document.getElementById("capbox"), panel = document.getElementById("panel"), cur = -1, spans = [];
+    var LN = TIMING.lines, cap = document.getElementById("cap"), box = document.getElementById("capbox"), panel = document.getElementById("panel"), cur = -1, spans = [], chunks = [], shown = -1;
     window.VIDEO_END = TIMING.duration;
     window.renderAt = function (t) {
       window.__panel(panel, t);
       var i = 0; while (i < LN.length - 1 && LN[i + 1].start - 0.05 <= t) i++;
       var c = CAPS[i], l = LN[i];
+      // سطر واحد بس: السطر بيتقسم لأجزاء على قد عرض الشاشة، وبيظهر الجزء اللي فيه الكلمة اللي بتتقال
       if (i !== cur) {
-        cap.innerHTML = c.w.map(function (w, k) { return '<span class="' + (c.k[k] || "") + '">' + w + '</span>'; }).join(" ");
-        spans = [].slice.call(cap.children); cur = i;
+        var ctx = (window.__mc = window.__mc || document.createElement("canvas").getContext("2d")); ctx.font = '800 17.5px "Noto Sans Arabic"';
+        chunks = []; var curC = [];
+        c.w.forEach(function (w, k) { var test = curC.map(function (j) { return c.w[j]; }).concat(w).join(" "); if (curC.length && ctx.measureText(test).width + curC.length * 5 > 262) { chunks.push(curC); curC = []; } curC.push(k); });
+        if (curC.length) chunks.push(curC); cur = i; shown = -1;
       }
-      // الكلمة اللي بتتقال دلوقتي: التوقيت متوزّع على عدد الحروف
       var tot = c.w.join("").length, acc = 0, now = -1;
       for (var k = 0; k < c.w.length; k++) { if (t >= l.start + (l.end - l.start) * (acc / tot) - 0.06) now = k; acc += c.w[k].length; }
       if (t > l.end + 0.2) now = c.w.length;
-      spans.forEach(function (s, k) { var base = c.k[k] || ""; s.className = base + (k === now ? " now" : k < now ? " past" : " fut"); });
+      var ci = 0; chunks.forEach(function (ch, j) { if (now >= ch[0]) ci = j; });
+      if (ci !== shown) { cap.innerHTML = chunks[ci].map(function (k) { return '<span class="' + (c.k[k] || "") + '" data-k="' + k + '">' + c.w[k] + '</span>'; }).join(" "); spans = [].slice.call(cap.children); shown = ci; }
+      spans.forEach(function (sp) { var k = +sp.getAttribute("data-k"), base = c.k[k] || ""; sp.className = base + (k === now ? " now" : k < now ? " past" : " fut"); });
       var a = Math.min(1, Math.max(0, (t - l.start + 0.3) / 0.25)); box.style.opacity = a.toFixed(2); box.style.transform = "translateY(" + ((1 - a) * -6).toFixed(1) + "px)";
     };
     var q = location.hash.match(/t=([\d.]+)/); renderAt(q ? +q[1] : 0.5);
