@@ -350,7 +350,7 @@ shot(16, function (u, d) { return [340, 650, lerp(1, 1.05, u / d)]; }, function 
   return s;
 });
 // راجل واقف بالجنب (بروفايل)، وشه ناحية الشمال، ماسك موبايل. look: 0 باصص في الموبايل، 1 رافع راسه
-function manSide(x, y, t, look) {
+function manSide(x, y, t, look, press) {
   var br = Math.sin(t * 1.8) * 1.5, SH = "#4f7aa0", TR = "#3d4a5c", s = '<g transform="translate(' + f(x) + ' ' + f(y) + ')">';
   s += '<ellipse cx="0" cy="4" rx="70" ry="9" fill="' + INK + '" opacity=".15"/>';
   // الرجل اللي ورا + الدراع اللي ورا
@@ -369,11 +369,17 @@ function manSide(x, y, t, look) {
   s += shape("M-18 -42 C-14 -70 30 -78 48 -52 C56 -38 54 -20 46 -8 C42 -22 34 -30 26 -30 C10 -30 0 -40 -18 -42 Z", "#2b2b2b", false);   // شعر
   s += '<path d="M22 -22 C28 -20 28 -6 22 -4" fill="none" stroke="' + INK + '" stroke-width="1.8"/>' + '<circle cx="-8" cy="-20" r="3.6" fill="' + INK + '"/>' + '<path d="M-16 -32 Q-8 -36 0 -31" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/>' + '<path d="M-16 10 h8" stroke="' + INK + '" stroke-width="1.8" stroke-linecap="round"/>';
   s += '</g>';
-  // الدراع اللي قدام ماسك الموبايل قدام وشه
+  // الدراع اللي قدام: يا إما ماسك الموبايل قدام وشه، يا إما بيدوس على لوحة الأرقام (press)
+  if (press) {
+    var px = -150, py = -455 + Math.max(0, Math.sin(t * 7)) * 6, path = 'M-6 ' + f(-500 + br) + ' Q-40 -430 -90 -440 Q' + f(px + 30) + ' ' + f(py - 6) + ' ' + f(px + 12) + ' ' + f(py);
+    s += '<path d="' + path + '" fill="none" stroke="' + INK + '" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="' + path + '" fill="none" stroke="' + SH + '" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>';
+    s += circle(px + 4, py, 12, SKIN, false, 1.6) + '<path d="M' + f(px - 6) + ' ' + f(py + 2) + ' l-12 8" stroke="' + INK + '" stroke-width="7" stroke-linecap="round"/><path d="M' + f(px - 6) + ' ' + f(py + 2) + ' l-12 8" stroke="' + SKIN + '" stroke-width="4.5" stroke-linecap="round"/>';
+  } else {
   var hy = lerp(-560, -470, look);
   s += '<path d="M-6 ' + f(-500 + br) + ' Q-20 -420 -10 -400 Q-30 ' + f(hy + 60) + ' -56 ' + f(hy + 10) + '" fill="none" stroke="' + INK + '" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>';
   s += '<path d="M-6 ' + f(-500 + br) + ' Q-20 -420 -10 -400 Q-30 ' + f(hy + 60) + ' -56 ' + f(hy + 10) + '" fill="none" stroke="' + SH + '" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>';
   s += '<g transform="translate(-62 ' + f(hy) + ') rotate(-18)">' + R(-9, -26, 18, 46, INK, 1.4, 4) + '<rect x="-6" y="-22" width="12" height="36" rx="2" fill="#9fc7e0" opacity="' + f(0.7 + 0.3 * Math.sin(t * 6)) + '"/></g>' + circle(-58, hy + 14, 12, SKIN, false, 1.6);
+  }
   return s + '</g>';
 }
 // ماكينة ATM من الجنب (متركبة في الحيطة على الشمال)
@@ -411,13 +417,22 @@ shot(17, camMove([330, 690, 1.0], [330, 700, 1.06]), function (u, d, t) {
   if (back > 0.05 && back < 1) s += arrow(420, 728, 310, 728, ORANGE, 6, 1);
   return s;
 });
-// 18 كاميرا صغيرة فوق الشاشة بتصوّر كل عملية
-shot(18, camMove([320, 560, 1.0], [320, 520, 1.12]), function (u, d, t) {
-  var s = paper() + atmFront(320, 330, t);
-  s += '<path d="M320 426 L80 1100 L560 1100 Z" fill="url(#rayCone)" opacity="' + f(0.5 + 0.2 * Math.sin(t * 3)) + '"/>';
-  s += figure(320, 1100, 1.1, t, ORANGE);
-  s += inset(470, 330, 70, circle(0, 0, 38, INK, false, 2) + circle(0, 0, 18, "#2e4a5e", false, 1.5) + '<circle cx="-7" cy="-7" r="6" fill="#fff" opacity=".7"/>' + '<circle cx="40" cy="-40" r="9" fill="' + (Math.sin(t * 6) > 0 ? ORANGE : "#6a3a2a") + '"/>', u / 0.4);
-  s += '<path d="M410 380 L330 420" stroke="' + INK + '" stroke-width="1.6"/>';
-  s += '<g opacity="' + (Math.sin(t * 5) > 0 ? 1 : 0.35) + '">' + circle(470, 470, 10, ORANGE, false, 1.4) + T("REC", 525, 480, 26, ORANGE, 900) + '</g>';
+// 18 كاميرا صغيرة فوق الشاشة بتصوّر كل عملية (تصوير من الجنب: الراجل واقف قدام الماكينة بيدوس الرقم السري، والكاميرا فوق الشاشة بتصوّره)
+shot(18, camMove([330, 690, 1.0], [330, 680, 1.05]), function (u, d, t) {
+  var s = paper() + atmSide(t, 0, 0);
+  // الكاميرا فوق الشاشة + لمبة التسجيل
+  s += '<path d="M268 372 L296 366 L300 384 L270 386 Z" fill="' + INK + '"/>' + '<path d="M296 368 A12 12 0 0 1 300 386" fill="#2e4a5e" stroke="' + INK + '" stroke-width="1.5"/>' + '<circle cx="282" cy="364" r="4" fill="' + (Math.sin(t * 6) > 0 ? ORANGE : "#6a3a2a") + '"/>';
+  // مجال رؤية الكاميرا ناحية الراجل
+  var kc = ease(u / 0.6);
+  s += '<path d="M300 378 L' + f(lerp(300, 640, kc)) + ' ' + f(lerp(378, 300, kc)) + ' L' + f(lerp(300, 640, kc)) + ' ' + f(lerp(378, 800, kc)) + ' Z" fill="url(#cone)" opacity="' + f(0.55 + 0.15 * Math.sin(t * 3)) + '"/>';
+  s += manSide(450, 1070, t, 0.55, true);
+  // إطار الكاميرا حوالين وش الراجل
+  var fk = ease((u - 0.7) / 0.4);
+  if (fk > 0) s += '<g opacity="' + f(fk) + '" stroke="' + ORANGE + '" stroke-width="4" fill="none"><path d="M390 450 v-22 h22 M488 428 h22 v22 M510 556 v22 h-22 M412 578 h-22 v-22"/></g>';
+  // شاشة التسجيل: اللي الكاميرا شايفاه
+  var mon = '<rect x="-90" y="-90" width="180" height="180" fill="#1d2a33"/>' + '<g transform="translate(0 70) scale(.55)">' + figure(0, 0, 1, t, "#4f7aa0") + '</g>' + '<path d="M-40 -46 v-12 h12 M28 -58 h12 v12 M40 30 v12 h-12 M-28 42 h-12 v-12" stroke="' + ORANGE + '" stroke-width="3" fill="none"/>'
+    + '<circle cx="-46" cy="-66" r="6" fill="' + (Math.sin(t * 5) > 0 ? ORANGE : "#6a3a2a") + '"/>' + T("REC", -14, -60, 16, ORANGE, 900);
+  s += '<path d="M238 410 L272 380" stroke="' + INK + '" stroke-width="1.6"/>' + inset(160, 440, 82, mon, (u - 0.3) / 0.4);
+  s += label(300, 372, 520, 300, "كاميرا", OLIVE, ease((u - 0.2) / 0.6), LBL);
   return s;
 });
