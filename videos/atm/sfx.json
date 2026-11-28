@@ -1,0 +1,16 @@
+[
+ {"line":0,"at":1.2,"fx":"clank","gain":0.4},{"line":0,"at":1.9,"fx":"servo","gain":0.4},
+ {"line":1,"at":0.2,"fx":"pop","gain":0.5},{"line":1,"at":1.1,"fx":"pop","gain":0.5},
+ {"line":2,"at":0.2,"fx":"servo","gain":0.4},{"line":2,"at":1.6,"fx":"clink","gain":0.5},
+ {"line":3,"at":1.2,"fx":"beep","gain":0.4},{"line":3,"at":4.0,"fx":"thud","gain":0.5},
+ {"line":4,"at":0.1,"fx":"tick","gain":0.5},{"line":4,"at":0.65,"fx":"tick","gain":0.5},{"line":4,"at":1.2,"fx":"tick","gain":0.5},{"line":4,"at":1.75,"fx":"tick","gain":0.5},{"line":4,"at":2.3,"fx":"clink","gain":0.5},
+ {"line":5,"at":0.8,"fx":"thud","gain":0.5},{"line":6,"at":1.2,"fx":"whoosh","gain":0.4},{"line":6,"at":3.1,"fx":"ping","gain":0.5},
+ {"line":7,"at":2.4,"fx":"chime","gain":0.5},{"line":8,"at":0.6,"fx":"pop","gain":0.4},{"line":8,"at":1.5,"fx":"pop","gain":0.4},{"line":8,"at":2.6,"fx":"bell","gain":0.5},
+ {"line":9,"at":0.2,"fx":"tick","gain":0.3},
+ {"line":10,"at":0.0,"fx":"chime","gain":0.5},{"line":10,"at":0.5,"fx":"gear","gain":0.5},
+ {"line":11,"at":0.1,"fx":"creak","gain":0.5},{"line":11,"at":2.4,"fx":"clank","gain":0.4},
+ {"line":12,"at":0.1,"fx":"servo","gain":0.5},{"line":13,"at":1.6,"fx":"tick","gain":0.4},{"line":13,"at":3.6,"fx":"chime","gain":0.4},
+ {"line":14,"at":0.0,"fx":"motor","gain":0.4,"dur":2.8},{"line":15,"at":3.4,"fx":"beep","gain":0.5},
+ {"line":16,"at":1.5,"fx":"drop","gain":0.5},{"line":17,"at":0.2,"fx":"tick","gain":0.3},{"line":17,"at":3.3,"fx":"servo","gain":0.5},
+ {"line":18,"at":0.3,"fx":"notify","gain":0.4}
+]

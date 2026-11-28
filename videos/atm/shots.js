@@ -1,0 +1,316 @@
+// ماكينة الـATM — سكتش بشاشة كاملة. المشاهد اللي من جوه الماكينة مرسومة 3D (box3 / cyl3 / shell3 في style/helpers.js).
+// العالم 640×1138. الكلام فوق لحد y≈230، فالرسم من y=260 لتحت.
+
+function numBox(text, x, y, k, sz) { k = pop(k == null ? 1 : k); if (k <= 0) return ""; sz = sz || 22; var ar = /[\u0600-\u06FF]/.test(text), w = text.length * sz * (ar ? 0.56 : 0.62) + 28; return '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + f(k) + ')"><rect x="' + f(-w / 2) + '" y="' + f(-sz * 0.95) + '" width="' + f(w) + '" height="' + f(sz * 1.6) + '" rx="6" fill="' + INK + '"/><text x="0" y="' + f(sz * 0.32) + '" text-anchor="middle" style="font:800 ' + sz + 'px Noto Sans Arabic;fill:#fff;direction:' + (ar ? "rtl" : "ltr") + ';unicode-bidi:plaintext">' + text + '</text></g>'; }
+var LBL = 32;
+var GOLD = "#d8b35a", STEEL = "#9a9c98", CASH = "#a9bd86", BODY = "#c9c3b3";
+
+// ── أشكال مسطحة خاصة بالفيديو ──
+function atmFront(cx, top, t, o) {
+  o = o || {}; var s = "";
+  s += '<rect x="' + f(cx - 150) + '" y="' + f(top + 700) + '" width="300" height="24" rx="6" fill="' + INK + '" opacity=".12"/>';
+  s += R(cx - 170, top, 340, 700, BODY, 2.4, 14) + R(cx + 130, top + 14, 30, 680, "url(#hatch)", 0);
+  s += R(cx - 170, top, 340, 72, BLUE, 2.4, 14) + T("ATM", cx, top + 52, 36, BONE, 900);
+  var blink = Math.sin(t * 5) > 0;
+  s += circle(cx, top + 96, 10, INK, false, 1.5) + '<circle cx="' + f(cx + 18) + '" cy="' + f(top + 96) + '" r="4" fill="' + (blink ? ORANGE : "#6a3a2a") + '"/>';
+  s += R(cx - 132, top + 122, 264, 196, INK, 2, 10) + R(cx - 120, top + 134, 240, 172, "#2e4a5e", 0, 4);
+  s += '<rect x="' + f(cx - 120) + '" y="' + f(top + 134 + ((t * 40) % 172)) + '" width="240" height="3" fill="#fff" opacity=".07"/>';
+  s += o.screen != null ? o.screen : T("أهلاً بيك", cx, top + 215, 28, BONE, 800) + '<rect x="' + f(cx - 40) + '" y="' + f(top + 240) + '" width="80" height="6" rx="3" fill="' + BONE + '" opacity="' + (blink ? .8 : .25) + '"/>';
+  // فتحة الكارت + لمبة خضرا
+  s += R(cx + 52, top + 346, 100, 26, "#8a8474", 2, 5) + '<rect x="' + f(cx + 62) + '" y="' + f(top + 356) + '" width="80" height="5" fill="' + INK + '"/>' + '<circle cx="' + f(cx + 102) + '" cy="' + f(top + 386) + '" r="5" fill="' + (Math.sin(t * 7) > 0 ? "#8fbf5a" : "#4d6b30") + '" stroke="' + INK + '"/>';
+  // لوحة الأرقام
+  for (var r = 0; r < 4; r++) for (var c = 0; c < 3; c++) s += R(cx - 150 + c * 54, top + 344 + r * 40, 46, 32, BONE, 1.6, 5);
+  // فتحة الفلوس
+  s += R(cx - 120, top + 536, 240, 40, "#6d685d", 2.2, 8) + '<rect x="' + f(cx - 104) + '" y="' + f(top + 550) + '" width="208" height="12" rx="4" fill="' + INK + '"/>';
+  s += R(cx - 40, top + 610, 80, 14, "#8a8474", 1.6, 4);
+  return s;
+}
+function bill(x, y, w, h, rot, txt, col) { return '<g transform="translate(' + f(x) + ' ' + f(y) + ') rotate(' + f(rot || 0) + ')">' + R(-w / 2, -h / 2, w, h, col || CASH, 1.8, 3) + '<ellipse rx="' + f(h * 0.28) + '" ry="' + f(h * 0.28) + '" fill="none" stroke="' + INK + '" stroke-width="1.2"/>' + (txt ? T(txt, -w / 2 + 22, 6, 15, INK, 800) : "") + '</g>'; }
+function cardFlat(x, y, s, rot, col) { return '<g transform="translate(' + f(x) + ' ' + f(y) + ') rotate(' + f(rot || 0) + ') scale(' + (s || 1) + ')">' + R(-85, -54, 170, 108, col || BLUE, 2, 10) + R(-62, -22, 36, 28, GOLD, 1.6, 5) + '<path d="M-62 -8 H-26 M-44 -22 V6" stroke="' + INK + '" stroke-width="1"/>' + '<rect x="-62" y="26" width="110" height="8" rx="3" fill="' + BONE + '" opacity=".7"/></g>'; }
+function envelope(x, y, s, t) { s = s || 1; return '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + s + ') rotate(' + f(Math.sin(t * 3) * 4) + ')">' + R(-50, -32, 100, 64, BONE, 2, 4) + '<path d="M-50 -32 L0 6 L50 -32" fill="none" stroke="' + INK + '" stroke-width="2"/>' + lock(26, 20, 0.7) + '</g>'; }
+function bank(x, y, s, col, name, hi, t) {
+  s = s || 1; var g = '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + s + ')">';
+  if (hi) g += '<circle cx="0" cy="-90" r="' + f(130 + Math.sin(t * 4) * 6) + '" fill="url(#glowO)" opacity=".5"/>';
+  g += shape("M-100 -150 L0 -200 L100 -150 Z", col || PUTTY, true) + R(-100, -150, 200, 18, BONE, 2);
+  for (var i = 0; i < 4; i++) g += R(-82 + i * 48, -132, 20, 112, BONE, 1.8);
+  g += R(-110, -20, 220, 20, col || PUTTY, 2) + T(name, 0, 34, 24, hi ? ORANGE : INK, 800) + '</g>';
+  return g;
+}
+function server(x, y, t) {
+  var s = R(x - 90, y - 300, 180, 300, "#4a4f55", 2.4, 8);
+  for (var i = 0; i < 6; i++) { s += R(x - 74, y - 284 + i * 46, 148, 34, "#2d3136", 1.4, 4); for (var j = 0; j < 3; j++) s += '<circle cx="' + f(x + 30 + j * 16) + '" cy="' + f(y - 267 + i * 46) + '" r="4" fill="' + (hash(i * 3 + j + Math.floor(t * 6)) > 0.5 ? "#8fbf5a" : "#3a4a30") + '"/>'; }
+  return s;
+}
+function clockDial(x, y, r, t, sweep) { var a = sweep * 6.283 - 1.571; return circle(x, y, r, BONE, false, 2.4) + '<path d="M' + f(x) + ' ' + f(y) + ' L' + f(x + Math.cos(a) * r * 0.8) + ' ' + f(y + Math.sin(a) * r * 0.8) + '" stroke="' + ORANGE + '" stroke-width="4" stroke-linecap="round"/>' + '<path d="M' + f(x) + ' ' + f(y) + ' L' + f(x + r * 0.8) + ' ' + f(y) + ' A' + f(r * 0.8) + ' ' + f(r * 0.8) + ' 0 ' + (sweep > 0.5 ? 1 : 0) + ' 1 ' + f(x + Math.cos(a) * r * 0.8) + ' ' + f(y + Math.sin(a) * r * 0.8) + ' Z" fill="' + ORANGE + '" opacity=".15" transform="rotate(-90 ' + f(x) + ' ' + f(y) + ') rotate(90 ' + f(x) + ' ' + f(y) + ')"/>' + circle(x, y, 6, INK); }
+function qmark(x, y, s, t, ph) { return '<g transform="translate(' + f(x) + ' ' + f(y + Math.sin(t * 3 + ph) * 10) + ') scale(' + f(s * (1 + 0.06 * Math.sin(t * 5 + ph))) + ')">' + circle(0, 0, 44, BONE, false, 2.4) + T("؟", 0, 24, 66, ORANGE, 900) + '</g>'; }
+function cassetteFlat(x, y, den, k, t) { return '<g transform="translate(' + f(x) + ' ' + f(y) + ')">' + R(-60, -40, 120, 80, STEEL, 2, 6) + R(-46, -30, 92, 34, CASH, 1.4, 3) + R(-46, -26, 92, 34, CASH, 1.4, 3) + T(den, 0, 32, 22, INK, 900) + '</g>'; }
+
+// ── 3D ──
+function sortDraw(items) { return items.sort(function (a, b) { return a.d - b.d; }).map(function (i) { return i.s; }).join(""); }
+function readerScene(u, t, cardZ, pins) {
+  var s = shell3(-130, 0, -120, 260, 110, 230, "#b9b4a6");
+  // كارت
+  s += box3(-85, 12, cardZ, 170, 5, 110, BLUE, { top: shade(BLUE, 0.15) });
+  s += box3(-62, 17, cardZ + 14, 34, 2, 26, GOLD, { top: GOLD });
+  // دبابيس التلامس فوق الشريحة
+  var py = 17 + 2 + (1 - pins) * 30;
+  for (var i = 0; i < 3; i++) for (var j = 0; j < 2; j++) s += box3(-58 + i * 10, py, -92 + 14 + 3 + j * 12, 5, 50, 5, "#c79a3c");
+  s += box3(-70, py + 50, -92, 50, 12, 50, "#5a6a4a");   // بوردة صغيرة
+  s += box3(-130, 92, 100, 260, 18, 12, "#a8a294") + box3(-130, 0, 100, 260, 8, 12, "#a8a294");   // برواز الفتحة من قدام
+  return s;
+}
+function beltScene(t, opt) {
+  opt = opt || {}; var it = [], Z0 = -280, Z1 = 280;
+  it.push({ d: -9999, s: box3(-90, -14, Z0, 180, 10, Z1 - Z0, "#5d5a52", { top: "#6f6b62" }) });
+  for (var i = 0; i < 8; i++) { var zz = Z0 + ((i * 70 + t * 160) % (Z1 - Z0)); it.push({ d: -9998, s: poly3([[-90, -4, zz], [90, -4, zz], [90, -4, zz + 4], [-90, -4, zz + 4]], INK, 0, ' opacity=".35"') }); }
+  (opt.rollers || [-170, 0, 170]).forEach(function (rz) { it.push({ d: depth3(0, 0, rz) + 2, s: cyl3(-100, 100, 22, rz, 18, "#3d3a36", -t * 6) }); });
+  (opt.notes || []).forEach(function (n) { it.push({ d: depth3(n.x || 0, 0, n.z + 40), s: note3((n.x || 0) - 70, n.y == null ? -3 : n.y, n.z, 140, 66, n.col) + (n.col2 ? note3((n.x || 0) - 70, (n.y == null ? -3 : n.y) + 2, n.z, 140, 66, n.col2) : "") }); });
+  (opt.extra || []).forEach(function (e) { it.push(e); });
+  return sortDraw(it);
+}
+
+// ════════ المشاهد ════════
+// 0 كل ما تحط الكارت ... الفلوس بتطلعلك في ثواني
+shot(0, camPush(320, 640, 1, 1.08), function (u, d, t) {
+  var s = paper() + atmFront(320, 290, t);
+  var k = ease(u / 1.3), cx = lerp(560, 422, k), cy = lerp(900, 650, k);
+  if (u < 1.6) s += '<g opacity="' + f(1 - clamp((u - 1.3) / 0.3)) + '">' + cardFlat(cx, cy, 0.62, lerp(-30, -90, k)) + hand(cx + 40, cy + 70, 0.9, lerp(-20, -70, k)) + '</g>';
+  for (var i = 0; i < 4; i++) { var kb = ease((u - 1.8 - i * 0.18) / 0.7); if (kb > 0) s += bill(320 + (i - 1.5) * 24, 846 + kb * (110 + i * 16) + Math.sin(t * 6 + i) * 3, 170, 78, (i - 1.5) * 7 + Math.sin(t * 4 + i) * 3, "200"); }
+  s += '<rect x="196" y="826" width="248" height="30" fill="' + BODY + '"/>' + R(200, 826, 240, 40, "#6d685d", 2.2, 8) + '<rect x="216" y="840" width="208" height="12" rx="4" fill="' + INK + '"/>';
+  s += numBox("ثواني", 140, 1060, (u - 2.2) / 0.4, 26) + arrows(t, 500, 1000, 560, 1080, 3, ORANGE, 40);
+  return s;
+});
+// 1 إزاي الماكينة عرفت إن ده أنت، وإن في حسابك فلوس؟
+shot(1, camPush(320, 560, 1.15, 1.3), function (u, d, t) {
+  var scr = figure(250, 530, 0.42, t, PUTTY) + T("الرصيد: ؟؟؟", 360, 255 + 290 - 40, 24, BONE, 800) + '<rect x="300" y="' + (290 + 160) + '" width="120" height="6" rx="3" fill="' + BONE + '" opacity="' + (Math.sin(t * 5) > 0 ? .8 : .2) + '"/>';
+  var s = paper() + atmFront(320, 290, t, { screen: scr });
+  s += qmark(150, 360, pop(u / 0.5), t, 0) + qmark(500, 420, pop((u - 0.9) / 0.5), t, 2);
+  s += ring(320, 510, 150, t, ease((u - 0.3) / 1));
+  return s;
+});
+// 2 أول ما الكارت يدخل، الماكينة بتقرا الشريحة الدهبية (3D)
+shot(2, function () { return [320, 640, 1]; }, function (u, d, t) {
+  view3(320, 720, 2.0, 0.5 + 0.12 * Math.sin(t * 0.5), 0.5);
+  var z = lerp(170, -92, ease(u / 1.4)), pins = ease((u - 1.5) / 0.4);
+  var s = paper() + readerScene(u, t, z, pins);
+  if (pins > 0.9) for (var i = 0; i < 6; i++) { var q = P3(-45, 120 + ((t * 120 + i * 30) % 160), -70); s += '<circle cx="' + f(q[0]) + '" cy="' + f(q[1]) + '" r="4" fill="' + ORANGE + '"/>'; }
+  var c = P3(-45, 19, z + 27);
+  s += label(c[0], c[1], 110, 1000, "الشريحة الدهبية", ORANGE, ease((u - 1.6) / 0.7), LBL);
+  s += T("قارئ الكارت", 430, 1070, 32, GREY, 800);
+  return s;
+});
+// 3 الشريحة كمبيوتر صغير، كود جديد كل عملية، النسخة ماتشتغلش (3D)
+shot(3, function (u, d) { return [320, 640, lerp(1, 1.06, u / d)]; }, function (u, d, t) {
+  view3(320, 560, 2.4, 0.6 + 0.25 * Math.sin(t * 0.45), 0.55);
+  var s = paper();
+  s += box3(-70, -16, -60, 140, 16, 120, "#5a5f5a");
+  s += box3(-60, 0, -50, 120, 6, 100, GOLD, { top: GOLD });
+  var pads = [[-60, -50, 40, 32], [-14, -50, 28, 32], [20, -50, 40, 32], [-60, -12, 40, 24], [20, -12, 40, 24], [-60, 18, 40, 32], [-14, 18, 28, 32], [20, 18, 40, 32]];
+  pads.forEach(function (p, i) { s += poly3([[p[0] + 3, 6.2, p[1] + 3], [p[0] + p[2] - 3, 6.2, p[1] + 3], [p[0] + p[2] - 3, 6.2, p[1] + p[3] - 3], [p[0] + 3, 6.2, p[1] + p[3] - 3]], i === Math.floor(t * 4) % 8 ? "#f2d58a" : shade(GOLD, 0.12), 1); });
+  s += box3(-14, 6, -12, 28, 3, 24, "#3d3a36");
+  var c = P3(0, 9, 0);
+  s += label(c[0], c[1], 470, 380, "كمبيوتر صغير", OLIVE, ease((u - 0.4) / 0.7), LBL);
+  var code = ""; for (var i = 0; i < 8; i++) { code += "0123456789ABCDEF"[Math.floor(hash(i + Math.floor(t * 1.6) * 9) * 16)]; if (i === 3) code += "-"; }
+  s += numBox(code, 320, 820, (u - 1.2) / 0.4, 34);
+  s += T("كود جديد كل عملية", 320, 885, 24, BLUE, 800);
+  if (u > 3.6) s += cardFlat(320, 1010, 0.7, -6 + Math.sin(t * 3) * 3, "#9a9c98") + T("نسخة", 320, 1018, 24, INK, 900) + crossMark(320, 1010, 1.6, (u - 4) / 0.4);
+  return s;
+});
+// 4 لوحة الأرقام بتشفّر الرقم السري في نفس اللحظة (3D)
+shot(4, function () { return [320, 640, 1]; }, function (u, d, t) {
+  view3(320, 760, 1.55, 0.45 + 0.1 * Math.sin(t * 0.5), 0.6);
+  var s = paper() + box3(-130, -24, -175, 260, 24, 350, "#8a8474");
+  var keys = [], seq = [1, 7, 4, 9], pressed = Math.floor(u / 0.55);
+  for (var r = 0; r < 4; r++) for (var c = 0; c < 3; c++) {
+    var n = r * 3 + c, x = -112 + c * 78, z = -160 + r * 80, down = false;
+    for (var q = 0; q < Math.min(4, pressed + 1); q++) if (seq[q] === n && u - q * 0.55 < 0.35 && u - q * 0.55 > 0) down = true;
+    var lbl = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "✱", "0", "#"][n], h = down ? 6 : 18, cc = P3(x + 33, h, z + 33);
+    keys.push({ d: depth3(x + 33, 0, z + 33), s: box3(x, 0, z, 66, h, 66, down ? ORANGE : BONE, { top: down ? ORANGE : "#fbf7ea" }) + '<text x="' + f(cc[0]) + '" y="' + f(cc[1] + 8) + '" text-anchor="middle" style="font:800 24px Noto Sans Arabic;fill:' + INK + '">' + lbl + '</text>' });
+  }
+  s += sortDraw(keys);
+  var stars = ""; for (var i = 0; i < Math.min(4, pressed + 1); i++) stars += "✱ ";
+  s += R(170, 300, 300, 80, INK, 2, 10) + T(stars, 320, 356, 40, BONE, 900);
+  s += lock(320, 470, 1.6 * pop((u - 2.3) / 0.4)) + T("مشفّر", 320, 540, 26, ORANGE, 900).replace("<text", u > 2.5 ? "<text" : "<text opacity=\"0\"");
+  var p = P3(-112, 18, 80);
+  s += label(p[0], p[1], 90, 1060, "لوحة الأرقام", OLIVE, ease((u - 0.6) / 0.7), LBL);
+  return s;
+});
+// 5 الرقم السري عمره ما بيمشي في السلك مكشوف
+shot(5, camPush(320, 640, 1, 1.08), function (u, d, t) {
+  var s = paper();
+  s += R(60, 760, 150, 190, "#8a8474", 2.2, 10); for (var r = 0; r < 4; r++) for (var c = 0; c < 3; c++) s += R(74 + c * 44, 774 + r * 42, 36, 34, BONE, 1.4, 4);
+  s += '<path d="M210 850 C330 850 330 640 590 640" fill="none" stroke="' + INK + '" stroke-width="14" stroke-linecap="round"/><path d="M210 850 C330 850 330 640 590 640" fill="none" stroke="' + GREY + '" stroke-width="8" stroke-linecap="round"/>';
+  for (var i = 0; i < 3; i++) { var k = ((t * 0.35 + i / 3) % 1), x = lerp(210, 590, k), y = k < 0.5 ? lerp(850, 745, ease(k * 2)) : lerp(745, 640, ease((k - 0.5) * 2)); s += lock(x, y - 4, 1.1); }
+  s += '<g transform="translate(320 400)">' + R(-130, -50, 260, 100, BONE, 2.4, 12) + T("1 7 4 9", 0, 18, 46, INK, 900) + '</g>' + crossMark(320, 400, 1.8, (u - 0.8) / 0.4);
+  s += T("اللي ماشي في السلك", 320, 1060, 28, GREY, 800) + numBox("#k9$Q2", 470, 560, (u - 1.3) / 0.4, 30);
+  return s;
+});
+// 6 الماكينة بتبعت رسالة مشفرة (الكارت والمبلغ) لشبكة بتربط البنوك
+shot(6, camPush(320, 640, 1, 1.06), function (u, d, t) {
+  var s = paper(), N = [[420, 330], [560, 420], [470, 520], [330, 470], [580, 600], [380, 620], [520, 300]], E = [[0, 1], [0, 3], [1, 2], [2, 3], [2, 4], [1, 4], [3, 5], [5, 2], [0, 6], [6, 1]];
+  var kn = ease((u - 0.6) / 0.8);
+  E.forEach(function (e, i) { s += '<path d="M' + N[e[0]].join(" ") + ' L' + N[e[1]].join(" ") + '" stroke="' + BLUE + '" stroke-width="3" stroke-dasharray="10 8" stroke-dashoffset="' + f(-t * 30) + '" opacity="' + f(kn) + '"/>'; });
+  N.forEach(function (n, i) { s += '<g opacity="' + f(kn) + '">' + circle(n[0], n[1], 16 + 3 * Math.sin(t * 4 + i), i === 2 ? ORANGE : BLUE, false, 2) + '</g>'; });
+  s += '<g transform="translate(160 980) scale(.42) translate(-320 -700)">' + atmFront(320, 290, t) + '</g>';
+  var k = ease((u - 1.2) / 2), ex = lerp(170, 470, k), ey = lerp(860, 520, k) - Math.sin(k * 3.14) * 80;
+  s += '<path d="M170 860 Q260 700 470 520" fill="none" stroke="' + ORANGE + '" stroke-width="3" stroke-dasharray="6 9" opacity=".6"/>' + envelope(ex, ey, 1.1, t);
+  s += '<g opacity="' + f(clamp((u - 0.2) / 0.4)) + '">' + R(300, 760, 280, 130, BONE, 2, 10) + cardFlat(370, 825, 0.42, 0) + T("+", 440, 838, 34, INK, 900) + T("1500 ج", 515, 838, 28, INK, 900) + '</g>';
+  s += label(560, 420, 590, 270, "شبكة", BLUE, ease((u - 1) / 0.6), LBL);
+  return s;
+});
+// 7 الشبكة بتوصّل الرسالة للبنك بتاعك حتى لو الماكينة تبع بنك تاني
+shot(7, camPan(300, 340, 660, 1.0), function (u, d, t) {
+  var s = paper();
+  s += bank(150, 560, 0.85, PUTTY, "بنك الماكينة", false, t) + bank(490, 1000, 0.9, "#d9c9a0", "بنكك", u > 2.4, t);
+  s += '<g transform="translate(150 900) scale(.32) translate(-320 -700)">' + atmFront(320, 290, t) + '</g>';
+  s += circle(360, 760, 26 + 3 * Math.sin(t * 4), BLUE, false, 2) + T("شبكة", 360, 720, 22, BLUE, 800);
+  s += '<path d="M150 860 Q250 800 360 760 Q470 720 490 830" fill="none" stroke="' + BLUE + '" stroke-width="3" stroke-dasharray="10 8" stroke-dashoffset="' + f(-t * 30) + '"/>';
+  var k = ease(u / 2.4), a = k < 0.5 ? k * 2 : (k - 0.5) * 2, ex, ey;
+  if (k < 0.5) { ex = lerp(150, 360, a); ey = lerp(860, 760, a) - Math.sin(a * 3.14) * 30; } else { ex = lerp(360, 490, a); ey = lerp(760, 830, a) - Math.sin(a * 3.14) * 50; }
+  s += envelope(ex, ey, 0.9, t) + ring(490, 900, 150, t, ease((u - 2.5) / 0.8));
+  return s;
+});
+// 8 البنك بيتأكد من الرقم السري والرصيد، ويرد موافق أو مرفوض
+shot(8, camPush(320, 640, 1, 1.06), function (u, d, t) {
+  var s = paper() + server(170, 900, t) + T("البنك", 170, 950, 26, GREY, 800);
+  s += R(300, 320, 300, 230, BONE, 2.2, 10);
+  s += T("الرقم السري", 560, 400, 28, INK, 800, "start") + T("الرصيد", 560, 490, 28, INK, 800, "start");
+  if (u > 0.6) s += tick(350, 390, pop((u - 0.6) / 0.4));
+  if (u > 1.5) s += tick(350, 480, pop((u - 1.5) / 0.4));
+  var k = pop((u - 2.6) / 0.4);
+  s += '<g transform="translate(460 720) rotate(-6) scale(' + f(k) + ')">' + R(-130, -50, 260, 100, "none", 6, 12).replace('stroke="' + INK + '"', 'stroke="' + OLIVE + '"') + T("موافق ✓", 0, 18, 44, OLIVE, 900) + '</g>';
+  s += '<g opacity="' + f(0.4 * clamp((u - 2.9) / 0.4)) + '">' + T("مرفوض", 460, 890, 38, GREY, 900) + '<path d="M370 878 H550" stroke="' + GREY + '" stroke-width="5"/></g>';
+  for (var i = 0; i < 3; i++) { var kk = ((t * 0.8 + i / 3) % 1); s += '<circle cx="' + f(lerp(260, 300, kk)) + '" cy="' + f(lerp(700, 440, kk)) + '" r="5" fill="' + BLUE + '" opacity="' + f(1 - kk) + '"/>'; }
+  return s;
+});
+// 9 الرحلة رايح جاي في أقل من تلات ثواني
+shot(9, camPush(320, 640, 1, 1.05), function (u, d, t) {
+  var s = paper();
+  s += '<g transform="translate(130 900) scale(.36) translate(-320 -700)">' + atmFront(320, 290, t) + '</g>' + bank(520, 920, 0.7, "#d9c9a0", "بنكك", false, t);
+  s += '<path d="M190 760 Q330 600 470 760" fill="none" stroke="' + ORANGE + '" stroke-width="3" stroke-dasharray="8 8"/>' + '<path d="M470 800 Q330 960 190 800" fill="none" stroke="' + OLIVE + '" stroke-width="3" stroke-dasharray="8 8"/>';
+  var ph = (u * 0.9) % 1, go = ph < 0.5, a = go ? ph * 2 : (ph - 0.5) * 2, x = go ? lerp(190, 470, a) : lerp(470, 190, a), y = go ? 760 - Math.sin(a * 3.14) * 120 : 800 + Math.sin(a * 3.14) * 120;
+  s += circle(x, y, 14, go ? ORANGE : OLIVE, false, 2);
+  var sec = Math.min(2.9, u * 0.9);
+  s += clockDial(320, 430, 100, t, sec / 3) + numBox(sec.toFixed(1) + " ث", 320, 590, 1, 30);
+  s += numBox("< 3 ثواني", 320, 1060, (u - 3) / 0.4, 30);
+  return s;
+});
+// 10 أول ما الموافقة توصل، بيبدأ الشغل الميكانيكي (3D الماكينة من جوه)
+shot(10, function (u, d) { return [320, 660, lerp(1, 1.05, u / d)]; }, function (u, d, t) {
+  view3(320, 960, 1.2, 0.55 + 0.2 * Math.sin(t * 0.35), 0.35);
+  var s = paper() + shell3(-170, 0, -130, 340, 560, 260, BODY);
+  s += box3(-150, 0, -110, 300, 230, 200, "#5d6064", { hatch: true });        // الخزنة تحت
+  s += box3(-140, 330, -110, 150, 90, 140, "#8a8474");                        // قارئ الكارت
+  s += box3(20, 300, -110, 130, 160, 60, "#4a4f55");                          // كمبيوتر الماكينة
+  var g1 = P3(-40, 270, 0), g2 = P3(40, 270, 0), on = ease((u - 0.4) / 0.6);
+  s += gearS(g1[0], g1[1], 44, t * on, 2.4, ORANGE) + gearS(g2[0] + 62, g2[1] - 8, 30, t * on, -3.4, OLIVE, 8);
+  s += box3(-170, 560, -130, 340, 30, 260, BLUE, { top: shade(BLUE, 0.2) });   // السقف
+  s += '<g transform="translate(320 330) scale(' + f(pop(u / 0.4)) + ')">' + circle(0, 0, 54, BONE, false, 3) + tick(0, 2, 1.2) + '</g>';
+  var sp = P3(150, 120, 90);
+  s += label(sp[0], sp[1], 560, 1060, "الخزنة", OLIVE, ease((u - 1.2) / 0.6), LBL);
+  return s;
+});
+// 11 تحت الشاشة خزنة حديد تقيلة، جواها كاسيتات (3D)
+shot(11, function () { return [320, 640, 1]; }, function (u, d, t) {
+  view3(330, 900, 1.25, 0.5 + 0.12 * Math.sin(t * 0.4), 0.42);
+  var s = paper();
+  s += box3(-150, 400, -120, 300, 140, 60, "#4a4f55") + '<g>' + poly3([[-120, 420, -59], [120, 420, -59], [120, 520, -59], [-120, 520, -59]], "#2e4a5e", 1.5) + '</g>';   // الشاشة فوق
+  s += shell3(-160, 0, -130, 320, 380, 260, "#6d7075");
+  for (var i = 0; i < 4; i++) { var y = 20 + i * 88, slide = i === 1 ? 18 * Math.sin(t * 2) : 0; s += box3(-130, y, -110 + slide, 260, 72, 210, STEEL, { top: "#b7b9b5" }) + box3(-40, y + 26, 100 + slide, 80, 18, 8, "#3d3a36"); }
+  s += box3(-160, 380, -130, 320, 24, 260, "#55585c") + box3(-160, -20, -130, 320, 20, 260, "#55585c");
+  var ang = lerp(0, 1.9, ease(u / 1.2)), hx = 160, hz = 130, W = 320, dx = -Math.cos(ang) * W, dz = Math.sin(ang) * W;
+  s += poly3([[hx, -20, hz], [hx + dx, -20, hz + dz], [hx + dx, 404, hz + dz], [hx, 404, hz]], "#7b7e82", 2.2) + poly3([[hx, -20, hz], [hx + dx, -20, hz + dz], [hx + dx, 404, hz + dz], [hx, 404, hz]], "url(#hatch)", 0);
+  var wc = P3(hx + dx * 0.75, 190, hz + dz * 0.75); s += circle(wc[0], wc[1], 26, "#c9c3b3", false, 2.4) + '<path d="M' + f(wc[0] - 20) + ' ' + f(wc[1]) + ' H' + f(wc[0] + 20) + '" stroke="' + INK + '" stroke-width="4" transform="rotate(' + f(t * 40) + ' ' + f(wc[0]) + ' ' + f(wc[1]) + ')"/>';
+  var sp = P3(-160, 300, 130), cp = P3(130, 140, 100);
+  s += label(sp[0], sp[1], 80, 1060, "خزنة حديد", OLIVE, ease((u - 0.6) / 0.6), LBL) + label(cp[0], cp[1], 560, 330, "كاسيتات", ORANGE, ease((u - 2.4) / 0.6), LBL);
+  return s;
+});
+// 12 كل كاسيت فيه فئة واحدة، وممكن يشيل حوالي ألفين ورقة (3D)
+shot(12, function () { return [320, 640, 1]; }, function (u, d, t) {
+  view3(320, 800, 1.5, 0.6 + 0.15 * Math.sin(t * 0.45), 0.6);
+  var out = lerp(-120, 40, ease(u / 1)), s = paper();
+  s += box3(-140, -10, -200, 280, 10, 420, "#a8a294");
+  s += shell3(-110, 0, out - 110, 220, 120, 200, STEEL);
+  var n = Math.min(14, Math.floor(u * 6) + 4);
+  for (var i = 0; i < n; i++) s += note3(-96, 6 + i * 6, out - 100, 192, 180, i % 2 ? CASH : shade(CASH, -0.08));
+  var top = P3(-40, 8 + n * 6, out - 10); s += T("200", top[0], top[1] + 10, 34, INK, 900);
+  s += box3(-110, 0, out + 90, 220, 120, 10, shade(STEEL, -0.05)) + box3(-30, 40, out + 100, 60, 18, 8, "#3d3a36");
+  var cp = P3(110, 100, out); s += label(cp[0], cp[1], 560, 380, "فئة واحدة", OLIVE, ease((u - 0.9) / 0.6), LBL);
+  var cnt = Math.min(2000, Math.round(ease((u - 1.6) / 1.6) * 2000));
+  s += numBox("≈ " + cnt + " ورقة", 320, 1050, (u - 1.6) / 0.4, 32);
+  return s;
+});
+// 13 الماكينة بتحسب أنهي فئات تطلّعها بأقل عدد ورق
+shot(13, camPush(320, 640, 1, 1.05), function (u, d, t) {
+  var s = paper() + R(150, 290, 340, 90, INK, 2, 12) + T("المبلغ: 1700 ج", 320, 350, 36, BONE, 900);
+  var den = ["200", "100", "50", "20"], cnt = [8, 1, 0, 0];
+  den.forEach(function (dn, i) {
+    var x = 110 + i * 140, y = 520, act = cnt[i] > 0;
+    s += '<g opacity="' + (act || u < 1 ? 1 : 0.4) + '">' + cassetteFlat(x, y, dn, 1, t) + '</g>';
+    var kk = ease((u - 0.8 - i * 0.3) / 0.5); if (kk > 0) s += T("× " + cnt[i], x, 620, 30, act ? ORANGE : GREY, 900);
+  });
+  var made = Math.floor(clamp((u - 1.6) / 2) * 9);
+  for (var j = 0; j < made; j++) { var dn2 = j < 8 ? "200" : "100", kb = ease((u - 1.6 - j * 0.22) / 0.4); s += bill(lerp(j < 8 ? 110 : 250, 320, kb), lerp(560, 860 - j * 10, kb), 170, 78, Math.sin(j) * 6 + Math.sin(t * 3 + j) * 2, dn2, j < 8 ? CASH : "#c7b07a"); }
+  s += numBox("9 ورقات بس", 320, 1060, (u - 3.6) / 0.4, 30);
+  return s;
+});
+// 14 عجلات من الكاوتش بتسحب الورق واحدة واحدة على سير (3D)
+shot(14, function () { return [320, 640, 1]; }, function (u, d, t) {
+  view3(320, 680, 1.6, 0.95 + 0.08 * Math.sin(t * 0.5), 0.55);
+  var notes = []; for (var i = 0; i < 4; i++) notes.push({ z: -280 + ((t * 160 + i * 140) % 560) - 33 });
+  var s = paper() + beltScene(t, { notes: notes });
+  var rp = P3(100, 22, -170), bp = P3(-90, -6, 220);
+  s += label(rp[0], rp[1], 540, 380, "عجلات كاوتش", ORANGE, ease((u - 0.3) / 0.6), LBL) + label(bp[0], bp[1], 90, 1040, "سير", OLIVE, ease((u - 1.8) / 0.6), LBL);
+  return s;
+});
+// 15 حساس بيقيس سُمك كل ورقة، ولو ورقتين لزقوا بيحس بيهم (3D)
+shot(15, function () { return [320, 640, 1]; }, function (u, d, t) {
+  view3(320, 700, 1.6, 0.95 + 0.08 * Math.sin(t * 0.5), 0.55);
+  var dbl = u > 2.4, zN = dbl ? lerp(-260, 30, ease((u - 2.4) / 1.4)) - 33 : -280 + ((t * 160) % 300) - 33;
+  var alarm = dbl && u > 3.4;
+  var notes = [{ z: zN, col: dbl ? "#d8a06a" : null, col2: dbl ? ORANGE : null }];
+  var beam = P3(0, 70, 30), beamB = P3(0, 2, 30);
+  var ex = [{ d: 999, s: box3(-130, 50, 10, 260, 50, 40, alarm ? ORANGE : "#4a4f55") + '<path d="M' + f(beam[0]) + ' ' + f(beam[1]) + ' L' + f(beamB[0]) + ' ' + f(beamB[1]) + '" stroke="' + ORANGE + '" stroke-width="' + f(4 + 2 * Math.sin(t * 20)) + '" opacity=".9"/>' }];
+  var s = paper() + beltScene(t, { rollers: [-170, 170], notes: notes, extra: ex });
+  var sp = P3(130, 75, 30);
+  s += label(sp[0], sp[1], 400, 330, "حساس", BLUE, ease((u - 0.3) / 0.6), LBL);
+  s += numBox(alarm ? "0.2 مم ✗" : "0.1 مم ✓", 320, 1040, 1, 32);
+  if (alarm) s += numBox("ورقتين!", 470, 920, (u - 3.4) / 0.4, 28);
+  return s;
+});
+// 16 الورقة المشكوك فيها بتروح على درج الرفض (3D)
+shot(16, function () { return [320, 640, 1]; }, function (u, d, t) {
+  view3(230, 700, 1.45, 0.75 + 0.08 * Math.sin(t * 0.5), 0.55);
+  var k = ease((u - 0.4) / 2.2), zz, xx, yy;
+  if (k < 0.5) { zz = lerp(-260, -40, k * 2); xx = 0; yy = -3; } else { var a = (k - 0.5) * 2; zz = -40; xx = lerp(0, 230, a); yy = lerp(-3, -60, a * a); }
+  var norm = []; for (var i = 0; i < 3; i++) norm.push({ z: -280 + ((t * 160 + i * 190) % 560) - 33 });
+  if (k > 0.08 && k < 0.98) norm.push({ z: zz - 33, x: xx, y: yy, col: "#d8a06a" });
+  var bin = { d: -500, s: shell3(150, -130, -110, 170, 120, 150, "#7a7466") };
+  var binF = { d: 900, s: box3(150, -130, 40, 170, 90, 8, "#8a8474", { alpha: 0.85 }) };
+  var s = paper() + beltScene(t, { rollers: [-170, 170], notes: norm, extra: [bin, binF] });
+  for (var j = 0; j < 3; j++) { var p = P3(235, -120 + j * 4, -40 + j * 10); }
+  var bp = P3(320, -60, 40);
+  s += label(bp[0], bp[1], 540, 1060, "درج الرفض", ORANGE, ease((u - 1.8) / 0.6), LBL);
+  if (k > 0.3 && k < 0.98) { var np = P3(xx, 30, zz); s += '<g transform="translate(' + f(np[0]) + ' ' + f(np[1] - 30) + ') scale(' + f(0.9 + 0.1 * Math.sin(t * 8)) + ')">' + circle(0, 0, 22, ORANGE, false, 2) + T("!", 0, 10, 30, BONE, 900) + '</g>'; }
+  return s;
+});
+// 17 لو نسيت الفلوس 30 ثانية، الماكينة بتسحبها جوه تاني
+shot(17, camPush(320, 700, 1.08, 1.16), function (u, d, t) {
+  var s = paper() + atmFront(320, 290, t);
+  var back = ease((u - 3.3) / 0.9), sec = Math.max(0, 30 - Math.floor(clamp(u / 3.3) * 30));
+  for (var i = 0; i < 3; i++) s += bill(320 + (i - 1) * 26, 846 + (1 - back) * (95 + i * 10) + Math.sin(t * 5 + i) * 2, 170, 78, (i - 1) * 6, "200");
+  s += '<rect x="196" y="826" width="248" height="30" fill="' + BODY + '"/>' + R(200, 826, 240, 40, "#6d685d", 2.2, 8) + '<rect x="216" y="840" width="208" height="12" rx="4" fill="' + INK + '"/>';
+  s += clockDial(490, 640, 62, t, 1 - sec / 30) + numBox(sec + " ث", 490, 740, 1, 26);
+  if (back > 0.05) s += arrow(150, 1010, 150, 870, ORANGE, 6, back) + arrow(490, 1010, 490, 870, ORANGE, 6, back);
+  return s;
+});
+// 18 كاميرا صغيرة فوق الشاشة بتصوّر كل عملية
+shot(18, camMove([320, 560, 1.0], [320, 520, 1.12]), function (u, d, t) {
+  var s = paper() + atmFront(320, 330, t);
+  s += '<path d="M320 426 L80 1100 L560 1100 Z" fill="url(#rayCone)" opacity="' + f(0.5 + 0.2 * Math.sin(t * 3)) + '"/>';
+  s += figure(320, 1100, 1.1, t, ORANGE);
+  s += inset(470, 330, 70, circle(0, 0, 38, INK, false, 2) + circle(0, 0, 18, "#2e4a5e", false, 1.5) + '<circle cx="-7" cy="-7" r="6" fill="#fff" opacity=".7"/>' + '<circle cx="40" cy="-40" r="9" fill="' + (Math.sin(t * 6) > 0 ? ORANGE : "#6a3a2a") + '"/>', u / 0.4);
+  s += '<path d="M410 380 L330 420" stroke="' + INK + '" stroke-width="1.6"/>';
+  s += '<g opacity="' + (Math.sin(t * 5) > 0 ? 1 : 0.35) + '">' + circle(150, 300, 10, ORANGE, false, 1.4) + T("REC", 205, 310, 26, ORANGE, 900) + '</g>';
+  return s;
+});
