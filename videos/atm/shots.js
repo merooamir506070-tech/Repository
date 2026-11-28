@@ -167,7 +167,7 @@ shot(6, camPush(320, 640, 1, 1.06), function (u, d, t) {
   var s = paper(), N = [[420, 330], [560, 420], [470, 520], [330, 470], [580, 600], [380, 620], [520, 300]], E = [[0, 1], [0, 3], [1, 2], [2, 3], [2, 4], [1, 4], [3, 5], [5, 2], [0, 6], [6, 1]];
   var kn = ease((u - 0.6) / 0.8);
   E.forEach(function (e, i) { s += '<path d="M' + N[e[0]].join(" ") + ' L' + N[e[1]].join(" ") + '" stroke="' + BLUE + '" stroke-width="3" stroke-dasharray="10 8" stroke-dashoffset="' + f(-t * 30) + '" opacity="' + f(kn) + '"/>'; });
-  N.forEach(function (n, i) { s += '<g opacity="' + f(kn) + '">' + circle(n[0], n[1], 16 + 3 * Math.sin(t * 4 + i), i === 2 ? ORANGE : BLUE, false, 2) + '</g>'; });
+  N.forEach(function (n, i) { var sc = 0.24 * pop((u - 0.6 - i * 0.08) / 0.4); s += '<g opacity="' + f(kn) + '">' + circle(n[0], n[1], 34 + 3 * Math.sin(t * 4 + i), i === 2 ? "#f1d3c2" : "#d5dfe8", false, 2) + (sc > 0 ? bank(n[0], n[1] + 20, sc, i === 2 ? "#e8b89a" : "#c9d3dc", "", false, t) : "") + '</g>'; });
   s += '<g transform="translate(160 980) scale(.42) translate(-320 -700)">' + atmFront(320, 290, t) + '</g>';
   var k = ease((u - 1.2) / 2), ex = lerp(170, 470, k), ey = lerp(860, 520, k) - Math.sin(k * 3.14) * 80;
   s += '<path d="M170 860 Q260 700 470 520" fill="none" stroke="' + ORANGE + '" stroke-width="3" stroke-dasharray="6 9" opacity=".6"/>' + envelope(ex, ey, 1.1, t);
