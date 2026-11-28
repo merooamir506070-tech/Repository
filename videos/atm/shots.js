@@ -311,14 +311,27 @@ shot(16, function () { return [320, 640, 1]; }, function (u, d, t) {
   if (k > 0.3 && k < 0.98) { var np = P3(xx, 30, zz); s += '<g transform="translate(' + f(np[0]) + ' ' + f(np[1] - 30) + ') scale(' + f(0.9 + 0.1 * Math.sin(t * 8)) + ')">' + circle(0, 0, 22, ORANGE, false, 2) + T("!", 0, 10, 30, BONE, 900) + '</g>'; }
   return s;
 });
-// 17 لو نسيت الفلوس 30 ثانية، الماكينة بتسحبها جوه تاني
-shot(17, camPush(320, 700, 1.08, 1.16), function (u, d, t) {
-  var s = paper() + atmFront(320, 290, t);
-  var back = ease((u - 3.3) / 0.9), sec = Math.max(0, 30 - Math.floor(clamp(u / 3.3) * 30));
-  for (var i = 0; i < 3; i++) s += bill(320 + (i - 1) * 26, 846 + (1 - back) * (95 + i * 10) + Math.sin(t * 5 + i) * 2, 170, 78, (i - 1) * 6, "200");
-  s += '<rect x="196" y="826" width="248" height="30" fill="#c3c8cc"/>' + R(200, 826, 240, 40, "#6d685d", 2.2, 8) + '<rect x="216" y="840" width="208" height="12" rx="4" fill="' + INK + '"/>';
-  s += clockDial(490, 640, 62, t, 1 - sec / 30) + numBox(sec + " ث", 490, 740, 1, 26);
-  if (back > 0.05) s += arrow(150, 1010, 150, 870, ORANGE, 6, back) + arrow(490, 1010, 490, 870, ORANGE, 6, back);
+// 17 لو نسيت الفلوس 30 ثانية، الماكينة بتسحبها جوه تاني (شكل حقيقي: رزمة طالعة من الفتحة، عداد على الشاشة، والرزمة بتتسحب والباب بيقفل)
+shot(17, camPush(320, 660, 1.05, 1.12), function (u, d, t) {
+  var back = ease((u - 3.3) / 1.0), shut = ease((u - 4.2) / 0.5), sec = Math.max(0, 30 - Math.floor(clamp(u / 3.3) * 30));
+  var scr = back < 0.05
+    ? T("من فضلك خد فلوسك", 320, 290 + 190, 20, BONE, 800) + T(String(sec), 320, 290 + 262, 56, sec <= 5 ? ORANGE : BONE, 900)
+    : T("الفلوس اتسحبت", 320, 290 + 205, 26, BONE, 800) + T("للماكينة تاني", 320, 290 + 245, 26, BONE, 800);
+  var s = paper() + atmFront(320, 290, t, { screen: scr });
+  // الرزمة طالعة من فتحة الفلوس (منظور بسيط: الوش اللي فوق ظاهر)
+  var L = 120 * (1 - back), y0 = 290 + 562;
+  if (L > 2) {
+    var th = 16, xl = 226, xr = 414, sp = 0.12;
+    s += '<path d="M' + xl + ' ' + y0 + ' L' + f(xl - L * sp) + ' ' + f(y0 + L) + ' L' + f(xr + L * sp) + ' ' + f(y0 + L) + ' L' + xr + ' ' + y0 + ' Z" fill="' + CASH + '" stroke="' + INK + '" stroke-width="2"/>';
+    s += '<ellipse cx="320" cy="' + f(y0 + L * 0.55) + '" rx="' + f(26) + '" ry="' + f(Math.max(2, L * 0.16)) + '" fill="none" stroke="' + INK + '" stroke-width="1.3" opacity=".7"/>';
+    if (L > 40) s += T("200", f(xl - L * sp + 40), f(y0 + L - 10), 18, INK, 800);
+    s += '<rect x="' + f(xl - L * sp) + '" y="' + f(y0 + L) + '" width="' + f(xr - xl + 2 * L * sp) + '" height="' + th + '" fill="' + shade(CASH, -0.15) + '" stroke="' + INK + '" stroke-width="2"/>';
+    for (var i = 1; i < 5; i++) s += '<path d="M' + f(xl - L * sp) + ' ' + f(y0 + L + i * th / 5) + ' H' + f(xr + L * sp) + '" stroke="' + INK + '" stroke-width=".8" opacity=".5"/>';
+  }
+  // الباب المعدن بتاع الفتحة بيقفل بعد ما الرزمة تدخل
+  if (shut > 0) s += '<rect x="216" y="' + f(290 + 550) + '" width="208" height="' + f(12 * shut) + '" rx="3" fill="#9aa1a7" stroke="' + INK + '" stroke-width="1"/>';
+  // صاحب الفلوس ماشي ونسيها
+  s += '<g opacity="' + f(1 - clamp((u - 2.6) / 0.6)) + '">' + figure(lerp(470, 600, clamp(u / 3)), 1130, 0.9, t, ORANGE) + '</g>';
   return s;
 });
 // 18 كاميرا صغيرة فوق الشاشة بتصوّر كل عملية
