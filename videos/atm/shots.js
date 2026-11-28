@@ -311,27 +311,66 @@ shot(16, function () { return [320, 640, 1]; }, function (u, d, t) {
   if (k > 0.3 && k < 0.98) { var np = P3(xx, 30, zz); s += '<g transform="translate(' + f(np[0]) + ' ' + f(np[1] - 30) + ') scale(' + f(0.9 + 0.1 * Math.sin(t * 8)) + ')">' + circle(0, 0, 22, ORANGE, false, 2) + T("!", 0, 10, 30, BONE, 900) + '</g>'; }
   return s;
 });
-// 17 لو نسيت الفلوس 30 ثانية، الماكينة بتسحبها جوه تاني (شكل حقيقي: رزمة طالعة من الفتحة، عداد على الشاشة، والرزمة بتتسحب والباب بيقفل)
-shot(17, camPush(320, 660, 1.05, 1.12), function (u, d, t) {
-  var back = ease((u - 3.3) / 1.0), shut = ease((u - 4.2) / 0.5), sec = Math.max(0, 30 - Math.floor(clamp(u / 3.3) * 30));
-  var scr = back < 0.05
-    ? T("من فضلك خد فلوسك", 320, 290 + 190, 20, BONE, 800) + T(String(sec), 320, 290 + 262, 56, sec <= 5 ? ORANGE : BONE, 900)
-    : T("الفلوس اتسحبت", 320, 290 + 205, 26, BONE, 800) + T("للماكينة تاني", 320, 290 + 245, 26, BONE, 800);
-  var s = paper() + atmFront(320, 290, t, { screen: scr });
-  // الرزمة طالعة من فتحة الفلوس (منظور بسيط: الوش اللي فوق ظاهر)
-  var L = 120 * (1 - back), y0 = 290 + 562;
-  if (L > 2) {
-    var th = 16, xl = 226, xr = 414, sp = 0.12;
-    s += '<path d="M' + xl + ' ' + y0 + ' L' + f(xl - L * sp) + ' ' + f(y0 + L) + ' L' + f(xr + L * sp) + ' ' + f(y0 + L) + ' L' + xr + ' ' + y0 + ' Z" fill="' + CASH + '" stroke="' + INK + '" stroke-width="2"/>';
-    s += '<ellipse cx="320" cy="' + f(y0 + L * 0.55) + '" rx="' + f(26) + '" ry="' + f(Math.max(2, L * 0.16)) + '" fill="none" stroke="' + INK + '" stroke-width="1.3" opacity=".7"/>';
-    if (L > 40) s += T("200", f(xl - L * sp + 40), f(y0 + L - 10), 18, INK, 800);
-    s += '<rect x="' + f(xl - L * sp) + '" y="' + f(y0 + L) + '" width="' + f(xr - xl + 2 * L * sp) + '" height="' + th + '" fill="' + shade(CASH, -0.15) + '" stroke="' + INK + '" stroke-width="2"/>';
-    for (var i = 1; i < 5; i++) s += '<path d="M' + f(xl - L * sp) + ' ' + f(y0 + L + i * th / 5) + ' H' + f(xr + L * sp) + '" stroke="' + INK + '" stroke-width=".8" opacity=".5"/>';
+// راجل واقف بالجنب (بروفايل)، وشه ناحية الشمال، ماسك موبايل. look: 0 باصص في الموبايل، 1 رافع راسه
+function manSide(x, y, t, look) {
+  var br = Math.sin(t * 1.8) * 1.5, SH = "#4f7aa0", TR = "#3d4a5c", s = '<g transform="translate(' + f(x) + ' ' + f(y) + ')">';
+  s += '<ellipse cx="0" cy="4" rx="70" ry="9" fill="' + INK + '" opacity=".15"/>';
+  // الرجل اللي ورا + الدراع اللي ورا
+  s += shape("M-2 -290 L30 -290 L28 -22 L4 -22 Z", shade(TR, -0.25)) + shape("M-6 -24 Q-14 -6 -26 -2 L24 -2 L26 -24 Z", "#2b2b2b");
+  s += '<path d="M14 ' + f(-500 + br) + ' Q34 -420 22 -340" fill="none" stroke="' + shade(SH, -0.3) + '" stroke-width="26" stroke-linecap="round"/>' + circle(22, -332, 12, shade(SKIN, -0.15), false, 1.6);
+  // الرجل اللي قدام
+  s += shape("M-26 -290 L6 -290 L2 -22 L-24 -22 Z", TR, true) + shape("M-30 -24 Q-44 -6 -58 -2 L6 -2 L4 -24 Z", INK);
+  // الجسم (قميص)
+  s += shape("M-34 " + f(-512 + br) + " Q4 " + f(-530 + br) + " 36 " + f(-506 + br) + " Q48 -420 32 -282 L-30 -282 Q-44 -400 -34 " + f(-512 + br) + " Z", SH, true);
+  s += R(-36, -296, 70, 16, "#2b2b2b", 1.6, 3);   // حزام
+  // الرقبة والراس
+  var tilt = lerp(22, 2, look);
+  s += R(-10, -548 + br, 22, 40, SKIN, 1.8, 4);
+  s += '<g transform="translate(0 ' + f(-552 + br) + ') rotate(' + f(-tilt) + ')">';
+  s += shape("M-26 -6 C-30 -40 -14 -66 12 -66 C40 -66 52 -44 50 -18 C48 8 34 24 10 26 C-2 27 -10 24 -14 18 L-22 18 C-26 14 -24 10 -22 8 L-30 2 C-34 0 -32 -4 -28 -6 Z", SKIN, false);   // وش بروفايل بمناخير
+  s += shape("M-18 -42 C-14 -70 30 -78 48 -52 C56 -38 54 -20 46 -8 C42 -22 34 -30 26 -30 C10 -30 0 -40 -18 -42 Z", "#2b2b2b", false);   // شعر
+  s += '<path d="M22 -22 C28 -20 28 -6 22 -4" fill="none" stroke="' + INK + '" stroke-width="1.8"/>' + '<circle cx="-8" cy="-20" r="3.6" fill="' + INK + '"/>' + '<path d="M-16 -32 Q-8 -36 0 -31" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/>' + '<path d="M-16 10 h8" stroke="' + INK + '" stroke-width="1.8" stroke-linecap="round"/>';
+  s += '</g>';
+  // الدراع اللي قدام ماسك الموبايل قدام وشه
+  var hy = lerp(-560, -470, look);
+  s += '<path d="M-6 ' + f(-500 + br) + ' Q-20 -420 -10 -400 Q-30 ' + f(hy + 60) + ' -56 ' + f(hy + 10) + '" fill="none" stroke="' + INK + '" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>';
+  s += '<path d="M-6 ' + f(-500 + br) + ' Q-20 -420 -10 -400 Q-30 ' + f(hy + 60) + ' -56 ' + f(hy + 10) + '" fill="none" stroke="' + SH + '" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>';
+  s += '<g transform="translate(-62 ' + f(hy) + ') rotate(-18)">' + R(-9, -26, 18, 46, INK, 1.4, 4) + '<rect x="-6" y="-22" width="12" height="36" rx="2" fill="#9fc7e0" opacity="' + f(0.7 + 0.3 * Math.sin(t * 6)) + '"/></g>' + circle(-58, hy + 14, 12, SKIN, false, 1.6);
+  return s + '</g>';
+}
+// ماكينة ATM من الجنب (متركبة في الحيطة على الشمال)
+function atmSide(t, cashL, shut) {
+  var MET = "#c3c8cc", s = "";
+  s += R(-200, 1070, 1040, 200, "#d6ccb4", 2, 0) + '<path d="M-200 1070 H840" stroke="' + INK + '" stroke-width="2.4"/>';
+  s += R(-200, 200, 290, 870, "#d9cdb2", 2, 0);
+  for (var r = 0; r < 22; r++) for (var c = 0; c < 4; c++) { var bx = -200 + c * 80 + (r % 2 ? 40 : 0); s += '<rect x="' + f(Math.max(-200, bx)) + '" y="' + f(200 + r * 40) + '" width="' + f(Math.min(80, 90 - Math.max(-200, bx))) + '" height="40" fill="none" stroke="#b8ab8e" stroke-width="1.2"/>'; }
+  s += shape("M90 300 L330 334 L330 352 L90 350 Z", BLUE, false, 2.2);   // المظلة
+  s += shape("M90 352 H272 L272 600 L332 642 L332 682 L286 690 L286 1040 L90 1040 Z", MET, false, 2.4);
+  s += '<path d="M120 360 V1030" stroke="#9aa1a7" stroke-width="10" opacity=".5"/>' + shape("M90 352 H272 L272 600 L332 642 L332 682 L286 690 L286 1040 L90 1040 Z", "url(#hatch)", false, 0);
+  for (var v = 0; v < 6; v++) s += R(150, 880 + v * 16, 90, 6, "#9aa1a7", 1, 3);
+  s += '<path d="M90 580 H272 M90 720 H286" stroke="' + INK + '" stroke-width="1.4"/>' + R(110, 400, 120, 60, "#d7dbde", 1.4, 4) + T("ATM", 170, 440, 26, BLUE, 900);
+  s += R(318, 318, 14, 36, "#fff6d8", 1.6, 2);
+  s += shape("M266 384 L292 390 L284 562 L266 560 Z", "#4a4f55", false, 1.8);   // الشاشة من الجنب
+  for (var k = 0; k < 4; k++) s += R(272 + k * 13, 598 + k * 9, 11, 7, "#e9e6dc", 1, 2);   // زراير على الرف
+  s += R(318, 612, 20, 24, "#3d3a36", 1.6, 3) + '<circle cx="340" cy="624" r="4" fill="' + (Math.sin(t * 6) > 0 ? "#8fbf5a" : "#4d6b30") + '"/>';   // قارئ الكارت
+  s += R(278, 748, 12, 54, INK, 1.4, 2);   // فتحة الفلوس
+  if (cashL > 1) {
+    s += R(286, 752, cashL, 46, CASH, 2, 2);
+    for (var i = 1; i < 9; i++) s += '<path d="M286 ' + f(752 + i * 5) + ' H' + f(286 + cashL) + '" stroke="' + INK + '" stroke-width=".8" opacity=".55"/>';
+    if (cashL > 50) s += T("200", 286 + cashL / 2, 782, 20, INK, 900);
   }
-  // الباب المعدن بتاع الفتحة بيقفل بعد ما الرزمة تدخل
-  if (shut > 0) s += '<rect x="216" y="' + f(290 + 550) + '" width="208" height="' + f(12 * shut) + '" rx="3" fill="#9aa1a7" stroke="' + INK + '" stroke-width="1"/>';
-  // صاحب الفلوس ماشي ونسيها
-  s += '<g opacity="' + f(1 - clamp((u - 2.6) / 0.6)) + '">' + figure(lerp(470, 600, clamp(u / 3)), 1130, 0.9, t, ORANGE) + '</g>';
+  if (shut > 0) s += R(283, 750, 8, 50 * shut, "#9aa1a7", 1.2, 2);
+  return s;
+}
+// 17 لو نسيت الفلوس 30 ثانية، الماكينة بتسحبها جوه تاني (تصوير من الجنب، والراجل واقف قدام الماكينة مشغول بالموبايل)
+shot(17, camMove([330, 690, 1.0], [330, 700, 1.06]), function (u, d, t) {
+  var back = ease((u - 3.3) / 1.0), shut = ease((u - 4.2) / 0.5), sec = Math.max(0, 30 - Math.floor(clamp(u / 3.3) * 30));
+  var s = paper() + atmSide(t, 120 * (1 - back), shut) + manSide(490, 1070, t, ease((u - 4.3) / 0.5));
+  var scr = R(-62, -46, 124, 92, "#2e4a5e", 2, 4) + (back < 0.05
+    ? T("خد فلوسك", 0, -14, 17, BONE, 800) + T(String(sec), 0, 32, 40, sec <= 5 ? ORANGE : BONE, 900)
+    : T("الفلوس", 0, -6, 18, BONE, 800) + T("اتسحبت", 0, 22, 18, BONE, 800));
+  s += '<path d="M238 450 L272 470" stroke="' + INK + '" stroke-width="1.6"/>' + inset(160, 440, 78, '<rect x="-90" y="-90" width="180" height="180" fill="#4a4f55"/>' + scr, u / 0.4);
+  if (back > 0.05 && back < 1) s += arrow(420, 728, 310, 728, ORANGE, 6, 1);
   return s;
 });
 // 18 كاميرا صغيرة فوق الشاشة بتصوّر كل عملية
