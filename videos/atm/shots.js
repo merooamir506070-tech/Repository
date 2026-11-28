@@ -301,35 +301,52 @@ shot(14, function (u, d) { return [320, 650, lerp(1, 1.06, u / d)]; }, function 
   s += label(rp[0], rp[1], 560, 330, "عجلات كاوتش", ORANGE, ease((u - 0.2) / 0.6), LBL) + label(bp[0], bp[1], 170, 1010, "سير", OLIVE, ease((u - 1.6) / 0.6), LBL) + label(op[0], op[1], 520, 1070, "لفتحة الفلوس", BLUE, ease((u - 2.2) / 0.6), 28);
   return s;
 });
-// 15 حساس بيقيس سُمك كل ورقة، ولو ورقتين لزقوا بيحس بيهم (3D)
-shot(15, function () { return [320, 640, 1]; }, function (u, d, t) {
-  view3(320, 700, 1.6, 0.95 + 0.08 * Math.sin(t * 0.5), 0.55);
-  var dbl = u > 2.4, zN = dbl ? lerp(-260, 30, ease((u - 2.4) / 1.4)) - 33 : -280 + ((t * 160) % 300) - 33;
-  var alarm = dbl && u > 3.4;
-  var notes = [{ z: zN, col: dbl ? "#d8a06a" : null, col2: dbl ? ORANGE : null }];
-  var beam = P3(0, 70, 30), beamB = P3(0, 2, 30);
-  var ex = [{ d: 999, s: box3(-130, 50, 10, 260, 50, 40, alarm ? ORANGE : "#4a4f55") + '<path d="M' + f(beam[0]) + ' ' + f(beam[1]) + ' L' + f(beamB[0]) + ' ' + f(beamB[1]) + '" stroke="' + ORANGE + '" stroke-width="' + f(4 + 2 * Math.sin(t * 20)) + '" opacity=".9"/>' }];
-  var s = paper() + beltScene(t, { rollers: [-170, 170], notes: notes, extra: ex });
-  var sp = P3(130, 75, 30);
-  s += label(sp[0], sp[1], 400, 330, "حساس", BLUE, ease((u - 0.3) / 0.6), LBL);
-  s += numBox(alarm ? "0.2 مم ✗" : "0.1 مم ✓", 320, 1040, 1, 32);
-  if (alarm) s += numBox("ورقتين!", 470, 920, (u - 3.4) / 0.4, 28);
+// الماكينة من جوه (نفس منظر مشهد 14): كاسيت + عجلات سحب + سير لحد فتحة الفلوس. o.notes = ورق إضافي، o.flow = الورق العادي ماشي، o.extra = حاجات تانية، o.wide = مساحة لدرج الرفض
+function noteFlow(p) { if (p < 0.35) { var q = ease(p / 0.35); return { z: lerp(-190, -40, q), y: lerp(72, 110, q) }; } return { z: lerp(-40, 200, (p - 0.35) / 0.65), y: 110 }; }
+function mech(t, o) {
+  o = o || {}; var it = [], s = shell3(-170, -10, -235, o.wide ? 440 : 340, 250, 480, BODY);
+  it.push({ d: -300, s: shell3(-110, 0, -200, 220, 90, 190, STEEL) });
+  var stack = ""; for (var i = 0; i < 12; i++) stack += note3(-90, 6 + i * 5.5, -190, 180, 160, i % 2 ? CASH : shade(CASH, -0.08));
+  it.push({ d: -290, s: stack });
+  it.push({ d: -100, s: box3(-110, 0, -12, 220, 90, 8, shade(STEEL, -0.05)) + box3(-110, 0, -200, 8, 90, 190, STEEL) });
+  it.push({ d: -60, s: cyl3(-95, 95, 92, -70, 4, STEEL, 0) + cyl3(-70, -36, 92, -70, 22, "#3d3a36", -t * 7) + cyl3(36, 70, 92, -70, 22, "#3d3a36", -t * 7) + box3(-104, 84, -76, 16, 30, 12, "#6d7075") + box3(88, 84, -76, 16, 30, 12, "#6d7075") });
+  it.push({ d: -40, s: box3(-90, 100, -20, 180, 8, 220, "#5d5a52", { top: "#6f6b62" }) });
+  for (var k = 0; k < 7; k++) { var zz = -20 + ((k * 32 + t * 90) % 220); it.push({ d: -39, s: poly3([[-90, 108.5, zz], [90, 108.5, zz], [90, 108.5, zz + 3], [-90, 108.5, zz + 3]], INK, 0, ' opacity=".35"') }); }
+  if (o.flow !== false) for (var n = 0; n < 3; n++) { var q2 = noteFlow((t * 0.45 + n / 3) % 1); if (q2.z < 190) it.push({ d: depth3(0, 0, q2.z + 60) + 0.5, s: note3(-75, q2.y, q2.z, 150, 70) }); }
+  (o.notes || []).forEach(function (nt) { it.push({ d: depth3(nt.x || 0, 0, nt.z + 60) + 0.6, s: note3((nt.x || 0) - 75, nt.y, nt.z, 150, 70, nt.col) + (nt.col2 ? note3((nt.x || 0) - 75, nt.y + 3, nt.z + 4, 150, 70, nt.col2) : "") }); });
+  (o.rollers || [0, 170]).forEach(function (rz) { it.push({ d: depth3(0, 0, rz) + 3, s: cyl3(-95, 95, 130, rz, 3, STEEL, 0) + cyl3(-66, -40, 130, rz, 14, "#3d3a36", -t * 7) + cyl3(40, 66, 130, rz, 14, "#3d3a36", -t * 7) }); it.push({ d: -38, s: cyl3(-95, 95, 88, rz, 10, "#3d3a36", t * 7) }); });
+  it.push({ d: 9999, s: box3(-110, 96, 220, 220, 8, 12, "#8a8f94") + box3(-110, 124, 220, 220, 8, 12, "#8a8f94") });
+  (o.extra || []).forEach(function (e) { it.push(e); });
+  return s + sortDraw(it);
+}
+// 15 حساس بيقيس سُمك كل ورقة، ولو ورقتين لزقوا بيحس بيهم (3D من جوه الماكينة)
+shot(15, function (u, d) { return [320, 650, lerp(1, 1.05, u / d)]; }, function (u, d, t) {
+  view3(320, 700, 1.6, 0.4 + 0.08 * Math.sin(t * 0.4), 0.6);
+  var dbl = u > 2.2, k = ease((u - 2.2) / 1.6), zD = lerp(-190, 40, k), yD = zD < -40 ? lerp(72, 110, clamp((zD + 190) / 150)) : 110;
+  var alarm = dbl && zD > 20;
+  var sensor = { d: depth3(0, 0, 85) + 4, s: box3(-100, 150, 70, 200, 34, 30, alarm ? ORANGE : "#4a4f55", { top: alarm ? shade(ORANGE, 0.25) : "#6d7075" }) + box3(-100, 112, 70, 12, 38, 30, "#4a4f55") + box3(88, 112, 70, 12, 38, 30, "#4a4f55") };
+  var beam = ""; for (var b2 = -1; b2 <= 1; b2++) { var p1 = P3(b2 * 40, 150, 85), p2 = P3(b2 * 40, 112, 85); beam += '<path d="M' + f(p1[0]) + ' ' + f(p1[1]) + ' L' + f(p2[0]) + ' ' + f(p2[1]) + '" stroke="' + (alarm ? "#ff5a2a" : ORANGE) + '" stroke-width="' + f(3 + 1.5 * Math.sin(t * 20 + b2)) + '" opacity=".9"/>'; }
+  var s = paper() + mech(t, { flow: !dbl, rollers: [0, 170], notes: dbl ? [{ z: zD, y: yD, col: "#d8a06a", col2: ORANGE }] : [], extra: [sensor, { d: depth3(0, 0, 85) + 4.1, s: beam }] });
+  var sp = P3(100, 167, 85);
+  s += label(sp[0], sp[1], 170, 330, "حساس", BLUE, ease((u - 0.3) / 0.6), LBL);
+  s += numBox(alarm ? "السُمك: 0.2 مم ✗" : "السُمك: 0.1 مم ✓", 320, 1040, 1, 30);
+  if (alarm) s += numBox("ورقتين!", 470, 930, (u - 3.4) / 0.4, 30);
   return s;
 });
-// 16 الورقة المشكوك فيها بتروح على درج الرفض (3D)
-shot(16, function () { return [320, 640, 1]; }, function (u, d, t) {
-  view3(230, 700, 1.45, 0.75 + 0.08 * Math.sin(t * 0.5), 0.55);
-  var k = ease((u - 0.4) / 2.2), zz, xx, yy;
-  if (k < 0.5) { zz = lerp(-260, -40, k * 2); xx = 0; yy = -3; } else { var a = (k - 0.5) * 2; zz = -40; xx = lerp(0, 230, a); yy = lerp(-3, -60, a * a); }
-  var norm = []; for (var i = 0; i < 3; i++) norm.push({ z: -280 + ((t * 160 + i * 190) % 560) - 33 });
-  if (k > 0.08 && k < 0.98) norm.push({ z: zz - 33, x: xx, y: yy, col: "#d8a06a" });
-  var bin = { d: -500, s: shell3(150, -130, -110, 170, 120, 150, "#7a7466") };
-  var binF = { d: 900, s: box3(150, -130, 40, 170, 90, 8, "#8a8474", { alpha: 0.85 }) };
-  var s = paper() + beltScene(t, { rollers: [-170, 170], notes: norm, extra: [bin, binF] });
-  for (var j = 0; j < 3; j++) { var p = P3(235, -120 + j * 4, -40 + j * 10); }
-  var bp = P3(320, -60, 40);
-  s += label(bp[0], bp[1], 540, 1060, "درج الرفض", ORANGE, ease((u - 1.8) / 0.6), LBL);
-  if (k > 0.3 && k < 0.98) { var np = P3(xx, 30, zz); s += '<g transform="translate(' + f(np[0]) + ' ' + f(np[1] - 30) + ') scale(' + f(0.9 + 0.1 * Math.sin(t * 8)) + ')">' + circle(0, 0, 22, ORANGE, false, 2) + T("!", 0, 10, 30, BONE, 900) + '</g>'; }
+// 16 الورقة المشكوك فيها بتروح على درج الرفض (3D من جوه الماكينة)
+shot(16, function (u, d) { return [340, 650, lerp(1, 1.05, u / d)]; }, function (u, d, t) {
+  view3(300, 700, 1.4, 0.4 + 0.08 * Math.sin(t * 0.4), 0.6);
+  var k = clamp((u - 0.3) / 3.4), zR, yR, xR;
+  if (k < 0.7) { var q = noteFlow(k / 0.7 * 0.7); zR = q.z; yR = q.y; xR = 0; } else { var a = (k - 0.7) / 0.3; zR = lerp(80, 110, a); a = ease(a); xR = lerp(0, 175, a); yR = lerp(110, 30, a * a); }
+  var gateOpen = k > 0.6 ? ease((k - 0.6) / 0.1) : 0;
+  var bin = { d: depth3(175, 0, 40), s: shell3(110, 0, 40, 150, 70, 150, "#7a7466") + note3(125, 4, 70, 120, 60, "#d8a06a") + note3(130, 8, 95, 120, 60, "#cfa77a") + (k >= 0.99 ? note3(110, 14, 80, 150, 70, "#e07a4a") : "") };
+  var binF = { d: depth3(175, 0, 200) + 1, s: box3(110, 0, 190, 150, 50, 8, "#8a8474", { alpha: 0.9 }) + box3(250, 0, 40, 8, 50, 150, "#8a8474") };
+  var gate = { d: depth3(90, 0, 100) + 2, s: poly3([[92, 104, 70], [92 + 40 * gateOpen, 104 + 10, 70 + 30 * gateOpen], [92 + 40 * gateOpen, 104 + 10, 140], [92, 104, 140]], ORANGE, 1.6) };
+  var notes = k > 0.02 && k < 0.99 ? [{ z: zR, y: yR, x: xR, col: "#e07a4a" }] : [];
+  var s = paper() + mech(t, { wide: true, rollers: [0, 170], notes: notes, extra: [bin, binF, gate] });
+  var bp = P3(185, 50, 200);
+  s += label(bp[0], bp[1], 520, 1050, "درج الرفض", ORANGE, ease((u - 1.8) / 0.6), LBL);
+  if (k > 0.05 && k < 0.98) { var np = P3(xR, yR + 30, zR + 35); s += '<g transform="translate(' + f(np[0]) + ' ' + f(np[1] - 30) + ') scale(' + f(0.9 + 0.1 * Math.sin(t * 8)) + ')">' + circle(0, 0, 22, ORANGE, false, 2) + T("!", 0, 10, 30, BONE, 900) + '</g>'; }
   return s;
 });
 // راجل واقف بالجنب (بروفايل)، وشه ناحية الشمال، ماسك موبايل. look: 0 باصص في الموبايل، 1 رافع راسه
