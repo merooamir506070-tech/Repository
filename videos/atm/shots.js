@@ -7,22 +7,39 @@ var GOLD = "#d8b35a", STEEL = "#9a9c98", CASH = "#a9bd86", BODY = "#c9c3b3";
 
 // ── أشكال مسطحة خاصة بالفيديو ──
 function atmFront(cx, top, t, o) {
-  o = o || {}; var s = "";
-  s += '<rect x="' + f(cx - 150) + '" y="' + f(top + 700) + '" width="300" height="24" rx="6" fill="' + INK + '" opacity=".12"/>';
-  s += R(cx - 170, top, 340, 700, BODY, 2.4, 14) + R(cx + 130, top + 14, 30, 680, "url(#hatch)", 0);
-  s += R(cx - 170, top, 340, 72, BLUE, 2.4, 14) + T("ATM", cx, top + 52, 36, BONE, 900);
-  var blink = Math.sin(t * 5) > 0;
-  s += circle(cx, top + 96, 10, INK, false, 1.5) + '<circle cx="' + f(cx + 18) + '" cy="' + f(top + 96) + '" r="4" fill="' + (blink ? ORANGE : "#6a3a2a") + '"/>';
-  s += R(cx - 132, top + 122, 264, 196, INK, 2, 10) + R(cx - 120, top + 134, 240, 172, "#2e4a5e", 0, 4);
-  s += '<rect x="' + f(cx - 120) + '" y="' + f(top + 134 + ((t * 40) % 172)) + '" width="240" height="3" fill="#fff" opacity=".07"/>';
-  s += o.screen != null ? o.screen : T("أهلاً بيك", cx, top + 215, 28, BONE, 800) + '<rect x="' + f(cx - 40) + '" y="' + f(top + 240) + '" width="80" height="6" rx="3" fill="' + BONE + '" opacity="' + (blink ? .8 : .25) + '"/>';
-  // فتحة الكارت + لمبة خضرا
-  s += R(cx + 52, top + 346, 100, 26, "#8a8474", 2, 5) + '<rect x="' + f(cx + 62) + '" y="' + f(top + 356) + '" width="80" height="5" fill="' + INK + '"/>' + '<circle cx="' + f(cx + 102) + '" cy="' + f(top + 386) + '" r="5" fill="' + (Math.sin(t * 7) > 0 ? "#8fbf5a" : "#4d6b30") + '" stroke="' + INK + '"/>';
-  // لوحة الأرقام
-  for (var r = 0; r < 4; r++) for (var c = 0; c < 3; c++) s += R(cx - 150 + c * 54, top + 344 + r * 40, 46, 32, BONE, 1.6, 5);
-  // فتحة الفلوس
-  s += R(cx - 120, top + 536, 240, 40, "#6d685d", 2.2, 8) + '<rect x="' + f(cx - 104) + '" y="' + f(top + 550) + '" width="208" height="12" rx="4" fill="' + INK + '"/>';
-  s += R(cx - 40, top + 610, 80, 14, "#8a8474", 1.6, 4);
+  o = o || {}; var s = "", blink = Math.sin(t * 5) > 0, MET = "#c3c8cc", MET2 = "#9aa1a7";
+  // الحيطة اللي الماكينة متركبة فيها
+  s += R(cx - 240, top - 70, 480, 880, "#d9cdb2", 2, 4);
+  for (var r = 0; r < 22; r++) for (var c = 0; c < 6; c++) { var bx = cx - 240 + c * 80 + (r % 2 ? 40 : 0), by = top - 70 + r * 40; if (bx < cx + 240 && bx + 80 > cx - 240) s += '<rect x="' + f(Math.max(bx, cx - 240)) + '" y="' + f(by) + '" width="' + f(Math.min(80, cx + 240 - Math.max(bx, cx - 240))) + '" height="40" fill="none" stroke="#b8ab8e" stroke-width="1.2"/>'; }
+  // المظلة واللافتة المنورة
+  s += '<ellipse cx="' + f(cx) + '" cy="' + f(top - 10) + '" rx="190" ry="40" fill="url(#glowW)" opacity="' + f(0.6 + 0.2 * Math.sin(t * 3)) + '"/>';
+  s += shape("M" + (cx - 200) + " " + (top + 40) + " L" + (cx - 180) + " " + (top - 40) + " H" + (cx + 180) + " L" + (cx + 200) + " " + (top + 40) + " Z", BLUE, false, 2.4);
+  s += R(cx - 120, top - 28, 240, 52, "#fff6d8", 2, 6) + T("ATM", cx + 30, top + 12, 36, BLUE, 900) + R(cx - 100, top - 16, 56, 34, ORANGE, 1.6, 5) + R(cx - 100, top - 8, 56, 7, INK, 0);
+  // جسم الماكينة المعدن
+  s += R(cx - 175, top + 40, 350, 680, MET, 2.6, 6) + R(cx + 140, top + 46, 30, 668, MET2, 0) + R(cx + 140, top + 46, 30, 668, "url(#hatch)", 0);
+  // الكاميرا (قبة صغيرة فوق الشاشة)
+  s += '<path d="M' + f(cx - 16) + ' ' + f(top + 104) + ' A16 16 0 0 1 ' + f(cx + 16) + ' ' + f(top + 104) + ' Z" fill="' + INK + '"/>' + '<circle cx="' + f(cx + 26) + '" cy="' + f(top + 96) + '" r="4" fill="' + (blink ? ORANGE : "#6a3a2a") + '"/>';
+  // الشاشة بزراير على الجنبين
+  s += R(cx - 150, top + 116, 300, 210, "#4a4f55", 2.2, 10) + R(cx - 112, top + 134, 224, 172, "#2e4a5e", 2, 3);
+  for (var k = 0; k < 4; k++) { s += R(cx - 142, top + 146 + k * 40, 24, 22, BONE, 1.4, 3) + R(cx + 118, top + 146 + k * 40, 24, 22, BONE, 1.4, 3); s += '<path d="M' + f(cx - 112) + ' ' + f(top + 157 + k * 40) + ' h10 M' + f(cx + 102) + ' ' + f(top + 157 + k * 40) + ' h10" stroke="' + BONE + '" stroke-width="2" opacity=".5"/>'; }
+  s += '<rect x="' + f(cx - 112) + '" y="' + f(top + 134 + ((t * 40) % 172)) + '" width="224" height="3" fill="#fff" opacity=".07"/>';
+  s += o.screen != null ? o.screen : T("أهلاً بيك", cx, top + 210, 28, BONE, 800) + T("دخّل الكارت", cx, top + 252, 20, BONE, 700).replace("<text", '<text opacity="' + (blink ? .9 : .35) + '"');
+  // الرف المايل
+  s += shape("M" + (cx - 175) + " " + (top + 346) + " H" + (cx + 175) + " L" + (cx + 160) + " " + (top + 512) + " H" + (cx - 160) + " Z", "#d7dbde", false, 2.2);
+  // لوحة الأرقام + زراير ملوّنة + غطا خصوصية
+  s += R(cx - 152, top + 372, 190, 126, "#5d6064", 1.8, 6);
+  for (var rr = 0; rr < 4; rr++) for (var cc = 0; cc < 3; cc++) s += R(cx - 144 + cc * 38, top + 380 + rr * 29, 32, 23, "#e9e6dc", 1.2, 3);
+  var CK = ["#c4532c", "#e0b23c", "#6b9a3c"]; for (var q = 0; q < 3; q++) s += R(cx - 28, top + 380 + q * 39, 58, 31, CK[q], 1.2, 3);
+  s += shape("M" + (cx - 160) + " " + (top + 364) + " H" + (cx + 46) + " L" + (cx + 40) + " " + (top + 352) + " H" + (cx - 154) + " Z", "#4a4f55", false, 1.6);
+  // قارئ الكارت البارز بلمبة خضرا + كارت مرسوم فوقه
+  var gl = Math.sin(t * 6) > 0;
+  s += R(cx + 62, top + 372, 92, 18, ORANGE, 1.2, 3) + T("الكارت", cx + 108, top + 386, 14, BONE, 800);
+  s += '<rect x="' + f(cx + 58) + '" y="' + f(top + 398) + '" width="100" height="48" rx="10" fill="' + (gl ? "#8fbf5a" : "#5d7a3a") + '" opacity=".55"/>' + R(cx + 64, top + 404, 88, 36, "#3d3a36", 2, 8) + '<rect x="' + f(cx + 74) + '" y="' + f(top + 418) + '" width="68" height="7" rx="3" fill="' + INK + '"/>';
+  // فتحة الإيصال
+  s += R(cx + 70, top + 462, 76, 22, "#8a8f94", 1.6, 4) + '<rect x="' + f(cx + 78) + '" y="' + f(top + 471) + '" width="60" height="4" fill="' + INK + '"/>';
+  // فتحة الفلوس العريضة
+  s += R(cx - 120, top + 536, 240, 40, "#6d685d", 2.2, 8) + '<rect x="' + f(cx - 104) + '" y="' + f(top + 550) + '" width="208" height="12" rx="4" fill="' + INK + '"/>' + T("الفلوس", cx, top + 600, 16, GREY, 800);
+  s += R(cx - 175, top + 660, 350, 60, "#8a9096", 2.2, 0);
   return s;
 }
 function bill(x, y, w, h, rot, txt, col) { return '<g transform="translate(' + f(x) + ' ' + f(y) + ') rotate(' + f(rot || 0) + ')">' + R(-w / 2, -h / 2, w, h, col || CASH, 1.8, 3) + '<ellipse rx="' + f(h * 0.28) + '" ry="' + f(h * 0.28) + '" fill="none" stroke="' + INK + '" stroke-width="1.2"/>' + (txt ? T(txt, -w / 2 + 22, 6, 15, INK, 800) : "") + '</g>'; }
@@ -71,12 +88,12 @@ function beltScene(t, opt) {
 
 // ════════ المشاهد ════════
 // 0 كل ما تحط الكارت ... الفلوس بتطلعلك في ثواني
-shot(0, camPush(320, 640, 1, 1.08), function (u, d, t) {
+shot(0, camPush(320, 590, 0.94, 1.0), function (u, d, t) {
   var s = paper() + atmFront(320, 290, t);
   var k = ease(u / 1.3), cx = lerp(560, 422, k), cy = lerp(900, 650, k);
   if (u < 1.6) s += '<g opacity="' + f(1 - clamp((u - 1.3) / 0.3)) + '">' + cardFlat(cx, cy, 0.62, lerp(-30, -90, k)) + hand(cx + 40, cy + 70, 0.9, lerp(-20, -70, k)) + '</g>';
   for (var i = 0; i < 4; i++) { var kb = ease((u - 1.8 - i * 0.18) / 0.7); if (kb > 0) s += bill(320 + (i - 1.5) * 24, 846 + kb * (110 + i * 16) + Math.sin(t * 6 + i) * 3, 170, 78, (i - 1.5) * 7 + Math.sin(t * 4 + i) * 3, "200"); }
-  s += '<rect x="196" y="826" width="248" height="30" fill="' + BODY + '"/>' + R(200, 826, 240, 40, "#6d685d", 2.2, 8) + '<rect x="216" y="840" width="208" height="12" rx="4" fill="' + INK + '"/>';
+  s += '<rect x="196" y="826" width="248" height="30" fill="#c3c8cc"/>' + R(200, 826, 240, 40, "#6d685d", 2.2, 8) + '<rect x="216" y="840" width="208" height="12" rx="4" fill="' + INK + '"/>';
   s += numBox("ثواني", 140, 1060, (u - 2.2) / 0.4, 26) + arrows(t, 500, 1000, 560, 1080, 3, ORANGE, 40);
   return s;
 });
@@ -299,7 +316,7 @@ shot(17, camPush(320, 700, 1.08, 1.16), function (u, d, t) {
   var s = paper() + atmFront(320, 290, t);
   var back = ease((u - 3.3) / 0.9), sec = Math.max(0, 30 - Math.floor(clamp(u / 3.3) * 30));
   for (var i = 0; i < 3; i++) s += bill(320 + (i - 1) * 26, 846 + (1 - back) * (95 + i * 10) + Math.sin(t * 5 + i) * 2, 170, 78, (i - 1) * 6, "200");
-  s += '<rect x="196" y="826" width="248" height="30" fill="' + BODY + '"/>' + R(200, 826, 240, 40, "#6d685d", 2.2, 8) + '<rect x="216" y="840" width="208" height="12" rx="4" fill="' + INK + '"/>';
+  s += '<rect x="196" y="826" width="248" height="30" fill="#c3c8cc"/>' + R(200, 826, 240, 40, "#6d685d", 2.2, 8) + '<rect x="216" y="840" width="208" height="12" rx="4" fill="' + INK + '"/>';
   s += clockDial(490, 640, 62, t, 1 - sec / 30) + numBox(sec + " ث", 490, 740, 1, 26);
   if (back > 0.05) s += arrow(150, 1010, 150, 870, ORANGE, 6, back) + arrow(490, 1010, 490, 870, ORANGE, 6, back);
   return s;
@@ -311,6 +328,6 @@ shot(18, camMove([320, 560, 1.0], [320, 520, 1.12]), function (u, d, t) {
   s += figure(320, 1100, 1.1, t, ORANGE);
   s += inset(470, 330, 70, circle(0, 0, 38, INK, false, 2) + circle(0, 0, 18, "#2e4a5e", false, 1.5) + '<circle cx="-7" cy="-7" r="6" fill="#fff" opacity=".7"/>' + '<circle cx="40" cy="-40" r="9" fill="' + (Math.sin(t * 6) > 0 ? ORANGE : "#6a3a2a") + '"/>', u / 0.4);
   s += '<path d="M410 380 L330 420" stroke="' + INK + '" stroke-width="1.6"/>';
-  s += '<g opacity="' + (Math.sin(t * 5) > 0 ? 1 : 0.35) + '">' + circle(150, 300, 10, ORANGE, false, 1.4) + T("REC", 205, 310, 26, ORANGE, 900) + '</g>';
+  s += '<g opacity="' + (Math.sin(t * 5) > 0 ? 1 : 0.35) + '">' + circle(470, 470, 10, ORANGE, false, 1.4) + T("REC", 525, 480, 26, ORANGE, 900) + '</g>';
   return s;
 });
