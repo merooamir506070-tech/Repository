@@ -100,6 +100,7 @@ function human(x, y, t, o) {
   s += '<rect x="-7" y="' + f(top - 10) + '" width="14" height="14" fill="' + skin + '" stroke="' + INK + '" stroke-width="2"/>';
   s += face(0, hy, hr, t, { kind: o.kind, mood: o.mood, look: o.look, tilt: o.tilt });
   if (o.prop) s += o.prop(23 + aR[2], sh + aR[3], -23 + aL[2], sh + aL[3]);
+  if (o.handsFront) s += hand(23 + aR[2], sh + aR[3], skin) + hand(-23 + aL[2], sh + aL[3], skin);   // الإيدين فوق الحاجة اللي ماسكها
   return G(T(x, y + (sit ? 0 : -bob), o.s || 1) + ' scale(1 ' + f3(breathe) + ')', s);
 }
 function zizo(x, y, t, o) { o = o || {}; o.kind = "m"; return human(x, y, t, o); }
@@ -201,12 +202,12 @@ function couchScene(t, zo, wo, night) {   // زيزو والزوجة قاعدي�
 
 // 0: الكنبة، زيزو بيقرا الجرنال والزوجة باصاله ومبتسمة
 shot(0, camPush(180, 340, 1.02, 1.14), function (u, d, t) {
-  return room(t) + couchScene(t, { mood: "n", look: 0.3, aL: [-6, 30, 18, 28], aR: [6, 30, -18, 28], prop: function (hx, hy) { return newspaper(0, hy - 6, t); } }, { mood: "love", look: -0.8, tilt: -6 }) +
+  return room(t) + couchScene(t, { mood: "n", look: 0.3, aL: [-32, 40, -15, 26], aR: [32, 40, 15, 26], handsFront: true, prop: function (hx, hy) { return newspaper(0, hy - 2, t); } }, { mood: "love", look: -0.8, tilt: -6 }) +
     floatHearts(t, 260, 270, 4, 50) + sign("ولا كلمة", 118, 210, u, 2.0, "#fff", 18);
 });
 // 1: علامات استفهام فوق دماغها، ونقط طالعة من دماغه
 shot(1, camPush(185, 300, 1.3, 1.45), function (u, d, t) {
-  var s = room(t) + couchScene(t, { mood: "n", look: 0.2, aL: [-6, 30, 18, 28], aR: [6, 30, -18, 28], prop: function (hx, hy) { return newspaper(0, hy - 6, t); } }, { mood: "o", look: -0.6 });
+  var s = room(t) + couchScene(t, { mood: "n", look: 0.2, aL: [-32, 40, -15, 26], aR: [32, 40, 15, 26], handsFront: true, prop: function (hx, hy) { return newspaper(0, hy - 2, t); } }, { mood: "o", look: -0.6 });
   s += qm(232, 200, t, 0.9) + qm(270, 180, t + 1, 0.7, "#ff9ec0");
   for (var i = 0; i < 3; i++) { var k = clamp((u - 1.8 - i * 0.25) / 0.4); if (k > 0) s += '<circle cx="' + f(130 + i * 10) + '" cy="' + f(225 - i * 18) + '" r="' + f((4 + i * 3) * pop(k)) + '" fill="#fff" stroke="' + INK + '" stroke-width="2"/>'; }
   var kb = pop((u - 2.6) / 0.6); if (kb > 0) s += G(T(160, 160, kb), '<ellipse rx="34" ry="24" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/>' + heart(0, 6, 0.9 + 0.1 * Math.sin(t * 6), RED));
