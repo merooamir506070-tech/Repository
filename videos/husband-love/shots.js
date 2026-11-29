@@ -70,7 +70,11 @@ function human(x, y, t, o) {
   var bob = (o.walk ? Math.abs(Math.sin(t * 6)) * 4 : Math.sin(t * 1.8 + x) * 1.2), breathe = 1 + 0.012 * Math.sin(t * 2.2 + x);
   var hip = sit ? -62 : -92, top = hip - 76, sh = top + 10;
   // الرجلين
-  if (sit) {
+  if (sit && o.lap) {   // قعدة واضحة: الفخدين لقدام (حجر قصير) والرجلين نازلين من الركبة
+    var pc = w ? DRESS : PANTS;
+    s += limb(-16, hip + 14, -17, -30, -17, -6, w ? SKIN_W : PANTS, w ? 10 : 16) + limb(16, hip + 14, 17, -30, 17, -6, w ? SKIN_W : PANTS, w ? 10 : 16);
+    s += '<path d="M-30 ' + f(hip - 4) + ' H30 Q34 ' + f(hip + 8) + ' 30 ' + f(hip + 20) + ' Q16 ' + f(hip + 26) + ' 0 ' + f(hip + 20) + ' Q-16 ' + f(hip + 26) + ' -30 ' + f(hip + 20) + ' Q-34 ' + f(hip + 8) + ' -30 ' + f(hip - 4) + ' Z" fill="' + pc + '" stroke="' + INK + '" stroke-width="2.6"/><path d="M0 ' + f(hip + 2) + ' V' + f(hip + 20) + '" stroke="' + INK + '" stroke-width="2"/>';
+  } else if (sit) {
     var lc = w ? SKIN_W : PANTS;
     s += limb(-14, hip, -16, -40, -16, -6, w ? DRESS : PANTS, 17) + limb(14, hip, 16, -40, 16, -6, w ? DRESS : PANTS, 17);
     if (w) s += limb(-15, -34, -15, -20, -15, -6, SKIN_W, 9) + limb(15, -34, 15, -20, 15, -6, SKIN_W, 9);
@@ -81,7 +85,7 @@ function human(x, y, t, o) {
   s += '<ellipse cx="-17" cy="-3" rx="11" ry="5.5" fill="' + (w ? "#8a3b2e" : "#1e1e22") + '" stroke="' + INK + '" stroke-width="2"/><ellipse cx="17" cy="-3" rx="11" ry="5.5" fill="' + (w ? "#8a3b2e" : "#1e1e22") + '" stroke="' + INK + '" stroke-width="2"/>';
   // الجسم
   if (w) {
-    s += '<path d="M-24 ' + f(top + 4) + ' Q0 ' + f(top - 4) + ' 24 ' + f(top + 4) + ' L30 ' + f(hip + 4) + ' Q34 ' + f(hip + (sit ? 34 : 50)) + ' 30 ' + f(hip + (sit ? 38 : 56)) + ' L-30 ' + f(hip + (sit ? 38 : 56)) + ' Q-34 ' + f(hip + (sit ? 34 : 50)) + ' -30 ' + f(hip + 4) + ' Z" fill="' + DRESS + '" stroke="' + INK + '" stroke-width="2.6"/>' +
+    s += '<path d="M-24 ' + f(top + 4) + ' Q0 ' + f(top - 4) + ' 24 ' + f(top + 4) + ' L30 ' + f(hip + 4) + ' Q34 ' + f(hip + (sit ? (o.lap ? 12 : 34) : 50)) + ' 30 ' + f(hip + (sit ? (o.lap ? 16 : 38) : 56)) + ' L-30 ' + f(hip + (sit ? (o.lap ? 16 : 38) : 56)) + ' Q-34 ' + f(hip + (sit ? (o.lap ? 12 : 34) : 50)) + ' -30 ' + f(hip + 4) + ' Z" fill="' + DRESS + '" stroke="' + INK + '" stroke-width="2.6"/>' +
          '<path d="M-24 ' + f(top + 4) + ' Q0 ' + f(top - 4) + ' 24 ' + f(top + 4) + ' L30 ' + f(hip + 4) + ' L-30 ' + f(hip + 4) + ' Z" fill="url(#shine)"/>' +
          '<path d="M-26 ' + f(hip - 6) + ' H26" stroke="#b5841c" stroke-width="4"/>';
   } else {
@@ -373,7 +377,7 @@ shot(15, camMove([180, 250, 1.15], [180, 380, 1.0]), function (u, d, t) {
   var s = park(t) + G(T(180, 330), '<path d="M-130 -20 L0 -80 L130 -20 Z" fill="#efe6d2" stroke="' + INK + '" stroke-width="4"/><rect x="-120" y="-20" width="240" height="120" fill="#f6efe0" stroke="' + INK + '" stroke-width="4"/>' +
     [-90, -45, 0, 45, 90].map(function (x) { return '<rect x="' + (x - 9) + '" y="-10" width="18" height="100" fill="#e3d8c0" stroke="' + INK + '" stroke-width="2.5"/>'; }).join("") + '<rect x="-140" y="100" width="280" height="14" fill="#d8ccb2" stroke="' + INK + '" stroke-width="3"/>' + '<circle cx="0" cy="-42" r="12" fill="#c9a04e" stroke="' + INK + '" stroke-width="2.5"/>');
   s += sign("دراسة", 180, 210, u, 0.8, "#fff4b8", 20) + tree(20, 470, t, 0.9) + tree(340, 470, t, 0.9);
-  s += bench(180, 600) + zizo(130, 560, t, { sit: true, s: 0.9, mood: "shut", look: 0.3 }) + wife(230, 560, t, { sit: true, s: 0.9, mood: "shut", look: -0.3 });
+  s += bench(180, 600) + zizo(128, 596, t, { sit: true, lap: true, s: 0.9, mood: "shut", look: 0.3, aL: [-12, 36, 8, 58], aR: [12, 36, -8, 58] }) + wife(232, 596, t, { sit: true, lap: true, s: 0.9, mood: "shut", look: -0.3, aL: [-12, 36, 8, 58], aR: [12, 36, -8, 58] });
   var kz = clamp((u - 2.8) / 0.5); if (kz > 0) s += txt("...", 180, 400, 34, "#5a5a5a", kz, 900);
   return s;
 });
@@ -381,7 +385,7 @@ shot(15, camMove([180, 250, 1.15], [180, 380, 1.0]), function (u, d, t) {
 shot(16, camPush(180, 360, 1.0, 1.1), function (u, d, t) {
   var m = ease(clamp((u - 0.6) / (d * 0.6))), s = park(t, "dusk2");
   s += '<rect x="-300" y="470" width="960" height="500" fill="#6f8f58"/>' + bench(180, 600) +
-       zizo(130, 560, t, { sit: true, s: 0.9, mood: "love", look: 0.4, aR: [30, -10, 60, 2] }) + wife(230, 560, t, { sit: true, s: 0.9, mood: "love", look: -0.4, tilt: -8 });
+       zizo(128, 596, t, { sit: true, lap: true, s: 0.9, mood: "love", look: 0.4, aR: [30, -10, 60, 2] }) + wife(232, 596, t, { sit: true, lap: true, s: 0.9, mood: "love", look: -0.4, tilt: -8 });
   var y1 = lerp(200, 260, m), y2 = lerp(320, 260, m), ph2 = lerp(37, 0, m);
   s += '<rect x="20" y="160" width="320" height="200" rx="20" fill="#1d1f3a" opacity=".55"/>';
   s += ecg(30, 330, y1, t, "#7fc8ff", 0) + ecg(30, 330, y2, t, "#ff8fb1", ph2);
