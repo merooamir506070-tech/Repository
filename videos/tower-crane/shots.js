@@ -42,11 +42,11 @@ shot(3, camPush(320, 520, 1.05, 1.18), function (u, d, t) {
 });
 // 4: الخرسانة نشفت، والرافعة المتحركة داخلة الموقع
 shot(4, camPan(260, 380, 640, 1.08), function (u, d, t) {
-  var x = lerp(-260, 200, ease(u / (d * 0.75))), s = siteBg(t) + slab(MX);
+  var x = lerp(-260, 140, ease(u / (d * 0.75))), s = siteBg(t) + slab(MX);
   for (var i = 0; i < 4; i++) s += anchorBolt(MX - 36 + i * 24, GY - 14, 40, 1);
   s += mobileCrane(x, GY, 58, 330, 60, t);
   s += worker(560, GY, 1.1, t, { arm: 2.4 });
-  return s + label(x - 60, GY - 60, x - 110, GY - 300, "رافعة متحركة", TERRA, ease((u - 1.2) / 0.8), 24);
+  return s + label(x + 60, GY - 90, x + 250, GY - 220, "رافعة متحركة", TERRA, ease((u - 1.2) / 0.8), 24);
 });
 // 5: قطعة الصاري: مكعب حديد شبكي طوله حوالي ستة متر
 shot(5, camPush(320, 470, 1.0, 1.1), function (u, d, t) {
