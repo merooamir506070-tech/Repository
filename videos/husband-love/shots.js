@@ -221,16 +221,18 @@ shot(2, camPush(180, 340, 1, 1.08), function (u, d, t) {
   s += '<g transform="' + T(mx, my) + '"><circle r="56" fill="#fff" opacity=".25"/><circle r="56" fill="none" stroke="' + INK + '" stroke-width="9"/><circle r="56" fill="none" stroke="#c9a04e" stroke-width="5"/><path d="M40 40 L84 84" stroke="' + INK + '" stroke-width="16" stroke-linecap="round"/><path d="M40 40 L84 84" stroke="#6b4a2a" stroke-width="10" stroke-linecap="round"/><path d="M-30 -24 A38 38 0 0 1 -8 -40" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></g>';
   return s;
 });
-// 3: عيونهم في عيون بعض، وعداد ثواني
-shot(3, camPush(180, 330, 1, 1.12), function (u, d, t) {
-  var s = dots("pinkbg", t * 0.5, "#ffd0dc");
-  s += face(96, 320, 70, t, { kind: "m", mood: "happy", look: 0.9 }) + face(264, 320, 70, t + 0.3, { kind: "w", mood: "happy", look: -0.9 });
+// 3: الاتنين واقفين بجسمهم كامل، ماسكين إيدين بعض وعيونهم في عيون بعض، وعداد ثواني
+shot(3, camPush(180, 380, 1, 1.1), function (u, d, t) {
+  var s = dots("pinkbg", t * 0.5, "#ffd0dc") + '<rect x="-300" y="560" width="960" height="500" fill="#e9a9b5"/><path d="M-300 560 H660" stroke="' + INK + '" stroke-width="3"/>';
+  s += '<ellipse cx="180" cy="566" rx="120" ry="10" fill="#000" opacity=".12"/>';
+  s += zizo(112, 560, t, { s: 1.2, mood: "happy", look: 1, tilt: 6, aR: [22, 30, 31, 44] }) + wife(248, 560, t + 0.3, { s: 1.2, mood: "happy", look: -1, tilt: -6, aL: [-22, 30, -31, 44] });
+  s += heart(180, 404, 0.7 + 0.1 * Math.sin(t * 6), PINK);
   var p = clamp((u - 0.8) / 1.2);
-  if (p > 0) { s += '<path d="M' + f(140) + ' 316 L' + f(lerp(140, 220, p)) + ' 316" stroke="#ff6f9a" stroke-width="4" stroke-dasharray="8 7" stroke-dashoffset="' + f(-t * 30) + '"/>'; s += sparkle(180, 300, t, "#ffcf3f", 5); }
-  s += floatHearts(t, 180, 290, 3, 40);
+  if (p > 0) { s += '<path d="M126 318 Q180 ' + f(300 - 10 * p) + ' ' + f(lerp(126, 234, p)) + ' 318" stroke="#ff6f9a" stroke-width="4" fill="none" stroke-dasharray="8 7" stroke-dashoffset="' + f(-t * 30) + '"/>'; s += sparkle(180, 290, t, "#ffcf3f", 5); }
+  s += floatHearts(t, 180, 270, 3, 40);
   var kc = pop((u - 1.5) / 0.6);
-  if (kc > 0) s += G(T(180, 470, kc), clockW(0, 0, 40, t, 2) + '<rect x="-46" y="52" width="92" height="34" rx="17" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' + txt(Math.min(9, Math.floor(clamp((u - 1.5) / (d - 1.8)) * 9 + 1)) + " ثواني", 0, 76, 17, INK));
-  s += sign("وقت أطول", 180, 170, u, 3.6, "#fff4b8", 20);
+  if (kc > 0) s += G(T(180, 222, kc * 0.7), clockW(0, 0, 36, t, 2) + '<rect x="-48" y="46" width="96" height="32" rx="16" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' + txt(Math.min(9, Math.floor(clamp((u - 1.5) / (d - 1.8)) * 9 + 1)) + " ثواني", 0, 69, 17, INK));
+  s += sign("وقت أطول", 180, 615, u, 3.6, "#fff4b8", 20);
   return s;
 });
 // 4: معلقة سكر واحدة في الشاي، وإيد زيزو بتقلّب
