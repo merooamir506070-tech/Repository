@@ -277,14 +277,27 @@ function sideCut(cx, cy, sc, t) {
 // 13 ليه ما بتجرحش؟ الشفرة اللي بتتحرك متأخرة عن طرف الثابتة (3D من الجنب على الجلد)
 function skinBlock(t) { var s = box3(-200, -70, -40, 400, 60, 260, SKINL, { top: shade(SKINL, 0.15) }); for (var i = 0; i < 9; i++) { var x = -170 + i * 40 + Math.sin(i) * 8; s += seg3([x, -10, 150 + hash(i) * 60], [x + 6, 60 + Math.sin(t * 2 + i) * 4, 150 + hash(i) * 60], HAIR, 2.4); } return s; }
 shot(13, function (u, d) { return [320, 650, lerp(1, 1.05, u / d)]; }, function (u, d, t) {
-  var s = paper(), sc = 5.4, cx = 320 + 30 * sc, cy = 800;
+  var off = 4 * Math.sin(t * 7), s = paper();
   if (u < 1.3) { s += qmark(320, 560, 1.3 * pop(u / 0.3), t, 0) + T("ليه ما بتجرحش؟", 320, 740, 38, ORANGE, 900); return s; }
-  s += sideCut(cx, cy, sc, t);
-  var ax = cx - 84 * sc, bx = cx - 68 * sc;
-  s += label(cx - 30 * sc, cy - 9 * sc, 470, 560, "بتتحرك", BLUE, ease((u - 1.7) / 0.6), 30) + label(cx - 50 * sc, cy - 3 * sc, 200, 1000, "ثابتة", OLIVE, ease((u - 2.1) / 0.6), 30);
+  // 3D قريب: كام سنة نايمين على الجلد، والكاميرا بتلف حواليهم بالراحة
+  var xr = [-120 + 5 * PITCH, -120 + 10 * PITCH], xm = (xr[0] + xr[1]) / 2;
+  view3(0, 0, 5.4, 0.9 + 0.1 * Math.sin(t * 0.4), 0.5); var c = P3(xm, 0, 70); V3.ox = 320 - c[0]; V3.oy = 760 - c[1];
+  s += box3(xr[0] - 70, -34, -40, xr[1] - xr[0] + 140, 34, 200, SKINL, { top: shade(SKINL, 0.12) });
+  for (var i = 0; i < 6; i++) s += seg3([xr[0] - 30 + i * 28, 0, 118 + hash(i) * 30], [xr[0] - 26 + i * 28, 46 + Math.sin(t * 2 + i) * 3, 118 + hash(i) * 30], HAIR, 5);
+  s += bottomBlade(0, { xr: xr }) + topBlade(6, off, { xr: [xr[0] + 4, xr[1] - 4], col: "#bcd0e0" });
+  var xa = xr[1] - 6, a = P3(xa, 11, 84), b = P3(xa, 11, 68 + 0.1);
+  var lb = P3(xr[0] + 30 + off, 11, 30), la = P3(xr[0] + 10, 6, 80);
+  s += label(lb[0], lb[1], 170, 420, "الشفرة اللي بتتحرك", BLUE, ease((u - 1.6) / 0.6), 28);
+  s += label(la[0], la[1], 240, 1010, "طرف الثابتة", OLIVE, ease((u - 2.1) / 0.6), 28);
   var k = ease((u - 2.6) / 0.6);
-  if (k > 0) s += '<g opacity="' + f(k) + '"><path d="M' + f(ax) + ' ' + f(cy - 6 * sc) + ' V' + f(cy - 150) + ' M' + f(bx) + ' ' + f(cy - 11 * sc) + ' V' + f(cy - 150) + '" stroke="' + INK + '" stroke-width="1.8" stroke-dasharray="6 5"/>' + arrow(bx, cy - 130, ax, cy - 130, ORANGE, 5, 1) + T("متأخرة", (ax + bx) / 2 + 10, cy - 160, 32, ORANGE, 800) + '</g>';
-  s += T("الجلد", 320, 960, 32, "#8a4a30", 800);
+  if (k > 0) {
+    var a2 = P3(xa, 40, 84), b2 = P3(xa, 40, 68);
+    for (var q = 0; q < 17; q++) { var tx = -120 + q * PITCH + 3; if (tx < xr[0] - 1 || tx + TW > xr[1] + 1) continue; s += poly3([[tx, 6.1, 68], [tx + TW, 6.1, 68], [tx + TW, 6.1, 84], [tx, 6.1, 84]], ORANGE, 1.2, ' fill-opacity="' + f(k * (0.65 + 0.25 * Math.sin(t * 6))) + '"'); }
+    s += '<g opacity="' + f(k) + '">' + seg3([xa, 6, 84], [xa, 40, 84], INK, 1.8) + seg3([xa, 11, 68], [xa, 40, 68], INK, 1.8)
+      + arrow((a2[0] + b2[0]) / 2, (a2[1] + b2[1]) / 2, a2[0], a2[1], ORANGE, 4, 1) + arrow((a2[0] + b2[0]) / 2, (a2[1] + b2[1]) / 2, b2[0], b2[1], ORANGE, 4, 1)
+      + label((a2[0] + b2[0]) / 2, (a2[1] + b2[1]) / 2, 470, 380, "متأخرة", ORANGE, 1, 34) + '</g>';
+  }
+  s += T("الجلد", 320, 1090, 30, "#8a4a30", 800);
   return s;
 });
 // 14 المسافة أقل من مليمتر: السنان اللي بتقطع عمرها ما بتلمس الجلد (قطاع 3D قريب)
