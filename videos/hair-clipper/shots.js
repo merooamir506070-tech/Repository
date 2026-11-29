@@ -64,10 +64,16 @@ function clipperFlat(x, y, s, rot, t, old) {
   return g + '</g>';
 }
 // راس زيزو بروفايل (من فيديو الـATM)، وشه ناحية الشمال
-function zizoHead(x, y, s, t, tilt) {
+function zizoHead(x, y, s, t, tilt, big) {
   var g = '<g transform="translate(' + f(x) + ' ' + f(y) + ') rotate(' + f(-(tilt || 0)) + ') scale(' + (s || 1) + ')">';
   g += shape("M-26 -6 C-30 -40 -14 -66 12 -66 C40 -66 52 -44 50 -18 C48 8 34 24 10 26 C-2 27 -10 24 -14 18 L-22 18 C-26 14 -24 10 -22 8 L-30 2 C-34 0 -32 -4 -28 -6 Z", SKIN, false);
   g += shape("M-18 -42 C-14 -70 30 -78 48 -52 C56 -38 54 -20 46 -8 C42 -22 34 -30 26 -30 C10 -30 0 -40 -18 -42 Z", "#2b2b2b", false);
+  if (big) {   // شعر كبير منكوش قبل الحلاقة
+    var B = [[-20, -46, 13], [-6, -62, 17], [14, -74, 19], [36, -72, 18], [54, -58, 17], [64, -38, 15], [66, -16, 13], [60, 4, 11], [-12, -54, 13], [2, -40, 10], [24, -50, 14], [44, -44, 13]], hs = "";
+    B.forEach(function (c, i) { var w = Math.sin(t * 2 + i) * 0.8; hs += '<circle cx="' + f(c[0] + w) + '" cy="' + f(c[1]) + '" r="' + c[2] + '" fill="#2b2b2b" stroke="' + INK + '" stroke-width="1.6"/>'; });
+    B.forEach(function (c, i) { if (i % 2) hs += '<path d="M' + f(c[0] - 5) + ' ' + f(c[1] - 2) + ' q5 -6 10 0" stroke="#5a5048" stroke-width="1.4" fill="none"/>'; });
+    g += hs + '<path d="M22 -22 C28 -20 28 -6 22 -4" fill="none" stroke="' + INK + '" stroke-width="1.8"/>';
+  }
   g += '<path d="M22 -22 C28 -20 28 -6 22 -4" fill="none" stroke="' + INK + '" stroke-width="1.8"/>' + '<circle cx="-8" cy="-20" r="3.6" fill="' + INK + '"/>' + '<path d="M-16 -32 Q-8 -36 0 -31" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/>' + '<path d="M-16 10 h8" stroke="' + INK + '" stroke-width="1.8" stroke-linecap="round"/>';
   return g + '</g>';
 }
@@ -98,8 +104,14 @@ shot(0, camPush(320, 660, 1.0, 1.08), function (u, d, t) {
   // المريلة
   s += shape("M200 640 C230 600 400 600 440 640 L500 990 L140 990 Z", BONE, false, 2.4);
   for (var i = 0; i < 6; i++) s += '<path d="M' + (190 + i * 60) + ' 650 L' + (165 + i * 64) + ' 985" stroke="' + BLUE + '" stroke-width="5" opacity=".45"/>';
+  // رجلين زيزو نازلين من على الكرسي (بنطلون كحلي وجزمة سودا)
+  var sw = Math.sin(t * 1.6) * 3;
+  s += '<path d="M250 980 L' + f(236 + sw) + ' 1112" stroke="' + INK + '" stroke-width="38" stroke-linecap="round"/><path d="M250 980 L' + f(236 + sw) + ' 1112" stroke="' + shade("#3d4a5c", -0.25) + '" stroke-width="34" stroke-linecap="round"/>';
+  s += shape("M" + f(244 + sw) + " 1104 Q" + f(250 + sw) + " 1132 " + f(232 + sw) + " 1134 L" + f(196 + sw) + " 1134 Q" + f(182 + sw) + " 1124 " + f(204 + sw) + " 1112 Z", "#1e1e1e", false, 2);
+  s += '<path d="M205 985 L' + f(196 - sw) + ' 1116" stroke="' + INK + '" stroke-width="38" stroke-linecap="round"/><path d="M205 985 L' + f(196 - sw) + ' 1116" stroke="#3d4a5c" stroke-width="34" stroke-linecap="round"/><path d="M205 985 L' + f(196 - sw) + ' 1116" stroke="url(#hatch)" stroke-width="34"/>';
+  s += shape("M" + f(206 - sw) + " 1108 Q" + f(212 - sw) + " 1136 " + f(192 - sw) + " 1138 L" + f(154 - sw) + " 1138 Q" + f(140 - sw) + " 1128 " + f(164 - sw) + " 1116 Z", "#2b2b2b", false, 2);
   s += R(300, 590, 40, 50, SKIN, 1.8, 6);
-  s += zizoHead(320, 560, 2.4, t, 6);
+  s += zizoHead(320, 560, 2.4, t, 6, true);
   // إيد الحلاق جاية من اليمين، والماكينة بتطلع على ضهر الراس
   var k = (Math.sin(u * 2.6) + 1) / 2, hx = lerp(500, 480, k), hy = lerp(600, 500, k);
   s += falling(t, 380, 520, 160, 460, 26);
