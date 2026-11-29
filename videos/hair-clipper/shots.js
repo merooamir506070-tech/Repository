@@ -409,12 +409,33 @@ shot(18, function (u, d) {
   return s + oldFilm(t);
 });
 // 19 شركته لسه بتعمل ماكينات لحد النهارده: القديمة بتتحول لحديثة، والسنين بتعد
-shot(19, function (u, d) { return [320, 650, lerp(1, 1.05, u / d)]; }, function (u, d, t) {
-  var k = ease((u - 0.3) / 1.2), s = paper();
-  s += '<g opacity="' + f(1 - k) + '">' + clipperFlat(320 - 140 * k, 760, 1.6, -8, t, true) + '</g>';
-  s += '<g opacity="' + f(k) + '">' + clipperFlat(320 + 120 * (1 - k), 760, 1.7, 6, t) + '</g>';
-  s += arrow(200, 1030, 440, 1030, ORANGE, 6, k);
-  var yr = Math.round(lerp(1919, 2026, k));
-  s += numBox(String(yr), 320, 430, u / 0.3, 40) + T("+100 سنة", 320, 1100, 34, ORANGE, 800).replace("<text", '<text opacity="' + f(k) + '"');
+// مونتاج: السنين بتجري من 1919 للنهارده والماكينات بتتطور ← خط مصنع بيطلع ماكينات حديثة ← زيزو بشعر متظبط و«+100 سنة»
+shot(19, function (u, d) {
+  if (u < 1.3) return [lerp(250, 390, ease(u / 1.3)), 680, 1.0];
+  if (u < 2.6) return [320, 680, lerp(1.1, 1.0, ease((u - 1.3) / 0.5))];
+  return [320, 640, lerp(1.0, 1.06, (u - 2.6) / 2)];
+}, function (u, d, t) {
+  var s = paper();
+  if (u < 1.3) {   // خط زمني: 3 ماكينات بتظهر ورا بعض والسنة بتعد
+    var k = ease(u / 1.1), yr = Math.round(lerp(1919, 2026, k));
+    s += arrow(-40, 980, 720, 980, INK, 5, 1);
+    var Y = [["1919", 90, true], ["1960", 320, false], ["2026", 550, false]];
+    Y.forEach(function (y, i) { var a = pop((u - i * 0.35) / 0.3); if (a <= 0) return; s += '<g transform="translate(' + y[1] + ' 0)"><g transform="translate(0 760) scale(' + f(a) + ')">' + clipperFlat(0, 0, 0.9 + i * 0.12, -4 + i * 4, t, y[2]) + '</g>' + circle(0, 980, 10, i === 2 ? ORANGE : INK) + T(y[0], 0, 1040, 28, INK, 800) + '</g>'; });
+    s += numBox(String(yr), 320 + lerp(-70, 70, ease(u / 1.3)), 420, 1, 44);
+  } else if (u < 2.6) {   // خط إنتاج: سير شغال عليه ماكينات حديثة
+    var v = u - 1.3;
+    s += R(-200, 880, 1040, 40, "#4a4f55", 2.4, 8);
+    for (var g = 0; g < 7; g++) s += gearS(-60 + g * 140, 900, 16, t, 4, STEEL, 8);
+    for (var c = 0; c < 6; c++) { var x = ((c * 170 + t * 200) % 1020) - 160; s += clipperFlat(x, 740, 0.8, 0, t); }
+    s += R(380, 470, 180, 420, "#6d7075", 2.4, 6) + '<rect x="380" y="470" width="180" height="420" fill="url(#hatch)"/>' + R(400, 500, 140, 70, "#2e4a5e", 2, 4) + '<circle cx="520" cy="610" r="10" fill="' + (Math.sin(t * 8) > 0 ? "#8fbf5a" : "#4d6b30") + '" stroke="' + INK + '" stroke-width="1.4"/>' + T("✓", 470, 548, 40, "#8fbf5a", 900);
+    s += numBox("لحد النهارده", 220, 1040, v / 0.4, 32);
+  } else {   // زيزو بعد الحلاقة + «+100 سنة»
+    var w = u - 2.6;
+    s += '<circle cx="320" cy="640" r="' + f(260 + Math.sin(t * 3) * 10) + '" fill="url(#glowW)" opacity=".8"/>';
+    s += shape("M200 900 C230 860 410 860 440 900 L470 1140 L170 1140 Z", "#4f7aa0", true, 2.4) + R(300, 820, 40, 60, SKIN, 1.8, 6) + zizoHead(320, 790, 2.4, t, 2);
+    for (var i = 0; i < 5; i++) { var a = i / 5 * 6.283 + t * 0.8, r = 230, px = 320 + Math.cos(a) * r, py = 700 + Math.sin(a) * r * 0.7, sc = 0.6 + 0.4 * Math.sin(t * 6 + i); s += '<path transform="translate(' + f(px) + ' ' + f(py) + ') scale(' + f(sc) + ')" d="M0 -22 L5 -5 L22 0 L5 5 L0 22 L-5 5 L-22 0 L-5 -5 Z" fill="' + ORANGE + '"/>'; }
+    s += clipperFlat(530, 1000, 0.9, 18, t);
+    s += numBox("+100 سنة", 320, 420, w / 0.35, 44);
+  }
   return s;
 });
