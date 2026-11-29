@@ -1,0 +1,16 @@
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e6cf"/><stop offset="1" stop-color="#efd6b6"/></linearGradient>
+<linearGradient id="wallN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3552"/><stop offset="1" stop-color="#4c4160"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c68d5e"/><stop offset="1" stop-color="#9c6a43"/></linearGradient>
+<linearGradient id="sofa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9675f"/><stop offset="1" stop-color="#b44b48"/></linearGradient>
+<linearGradient id="pinkbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3e3"/><stop offset="1" stop-color="#f7c6cf"/></linearGradient>
+<linearGradient id="lilac" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9defa"/><stop offset="1" stop-color="#cdb9ee"/></linearGradient>
+<linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2347"/><stop offset="1" stop-color="#3a2a5c"/></linearGradient>
+<linearGradient id="skyS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb8e6"/><stop offset=".7" stop-color="#c7e3f4"/><stop offset="1" stop-color="#f4e8d2"/></linearGradient>
+<linearGradient id="dusk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d3a6e"/><stop offset=".55" stop-color="#c77a92"/><stop offset="1" stop-color="#f6c08e"/></linearGradient>
+<linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+<radialGradient id="vign" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient>
+<radialGradient id="tvglow"><stop offset="0" stop-color="#9fd8ff" stop-opacity=".55"/><stop offset="1" stop-color="#9fd8ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="pinkglow"><stop offset="0" stop-color="#ff7aa8" stop-opacity=".8"/><stop offset="1" stop-color="#ff7aa8" stop-opacity="0"/></radialGradient>
+<linearGradient id="cup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f1ece4"/><stop offset="1" stop-color="#d6cfc3"/></linearGradient>
+<linearGradient id="tea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5652a"/><stop offset="1" stop-color="#7a3d14"/></linearGradient>
+<linearGradient id="mirror" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8f4fb"/><stop offset=".5" stop-color="#b9d6e6"/><stop offset="1" stop-color="#8fb4c9"/></linearGradient>
