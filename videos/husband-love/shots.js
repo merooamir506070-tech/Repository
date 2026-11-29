@@ -385,7 +385,7 @@ shot(15, camMove([180, 250, 1.15], [180, 380, 1.0]), function (u, d, t) {
 shot(16, camPush(180, 360, 1.0, 1.1), function (u, d, t) {
   var m = ease(clamp((u - 0.6) / (d * 0.6))), s = park(t, "dusk2");
   s += '<rect x="-300" y="470" width="960" height="500" fill="#6f8f58"/>' + bench(180, 600) +
-       zizo(128, 596, t, { sit: true, lap: true, s: 0.9, mood: "love", look: 0.4, aR: [30, -10, 60, 2] }) + wife(232, 596, t, { sit: true, lap: true, s: 0.9, mood: "love", look: -0.4, tilt: -8 });
+       zizo(128, 596, t, { sit: true, lap: true, s: 0.9, mood: "love", look: 0.4, aR: [30, -10, 60, 2], aL: [-12, 36, 8, 58] }) + wife(232, 596, t, { sit: true, lap: true, s: 0.9, mood: "love", look: -0.4, tilt: -8, aL: [-12, 36, 8, 58], aR: [12, 36, -8, 58] });
   var y1 = lerp(200, 260, m), y2 = lerp(320, 260, m), ph2 = lerp(37, 0, m);
   s += '<rect x="20" y="160" width="320" height="200" rx="20" fill="#1d1f3a" opacity=".55"/>';
   s += ecg(30, 330, y1, t, "#7fc8ff", 0) + ecg(30, 330, y2, t, "#ff8fb1", ph2);
