@@ -350,15 +350,63 @@ shot(17, CAM, function (u, d, t) {
   s += numBox("+3 مم كل نمرة", 320, 1120, (u - 4.6) / 0.4, 28);
   return s;
 });
-// 18 أول ماكينة كهربا سنة 1919 على إيد ليو وال (لوحة غامقة قديمة)
-shot(18, function (u, d) { return [320, 650, lerp(1, 1.06, u / d)]; }, function (u, d, t) {
-  var s = dark("#2a241c") + '<rect x="40" y="340" width="560" height="760" rx="10" fill="#d9c9a5" stroke="' + INK + '" stroke-width="3"/>' + '<rect x="40" y="340" width="560" height="760" rx="10" fill="url(#hatch)"/>';
-  s += '<circle cx="320" cy="700" r="' + f(200 + Math.sin(t * 2) * 8) + '" fill="url(#glowW)" opacity=".5"/>';
-  s += clipperFlat(320, 760, 1.9, -8 + Math.sin(t * 1.5) * 3, t, true);
-  s += numBox("1919", 320, 420, (u - 0.6) / 0.4, 40);
-  var k = ease((u - 3.2) / 0.6); if (k > 0) s += '<g opacity="' + f(k) + '">' + T("Leo Wahl", 320, 1050, 40, INK, 800) + T("ليو وال", 320, 1000, 30, "#6a4a2a", 800) + '</g>';
-  s += '<rect x="40" y="340" width="560" height="760" rx="10" fill="none" stroke="#2a241c" stroke-width="18" opacity=".25"/>';
+// تأثير فيلم قديم: بقع وخدوش ورعشة إضاءة
+function oldFilm(t) {
+  var s = '<rect x="-800" y="-800" width="2240" height="2800" fill="#3a2a10" opacity="' + f(0.06 + 0.05 * hash(Math.floor(t * 12))) + '"/>', fr = Math.floor(t * 12);
+  for (var i = 0; i < 3; i++) { var x = 60 + hash(fr * 3 + i) * 520; s += '<path d="M' + f(x) + ' 0 L' + f(x + 6 * (hash(fr + i) - 0.5)) + ' 1138" stroke="#2a241c" stroke-width="' + f(0.8 + hash(fr + i * 7) * 1.4) + '" opacity=".35"/>'; }
+  for (var j = 0; j < 4; j++) s += '<circle cx="' + f(hash(fr * 5 + j) * 640) + '" cy="' + f(hash(fr * 7 + j) * 1138) + '" r="' + f(1.5 + hash(fr + j * 3) * 3) + '" fill="#2a241c" opacity=".4"/>';
   return s;
+}
+function filmStrip(x, k) { var s = R(x - 40, -800, 80, 2800, "#1d1a16", 0); for (var i = -20; i < 40; i++) s += R(x - 26, i * 60 + (k * 300) % 60, 18, 30, "#d9c9a5", 0, 3) + R(x + 8, i * 60 + (k * 300) % 60, 18, 30, "#d9c9a5", 0, 3); return s; }
+// ورقة براءة اختراع قديمة فيها رسمة الماكينة بتترسم
+function patent(x, y, s, k, t) {
+  var g = '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + s + ') rotate(' + f(-3 + Math.sin(t * 1.2) * 1.5) + ')">';
+  g += R(-200, -270, 400, 540, "#efe3c4", 2.4, 4) + '<rect x="-200" y="-270" width="400" height="540" fill="url(#hatch)" opacity=".5"/>';
+  g += T("PATENT", 0, -220, 34, INK, 900) + '<path d="M-150 -200 H150" stroke="' + INK + '" stroke-width="1.6"/>';
+  for (var i = 0; i < 5; i++) g += '<path d="M-150 ' + (170 + i * 16) + ' H' + (60 + hash(i) * 90) + '" stroke="' + GREY + '" stroke-width="2.4" opacity=".6"/>';
+  var L = 900, dash = 'stroke-dasharray="' + L + '" stroke-dashoffset="' + f(L * (1 - clamp(k))) + '"';
+  g += '<path d="M-40 140 C-46 60 -52 -40 -50 -90 L50 -90 C52 -40 46 60 40 140 Z M-56 -90 H56 V-116 H-56 Z M-52 -116 V-140 H52 V-116 M-40 -140 V-156 M-28 -140 V-156 M-16 -140 V-156 M-4 -140 V-156 M8 -140 V-156 M20 -140 V-156 M32 -140 V-156" fill="none" stroke="' + BLUE + '" stroke-width="3" ' + dash + '/>';
+  g += '<circle cx="0" cy="10" r="30" fill="none" stroke="' + BLUE + '" stroke-width="2.4" ' + dash + '/>' + '<path d="M-20 -10 q20 -14 40 0 M-20 10 q20 -14 40 0 M-20 30 q20 -14 40 0" fill="none" stroke="' + ORANGE + '" stroke-width="2.4" opacity="' + f(clamp(k * 2 - 1)) + '"/>';
+  if (k > 0.6) g += '<path d="M80 10 H150 M80 10 l-10 -6 M60 -60 H150" stroke="' + INK + '" stroke-width="1.4" opacity="' + f(clamp((k - 0.6) * 3)) + '"/>' + T("ملف", 120, 0, 18, INK, 800).replace("<text", '<text opacity="' + f(clamp((k - 0.6) * 3)) + '"') + T("مغناطيس", 112, -70, 18, INK, 800).replace("<text", '<text opacity="' + f(clamp((k - 0.6) * 3)) + '"');
+  return g + '</g>';
+}
+function stamp(x, y, text, k, rot) { k = clamp(k); if (k <= 0) return ""; var sc = k < 0.5 ? lerp(2.4, 0.95, k / 0.5) : lerp(0.95, 1, (k - 0.5) / 0.5); return '<g transform="translate(' + f(x) + ' ' + f(y) + ') rotate(' + (rot || -12) + ') scale(' + f(sc) + ')" opacity="' + f(Math.min(1, k * 3)) + '"><rect x="-120" y="-40" width="240" height="80" rx="8" fill="none" stroke="' + ORANGE + '" stroke-width="6"/>' + T(text, 0, 16, 44, ORANGE, 900).replace("Noto Sans Arabic", "Noto Sans Arabic;direction:ltr;unicode-bidi:plaintext") + '</g>'; }
+// 18 أول ماكينة كهربا سنة 1919 على إيد ليو وال (لوحة غامقة قديمة)
+// مونتاج بلقطات سريعة: «المفاجأة!» ← الماكينة القديمة بتشتغل بالكهربا ← النتيجة بتقلب لحد 1919 ← ورقة الاختراع وختم «Leo Wahl»
+shot(18, function (u, d) {
+  if (u < 1.0) return [320, 640, lerp(1.25, 1.0, ease(u / 0.5))];
+  if (u < 2.5) return [320, 660, lerp(1.0, 1.12, (u - 1.0) / 1.5)];
+  if (u < 3.7) return [320, 660, lerp(1.08, 1.0, ease((u - 2.5) / 0.4))];
+  return [lerp(320, 330, (u - 3.7) / 2.3), lerp(640, 700, ease((u - 3.7) / 2.3)), lerp(0.95, 1.05, (u - 3.7) / 2.3)];
+}, function (u, d, t) {
+  var s = dark("#2a241c");
+  if (u < 1.0) {   // المفاجأة: شريط فيلم بيجري وعلامة تعجب
+    s += '<rect x="-800" y="-800" width="2240" height="2800" fill="#d9c9a5"/>' + filmStrip(60, t) + filmStrip(580, t + 0.3);
+    var k = pop(u / 0.35); s += '<g transform="translate(320 640) scale(' + f(k) + ') rotate(' + f(Math.sin(t * 20) * 3 * (1 - clamp(u))) + ')">' + circle(0, 0, 130, ORANGE, false, 4) + T("!", 0, 70, 200, BONE, 900) + '</g>';
+    for (var i = 0; i < 12; i++) { var a = i / 12 * 6.283, r0 = 160 + 40 * clamp(u / 0.5); s += '<path d="M' + f(320 + Math.cos(a) * r0) + ' ' + f(640 + Math.sin(a) * r0) + ' L' + f(320 + Math.cos(a) * (r0 + 50)) + ' ' + f(640 + Math.sin(a) * (r0 + 50)) + '" stroke="' + INK + '" stroke-width="6" stroke-linecap="round"/>'; }
+  } else if (u < 2.5) {   // أول ماكينة كهربا: القديمة بتشتغل وشرارات
+    var v = u - 1.0;
+    s += '<rect x="-800" y="-800" width="2240" height="2800" fill="#d9c9a5"/><rect x="-800" y="-800" width="2240" height="2800" fill="url(#grid)" opacity=".5"/>';
+    s += '<circle cx="320" cy="700" r="' + f(230 + Math.sin(t * 9) * 12) + '" fill="url(#glowO)" opacity=".45"/>';
+    s += clipperFlat(320 + Math.sin(t * 50) * 2.5, 760, 2.0, -6, t, true);
+    for (var j = 0; j < 6; j++) { var ph = (t * 3 + hash(j)) % 1, a2 = -2.4 + hash(j + 4) * 1.6, bx = 320 + Math.cos(a2) * (150 + ph * 120), by = 500 + Math.sin(a2) * (150 + ph * 120); s += '<path d="M' + f(bx) + ' ' + f(by) + ' l12 -18 l-8 0 l12 -20" fill="none" stroke="' + ORANGE + '" stroke-width="5" stroke-linejoin="round" opacity="' + f(1 - ph) + '"/>'; }
+    s += numBox("أول ماكينة كهربا", 320, 1060, v / 0.4, 34);
+  } else if (u < 3.7) {   // النتيجة بتقلب السنين لحد 1919
+    var w = u - 2.5, yr = Math.min(1919, 1880 + Math.floor(39 * ease(w / 0.7))), flip = (w * 14) % 1;
+    s += '<rect x="-800" y="-800" width="2240" height="2800" fill="#c9b48a"/>';
+    s += '<g transform="translate(320 680)">' + R(-200, -230, 400, 460, BONE, 3, 10) + R(-200, -230, 400, 90, ORANGE, 3, 10) + circle(-120, -230, 14, INK) + circle(120, -230, 14, INK) + "";
+    if (yr < 1919) s += '<path d="M-200 -140 H200 V' + f(-140 + 370 * (1 - flip)) + ' H-200 Z" fill="' + shade(BONE, -0.08) + '" stroke="' + INK + '" stroke-width="2" opacity=".6"/>';
+    s += T(String(yr), 0, 70, 130, yr >= 1919 ? ORANGE : INK, 900);
+    s += '</g>';
+    if (yr >= 1919) s += ring(320, 730, 170, t, ease((w - 0.7) / 0.4));
+  } else {   // ورقة الاختراع: الرسمة بتترسم والختم بينزل
+    var z = u - 3.7;
+    s += '<rect x="-800" y="-800" width="2240" height="2800" fill="#3a3024"/><rect x="-800" y="-800" width="2240" height="2800" fill="url(#hatchW)"/>';
+    s += patent(320, 700, 1.25, z / 1.2, t);
+    s += stamp(400, 1010, "Leo Wahl", (z - 1.0) / 0.35, -10) + stamp(170, 770, "1919", (z - 0.3) / 0.35, 10);
+    if (z > 0.6) s += numBox("أمريكي", 470, 1110, (z - 0.6) / 0.4, 30);
+  }
+  return s + oldFilm(t);
 });
 // 19 شركته لسه بتعمل ماكينات لحد النهارده: القديمة بتتحول لحديثة، والسنين بتعد
 shot(19, function (u, d) { return [320, 650, lerp(1, 1.05, u / d)]; }, function (u, d, t) {
