@@ -1,0 +1,39 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<style>html,body{margin:0;background:#1d2740}.c{position:relative;width:360px;height:640px;overflow:hidden}
+svg{position:absolute;inset:0}
+.h{position:absolute;left:10px;right:10px;top:30px;text-align:center;font-family:"Noto Sans Arabic";color:#fff}
+.h1{font:900 36px/1.25 "Noto Sans Arabic";text-shadow:0 3px 0 #0e1424}
+.h2{display:inline-block;margin-top:6px;padding:0 14px 6px;background:#c4532c;border:2.5px solid #2b2b2b;border-radius:12px;box-shadow:4px 4px 0 #0e1424;font:900 33px/1.4 "Noto Sans Arabic";transform:rotate(-2deg)}
+.sub{position:absolute;left:0;right:0;bottom:28px;text-align:center}
+.sub span{display:inline-block;background:#f4efe0;color:#2b2b2b;border:2px solid #2b2b2b;border-radius:30px;padding:4px 18px 8px;font:800 20px "Noto Sans Arabic";box-shadow:3px 3px 0 #0e1424}
+</style></head><body><div class="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern><pattern id="soilDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="5" cy="6" r="2.6" fill="#b9a98a" opacity=".55"/></pattern><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V6" stroke="#2b2b2b" stroke-width=".9" opacity=".16"/></pattern>
+<pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0 H0 V30" stroke="#2a3656" stroke-width="1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+</defs></svg>
+<div class="h"><div class="h1">إزاي الـGPS بيعرف</div><div class="h2">إن الطريق زحمة؟</div></div>
+<div class="sub"><span>السر في موبايلك!</span></div>
+</div>
+<script>window.TIMING={duration:100,lines:Array.from({length:21},(_,i)=>({start:i*4,end:i*4+3}))};</script>
+<script src="../style/helpers.js"></script>
+<script src="../style/panel.js"></script>
+<script src="../shots.js"></script>
+<script>
+var t=1.3,s='<rect width="360" height="640" fill="#1d2740"/><rect width="360" height="640" fill="url(#grid)"/>';
+var CX=180,CY=330;
+for(var i=0;i<14;i++){var a=i/14*6.283;s+='<path d="M'+CX+' '+CY+' L'+(CX+Math.cos(a)*520)+' '+(CY+Math.sin(a)*520)+' L'+(CX+Math.cos(a+.18)*520)+' '+(CY+Math.sin(a+.18)*520)+'Z" fill="#26335a"/>';}
+s+='<circle cx="'+CX+'" cy="'+CY+'" r="170" fill="url(#glowW)" opacity=".3"/>';
+// أقمار صناعية وإشارات نازلة
+s+=sat(52,178,0.32,-25)+sat(314,168,0.32,25);
+s+=sigPulse(60,190,150,300,t,1,"#8fc0ec")+sigPulse(306,180,215,300,t+0.4,1,"#8fc0ec");
+// موبايل كبير عليه الخريطة والشارع أحمر
+s+=phone(CX,CY+10,0.62,mapView(t,RED,false,bluDot(-60,140,t)+pin(160,-280,0.8,ORANGE)),-6);
+// زحمة عربيات تحت
+s+='<rect x="0" y="520" width="360" height="40" fill="'+ASPH+'"/><path d="M0 540 H360" stroke="#f4efe0" stroke-width="2.4" stroke-dasharray="16 14"/><rect x="0" y="558" width="360" height="9" fill="'+RED+'" stroke="#0e1424" stroke-width="1.4"/><rect x="0" y="567" width="360" height="80" fill="#151d31"/>';
+for(var c=0;c<6;c++) s+=carSide(-10+c*72,540,CARC[c%CARC.length],t,0,true,0.55);
+function spk(x,y,r){return '<path transform="translate('+x+' '+y+')" d="M0 '+(-r)+' Q2 -2 '+r+' 0 Q2 2 0 '+r+' Q-2 2 '+(-r)+' 0 Q-2 -2 0 '+(-r)+'Z" fill="#f2c26a"/>';}
+s+=spk(70,290,9)+spk(300,300,7)+spk(36,440,7);
+document.getElementById('s').innerHTML+=s;
+</script></body></html>
