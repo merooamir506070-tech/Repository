@@ -288,28 +288,37 @@ shot(17, camPush(320, 560, 1.0, 1.05), function (u, d, t) {
   s += inset(320, 360, 200, mapView(t, RED, true, '<path d="' + alt + '" stroke="' + SIG + '" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="600" stroke-dashoffset="' + f(600 * (1 - k)) + '"/>' + bluDot(-160, 230, t) + pin(160, -280, 0.8, ORANGE)), u / 0.5);
   return s + label(200, 340, 70, 120, "أسرع", SIG, ease((u - 1.0) / 0.5), 28);
 });
-// 18: سايمون فيكرت و٩٩ موبايل في عربية صغيرة
+// عربية ملاكي سايمون سايقها، والموبايلات متكدسة على الكنبة اللي ورا وبتنور
+function phoneCar(x, yB, s, t, sp, glow) {
+  var g = carSide(0, 0, "#9fb3c2", t, sp, false);
+  g += clipR(-24, -72, 36, 22, 2, (function () { var p = ""; for (var r = 0; r < 3; r++) for (var c = 0; c < 6; c++) p += R(-24 + c * 6.4, -56 - r * 7, 5.4, 9, BODYP, 0.6, 1) + R(-23.4 + c * 6.4, -55 - r * 7, 4.2, 6, glow ? "#9fd2ff" : "#5d6e80", 0, 1); return p; })());
+  g += circle(30, -60, 7, SKIN, false, 1.4) + '<path d="M24 -64 a7 7 0 0 1 13 -1 l-2 4 z" fill="#2b2b2b"/>' + line(40, -56, 46, -52, INK, 2);
+  if (glow) for (var i = 0; i < 4; i++) { var p = (t * 0.8 + i / 4) % 1; g += '<circle cx="' + f(-6 + (i - 1.5) * 10) + '" cy="' + f(-80 - p * 50) + '" r="' + f(2 + p * 3) + '" fill="none" stroke="' + SIG + '" stroke-width="1.4" opacity="' + f(1 - p) + '"/>'; }
+  return G(x, yB, s || 1, g);
+}
+// 18: سايمون فيكرت و٩٩ موبايل في عربيته
 shot(18, camPush(320, 600, 1.0, 1.1), function (u, d, t) {
-  var s = streetBg(t, { bld: false }) + walker(160, GY + 30, 1.15, t, 0) + wagon(420, GY + 30, 1.15, 0, true);
-  for (var i = 0; i < 6; i++) { var p = (t * 0.7 + i / 6) % 1; s += '<circle cx="' + f(420 + (i - 2.5) * 30) + '" cy="' + f(560 - p * 140) + '" r="' + f(4 + p * 4) + '" fill="none" stroke="' + SIG + '" stroke-width="2" opacity="' + f(1 - p) + '"/>'; }
-  return s + numBox(ar(99) + " موبايل", 430, 330, (u - 3.0) / 0.5, 28) + numBox(ar(2020), 140, 180, (u - 0.2) / 0.5, 26);
+  var s = streetBg(t, { bld: false }) + phoneCar(330, GY + 30, 2.6, t, 0, true), n = 9;
+  // موبايلات طايرة لجوه العربية
+  for (var i = 0; i < n; i++) { var p = ((u * 0.6 + i / n) % 1), k = clamp((u - 0.3) / 0.5) * (u < d - 0.6 ? 1 : 0); s += op(k * (1 - p * 0.6), G(lerp(80 + hash(i) * 120, 300, ease(p)), lerp(360 + hash(i + 3) * 120, 640, ease(p)), lerp(1, 0.4, p), R(-10, -18, 20, 36, BODYP, 1.4, 4) + R(-7, -14, 14, 26, "#9fd2ff", 0, 2), p * 200)); }
+  s += worker(110, GY - 40, 1.0, t, { shirt: "#7a8f63", hat: "#2b2b2b", arm: 2.0 });
+  return s + numBox(ar(99) + " موبايل", 430, 330, (u - 3.0) / 0.5, 28) + numBox(ar(2020), 140, 180, (u - 0.2) / 0.5, 26) + label(330 - 6 * 2.6, GY + 30 - 60 * 2.6, 560, 470, "سايمون سايق", OLIVE, ease((u - 1.0) / 0.6), 22);
 });
 // 19: ومشي بيها بالراحة في شوارع برلين الفاضية
 shot(19, camPan(260, 380, 560, 1.0), function (u, d, t) {
-  var x = 330 - u * 30, s = streetBg(t);
-  s += walker(x, GY + 30, 0.75, t, 3) + wagon(x + 170, GY + 30, 0.75, t, true);
+  var x = 140 + u * 26, s = streetBg(t);
+  s += phoneCar(x, GY + 30, 1.5, t, 26, true);
   return s + label(250, 420, 300, 160, "برلين", OLIVE, ease((u - 0.4) / 0.5), 26) + T("فاضي!", 520, 940, 34, TERRA, 900);
 });
 // 20: الخريطة قلبت الشارع أحمر وبعّدت العربيات وهو فاضي
 shot(20, camPush(320, 560, 1.0, 1.05), function (u, d, t) {
-  var k = clamp((u - 0.2) / 2.0), xr = lerp(140, -140, k), x = 300 - u * 20, r = ease((u - 1.6) / 1.5);
-  var s = streetBg(t) + walker(x, GY + 30, 0.75, t, 3) + wagon(x + 170, GY + 30, 0.75, t, true);
+  var k = clamp((u - 0.2) / 2.0), xr = lerp(140, -140, k), x = 220 + u * 20, r = ease((u - 1.6) / 1.5);
+  var s = streetBg(t) + phoneCar(x, GY + 30, 1.5, t, 20, true);
   var inner = '<rect x="-300" y="-300" width="600" height="600" fill="' + MAPBG + '"/>';
   for (var i = -3; i < 3; i++) for (var j = -3; j < 3; j++) inner += R(i * 90 + 10, j * 90 + 10, 70, 70, BLOCK, 1.2, 8);
-  inner += '<path d="M200 0 H' + f(xr) + '" stroke="' + RED + '" stroke-width="16" stroke-linecap="round"/>' + bluDot(xr, 0, t, 9);
+  inner += '<path d="M-200 0 H' + f(-xr) + '" stroke="' + RED + '" stroke-width="16" stroke-linecap="round"/>' + bluDot(-xr, 0, t, 9);
   for (var c = 0; c < 3; c++) { var cx = -90 + c * 90; inner += carTop(cx, lerp(-60, -150, r), -90, CARC[c], 0.6) + carTop(cx + 45, lerp(60, 150, r), 90, CARC[c + 3], 0.6); }
   s += inset(320, 340, 210, inner, u / 0.5);
-  // العربيات الحقيقية بتلف وتمشي بعيد
   s += carSide(lerp(-60, -260, r), GY + 30, CARC[0], t, -40, false) + carSide(lerp(700, 900, r), GY + 30, CARC[1], t, 40, false);
   return s + G(320, 600, pop((u - 2.8) / 0.6), R(-170, -42, 340, 84, BONE, 3, 14) + T("الشارع فاضي!", 0, 14, 38, TERRA, 900));
 });
