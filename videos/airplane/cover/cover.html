@@ -1,0 +1,48 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden}
+svg{position:absolute;inset:0}
+.h{position:absolute;left:8px;right:8px;text-align:center;font-family:"Noto Sans Arabic"}
+.h1{font:900 34px/1.25 "Noto Sans Arabic"}
+.h2{display:inline-block;margin-top:6px;padding:0 14px 6px;border:2.5px solid #2a2622;border-radius:12px;box-shadow:4px 4px 0 #2a2622;font:900 32px/1.4 "Noto Sans Arabic";transform:rotate(-2deg)}
+.sub{position:absolute;left:0;right:0;text-align:center}
+.sub span{display:inline-block;border:2px solid #2a2622;border-radius:30px;padding:4px 18px 8px;font:800 19px "Noto Sans Arabic";box-shadow:3px 3px 0 #2a2622}
+</style></head><body><div class="c" id="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<pattern id="gridB" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0 H0 V30" stroke="#35506b" stroke-width="1" fill="none"/></pattern>
+<pattern id="soilDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="5" cy="6" r="2.6" fill="#b9a98a" opacity=".55"/><circle cx="16" cy="17" r="2.6" fill="#b9a98a" opacity=".55"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+</defs></svg>
+<div class="h" id="h"><div class="h1" id="h1">إزاي الطيارة بتطير</div><div class="h2" id="h2">وهي ٥٦٠ طن؟</div></div>
+<div class="sub" id="sub"><span id="subt">السر في الجناح!</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:21},(_,i)=>({start:i*5,end:i*5+4}))};</script>
+<script src="../style/helpers.js"></script>
+<script src="../style/panel.js"></script>
+<script src="../shots.js"></script>
+<script>
+var V=(location.hash||"#A").slice(1),t=1.2,s="",W=function(inner){return '<g transform="scale(0.5625)">'+inner+'</g>';};
+var h=document.getElementById('h'),h1=document.getElementById('h1'),h2=document.getElementById('h2'),sub=document.getElementById('sub'),subt=document.getElementById('subt');
+function css(el,o){for(var k in o)el.style[k]=o[k];}
+if(V=="A"){ // ورق كريمي: الطيارة فوق والجناح 3D تحت
+  s=W(paper()+streams3d(330,760,t,{s:1.15}).back+wing3d(330,760,1.15,8)+streams3d(330,760,t,{s:1.15}).front+arrow(330,1000,330,610,ORANGE,12,1)+planeSide(320,440,0.95,t,{rot:8}));
+  css(h,{top:'22px',color:'#2a2622'});css(h2,{background:'#c4532c',color:'#fff'});css(sub,{bottom:'22px'});css(subt,{background:'#f4efe0',color:'#2a2622'});
+}
+if(V=="B"){ // سما: الطيارة طالعة والوزن متعلق تحتها
+  s=W(sky()+clouds(t,0,560,500,7)+'<circle cx="320" cy="560" r="300" fill="url(#glowW)" opacity=".6"/>'+planeSide(320,560,1.1,t,{rot:14})+'<path d="M330 620 V800" stroke="#2a2622" stroke-width="3" stroke-dasharray="10 9"/>'+weight(330,860,1.25,"٥٦٠ طن")+arrow(150,760,150,500,ORANGE,10,1)+arrow(510,700,510,440,ORANGE,10,1));
+  css(h,{top:'22px',color:'#2a2622'});css(h2,{background:'#46698a',color:'#fff'});css(sub,{bottom:'22px'});css(subt,{background:'#c4532c',color:'#fff'});
+}
+if(V=="C"){ // مخطط هندسي غامق: الطيارة من فوق والجناح منوّر
+  var bg='<rect width="640" height="1140" fill="#22344a"/><rect width="640" height="1140" fill="url(#gridB)"/>';
+  s=W(bg+'<circle cx="320" cy="640" r="380" fill="url(#glowW)" opacity=".25"/>'+planeTop(320,640,1.0,t,{wing:"#e2b23a"})+arrows(t,60,980,60,700,4,ORANGE,80)+arrows(t,580,980,580,700,4,ORANGE,80)+numBox("٨٤٥ م²",320,1010,1,26));
+  css(h,{top:'22px',color:'#f4efe0'});css(h1,{textShadow:'0 3px 0 #0e1424'});css(h2,{background:'#c4532c',color:'#fff',borderColor:'#0e1424',boxShadow:'4px 4px 0 #0e1424'});css(sub,{display:'none'});
+}
+if(V=="D"){ // الجناح كبير في النص والهوا بيعدي، والطيارة صغيرة فوق
+  var st=streams3d(310,600,t,{s:1.55,vt:100,vb:50});
+  s=W(paper()+st.back+wing3d(310,600,1.55,9)+st.front+sign(170,370,false,1,t)+sign(270,345,false,1,t)+sign(370,355,false,1,t)+sign(200,790,true,1,t)+sign(330,800,true,1,t)+arrow(320,1010,320,560,ORANGE,14,1)+T("قوة الرفع",470,980,38,ORANGE,900));
+  css(h,{top:'22px',color:'#2a2622'});h1.textContent='إزاي حاجة ٥٦٠ طن';h2.textContent='بتطير؟';css(h2,{background:'#c4532c',color:'#fff'});css(sub,{display:'none'});
+}
+document.getElementById('s').innerHTML+=s;
+</script></body></html>
