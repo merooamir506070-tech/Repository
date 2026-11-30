@@ -157,7 +157,7 @@ function streetBg(t, o) {
 }
 function carsRow(t, n, gap, sp, dot, y, s) { var out = "", W = n * gap; for (var i = 0; i < n; i++) { var x = ((i * gap + t * sp) % W + W) % W - 140; out += carSide(x, (y || GY + 30) - (i % 2) * 0, CARC[i % CARC.length], t, sp, dot, s); } return out; }
 function trafficLine(col, y) { y = y || GY + 92; return R(-600, y - 9, 1840, 18, col, 2.2) + '<rect x="-600" y="' + f(y - 9) + '" width="1840" height="18" fill="url(#hatch)"/>'; }
-function people(t, y) { var s = ""; for (var i = 0; i < 2; i++) { var x = ((t * 26 * (i % 2 ? 1 : -1) + i * 330) % 900 + 900) % 900 - 130; s += worker(x, y || GY - 40, 1.0, t * 3, { flip: i % 2 === 0, shirt: i ? TERRA : SHIRT, hat: i ? "#2b2b2b" : "#6d5d4e" }); } return s; }
+function people() { return ""; }   // الناس الماشيين اتشالوا بطلب المستخدم
 function turtleSide(x, yB, s, t) { var w = Math.sin(t * 4) * 5, g = E(-24 + w, -6, 10, 6, "#9db07a", 1.6) + E(20 - w, -6, 10, 6, "#9db07a", 1.6) + E(44, -18, 14, 10, "#9db07a", 1.8) + circle(50, -21, 2.2, INK, false, 0) + shape("M-46 -10 Q-40 -56 0 -58 Q40 -56 44 -10 Z", OLIVE, true) + '<path d="M-26 -14 L-18 -44 M0 -12 V-56 M24 -14 L18 -44 M-40 -30 H40" stroke="' + INK + '" stroke-width="1.4" opacity=".5"/>'; return G(x, yB, s || 1, g); }
 function dataCenter(x, yB, t) { var s = building(x, yB, 220, 4, 70, t, { top: false }) + R(x + 30, yB - 330, 160, 46, BODYP, 2.4, 6) + T("جوجل", x + 110, yB - 298, 30, "#fff", 900); for (var i = 0; i < 3; i++) s += '<path d="M' + f(x + 60 + i * 50) + ' ' + f(yB - 330) + ' v-30" stroke="' + INK + '" stroke-width="2.4"/>' + circle(x + 60 + i * 50, yB - 364, 5, Math.sin(t * 6 + i) > 0 ? "#8fd16a" : "#3a3632", false, 1.4); return s; }
 
