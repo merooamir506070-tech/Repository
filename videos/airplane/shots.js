@@ -91,8 +91,8 @@ function streams(cx, cy, t, o) {
   o = o || {}; var s = o.s || 1, out = "", rows = o.rows || [-74, -110, -150, -196, 40, 72, 108, 148], p = o.p == null ? 1 : o.p;
   rows.forEach(function (row, r) {
     var top = row < 0, P = [];
-    if (o.lines !== false) { for (var x = cx - 360; x <= lerp(cx - 360, cx + 360, p); x += 12) P.push([x, cy + streamY(x, row, cx, s, o.down)]); if (P.length > 1) out += '<path d="' + poly(P) + '" stroke="' + (top ? BLUE : GREY) + '" stroke-width="1.6" fill="none" opacity=".55" stroke-dasharray="10 7" stroke-dashoffset="' + f(-t * (top ? o.vt || 60 : o.vb || 30)) + '"/>'; }
-    if (o.dots !== false) for (var i = 0; i < 4; i++) { var dx = wrap(i * 180 + hash(r) * 180 + t * (top ? o.vt || 60 : o.vb || 30) * 2, cx - 360, cx + 360); if (dx > lerp(cx - 360, cx + 360, p)) continue; out += circle(dx, cy + streamY(dx, row, cx, s, o.down), 5.5, top ? BLUE : "#b9b2a4", false, 1.2); }
+    if (o.lines !== false) { for (var x = cx - 360; x <= lerp(cx - 360, cx + 360, p); x += 12) P.push([x, cy + streamY(x, row, cx, s, o.down)]); if (P.length > 1) out += '<path d="' + poly(P) + '" stroke="' + (top ? BLUE : GREY) + '" stroke-width="' + (o.w || 1.6) + '" fill="none" opacity="' + f((o.op || 0.9) * 0.6) + '" stroke-dasharray="10 7" stroke-dashoffset="' + f(-t * (top ? o.vt || 60 : o.vb || 30)) + '"/>'; }
+    if (o.dots !== false) for (var i = 0; i < 4; i++) { var dx = wrap(i * 180 + hash(r) * 180 + t * (top ? o.vt || 60 : o.vb || 30) * 2, cx - 360, cx + 360); if (dx > lerp(cx - 360, cx + 360, p)) continue; var yy0 = cy + streamY(dx, row, cx, s, o.down), rr = o.r || 5.5; out += op(o.op || 1, circle(dx, yy0, rr, top ? BLUE : "#a8a194", false, 1.2) + '<circle cx="' + f(dx - rr * 0.3) + '" cy="' + f(yy0 - rr * 0.3) + '" r="' + f(rr * 0.35) + '" fill="#fff" opacity=".7"/>'); }
   });
   return out;
 }
@@ -157,6 +157,66 @@ function fuelGauge(x, y, r, lvl, t) {
   return s + (lvl < 0.05 ? op(0.5 + 0.5 * Math.sin(t * 10), circle(x, y - r - 26, 14, RED, false, 2)) : "");
 }
 
+// ══ جناح 3D (مقطع ممدود لجوه) والهوا بيعدي حواليه ══
+var D3 = [150, -105];   // اتجاه العمق (لجوه الشاشة)
+function foilPts(chord, th, m, n) {
+  var U = [], Lw = [], p = 0.4; n = n || 36;
+  for (var i = 0; i <= n; i++) {
+    var x = (1 - Math.cos(Math.PI * i / n)) / 2, yt = 5 * th * (0.2969 * Math.sqrt(x) - 0.126 * x - 0.3516 * x * x + 0.2843 * x * x * x - 0.1015 * x * x * x * x) * chord;
+    var yc = (x < p ? m / (p * p) * (2 * p * x - x * x) : m / ((1 - p) * (1 - p)) * ((1 - 2 * p) + 2 * p * x - x * x)) * chord, X = -chord / 2 + x * chord;
+    U.push([X, -(yc + yt) + 8]); Lw.push([X, -(yc - yt) + 8]);
+  }
+  return U.concat(Lw.reverse().slice(1, -1));
+}
+var MAINF = foilPts(300, 0.16, 0.06), FLAPF = foilPts(80, 0.12, 0.02, 16);
+function rotP(P, deg, s, tx, ty) { var a = deg * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a); return P.map(function (q) { return [tx + (q[0] * c - q[1] * sn) * s, ty + (q[0] * sn + q[1] * c) * s]; }); }
+function mixC(k) { var a = [112, 128, 144], b = [232, 237, 240]; k = clamp(k); return "rgb(" + a.map(function (v, i) { return Math.round(lerp(v, b[i], k)); }).join(",") + ")"; }
+// يمد الشكل P (نقط على الشاشة) لجوه بالمتجه D: k من 0 لـ1 بيرسمه
+function extrude(P, D, k, face) {
+  k = k == null ? 1 : k; var n = P.length, cxm = 0, cym = 0, s = "", vis = [], i;
+  P.forEach(function (q) { cxm += q[0] / n; cym += q[1] / n; });
+  var Lx = -0.35, Ly = -0.94;
+  for (i = 0; i < n; i++) {
+    var a = P[i], b = P[(i + 1) % n], ex = b[0] - a[0], ey = b[1] - a[1], nl = Math.hypot(ex, ey) || 1, nx = ey / nl, ny = -ex / nl;
+    if (nx * ((a[0] + b[0]) / 2 - cxm) + ny * ((a[1] + b[1]) / 2 - cym) < 0) { nx = -nx; ny = -ny; }
+    vis[i] = nx * D[0] + ny * D[1] > 0;
+    if (!vis[i]) continue;
+    var col = mixC(0.5 + 0.5 * (nx * Lx + ny * Ly));
+    s += '<path d="M' + f(a[0]) + ' ' + f(a[1]) + ' L' + f(b[0]) + ' ' + f(b[1]) + ' L' + f(b[0] + D[0]) + ' ' + f(b[1] + D[1]) + ' L' + f(a[0] + D[0]) + ' ' + f(a[1] + D[1]) + ' Z" fill="' + col + '" stroke="' + col + '" stroke-width="1.2"/>';
+  }
+  // ضلوع خفيفة على السطح، وحافة ورا، وخطوط الحدود
+  [0.33, 0.66].forEach(function (z) { var d = ""; for (var j = 0; j < n; j++) if (vis[j]) { var a2 = P[j], b2 = P[(j + 1) % n]; d += 'M' + f(a2[0] + D[0] * z) + ' ' + f(a2[1] + D[1] * z) + ' L' + f(b2[0] + D[0] * z) + ' ' + f(b2[1] + D[1] * z) + ' '; } s += '<path d="' + d + '" stroke="' + INK + '" stroke-width="1.2" opacity=".28" fill="none"/>'; });
+  var back = ""; for (i = 0; i < n; i++) if (vis[i]) { var a3 = P[i], b3 = P[(i + 1) % n]; back += 'M' + f(a3[0] + D[0]) + ' ' + f(a3[1] + D[1]) + ' L' + f(b3[0] + D[0]) + ' ' + f(b3[1] + D[1]) + ' '; }
+  s += '<path d="' + back + '" stroke="' + INK + '" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  for (i = 0; i < n; i++) if (vis[i] !== vis[(i - 1 + n) % n]) s += line(P[i][0], P[i][1], P[i][0] + D[0], P[i][1] + D[1], INK, 2.4);
+  var fd = poly(P) + " Z", len = 1400;
+  return op(k, s) + '<path d="' + fd + '" fill="' + (face || "#93a7b8") + '" stroke="' + INK + '" stroke-width="3.4" stroke-linejoin="round" stroke-dasharray="' + f(len * Math.max(k, 0.001)) + ' ' + len + '"/>' + op(k, '<path d="' + fd + '" fill="url(#hatch)"/>');
+}
+// الجناح 3D: (cx, cy) نص الجناح، s مقاس، aoa زاوية، fl الـflap من 0 لـ1
+function frontC(cx, cy) { return [cx - D3[0] / 2, cy - D3[1] / 2]; }
+function wpt(cx, cy, s, aoa, x, y, z) { var fc = frontC(cx, cy), q = rotP([[x, y]], aoa, s, fc[0], fc[1])[0]; z = z || 0; return [q[0] + D3[0] * z, q[1] + D3[1] * z]; }
+function wing3d(cx, cy, s, aoa, k, fl) {
+  var fc = frontC(cx, cy), out = "";
+  if (fl != null) {
+    var F = rotP(FLAPF.map(function (q) { return [q[0] + 40, q[1] - 8]; }), 32 * fl, 1, 0, 0).map(function (q) { return [q[0] + 118 + 18 * fl, q[1] + 8 + 10 * fl]; });
+    out += extrude(rotP(F, aoa, s, fc[0], fc[1]), D3, k, "#e08a5c");
+  }
+  return out + extrude(rotP(MAINF, aoa, s, fc[0], fc[1]), D3, k);
+}
+// خطوط الهوا على طبقات في العمق: اللي ورا الجناح (back) واللي قدامه (front)
+function streams3d(cx, cy, t, o) {
+  o = o || {}; var back = "", front = "", Z = o.layers || [1.1, 0.5, -0.3];
+  Z.forEach(function (z) {
+    var lx = cx + (z - 0.5) * D3[0], ly = cy + (z - 0.5) * D3[1] - (o.s || 1) * 18, q = {};
+    for (var k in o) q[k] = o[k];
+    q.op = z > 0.8 ? 0.4 : z > 0 ? 0.65 : 0.95; q.r = z > 0.8 ? 4 : z > 0 ? 5.5 : 7.5; q.w = z > 0.8 ? 1.4 : z > 0 ? 1.9 : 2.6;
+    q.rows = o.rows || (z < 0 ? [-80, -130, 50, 100] : [-75, -120, -170, 45, 85, 130]);
+    var sv = streams(lx, ly, t + z * 0.37, q);
+    if (z > 0) back += sv; else front += sv;
+  });
+  return { back: back, front: front };
+}
+
 // ════════════════ المشاهد ════════════════
 // 0: الطيارة ٥٦٠ طن = أكتر من ٤٠٠ عربية
 shot(0, camMove([320, 470, 0.98], [320, 520, 0.93]), function (u, d, t) {
@@ -183,42 +243,47 @@ shot(2, camMove([320, 511, 1.0], [270, 560, 1.7]), function (u, d, t) {
   s += ring(300, 548, 70, t, ease((u - 0.4) / 0.8));
   return s + label(300, 548, 160, 650, "الجناح", OLIVE, ease((u - 0.9) / 0.6), 22);
 });
-// 3: مقوّس من فوق، مسطّح من تحت، ومايل بزاوية
-shot(3, camPush(320, 500, 1.0, 1.06), function (u, d, t) {
-  var aoa = lerp(0, 8, ease((u - 3.0) / 1.0)), s = paper() + streams(320, 500, t, { s: 1.6, lines: false, vt: 30, vb: 30, rows: [-150, -196, 108, 148] });
-  s += foil(320, 500, 1.6, aoa, 0, ease(u / 1.0));
-  s += label(330, 410, 470, 300, "مقوّس", ORANGE, ease((u - 1.0) / 0.6), 24) + label(300, 524, 430, 680, "مسطّح", BLUE, ease((u - 2.0) / 0.6), 24);
-  if (u > 3.0) { var A = aoa * Math.PI / 180; s += line(40, 500, 600, 500, GREY, 2, ' stroke-dasharray="10 8"') + line(320 - 300 * Math.cos(A), 500 - 300 * Math.sin(A), 320 + 300 * Math.cos(A), 500 + 300 * Math.sin(A), ORANGE, 2, ' stroke-dasharray="10 8"') + '<path d="M60 500 A260 260 0 0 1 ' + f(320 - 260 * Math.cos(A)) + ' ' + f(500 - 260 * Math.sin(A)) + '" stroke="' + ORANGE + '" stroke-width="4" fill="none"/>' + op((u - 3.4) / 0.4, T("زاوية", 150, 600, 30, ORANGE, 800)); }
+// 3: مقوّس من فوق، مسطّح من تحت، ومايل بزاوية (جناح 3D)
+shot(3, camPush(330, 520, 1.0, 1.04), function (u, d, t) {
+  var aoa = lerp(0, 8, ease((u - 3.0) / 1.0)), S = 1.3, st = streams3d(360, 520, t, { s: S, lines: false, vt: 30, vb: 30, layers: [1.1] });
+  var s = paper() + st.back + wing3d(360, 520, S, aoa, ease(u / 1.2));
+  var top = wpt(360, 520, S, aoa, -20, -38), bot = wpt(360, 520, S, aoa, 20, 12);
+  s += label(top[0], top[1], 300, 250, "مقوّس", ORANGE, ease((u - 1.0) / 0.6), 26) + label(bot[0], bot[1], 330, 780, "مسطّح", BLUE, ease((u - 2.0) / 0.6), 26);
+  if (u > 3.0) { var A = aoa * Math.PI / 180, te = wpt(360, 520, S, aoa, 150, 8), le = wpt(360, 520, S, aoa, -150, 8), R0 = 190;
+    s += line(te[0] - 420, te[1], te[0] + 20, te[1], GREY, 2.4, ' stroke-dasharray="10 8"') + line(te[0] + 20 * Math.cos(A), te[1] + 20 * Math.sin(A), le[0] - 40 * Math.cos(A), le[1] - 40 * Math.sin(A), ORANGE, 2.6, ' stroke-dasharray="10 8"');
+    s += '<path d="M' + f(te[0] - R0) + ' ' + f(te[1]) + ' A' + R0 + ' ' + R0 + ' 0 0 1 ' + f(te[0] - R0 * Math.cos(A)) + ' ' + f(te[1] - R0 * Math.sin(A)) + '" stroke="' + ORANGE + '" stroke-width="5" fill="none"/>' + op((u - 3.4) / 0.4, T("زاوية", te[0] - R0 - 20, te[1] + 50, 32, ORANGE, 800)); }
   return s;
 });
 // 4: الهوا بيتقسم نصين
-shot(4, camPush(320, 500, 1.0, 1.05), function (u, d, t) {
-  var p = ease(u / 2.2), s = paper() + streams(320, 500, t, { s: 1.5, p: p, vt: 60, vb: 60 }) + foil(320, 500, 1.5, 6);
-  s += label(200, 380, 110, 250, "نص فوق", BLUE, ease((u - 1.6) / 0.6), 24) + label(200, 600, 110, 760, "نص تحت", GREY, ease((u - 2.4) / 0.6), 24);
-  return s + arrows(t, -30, 500, 70, 500, 3, GREY, 120);
+shot(4, camPush(320, 520, 1.0, 1.05), function (u, d, t) {
+  var S = 1.4, st = streams3d(320, 520, t, { s: S, p: ease(u / 2.2), vt: 60, vb: 60 });
+  var s = paper() + st.back + wing3d(320, 520, S, 6) + st.front;
+  return s + label(170, 400, 240, 250, "نص فوق", BLUE, ease((u - 1.6) / 0.6), 24) + label(170, 640, 240, 820, "نص تحت", GREY, ease((u - 2.4) / 0.6), 24);
 });
 // 5: الهوا اللي فوق أسرع، وضغطه بيقل
-shot(5, camPush(320, 480, 1.0, 1.08), function (u, d, t) {
-  var s = paper() + streams(320, 500, t, { s: 1.5, vt: 150, vb: 55 }) + foil(320, 500, 1.5, 6);
-  s += numBox("أسرع", 320, 200, (u - 0.4) / 0.5, 24);
-  for (var i = 0; i < 4; i++) s += sign(170 + i * 100, 340 - Math.sin(i * 1.1) * 20, false, (u - 1.8 - i * 0.2) / 0.5, t);
-  return s + label(420, 330, 520, 230, "ضغط أقل", BLUE, ease((u - 2.4) / 0.6), 22);
+shot(5, camPush(320, 500, 1.0, 1.07), function (u, d, t) {
+  var S = 1.4, st = streams3d(320, 520, t, { s: S, vt: 150, vb: 55 }), s = paper() + st.back + wing3d(320, 520, S, 6);
+  for (var i = 0; i < 4; i++) { var q = wpt(320, 520, S, 6, -110 + i * 75, -95, 0.5); s += sign(q[0], q[1], false, (u - 1.8 - i * 0.2) / 0.5, t); }
+  s += st.front + numBox("أسرع", 320, 200, (u - 0.4) / 0.5, 24);
+  return s + label(470, 380, 520, 260, "ضغط أقل", BLUE, ease((u - 2.4) / 0.6), 22);
 });
 // 6: الضغط تحت أعلى، والفرق بيزق الجناح لفوق
-shot(6, camPush(320, 500, 1.0, 1.04), function (u, d, t) {
-  var lift = ease((u - 2.6) / 1.4) * 40, s = paper() + streams(320, 500 - lift, t, { s: 1.5, vt: 150, vb: 55 }) + foil(320, 500 - lift, 1.5, 6);
-  for (var i = 0; i < 4; i++) s += sign(170 + i * 100, 340 - lift, false, 1, t);
-  for (var j = 0; j < 4; j++) s += sign(170 + j * 100, 640 - lift, true, (u - 0.4 - j * 0.2) / 0.5, t);
-  for (var a = 0; a < 3; a++) s += arrow(220 + a * 100, 760, 220 + a * 100, lerp(760, 600 - lift, ease((u - 2.2) / 0.8)), ORANGE, 6, ease((u - 2.2) / 0.3));
-  return s + label(170, 640 - lift, 60, 880, "ضغط عالي", ORANGE, ease((u - 1.2) / 0.6), 22);
+shot(6, camPush(320, 520, 1.0, 1.04), function (u, d, t) {
+  var S = 1.4, lift = ease((u - 2.6) / 1.4) * 40, cy = 520 - lift, st = streams3d(320, cy, t, { s: S, vt: 150, vb: 55 }), s = paper() + st.back;
+  for (var j = 0; j < 4; j++) { var q = wpt(320, cy, S, 6, -110 + j * 75, 70, 0.5); s += sign(q[0], q[1], true, (u - 0.4 - j * 0.2) / 0.5, t); }
+  s += wing3d(320, cy, S, 6);
+  for (var i = 0; i < 4; i++) { var p = wpt(320, cy, S, 6, -110 + i * 75, -95, 0.5); s += sign(p[0], p[1], false, 1, t); }
+  for (var a = 0; a < 3; a++) { var b = wpt(320, cy, S, 6, -90 + a * 90, 20, 0.5); s += arrow(b[0], 820, b[0], lerp(820, b[1] + 30, ease((u - 2.2) / 0.8)), ORANGE, 7, ease((u - 2.2) / 0.3)); }
+  return s + st.front + label(140, 660, 90, 900, "ضغط عالي", ORANGE, ease((u - 1.2) / 0.6), 22);
 });
 // 7: الجناح بيدفع الهوا لتحت، والهوا بيزق الطيارة لفوق
-shot(7, camPush(300, 520, 1.0, 1.05), function (u, d, t) {
-  var dn = ease((u - 0.3) / 1.5) * 0.9, s = paper() + streams(260, 470, t, { s: 1.3, vt: 120, vb: 60, down: dn }) + foil(260, 470, 1.3, 10);
-  for (var i = 0; i < 4; i++) { var ph = (t * 0.8 + i / 4) % 1; s += op(dn, arrow(430 + i * 20, 520 + ph * 40, 470 + i * 20, 640 + ph * 120, BLUE, 5, 1)); }
-  var up = ease((u - 2.8) / 0.8);
-  s += arrow(260, 760, 260, lerp(760, 560, up), ORANGE, 9, up > 0 ? 1 : 0);
-  return s + label(520, 700, 520, 840, "الهوا لتحت", BLUE, ease((u - 1.2) / 0.6), 22) + label(260, 600, 110, 880, "رد الفعل لفوق", ORANGE, ease((u - 3.2) / 0.6), 22);
+shot(7, camPush(300, 520, 1.0, 1.04), function (u, d, t) {
+  var S = 1.3, dn = ease((u - 0.3) / 1.5) * 0.9, st = streams3d(280, 480, t, { s: S, vt: 120, vb: 60, down: dn }), s = paper() + st.back + wing3d(280, 480, S, 10);
+  var te = wpt(280, 480, S, 10, 150, 0, 0.5);
+  for (var i = 0; i < 4; i++) { var ph = (t * 0.8 + i / 4) % 1; s += op(dn, arrow(te[0] + 10 + i * 22, te[1] + 30 + ph * 40, te[0] + 50 + i * 22, te[1] + 150 + ph * 120, BLUE, 6, 1)); }
+  var up = ease((u - 2.8) / 0.8), c = wpt(280, 480, S, 10, 0, 20, 0.5);
+  s += st.front + arrow(c[0], 820, c[0], lerp(820, c[1] + 40, up), ORANGE, 10, up > 0 ? 1 : 0);
+  return s + label(te[0] + 60, te[1] + 200, 560, 860, "الهوا لتحت", BLUE, ease((u - 1.2) / 0.6), 22) + label(c[0], 700, 110, 900, "رد الفعل لفوق", ORANGE, ease((u - 3.2) / 0.6), 22);
 });
 // 8: قوة الرفع، وكل ما السرعة تزيد الرفع بيزيد
 shot(8, camPush(320, 520, 1.0, 1.06), function (u, d, t) {
@@ -263,12 +328,13 @@ shot(13, camPush(320, 520, 1.0, 1.06), function (u, d, t) {
   if (drop >= 1) s += arrows(t, 320, 760, 320, 660, 4, ORANGE, 120);
   return s;
 });
-// 14: الـflaps بتكبّر الجناح وتزوّد الرفع
+// 14: الـflaps بتكبّر الجناح وتزوّد الرفع (جناح 3D)
 shot(14, camMove([320, 420, 1.0], [320, 560, 1.0]), function (u, d, t) {
-  var fl = ease((u - 2.0) / 2.0), s = paper() + streams(300, 640, t, { s: 1.25, vt: 70, vb: 35, down: fl * 0.8 }) + foil(260, 640, 1.25, 6, fl);
-  s += arrow(250, 760, 250, 760 - 120 - fl * 160, ORANGE, 9, 1);
-  s += G(320, 280, 0.55, planeSide(0, 0, 1, t, { rot: -4, gear: true, flap: fl }));
-  return s + label(470, 680, 560, 840, "flaps", ORANGE, ease((u - 2.6) / 0.6), 24);
+  var S = 1.2, fl = ease((u - 2.0) / 2.0), st = streams3d(290, 650, t, { s: S, vt: 70, vb: 35, down: fl * 0.8 }), s = paper() + st.back + wing3d(270, 650, S, 6, 1, fl);
+  var c = wpt(270, 650, S, 6, 0, 20, 0.5), fp = wpt(270, 650, S, 6, 170 + 20 * fl, 20 + 24 * fl, 0.5);
+  s += st.front + arrow(c[0], 900, c[0], 900 - 220 - fl * 160, ORANGE, 9, 1);
+  s += G(320, 260, 0.55, planeSide(0, 0, 1, t, { rot: -4, gear: true, flap: fl }));
+  return s + label(fp[0], fp[1], 520, 880, "flaps", ORANGE, ease((u - 2.6) / 0.6), 24);
 });
 // 15: على ارتفاع ١١ كم الهوا أخف ٤ مرات، والسرعة ٩٠٠
 shot(15, camMove([320, 620, 1.0], [320, 430, 1.0]), function (u, d, t) {
