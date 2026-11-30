@@ -1,7 +1,7 @@
-// إزاي الـGPS بيعرف إن الطريق زحمة: مشهد لكل سطر (0 لـ20)، بنفس ستايل السكتش بتاع فيديو الحباية (ورق كريمي، خط غامق، تظليل، ألوان هادية)
+// إزاي الـGPS بيعرف إن الطريق زحمة: مشهد لكل سطر (0 لـ20)، بنفس ستايل فيديو الرافعة البرجية (رسم من الجنب، أرض وعماير وعمال صغيرين، ألوان هادية)
 // العالم 640×1022، والكاميرا [x, y, zoom] والنص هو (320, 511).
-var GREEN = "#5f9a4a", AMBER = "#e0902e", RED = "#cc3b30", DRED = "#8e1f1a", ASPH = "#77716a", MAPBG = "#efeadb", BLOCK = "#e2dbc8",
-    SCREEN = "#f4f1e6", BODYP = "#2f2c2a", SIG = "#4f86b8", PANEL = "#3f6a95", WOOD = "#b07a45", CARC = ["#c9623f", "#4f7aa0", "#e2b23a", "#6b7d3c", "#8a8070", "#d9d2c2"];
+var GREEN = "#7a9a48", AMBER = "#d6a24a", RED = "#c8623f", DRED = "#8e1f1a", ASPH = "#77716a", MAPBG = "#efeadb", BLOCK = "#e2dbc8",
+    SCREEN = "#f4f1e6", BODYP = "#2f2c2a", SIG = "#4f86b8", PANEL = "#3f6a95", WOOD = "#b07a45", CARC = ["#c8623f", "#5b7fa3", "#d6a24a", "#8a8070", "#9fb3c2", "#d9cdb2"];
 
 function ar(n) { return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
 function G(x, y, s, inner, rot) { return '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + f(s) + ')' + (rot ? ' rotate(' + f(rot) + ')' : "") + '">' + inner + '</g>'; }
@@ -136,169 +136,180 @@ function bars(x, y, vals, k, cols, labs) {
   return s;
 }
 
+
+// ── ستايل الرافعة: شارع من الجنب ──
+var GY = 800;
+function carSide(x, yB, col, t, sp, dot, s) {
+  var rot = (t * (sp || 0) * 2.2) % 360, g = '<ellipse cx="0" cy="2" rx="62" ry="6" fill="' + INK + '" opacity=".15"/>';
+  g += shape("M-62 -14 L-62 -38 Q-60 -46 -46 -48 L-30 -50 L-16 -72 Q-12 -76 -4 -76 L30 -76 Q38 -76 44 -68 L56 -50 Q66 -48 66 -38 L66 -14 Z", col, true);
+  g += shape("M-22 -52 L-10 -70 L10 -70 L10 -52 Z", "#cfd8de", false, 1.6) + shape("M16 -52 L16 -70 L32 -70 Q36 -70 40 -64 L48 -52 Z", "#cfd8de", false, 1.6);
+  g += circle(2, -60, 6, "#2b2b2b", false, 0);
+  var wh = function (cx) { return G(cx, -14, 1, circle(0, 0, 14, "#2e2b29", false, 2) + circle(0, 0, 6, PUTTY, false, 1.4) + line(-11, 0, 11, 0, "#8a8070", 1.6) + line(0, -11, 0, 11, "#8a8070", 1.6), -rot); };
+  g += wh(-38) + wh(42) + R(58, -40, 8, 8, "#f0d58a", 1.2, 2) + R(-62, -40, 6, 8, TERRA, 1.2, 2);
+  if (dot) { var p = ((t || 0) * 1.2 + x * 0.013) % 1; g += '<circle cx="2" cy="-96" r="' + f(6 + p * 18) + '" fill="none" stroke="' + SIG + '" stroke-width="2.4" opacity="' + f(1 - p) + '"/>' + R(-4, -106, 12, 20, BODYP, 1.2, 3) + R(-2, -103, 8, 13, "#9fd2ff", 0, 1); }
+  return G(x, yB, s || 1, g);
+}
+function streetBg(t, o) {
+  o = o || {}; var s = paper();
+  if (o.bld !== false) s += building(-120, GY - 40, 220, 4, 70, t, { top: false }) + building(130, GY - 40, 200, 5, 70, t, { top: false }) + building(360, GY - 40, 240, 3, 70, t, { top: false }) + building(630, GY - 40, 220, 4, 70, t, { top: false });
+  s += R(-600, GY - 40, 1840, 40, "#d9cdb2", 1.8) + R(-600, GY, 1840, 70, ASPH, 0) + '<rect x="-600" y="' + GY + '" width="1840" height="70" fill="url(#hatchW)" opacity=".4"/>' + '<path d="M-600 ' + (GY + 36) + ' H1240" stroke="#f4efe0" stroke-width="4" stroke-dasharray="30 26"/>';
+  return s + ground(GY + 70, t);
+}
+function carsRow(t, n, gap, sp, dot, y, s) { var out = "", W = n * gap; for (var i = 0; i < n; i++) { var x = ((i * gap + t * sp) % W + W) % W - 140; out += carSide(x, (y || GY + 30) - (i % 2) * 0, CARC[i % CARC.length], t, sp, dot, s); } return out; }
+function trafficLine(col, y) { y = y || GY + 92; return R(-600, y - 9, 1840, 18, col, 2.2) + '<rect x="-600" y="' + f(y - 9) + '" width="1840" height="18" fill="url(#hatch)"/>'; }
+function people(t, y) { var s = ""; for (var i = 0; i < 2; i++) { var x = ((t * 26 * (i % 2 ? 1 : -1) + i * 330) % 900 + 900) % 900 - 130; s += worker(x, y || GY - 40, 1.0, t * 3, { flip: i % 2 === 0, shirt: i ? TERRA : SHIRT, hat: i ? "#2b2b2b" : "#6d5d4e" }); } return s; }
+function turtleSide(x, yB, s, t) { var w = Math.sin(t * 4) * 5, g = E(-24 + w, -6, 10, 6, "#9db07a", 1.6) + E(20 - w, -6, 10, 6, "#9db07a", 1.6) + E(44, -18, 14, 10, "#9db07a", 1.8) + circle(50, -21, 2.2, INK, false, 0) + shape("M-46 -10 Q-40 -56 0 -58 Q40 -56 44 -10 Z", OLIVE, true) + '<path d="M-26 -14 L-18 -44 M0 -12 V-56 M24 -14 L18 -44 M-40 -30 H40" stroke="' + INK + '" stroke-width="1.4" opacity=".5"/>'; return G(x, yB, s || 1, g); }
+function dataCenter(x, yB, t) { var s = building(x, yB, 220, 4, 70, t, { top: false }) + R(x + 30, yB - 330, 160, 46, BODYP, 2.4, 6) + T("جوجل", x + 110, yB - 298, 30, "#fff", 900); for (var i = 0; i < 3; i++) s += '<path d="M' + f(x + 60 + i * 50) + ' ' + f(yB - 330) + ' v-30" stroke="' + INK + '" stroke-width="2.4"/>' + circle(x + 60 + i * 50, yB - 364, 5, Math.sin(t * 6 + i) > 0 ? "#8fd16a" : "#3a3632", false, 1.4); return s; }
+
 // ─────────────────────────── المشاهد ───────────────────────────
-// 0: فاتح الخريطة والشارع أحمر
-shot(0, camPush(320, 520, 0.95, 1.1), function (u, d, t) {
-  var redK = ease((u - 0.8) / 1.2), col = mixC("#9a9488", RED, redK);
-  var s = paper() + phone(330, 500, 1.35, mapView(t, col, redK > 0.9, bluDot(-60, 140, t)), -4 + Math.sin(t) * 1.5) + handHold(330, 500, 1.35);
-  return s + label(330 + 20 * 1.35, 500 - 40 * 1.35, 560, 150, "زحمة", RED, ease((u - 1.8) / 0.7), 28);
+// 0: إنت في العربية في الشارع، والخريطة على الموبايل الشارع أحمر
+shot(0, camMove([330, 640, 1.0], [320, 520, 1.04]), function (u, d, t) {
+  var redK = ease((u - 0.6) / 1.2), col = mixC("#9a9488", RED, redK);
+  var s = streetBg(t) + carsRow(t, 8, 150, 4, false) + people(t);
+  return s + inset(330, 360, 190, phone(0, 30, 0.85, mapView(t, col, redK > 0.9, bluDot(-60, 140, t))), u / 0.6) + label(380, 320, 580, 140, "أحمر", RED, ease((u - 2.0) / 0.6), 26);
 });
-// 1: عرف إزاي وهو ولا شاف الطريق؟
-shot(1, camPush(320, 520, 1.0, 1.06), function (u, d, t) {
-  var s = paper() + phone(220, 560, 1.0, mapView(t, RED, true, bluDot(-60, 140, t)), Math.sin(t * 3) * 4);
-  // عين مقفولة على الموبايل
-  s += G(470, 620, 1.3 * pop(u / 0.8), circle(0, 10, 78, BONE, false, 3) + '<path d="M-56 0 Q0 34 56 0" stroke="' + INK + '" stroke-width="5" fill="none" stroke-linecap="round"/>' + T("مش شايف", 0, 130, 26, INK, 800) + line(-40, 16, -48, 32, INK, 3) + line(0, 24, 0, 42, INK, 3) + line(40, 16, 48, 32, INK, 3));
-  s += G(480, 360, pop((u - 0.6) / 0.8), circle(0, 0, 80, "#f6f0e2", false, 3) + T("؟", 0, 44, 120, ORANGE, 900), Math.sin(t * 2) * 6);
-  // طريق بعيد فيه عربيات واقفة
-  s += G(460, 760, 0.55, roadH(0, 150) + carsFlow(t, 0, 10, 80, 8));
-  return s;
+// 1: عرف منين وهو ولا شاف الطريق؟
+shot(1, camPush(320, 560, 1.0, 1.1), function (u, d, t) {
+  var s = streetBg(t) + carsRow(t, 8, 150, 4, false);
+  s += G(200, 400, pop(u / 0.6), phone(0, 0, 0.55, mapView(t, RED, true)), Math.sin(t * 3) * 4);
+  return s + '<g transform="translate(440 380) scale(' + f(pop(u - 0.4)) + ')">' + circle(0, 0, 62, "#f6f0e2", false, 3) + T("؟", 0, 34, 96, TERRA, 900) + '</g>';
 });
-// 2: الـGPS نفسه مابيعرفش حاجة عن الزحمة
-shot(2, camPush(320, 500, 1.0, 1.1), function (u, d, t) {
-  var s = paper() + pin(320, 470 + Math.sin(t * 2) * 8, 3.2, BLUE) + T("GPS", 320, 560, 56, INK, 900);
-  s += G(320, 760, 0.7, roadH(0, 150) + carsFlow(t, 0, 10, 80, 10) + trafficBar(110, RED, t));
-  s += crossMark(320, 760, 1.8, (u - 1.2) / 0.6);
-  return s + label(320, 360, 120, 200, "مكانك بس", BLUE, ease((u - 0.4) / 0.7), 24);
+// 2: الـGPS مابيعرفش حاجة عن الزحمة
+shot(2, camPush(320, 560, 1.0, 1.08), function (u, d, t) {
+  var s = streetBg(t) + carsRow(t, 8, 150, 4, false) + sat(320, 180 + Math.sin(t * 1.4) * 8, 0.8, Math.sin(t) * 6) + sigPulse(320, 220, 320, 690, t, 1);
+  s += pin(320, 700, 1.2, BLUE) + T("GPS", 410, 250, 40, INK, 900);
+  return s + crossMark(320, 560, 1.6, (u - 1.2) / 0.6) + label(320, 660, 110, 300, "مكانك بس", BLUE, ease((u - 0.5) / 0.6), 24);
 });
 // 3: أكتر من تلاتين قمر صناعي
-shot(3, camMove([320, 560, 1.15], [320, 500, 0.95]), function (u, d, t) {
-  var s = dark("#1d2430"), R0 = 170, cx = 320, cy = 560;
-  for (var i = 0; i < 40; i++) s += circle(hash(i) * 900 - 130, hash(i + 9) * 1200 - 100, 1.6, "#fff", false, 0);
-  s += globe(cx, cy, R0, t);
-  var n = 12, ph = { x: cx, y: cy - R0 };
-  for (var k = 0; k < n; k++) { var a = k / n * 6.283 + t * 0.15 * (k % 2 ? 1 : -1), rr = 300 + (k % 3) * 40, sx = cx + Math.cos(a) * rr, sy = cy + Math.sin(a) * rr * 0.9; s += sat(sx, sy, 0.45, a * 57 + 90); if (sy < cy - 60) s += sigPulse(sx, sy, ph.x, ph.y, t + k * 0.3, ease((u - 0.6) / 0.6), "#8fc0ec"); }
-  s += G(ph.x, ph.y - 10, 0.24, R(-114, -218, 228, 436, BODYP, 6, 30) + R(-100, -190, 200, 380, "#9fd2ff", 0, 12));
-  return s + numBox("+" + ar(30) + " قمر", 320, 140, (u - 1.4) / 0.5, 26);
+shot(3, camMove([320, 560, 1.12], [320, 500, 0.96]), function (u, d, t) {
+  var s = paper(), cx = 320, cy = 1180, R0 = 560;
+  s += circle(cx, cy, R0, "#e3d6bb", false, 3) + '<circle cx="' + cx + '" cy="' + cy + '" r="' + R0 + '" fill="url(#soilDots)"/>';
+  for (var b = 0; b < 5; b++) s += building(120 + b * 90, 640 + Math.abs(b - 2) * 10, 60, 2 + (b % 3), 40, t, { top: false });
+  s += carSide(320, 628, BLUE, t, 0, true, 0.8);
+  for (var k = 0; k < 10; k++) { var a = -2.9 + k * 0.2 + Math.sin(t * 0.2 + k) * 0.03, rr = 820 + (k % 3) * 40, sx = cx + Math.cos(a) * rr, sy = cy + Math.sin(a) * rr; s += sat(sx, sy, 0.42, a * 57 + 90); s += sigPulse(sx, sy + 20, 322, 548, t + k * 0.3, ease((u - 0.6 - k * 0.08) / 0.5)); }
+  return s + numBox("+" + ar(30) + " قمر", 320, 140, (u - 1.6) / 0.5, 26);
 });
 // 4: أربع أقمار على الأقل
 shot(4, camPush(320, 520, 1.0, 1.05), function (u, d, t) {
-  var s = paper(), P = [[110, 190], [530, 180], [80, 820], [560, 840]], X = [320, 520];
+  var s = streetBg(t, { bld: false }) + carSide(320, GY + 30, BLUE, t, 0, false), P = [[100, 170], [540, 150], [40, 520], [600, 470]], X = [322, 720];
   P.forEach(function (p, i) {
-    var k = ease((u - 0.3 - i * 0.5) / 0.6); if (k <= 0) return;
-    var r = Math.hypot(p[0] - X[0], p[1] - X[1]), w = 6 + 3 * Math.sin(t * 3 + i);
-    s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + f(r * k) + '" fill="none" stroke="' + SIG + '" stroke-width="2.6" opacity=".7"/>' + '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + f(r * k) + '" fill="none" stroke="' + SIG + '" stroke-width="' + f(w * 3) + '" opacity=".08"/>';
-    s += sat(p[0], p[1], 0.6, (i - 1.5) * 20) + callout(String(i + 1), p[0] + 60, p[1] - 40, (u - 0.3 - i * 0.5) / 0.4);
+    var k = ease((u - 0.3 - i * 0.45) / 0.6); if (k <= 0) return;
+    var r = Math.hypot(p[0] - X[0], p[1] - X[1]);
+    s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + f(r * k) + '" fill="none" stroke="' + SIG + '" stroke-width="2.4" stroke-dasharray="8 6" opacity=".75"/>';
+    s += sat(p[0], p[1], 0.6, (i - 1.5) * 20) + callout(String(i + 1), p[0] + 54, p[1] - 44, (u - 0.3 - i * 0.45) / 0.4);
   });
-  var hit = ease((u - 2.4) / 0.5);
-  s += op(hit, ring(X[0], X[1], 40, t, hit) + pin(X[0], X[1] + 20, 1.3, ORANGE));
-  return s + numBox(ar(4) + " أقمار", 320, 120, (u - 1.0) / 0.5, 26);
+  var hit = ease((u - 2.3) / 0.5);
+  return s + op(hit, ring(X[0], X[1], 46, t, hit) + pin(X[0], X[1] - 30, 1.2, ORANGE)) + numBox(ar(4) + " أقمار", 320, 330, (u - 1.0) / 0.5, 26);
 });
 // 5: السر في الموبايلات اللي جوه العربيات
-shot(5, camPush(320, 520, 0.95, 1.1), function (u, d, t) {
-  var s = paper() + roadH(380, 170) + carsFlow(t, 380, 12, 120, 70, ease((u - 1.0) / 0.4) > 0.5) + roadH(720, 170) + carsFlow(t, 720, 12, 120, -55, ease((u - 1.4) / 0.4) > 0.5, 40);
-  return s + label(300, 380, 430, 200, "موبايل في كل عربية", SIG, ease((u - 1.2) / 0.7), 26);
+shot(5, camPush(320, 640, 1.0, 1.1), function (u, d, t) {
+  var s = streetBg(t) + carsRow(t, 7, 160, 50, ease((u - 0.8) / 0.4) > 0.5) + people(t);
+  return s + label(300, 720, 420, 300, "موبايل في كل عربية", SIG, ease((u - 1.2) / 0.7), 24);
 });
 // 6: كل موبايل بيبعت مكانه لجوجل من غير اسم
-shot(6, camPush(320, 500, 1.0, 1.06), function (u, d, t) {
-  var s = paper() + roadH(820, 170) + carsFlow(t, 820, 10, 120, 60, true);
-  s += server(320, 330, 1.1, t, true);
-  for (var i = 0; i < 6; i++) { var x0 = 30 + i * 115; s += sigPulse(x0, 780, 320, 480, t + i * 0.27, ease((u - 0.5 - i * 0.15) / 0.5)); }
-  // بطاقة من غير اسم
+shot(6, camPush(320, 560, 1.0, 1.05), function (u, d, t) {
+  var s = streetBg(t, { bld: false }) + dataCenter(380, GY - 40, t) + carsRow(t, 6, 170, 50, true);
+  for (var i = 0; i < 4; i++) { var x0 = 40 + i * 110; s += sigPulse(x0, 700, 490, 420, t + i * 0.27, ease((u - 0.5 - i * 0.15) / 0.5)); }
   var k = pop((u - 2.6) / 0.5);
-  if (k > 0) s += G(520, 620, k, R(-80, -44, 160, 88, BONE, 2.6, 10) + circle(-44, -2, 18, PUTTY, false, 2) + R(-14, -16, 70, 10, PUTTY, 0, 4) + R(-14, 4, 50, 10, PUTTY, 0, 4) + line(-70, 36, 70, -36, RED, 5));
-  return s + label(470, 640, 520, 520, "من غير اسم", RED, ease((u - 2.9) / 0.6), 22) + numBox("location", 130, 150, (u - 0.3) / 0.5, 22);
+  if (k > 0) s += G(170, 330, k, R(-80, -44, 160, 88, BONE, 2.6, 10) + circle(-44, -2, 18, PUTTY, false, 2) + R(-14, -16, 70, 10, PUTTY, 0, 4) + R(-14, 4, 50, 10, PUTTY, 0, 4) + line(-70, 36, 70, -36, TERRA, 5));
+  return s + label(170, 380, 120, 470, "من غير اسم", TERRA, ease((u - 2.9) / 0.6), 22) + numBox("location", 170, 170, (u - 0.3) / 0.5, 22);
 });
 // 7: مية متر في عشر ثواني = ٣٦ كم/س
-shot(7, camPush(320, 520, 1.0, 1.06), function (u, d, t) {
-  var s = paper() + roadH(520, 170), p = clamp((u - 0.4) / 3.0), x = lerp(60, 580, p);
-  s += line(60, 640, 580, 640, INK, 3) + line(60, 625, 60, 655, INK, 3) + line(580, 625, 580, 655, INK, 3) + T(ar(100) + " متر", 320, 690, 30, INK, 800);
-  s += '<path d="M60 ' + f(476) + ' H' + f(x) + '" stroke="' + SIG + '" stroke-width="4" stroke-dasharray="8 8"/>';
-  s += carTop(x, 476, 0, BLUE, 1.3, true, t);
-  var sec = Math.min(10, Math.floor(p * 10));
-  s += clockS(160, 250, 70, p * 6.283) + T(ar(sec) + " ث", 160, 370, 34, ORANGE, 900);
-  return s + numBox(ar(36) + " كم/س", 450, 260, (u - 3.6) / 0.5, 26);
+shot(7, camPush(320, 600, 1.0, 1.05), function (u, d, t) {
+  var p = clamp((u - 0.4) / 3.0), x = lerp(60, 560, p), s = streetBg(t, { bld: false });
+  s += line(60, 650, 560, 650, INK, 3) + line(60, 636, 60, 664, INK, 3) + line(560, 636, 560, 664, INK, 3) + T(ar(100) + " متر", 310, 630, 28, INK, 800);
+  s += carSide(x, GY + 30, BLUE, t, 120, true);
+  s += clockS(160, 360, 70, p * 6.283) + T(ar(Math.min(10, Math.floor(p * 10))) + " ث", 160, 480, 34, TERRA, 900);
+  return s + numBox(ar(36) + " كم/س", 450, 360, (u - 3.6) / 0.5, 26);
 });
 // 8: بيجمع سرعات مئات الموبايلات
-shot(8, camPush(320, 540, 1.0, 1.08), function (u, d, t) {
-  var s = paper() + roadH(700, 220), dd = "";
-  for (var i = 0; i < 60; i++) { var x = ((hash(i) * 900 + t * (40 + hash(i + 3) * 40)) % 900) - 130, y = 610 + hash(i + 7) * 180; dd += circle(x, y, 6, SIG, false, 1.2); }
-  s += dd;
-  var k = ease((u - 1.2) / 1.2);
-  for (var j = 0; j < 8; j++) { var x0 = 40 + j * 80; s += op(k, arrow(x0, 590, lerp(x0, 320, 0.7), 420, SIG, 2, clamp(k * 1.2))); }
-  // عداد السرعة المتوسطة
+shot(8, camPush(320, 600, 1.0, 1.06), function (u, d, t) {
+  var s = streetBg(t) + carsRow(t, 12, 95, 45, true, GY + 30, 0.6);
+  var k = ease((u - 1.0) / 1.0);
+  for (var j = 0; j < 7; j++) { var x0 = 30 + j * 95; s += op(k, arrow(x0, 700, lerp(x0, 320, 0.75), 410, SIG, 2, clamp(k * 1.2))); }
   var g = pop((u - 1.6) / 0.6);
-  if (g > 0) { var a = -1.2 + 0.6 * Math.sin(t * 1.5); s += G(320, 300, g, '<path d="M-110 30 A110 110 0 0 1 110 30" fill="' + BONE + '" stroke="' + INK + '" stroke-width="3"/>' + '<path d="M-96 26 A96 96 0 0 1 -40 -64" stroke="' + GREEN + '" stroke-width="12" fill="none"/><path d="M-40 -64 A96 96 0 0 1 40 -64" stroke="' + AMBER + '" stroke-width="12" fill="none"/><path d="M40 -64 A96 96 0 0 1 96 26" stroke="' + RED + '" stroke-width="12" fill="none"/>' + line(0, 20, Math.sin(a) * 80, 20 - Math.cos(a) * 80, INK, 5) + circle(0, 20, 8, INK, false, 0) + T("المتوسط", 0, 74, 26, INK, 800)); }
-  return s + numBox("مئات", 520, 130, (u - 0.4) / 0.5, 24);
+  if (g > 0) { var a = -0.9 + 0.5 * Math.sin(t * 1.5); s += G(320, 320, g, '<path d="M-110 30 A110 110 0 0 1 110 30" fill="' + BONE + '" stroke="' + INK + '" stroke-width="3"/>' + '<path d="M-96 26 A96 96 0 0 1 -40 -64" stroke="' + GREEN + '" stroke-width="12" fill="none"/><path d="M-40 -64 A96 96 0 0 1 40 -64" stroke="' + AMBER + '" stroke-width="12" fill="none"/><path d="M40 -64 A96 96 0 0 1 96 26" stroke="' + RED + '" stroke-width="12" fill="none"/>' + line(0, 20, Math.sin(a) * 80, 20 - Math.cos(a) * 80, INK, 5) + circle(0, 20, 8, INK, false, 0) + T("المتوسط", 0, 74, 26, INK, 800)); }
+  return s + numBox("مئات", 520, 150, (u - 0.4) / 0.5, 24);
 });
 // 9-11: أخضر / برتقالي / أحمر
 function trafficShot(col, n, gap, sp, word, tur) {
   return function (u, d, t) {
-    var s = paper() + roadH(470, 190) + carsFlow(t, 470, n, gap, sp, true) + trafficBar(610, col, t);
-    if (tur) s += turtle(lerp(-40, 200, clamp(u / d)), 470, 1.3, t);
-    s += phone(320, 830, 0.55, mapView(t, col, true));
-    return s + numBox(word, 320, 200, u / 0.5, 30);
+    var s = streetBg(t) + carsRow(t, n, gap, sp, true) + trafficLine(col) + people(t);
+    if (tur) s += turtleSide(lerp(-60, 240, clamp(u / d)), GY + 66, 1.1, t);
+    s += inset(470, 330, 120, mapView(t, col, true), u / 0.5);
+    return s + numBox(word, 170, 260, u / 0.5, 30);
   };
 }
-shot(9, camPush(320, 520, 1.0, 1.05), trafficShot(GREEN, 6, 220, 240, "أخضر"));
-shot(10, camPush(320, 520, 1.0, 1.05), trafficShot(AMBER, 9, 140, 70, "برتقالي"));
-shot(11, camPush(320, 520, 1.0, 1.08), trafficShot(RED, 14, 90, 6, "أحمر", true));
+shot(9, camPush(320, 560, 1.0, 1.05), trafficShot(GREEN, 4, 300, 220, "أخضر"));
+shot(10, camPush(320, 560, 1.0, 1.05), trafficShot(AMBER, 6, 180, 70, "برتقالي"));
+shot(11, camPush(320, 560, 1.0, 1.08), trafficShot(RED, 9, 128, 5, "أحمر", true));
 // 12: بيقارن بالأسابيع اللي فاتت
 shot(12, camPush(320, 520, 1.0, 1.05), function (u, d, t) {
-  var s = paper() + clockS(320, 260, 90, t * 0.6, "نفس الساعة");
+  var s = paper() + clockS(320, 250, 90, t * 0.6, "نفس الساعة");
   s += bars(150, 760, [210, 230, 200, 220], u / 1.4 - 0.4, [RED, RED, AMBER, RED], ["أسبوع ١", "أسبوع ٢", "أسبوع ٣", "أسبوع ٤"]);
   return s + label(450, 560, 520, 470, "الأسابيع اللي فاتت", OLIVE, ease((u - 1.6) / 0.6), 22);
 });
 // 13: بيتوقع زحمة بكرة الساعة ٨ الصبح
-shot(13, camPush(320, 520, 1.0, 1.08), function (u, d, t) {
-  var s = paper(), k = clamp((u - 0.4) / 2.2);
-  s += G(170, 300, pop(u / 0.5), R(-90, -100, 180, 200, BONE, 3, 10) + R(-90, -100, 180, 50, ORANGE, 3, 10) + T("بكرة", 0, -64, 30, "#fff", 900) + T(ar(8) + " ص", 0, 50, 54, INK, 900));
-  s += clockS(470, 300, 90, lerp(0, 6.283 * 0.67, k) + 0, "");
-  var col = mixC(GREEN, RED, ease((u - 2.0) / 1.0));
-  s += phone(320, 730, 0.7, mapView(t, col, true));
-  return s + label(320 + 30, 690, 520, 620, "توقع", ORANGE, ease((u - 2.4) / 0.6), 24);
+shot(13, camPush(320, 560, 1.0, 1.06), function (u, d, t) {
+  var jam = ease((u - 2.0) / 1.2), s = streetBg(t) + carsRow(t, Math.round(lerp(4, 9, jam)), lerp(300, 128, jam), lerp(200, 6, jam), false) + trafficLine(mixC(GREEN, RED, jam));
+  s += calPage(170, 330, ar(8) + " ص", u / 0.5) + T("بكرة", 170, 270, 26, "#fff", 900).replace('<text', '<text opacity="' + f(clamp(u / 0.4)) + '"');
+  s += clockS(460, 330, 90, lerp(0, 6.283 * 0.67, clamp((u - 0.4) / 2.0)));
+  return s + label(320, 760, 560, 560, "توقع", TERRA, ease((u - 2.4) / 0.6), 24);
 });
 // 14: الناس بتبلّغ: حادثة، لجنة، شغل
-shot(14, camPush(320, 520, 1.0, 1.08), function (u, d, t) {
-  var s = paper() + phone(320, 560, 1.3, mapView(t, AMBER, false));
-  var P = [[220, 380, crashIcon(), "حادثة"], [430, 520, policeIcon(t), "لجنة"], [250, 720, coneIcon(), "شغل"]];
-  P.forEach(function (p, i) { var k = pop((u - 0.6 - i * 0.7) / 0.5); if (k > 0) s += G(p[0], p[1] - 40 + Math.sin(t * 3 + i) * 4, k * 1.3, p[2]) + label(p[0], p[1] - 40, i === 1 ? 560 : 80, p[1] - 120, p[3], ORANGE, ease((u - 0.8 - i * 0.7) / 0.5), 22); });
+shot(14, camPan(300, 340, 600, 1.0), function (u, d, t) {
+  var s = streetBg(t);
+  s += carSide(80, GY + 30, CARC[0], t, 0, false) + carSide(170, GY + 30, CARC[1], t, 0, false, 1) + '<path d="M126 700 l8 -14 l8 12 l10 -14 l4 16" stroke="' + TERRA + '" stroke-width="4" fill="none"/>';
+  s += carSide(330, GY + 30, "#e8e2d4", t, 0, false) + R(318, 708, 26, 10, Math.sin(t * 10) > 0 ? TERRA : SIG, 1.4, 3) + worker(390, GY + 30, 1.1, t, { shirt: "#3d4a5c", hat: "#2b2b2b", arm: 1.4 });
+  for (var c = 0; c < 3; c++) s += shape("M" + (470 + c * 40) + " " + (GY + 30) + " l14 -40 l14 40 Z", AMBER, false) + '<path d="M' + (476 + c * 40) + ' ' + (GY + 12) + ' h16" stroke="#fff" stroke-width="4"/>';
+  s += worker(580, GY + 30, 1.1, t * 2, { arm: 2.2 });
+  var P = [[125, 560, crashIcon(), "حادثة"], [350, 560, policeIcon(t), "لجنة"], [530, 560, coneIcon(), "شغل"]];
+  P.forEach(function (p, i) { var k = pop((u - 0.5 - i * 0.7) / 0.5); if (k > 0) s += G(p[0], p[1] - 170 + Math.sin(t * 3 + i) * 5, k * 1.7, p[2]) + line(p[0], p[1] - 110, p[0], p[1] + 60, INK, 1.6, ' stroke-dasharray="6 6"') + T(p[3], p[0], p[1] - 250, 34, TERRA, 900); });
   return s;
 });
 // 15: جوجل اشترى Waze سنة ٢٠١٣ بحوالي مليار دولار
-shot(15, camPush(320, 520, 1.0, 1.06), function (u, d, t) {
-  var s = paper() + server(440, 520, 1.1, t);
-  var m = ease((u - 1.5) / 1.6), ax = lerp(150, 440, m), ay = lerp(420, 470, m), sc = lerp(1, 0.4, m);
-  s += G(ax, ay, sc, R(-70, -70, 140, 140, "#8fc8e8", 3, 30) + '<rect x="-70" y="-70" width="140" height="140" rx="30" fill="url(#hatch)"/>' + T("Waze", 0, 14, 34, INK, 900), (1 - m) * Math.sin(t * 3) * 6);
-  for (var i = 0; i < 7; i++) { var p = (t * 0.5 + hash(i)) % 1; s += G(120 + hash(i + 2) * 420, lerp(980, 760, p), 1, R(-30, -14, 60, 28, "#a8c48a", 2, 3) + T("$", 0, 9, 20, INK, 900), hash(i) * 40 - 20 + t * 30 * (hash(i) - 0.5)); }
+shot(15, camPush(320, 560, 1.0, 1.05), function (u, d, t) {
+  var s = streetBg(t, { bld: false }) + dataCenter(300, GY - 40, t);
+  var m = ease((u - 1.5) / 1.6), ax = lerp(150, 410, m), ay = lerp(420, 470, m), sc = lerp(1, 0.35, m);
+  s += G(ax, ay, sc, R(-70, -70, 140, 140, "#9fc0d6", 3, 30) + '<rect x="-70" y="-70" width="140" height="140" rx="30" fill="url(#hatch)"/>' + T("Waze", 0, 14, 34, INK, 900), (1 - m) * Math.sin(t * 3) * 6);
+  for (var i = 0; i < 6; i++) { var p = (t * 0.45 + hash(i)) % 1; s += G(40 + hash(i + 2) * 220, lerp(GY - 50, 560, p), 1, R(-30, -14, 60, 28, "#a8c48a", 2, 3) + T("$", 0, 9, 20, INK, 900), hash(i) * 40 - 20); }
   return s + numBox(ar(2013), 160, 180, (u - 0.6) / 0.5, 26) + numBox("≈ مليار $", 450, 180, (u - 2.6) / 0.5, 26);
 });
 // 16: الوقت اللي هتوصل فيه بيتغير وإنت ماشي
-shot(16, camPush(320, 540, 1.0, 1.08), function (u, d, t) {
-  var p = clamp(u / d) * 0.6, eta = Math.round(24 + 4 * Math.sin(t * 1.3) - p * 10);
-  var path = [[-160, 230], [-90, 150], [-20, 40], [40, -100], [60, -160]], i = Math.min(3, Math.floor(p * 4)), q = p * 4 - i;
-  var cx = lerp(path[i][0], path[i + 1][0], q), cy = lerp(path[i][1], path[i + 1][1], q);
-  var s = paper() + phone(320, 560, 1.3, mapView(t, AMBER, false, bluDot(cx, cy, t) + pin(160, -270, 0.8, ORANGE)));
-  return s + G(320, 150, pop(u / 0.5), R(-130, -50, 260, 100, BODYP, 3, 20) + T(ar(eta) + " دقيقة", 0, 16, 40, "#fff", 900)) + label(320 + cx * 1.3, 560 + cy * 1.3, 470, 900, "إنت", SIG, ease((u - 0.8) / 0.6), 22);
+shot(16, camMove([260, 600, 1.0], [400, 600, 1.0]), function (u, d, t) {
+  var eta = Math.round(24 + 3 * Math.sin(t * 1.3) - clamp(u / d) * 6), cx = lerp(120, 560, clamp(u / d));
+  var s = streetBg(t) + carsRow(t, 6, 190, 60, false) + carSide(cx, GY + 30, BLUE, t, 120, true, 1.1);
+  return s + G(cx, 480, pop(u / 0.5), R(-110, -44, 220, 88, BODYP, 3, 18) + T(ar(eta) + " دقيقة", 0, 14, 36, "#fff", 900) + '<path d="M-10 44 L0 60 L10 44" fill="' + BODYP + '"/>') + label(cx, GY - 60, cx + 80, 360, "إنت", SIG, 0, 22);
 });
 // 17: طريق تاني أسرع
-shot(17, camPush(320, 540, 1.0, 1.06), function (u, d, t) {
-  var k = ease((u - 0.5) / 1.0), alt = "M-160 230 C-170 120 -150 20 -100 -60 S 60 -220 160 -280", extra = '<path d="' + alt + '" stroke="' + SIG + '" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="600" stroke-dashoffset="' + f(600 * (1 - k)) + '"/>';
-  var s = paper() + phone(320, 560, 1.3, mapView(t, RED, true, extra + bluDot(-160, 230, t) + pin(160, -280, 0.8, ORANGE)));
-  return s + label(320 - 140 * 1.3, 560 - 20 * 1.3, 90, 200, "أسرع", SIG, ease((u - 1.0) / 0.5), 28);
+shot(17, camPush(320, 560, 1.0, 1.05), function (u, d, t) {
+  var k = ease((u - 0.4) / 1.0), alt = "M-160 230 C-170 120 -150 20 -100 -60 S 60 -220 160 -280";
+  var s = streetBg(t) + carsRow(t, 9, 128, 5, false) + trafficLine(RED);
+  s += inset(320, 360, 200, mapView(t, RED, true, '<path d="' + alt + '" stroke="' + SIG + '" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="600" stroke-dashoffset="' + f(600 * (1 - k)) + '"/>' + bluDot(-160, 230, t) + pin(160, -280, 0.8, ORANGE)), u / 0.5);
+  return s + label(200, 340, 70, 120, "أسرع", SIG, ease((u - 1.0) / 0.5), 28);
 });
 // 18: سايمون فيكرت و٩٩ موبايل في عربية صغيرة
-shot(18, camPush(320, 560, 1.0, 1.12), function (u, d, t) {
-  var s = paper() + line(-600, 800, 1240, 800, INK, 3) + walker(200, 800, 1.25, t, 0) + wagon(410, 800, 1.5, t * 0, true);
+shot(18, camPush(320, 600, 1.0, 1.1), function (u, d, t) {
+  var s = streetBg(t, { bld: false }) + walker(160, GY + 30, 1.15, t, 0) + wagon(420, GY + 30, 1.15, 0, true);
+  for (var i = 0; i < 6; i++) { var p = (t * 0.7 + i / 6) % 1; s += '<circle cx="' + f(420 + (i - 2.5) * 30) + '" cy="' + f(560 - p * 140) + '" r="' + f(4 + p * 4) + '" fill="none" stroke="' + SIG + '" stroke-width="2" opacity="' + f(1 - p) + '"/>'; }
   return s + numBox(ar(99) + " موبايل", 430, 330, (u - 3.0) / 0.5, 28) + numBox(ar(2020), 140, 180, (u - 0.2) / 0.5, 26);
 });
 // 19: ومشي بيها بالراحة في شوارع برلين الفاضية
-shot(19, camPan(260, 380, 520, 1.0), function (u, d, t) {
-  var s = paper() + bldg(-160, 760, 200, 520, "#e6d8bd") + bldg(60, 760, 160, 420, "#d9cdb2") + bldg(240, 760, 220, 560, "#e3d6bb") + bldg(480, 760, 180, 460, "#d6c7a8") + bldg(680, 760, 200, 500, "#e6d8bd");
-  s += R(-600, 760, 1840, 300, ASPH, 0) + line(-600, 760, 1240, 760, INK, 3) + '<path d="M-600 900 H1240" stroke="#f4efe0" stroke-width="4" stroke-dasharray="30 26"/>';
-  var x = 340 - u * 30;
-  s += walker(x, 860, 0.9, t, 3) + wagon(x + 150, 860, 1.0, t, true);
-  return s + label(360, 400, 300, 160, "برلين", OLIVE, ease((u - 0.4) / 0.5), 26) + T("فاضي!", 120, 990, 34, "#fff", 900);
+shot(19, camPan(260, 380, 560, 1.0), function (u, d, t) {
+  var x = 330 - u * 30, s = streetBg(t);
+  s += walker(x, GY + 30, 0.75, t, 3) + wagon(x + 170, GY + 30, 0.75, t, true);
+  return s + label(250, 420, 300, 160, "برلين", OLIVE, ease((u - 0.4) / 0.5), 26) + T("فاضي!", 520, 940, 34, TERRA, 900);
 });
 // 20: الخريطة قلبت الشارع أحمر وبعّدت العربيات وهو فاضي
-shot(20, camPush(320, 520, 1.0, 1.08), function (u, d, t) {
-  var s = paper() + '<rect x="-600" y="-600" width="1840" height="2200" fill="' + MAPBG + '"/>';
-  for (var i = -1; i < 7; i++) for (var j = -1; j < 9; j++) s += R(i * 130 + 20, j * 130 + 20, 100, 100, BLOCK, 1.2, 10);
-  var k = clamp((u - 0.2) / 2.0), y0 = 540, xr = lerp(700, -40, k);
-  s += '<path d="M700 ' + y0 + ' H' + f(xr) + '" stroke="' + RED + '" stroke-width="18" stroke-linecap="round"/>';
-  s += bluDot(xr, y0, t, 10);
-  // عربيات بتلف بعيد في الشوارع التانية
-  var r = ease((u - 1.6) / 1.5);
-  for (var c = 0; c < 4; c++) { var cx = 145 + c * 130, cy = lerp(y0 - 140, y0 - 280, r) - (t * 30 % 40); s += carTop(cx, cy, -90, CARC[c], 0.8); s += arrow(cx, y0 - 110, cx, y0 - 200, SIG, 3, r); }
-  for (var e = 0; e < 3; e++) { var ex = 210 + e * 130, ey = lerp(y0 + 140, y0 + 280, r) + (t * 30 % 40); s += carTop(ex, ey, 90, CARC[e + 2], 0.8); }
-  return s + G(320, 220, pop((u - 2.8) / 0.6), R(-170, -50, 340, 100, BONE, 3, 14) + T("الشارع فاضي!", 0, 16, 40, RED, 900)) + label(400, y0, 520, 820, "زحمة مزيفة", RED, ease((u - 1.2) / 0.6), 24);
+shot(20, camPush(320, 560, 1.0, 1.05), function (u, d, t) {
+  var k = clamp((u - 0.2) / 2.0), xr = lerp(140, -140, k), x = 300 - u * 20, r = ease((u - 1.6) / 1.5);
+  var s = streetBg(t) + walker(x, GY + 30, 0.75, t, 3) + wagon(x + 170, GY + 30, 0.75, t, true);
+  var inner = '<rect x="-300" y="-300" width="600" height="600" fill="' + MAPBG + '"/>';
+  for (var i = -3; i < 3; i++) for (var j = -3; j < 3; j++) inner += R(i * 90 + 10, j * 90 + 10, 70, 70, BLOCK, 1.2, 8);
+  inner += '<path d="M200 0 H' + f(xr) + '" stroke="' + RED + '" stroke-width="16" stroke-linecap="round"/>' + bluDot(xr, 0, t, 9);
+  for (var c = 0; c < 3; c++) { var cx = -90 + c * 90; inner += carTop(cx, lerp(-60, -150, r), -90, CARC[c], 0.6) + carTop(cx + 45, lerp(60, 150, r), 90, CARC[c + 3], 0.6); }
+  s += inset(320, 340, 210, inner, u / 0.5);
+  // العربيات الحقيقية بتلف وتمشي بعيد
+  s += carSide(lerp(-60, -260, r), GY + 30, CARC[0], t, -40, false) + carSide(lerp(700, 900, r), GY + 30, CARC[1], t, 40, false);
+  return s + G(320, 600, pop((u - 2.8) / 0.6), R(-170, -42, 340, 84, BONE, 3, 14) + T("الشارع فاضي!", 0, 14, 38, TERRA, 900));
 });
