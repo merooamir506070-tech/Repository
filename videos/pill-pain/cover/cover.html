@@ -1,0 +1,38 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<style>html,body{margin:0;background:#1d2740}.c{position:relative;width:360px;height:640px;overflow:hidden}
+svg{position:absolute;inset:0}
+.h{position:absolute;left:10px;right:10px;top:30px;text-align:center;font-family:"Noto Sans Arabic";color:#fff}
+.h1{font:900 36px/1.25 "Noto Sans Arabic";text-shadow:0 3px 0 #0e1424}
+.h2{display:inline-block;margin-top:6px;padding:0 14px 6px;background:#c4532c;border:2.5px solid #2b2b2b;border-radius:12px;box-shadow:4px 4px 0 #0e1424;font:900 33px/1.4 "Noto Sans Arabic";transform:rotate(-2deg)}
+.sub{position:absolute;left:0;right:0;bottom:28px;text-align:center}
+.sub span{display:inline-block;background:#f4efe0;color:#2b2b2b;border:2px solid #2b2b2b;border-radius:30px;padding:4px 18px 8px;font:800 20px "Noto Sans Arabic";box-shadow:3px 3px 0 #0e1424}
+</style></head><body><div class="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V6" stroke="#2b2b2b" stroke-width=".9" opacity=".16"/></pattern>
+<pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0 H0 V30" stroke="#2a3656" stroke-width="1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+</defs></svg>
+<div class="h"><div class="h1">إزاي الحباية بتعرف</div><div class="h2">مكان الوجع؟</div></div>
+<div class="sub"><span>الإجابة هتفاجئك!</span></div>
+</div>
+<script>window.TIMING={duration:90,lines:Array.from({length:19},(_,i)=>({start:i*4,end:i*4+3}))};</script>
+<script src="../style/helpers.js"></script>
+<script src="../style/panel.js"></script>
+<script src="../shots.js"></script>
+<script>
+var t=1.3,s='<rect width="360" height="640" fill="#1d2740"/><rect width="360" height="640" fill="url(#grid)"/>';
+var CX=180,CY=380;
+for(var i=0;i<14;i++){var a=i/14*6.283;s+='<path d="M'+CX+' '+CY+' L'+(CX+Math.cos(a)*520)+' '+(CY+Math.sin(a)*520)+' L'+(CX+Math.cos(a+.18)*520)+' '+(CY+Math.sin(a+.18)*520)+'Z" fill="#26335a"/>';}
+s+='<circle cx="'+CX+'" cy="'+CY+'" r="190" fill="url(#glowW)" opacity=".35"/>';
+// الجسم ونقط الدوا في العروق، ووجع بيضرب في الراس
+s+=body(CX,CY+20,0.6,vesFlow(t*1.5,4,0.45,6)+painSpot(HEAD[0]+14,HEAD[1]-8,t,1,32)+painZig(HEAD[0],HEAD[1],t,1,62),null,false);
+// الحباية الكبيرة طايرة بعلامة استفهام
+s+=capsule(300,470,1.05,-35);
+s+='<path d="M268 500 q-30 30 -70 20" stroke="#f2c26a" stroke-width="2.4" stroke-dasharray="5 6" fill="none"/>';
+s+=G(318,385,1,circle(0,0,26,"#f4efe0",false,2.4)+T("؟",0,15,40,ORANGE,900));
+// GPS دبوس صغير بعلامة استفهام عند الراس
+function spk(x,y,r){return '<path transform="translate('+x+' '+y+')" d="M0 '+(-r)+' Q2 -2 '+r+' 0 Q2 2 0 '+r+' Q-2 2 '+(-r)+' 0 Q-2 -2 0 '+(-r)+'Z" fill="#f2c26a"/>';}
+s+=spk(70,260,9)+spk(292,250,7)+spk(40,470,7);
+document.getElementById('s').innerHTML+=s;
+</script></body></html>
