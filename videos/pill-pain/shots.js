@@ -26,17 +26,53 @@ function capsule(x, y, s, rot, a) {
 }
 // ── جسم إنسان تشريحي من قدام (مركزه عند x,y، طوله حوالي 690×s): جلد، أعضاء من جوه، وعروق برتقالي متفرعة ──
 var SKINB = "#f2c7a6", SKINS = "#e3a98a", ART = "#d4552f", ARTL = "#e9824f";
-var HALF = [[18, -228], [20, -210], [58, -200], [90, -188], [104, -164], [108, -120], [113, -70], [120, -20], [128, 25], [133, 58], [142, 70], [152, 92], [150, 112], [140, 122], [128, 112], [122, 92], [114, 60], [102, 10], [92, -50], [86, -112], [82, -70], [80, -20], [84, 30], [88, 62], [84, 110], [76, 165], [72, 205], [66, 255], [60, 310], [62, 328], [72, 340], [64, 348], [34, 348], [28, 330], [26, 300], [24, 250], [20, 200], [14, 130], [6, 82], [0, 76]];
+var HALF = [[17, -226], [20, -210], [56, -201], [88, -189], [103, -167], [108, -128], [112, -80], [118, -32], [125, 18], [131, 58], [122, 60], [113, 22], [103, -24], [94, -74], [88, -116], [84, -76], [80, -30], [84, 20], [90, 64], [86, 112], [78, 168], [74, 205], [66, 252], [58, 300], [56, 328], [34, 328], [30, 300], [26, 252], [22, 205], [16, 140], [8, 92], [0, 84]];
 function mir(P) { return P.map(function (q) { return [-q[0], q[1]]; }); }
-var BODY_D = (function () { var A = HALF, B = mir(HALF).reverse(), d = "M" + A[0][0] + " " + A[0][1];
-  for (var i = 1; i < A.length; i++) d += " L" + A[i][0] + " " + A[i][1]; for (var j = 1; j < B.length; j++) d += " L" + B[j][0] + " " + B[j][1]; return d + " Z"; })();
+// منحنى ناعم بيعدّي على كل النقط (Catmull-Rom)، مقفول
+function smoothClosed(P) { var n = P.length, d = "M" + f(P[0][0]) + " " + f(P[0][1]);
+  for (var i = 0; i < n; i++) { var p0 = P[(i - 1 + n) % n], p1 = P[i], p2 = P[(i + 1) % n], p3 = P[(i + 2) % n];
+    d += " C" + f(p1[0] + (p2[0] - p0[0]) / 6) + " " + f(p1[1] + (p2[1] - p0[1]) / 6) + " " + f(p2[0] - (p3[0] - p1[0]) / 6) + " " + f(p2[1] - (p3[1] - p1[1]) / 6) + " " + f(p2[0]) + " " + f(p2[1]); }
+  return d + " Z"; }
+var BODY_D = smoothClosed(HALF.concat(mir(HALF).reverse().slice(1, -1)));
+// إيد مدلدلة (صوابع لتحت)، sx = 1 يمين و-1 شمال
+function handA(sx, col) {
+  var c = col || SKINB, d = '<g transform="scale(' + sx + ' 1)">', F = [[121, 86, 119, 112], [127, 88, 126, 118], [133, 88, 134, 118], [139, 85, 141, 110]];
+  for (var i = 0; i < F.length; i++) d += '<path d="M' + F[i][0] + ' ' + F[i][1] + ' L' + F[i][2] + ' ' + F[i][3] + '" stroke="' + INK + '" stroke-width="8.6" stroke-linecap="round"/>';
+  d += '<path d="M118 74 L110 96" stroke="' + INK + '" stroke-width="9" stroke-linecap="round"/>';
+  d += '<path d="M118 74 L110 96" stroke="' + c + '" stroke-width="6" stroke-linecap="round"/>';
+  for (var j = 0; j < F.length; j++) d += '<path d="M' + F[j][0] + ' ' + F[j][1] + ' L' + F[j][2] + ' ' + F[j][3] + '" stroke="' + c + '" stroke-width="5.8" stroke-linecap="round"/>';
+  d += '<path d="M120 56 C116 70 116 84 122 92 L140 92 C146 82 142 66 134 56 Z" fill="' + c + '" stroke="' + INK + '" stroke-width="2"/>';
+  return d + '<path d="M124 91 L138 91" stroke="' + c + '" stroke-width="3"/></g>';
+}
+// قدم من قدام
+function footA(sx, col) {
+  var c = col || SKINB, d = '<g transform="scale(' + sx + ' 1)">';
+  d += '<path d="M33 322 L57 322 C60 334 66 340 74 346 C80 352 76 358 68 358 L30 358 C22 358 20 350 24 342 C28 336 31 330 33 322 Z" fill="' + c + '" stroke="' + INK + '" stroke-width="2.2"/>';
+  for (var i = 0; i < 4; i++) d += '<path d="M' + (38 + i * 9) + ' 358 v-7" stroke="' + INK + '" stroke-width="1.4"/>';
+  return d + '<path d="M58 330 q4 4 0 8" stroke="' + SKINS + '" stroke-width="1.6" fill="none"/></g>';
+}
+function headA(col) {
+  var c = col || SKINB, d = "";
+  d += '<path d="M-17 -240 L-19 -206 L19 -206 L17 -240 Z" fill="' + c + '" stroke="' + INK + '" stroke-width="2.2"/>';   // رقبة
+  d += '<ellipse cx="-46" cy="-280" rx="9" ry="15" fill="' + c + '" stroke="' + INK + '" stroke-width="2"/><ellipse cx="46" cy="-280" rx="9" ry="15" fill="' + c + '" stroke="' + INK + '" stroke-width="2"/>';   // ودان
+  d += '<path d="M-44 -290 C-46 -326 -26 -342 0 -342 C26 -342 46 -326 44 -290 C44 -262 36 -240 22 -232 C12 -226 -12 -226 -22 -232 C-36 -240 -44 -262 -44 -290 Z" fill="' + c + '" stroke="' + INK + '" stroke-width="2.4"/>';   // وش
+  d += '<path d="M-42 -300 C-40 -340 40 -340 42 -300 C36 -318 20 -326 0 -326 C-20 -326 -36 -318 -42 -300 Z" fill="#3b2c24" stroke="' + INK + '" stroke-width="1.6"/>';   // شعر
+  return d;
+}
+function faceA() {   // ملامح خفيفة فوق المخ
+  return '<path d="M-24 -282 q8 -5 16 0 M8 -282 q8 -5 16 0" stroke="' + INK + '" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="-16" cy="-272" r="2.6" fill="' + INK + '"/><circle cx="16" cy="-272" r="2.6" fill="' + INK + '"/>' +
+    '<path d="M0 -268 L-4 -254 L4 -254" stroke="' + SKINS + '" stroke-width="2" fill="none" stroke-linejoin="round"/>' +
+    '<path d="M-10 -243 q10 5 20 0" stroke="' + INK + '" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
+    '<path d="M-10 -228 L-6 -210 M10 -228 L6 -210" stroke="' + SKINS + '" stroke-width="1.6"/>';
+}
 // أماكن في الجسم (إحداثيات محلية)
-var HEAD = [0, -285], HEART = [10, -138], STOM = [30, -72], KNEE_L = [-46, 205], KNEE_R = [46, 205], BACK = [-48, -20], HAND_R = [140, 98], HAND_L = [-140, 98];
+var HEAD = [0, -285], HEART = [10, -138], STOM = [30, -72], KNEE_L = [-46, 205], KNEE_R = [46, 205], BACK = [-48, -20], HAND_R = [130, 84], HAND_L = [-130, 84];
 // العروق الكبيرة (عليها بتمشي نقط الدوا)
 var VES = [
   [HEART, [6, -175], [4, -205], [-12, -228], [-14, -262], [-10, -300]],
-  [HEART, [6, -175], [14, -200], [60, -194], [94, -170], [106, -110], [114, -40], [126, 30], [136, 70], [146, 98]],
-  [HEART, [6, -175], [-2, -200], [-60, -194], [-94, -170], [-106, -110], [-114, -40], [-126, 30], [-136, 70], [-146, 98]],
+  [HEART, [6, -175], [14, -200], [60, -194], [94, -170], [100, -110], [110, -40], [121, 20], [127, 60], [130, 84]],
+  [HEART, [6, -175], [-2, -200], [-60, -194], [-94, -170], [-100, -110], [-110, -40], [-121, 20], [-127, 60], [-130, 84]],
   [HEART, [2, -100], [2, -20], [2, 50], [28, 90], [42, 150], [46, 205], [46, 260], [44, 320], [50, 340]],
   [HEART, [2, -100], [2, -20], [2, 50], [-28, 90], [-42, 150], [-46, 205], [-46, 260], [-44, 320], [-50, 340]]
 ];
@@ -44,7 +80,7 @@ var VES = [
 var TWIGS = [
   [[-12, -228], [12, -232], [14, -262], [10, -300]], [[-14, -262], [-30, -290], [-28, -318]], [[14, -262], [30, -290], [28, -318]], [[-10, -300], [0, -326]], [[10, -300], [18, -322]],
   [[94, -170], [70, -150], [60, -120]], [[-94, -170], [-70, -150], [-60, -120]], [[110, -60], [100, -20]], [[-110, -60], [-100, -20]],
-  [[136, 70], [130, 100], [128, 114]], [[136, 70], [150, 110]], [[-136, 70], [-130, 100], [-128, 114]], [[-136, 70], [-150, 110]],
+  [[127, 60], [124, 92], [121, 108]], [[127, 60], [137, 104]], [[-127, 60], [-124, 92], [-121, 108]], [[-127, 60], [-137, 104]],
   [[2, -60], [30, -40], [42, -14]], [[2, -60], [-30, -40], [-42, -14]], [[2, -100], [-34, -84]], [[2, 0], [26, 18]], [[2, 10], [-22, 30]],
   [[42, 150], [62, 130]], [[-42, 150], [-62, 130]], [[46, 230], [60, 260]], [[-46, 230], [-60, 260]], [[44, 290], [30, 320]], [[-44, 290], [-30, 320]],
   [[28, 90], [14, 120], [12, 160]], [[-28, 90], [-14, 120], [-12, 160]]
@@ -53,7 +89,7 @@ function artery(P, w, col) { return '<path d="' + poly(P) + '" stroke="' + (col 
 function organs() {
   var o = "";
   // المخ
-  o += '<ellipse cx="0" cy="-300" rx="38" ry="30" fill="#efb6ad" stroke="' + INK + '" stroke-width="1.4" opacity=".9"/><path d="M-30 -305 q8 -10 16 0 q8 -12 16 0 q8 -10 16 0 M-26 -290 q10 -8 20 0 q10 -8 20 0 M0 -330 V-272" stroke="#b9766e" stroke-width="1.4" fill="none"/>';
+  o += '<path d="M-34 -300 C-36 -330 34 -330 34 -300 C34 -290 -34 -290 -34 -300 Z" fill="#efb6ad" stroke="' + INK + '" stroke-width="1.3" opacity=".9"/><path d="M-26 -306 q6 -8 12 0 q6 -9 12 0 q6 -8 12 0 q6 -9 12 0 M0 -326 V-294" stroke="#b9766e" stroke-width="1.3" fill="none"/>';
   // الرئتين
   o += '<path d="M-14 -196 C-50 -200 -74 -170 -76 -120 C-78 -96 -60 -86 -14 -100 Z" fill="#f4d6cf" stroke="' + INK + '" stroke-width="1.3" opacity=".85"/><path d="M14 -196 C50 -200 74 -170 76 -120 C78 -96 60 -86 26 -100 C20 -120 14 -150 14 -196 Z" fill="#f4d6cf" stroke="' + INK + '" stroke-width="1.3" opacity=".85"/>';
   o += '<path d="M-40 -170 l-14 20 M-40 -150 l-18 16 M44 -170 l14 20 M44 -150 l18 16" stroke="#c99a90" stroke-width="1.2"/>';
@@ -68,16 +104,20 @@ function organs() {
   return o;
 }
 function body(x, y, s, inner, col, glow) {
-  var d = '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + f(s) + ')">';
+  var d = '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + f(s) + ')">', c = col || SKINB;
   if (glow !== false) d += '<ellipse cx="0" cy="0" rx="300" ry="400" fill="url(#glowW)" opacity=".75"/>';
-  d += '<ellipse cx="0" cy="352" rx="120" ry="12" fill="' + INK + '" opacity=".12"/>';
-  d += '<ellipse cx="0" cy="-282" rx="46" ry="56" fill="' + (col || SKINB) + '" stroke="' + INK + '" stroke-width="2.4"/>' + shape(BODY_D, col || SKINB, false, 2.4);
-  d += '<path d="M-60 -198 Q0 -186 60 -198 M-30 60 Q0 74 30 60" stroke="' + SKINS + '" stroke-width="2" fill="none"/>';   // ترقوة وحوض خفيف
+  d += '<ellipse cx="0" cy="360" rx="120" ry="12" fill="' + INK + '" opacity=".12"/>';
+  d += headA(c) + footA(1, c) + footA(-1, c) + shape(BODY_D, c, false, 2.4) + handA(1, c) + handA(-1, c);
+  d += '<path d="M-60 -198 Q-30 -190 -6 -196 M60 -198 Q30 -190 6 -196" stroke="' + SKINS + '" stroke-width="2.2" fill="none"/>';   // الترقوة
+  d += '<path d="M-110 -52 q6 6 14 2 M110 -52 q-6 6 -14 2" stroke="' + SKINS + '" stroke-width="2" fill="none"/>';   // الكوع
+  d += '<path d="M-56 196 q12 -12 22 0 q-10 16 -22 0 M56 196 q-12 -12 -22 0 q10 16 22 0" stroke="' + SKINS + '" stroke-width="2" fill="none"/>';   // الركبة
+  d += '<path d="M-78 120 q14 30 20 60 M78 120 q-14 30 -20 60 M-40 260 q-6 20 -4 40 M40 260 q6 20 4 40" stroke="' + SKINS + '" stroke-width="1.6" fill="none"/>';   // عضلات الرجل
   d += organs();
   for (var i = 0; i < TWIGS.length; i++) d += artery(TWIGS[i], 2.2, ARTL);
   for (var j = 0; j < VES.length; j++) d += artery(VES[j], 4.2, ART);
   d += '<path d="M6 -175 C10 -200 30 -196 26 -176" stroke="' + ART + '" stroke-width="6" fill="none"/>';   // قوس الأورطي
   d += '<path d="M10 -112 C-14 -126 -12 -150 0 -156 C8 -162 16 -158 18 -152 C26 -160 38 -152 34 -138 C30 -124 20 -114 10 -112 Z" fill="' + BLOOD + '" stroke="' + INK + '" stroke-width="1.6"/>';   // القلب
+  d += faceA();
   return d + (inner || "") + '</g>';
 }
 function vessels() { return ""; }   // العروق بقت جزء من الجسم نفسه
@@ -288,7 +328,7 @@ shot(7, camPush(300, 520, 1.05, 1.0), function (u, d, t) {
   var pts = [[HEAD, 0.3], [KNEE_R, 0.9], [BACK, 1.5], [HAND_L, 2.0], [KNEE_L, 2.3], [STOM, 2.5]];
   pts.forEach(function (q) { var k = ease((u - q[1]) / 0.4); inner += op(k, '<circle cx="' + q[0][0] + '" cy="' + q[0][1] + '" r="' + f(34 + Math.sin(t * 4) * 3) + '" fill="' + DRUG + '" opacity=".45"/>'); });
   var s = paper() + body(270, 540, 1.15, inner);
-  return s + label(270, 540 - 330, 470, 150, "راسك", INK, ease((u - 0.3) / 0.5), 24) + label(270 + 51, 540 + 241, 480, 860, "رجلك", INK, ease((u - 0.9) / 0.5), 24) + label(270 - 55, 540 - 23, 80, 400, "ضهرك", INK, ease((u - 1.5) / 0.5), 24);
+  return s + label(270, 540 - 330, 470, 150, "راسك", INK, ease((u - 0.3) / 0.5), 24) + label(270 + 51, 540 + 241, 480, 860, "رجلك", INK, ease((u - 0.9) / 0.5), 24) + label(270 - 55, 540 - 23, 480, 600, "ضهرك", INK, ease((u - 1.5) / 0.5), 24);
 });
 // 8: لو هو في كل حتة، ليه بيشتغل بس في مكان الوجع؟
 shot(8, camPush(270, 420, 1.0, 1.12), function (u, d, t) {
