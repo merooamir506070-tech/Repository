@@ -1,5 +1,6 @@
 // لو كابل المصعد اتقطع… هل المصعد هيقع؟ مشهد لكل سطر (0 لـ18)، بستايل السكتش (ورق كريمي، خط غامق، تظليل، ألوان هادية)
 // العالم 640×1045، والكاميرا [x, y, zoom] والنص هو (320, 522).
+var STILL = {};
 var STEEL = "#8b8f96", ROPE = "#5e6268", FRAME = "#7b6f5f", SHAFT = "#d9cfb8", CABIN = "#efe6d0", SEPIA = "#e6d3ad", WOOD = "#a9773f", COAT = "#3d4a5c", HAT = "#26221f";
 function ar(n) { return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
 function G(x, y, s, inner, rot) { return '<g transform="translate(' + f(x) + ' ' + f(y) + ')' + (rot ? ' rotate(' + f(rot) + ')' : "") + ' scale(' + f(s) + ')">' + inner + '</g>'; }
@@ -116,7 +117,7 @@ function discBrake(a, clampK) { var s = circle(0, 0, 80, "#b7bcc1", true, 2.4); 
 // ── ناس زمان ──
 // شخص من الجنب: o.hat ("top" برنيطة عالية، "cap" كاب)، o.coat لون، o.arm زاوية الدراع (0 تحت، 3.1 فوق)، o.axe بلطة، o.beard دقن
 function person(x, y, s, t, o) {
-  o = o || {}; var b = Math.sin(t * 2.2 + x) * 0.8, c = o.coat || COAT, g = "";
+  o = o || {}; var b = o.still ? 0 : Math.sin(t * 2.2 + x) * 0.8, c = o.coat || COAT, g = "";
   g += '<path d="M-6 0 V-40 M6 0 V-40" stroke="' + INK + '" stroke-width="10" stroke-linecap="round"/><path d="M-6 0 V-40 M6 0 V-40" stroke="#2f343c" stroke-width="7" stroke-linecap="round"/>';
   g += shape("M-15 -36 L-13 -88 C-12 -96 12 -96 13 -88 L16 -36 Z", c, true, 2);
   var arms = o.arms == null ? [o.arm || 0.15] : o.arms;
@@ -278,10 +279,11 @@ shot(15, camMove([320, 760, 1.05], [330, 420, 1.3]), function (u, d, t) {
   return s + label(335, py - 110, 470, 560, "إلايشا أوتيس", ORANGE, ease((u - 2.2) / 0.6), 22);
 });
 // 16: أمر مساعده يقطع الحبل الوحيد بالبلطة
-shot(16, camMove([350, 380, 1.2], [350, 300, 1.4]), function (u, d, t) {
+STILL[16] = true;
+shot(16, function () { return [350, 330, 1.3]; }, function (u, d, t) {   // كاميرا ثابتة والمساعد واقف مكانه، الدراع بس اللي بيتحرك
   var py = 440, hit = 2.0, sw = u < hit ? lerp(0.6, 3.0, ease((u - 0.3) / 1.2)) : lerp(3.0, 1.2, ease((u - hit) / 0.2)), cut = u > hit + 0.15;
   var s = hall() + otisTower(py, t, cut ? { cut: true, cutTop: 60 + Math.min(40, (u - hit) * 200), cutBot: 50 } : {}) + person(320, py, 1.25, t, { hat: "top", beard: true, arm: 0.3 });
-  s += R(370, 300, 220, 14, WOOD, 2) + hatchR(370, 300, 220, 14) + person(410, 300, 1.15, t, { hat: "cap", coat: "#6d5d4e", arm: sw, axe: true, flip: true });
+  s += R(370, 300, 220, 14, WOOD, 2) + hatchR(370, 300, 220, 14) + person(410, 300, 1.15, 0, { hat: "cap", coat: "#6d5d4e", arm: sw, axe: true, flip: true, still: true });
   if (cut) s += ring(320, 160, 40, t, ease((u - hit) / 0.3)) + bubble(220, 170, (u - hit) / 0.2, '<path d="M-30 -30 L-6 -4 L-20 0 L20 30" stroke="' + ORANGE + '" stroke-width="6" fill="none"/>');
   return s + crowd(-40, 680, 1000, t, 0, 12);
 });

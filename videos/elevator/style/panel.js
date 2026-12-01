@@ -14,7 +14,7 @@ window.__panel = function (svg, t) {
   CLIPN = 0;
   if (!SH.length) { svg.innerHTML = paper(); return 0; }
   var i = at(t), sh = SH[i], next = i + 1 < SH.length ? SH[i + 1].a : L(LN.length), u = Math.max(0, t - sh.a), d = Math.max(0.5, next - sh.a);
-  var c = sh.cam(u, d), cx = c[0] + 10 * Math.sin(t * 1.1), cy = c[1] + 8 * Math.cos(t * 1.1), z = c[2] * (1 + 0.02 * Math.sin(t * 0.9));   // الكاميرا عمرها ما بتقف
+  var c = sh.cam(u, d), w = (typeof STILL !== "undefined" && STILL[sh.line]) ? 0 : 1, cx = c[0] + w * 10 * Math.sin(t * 1.1), cy = c[1] + w * 8 * Math.cos(t * 1.1), z = c[2] * (1 + w * 0.02 * Math.sin(t * 0.9));   // الكاميرا عمرها ما بتقف
   svg.innerHTML = '<g transform="translate(320 522) scale(' + z.toFixed(4) + ') translate(' + f(-cx) + ' ' + f(-cy) + ')">' + sh.draw(u, d, t) + '</g><rect width="640" height="1045" filter="url(#paperN)"/>';
   return i;
 };
