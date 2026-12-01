@@ -40,6 +40,45 @@ function shaft(off, o) {
   if (o.railMove != null) for (var j = 0; j < 40; j++) { var yy = wrap(j * 60 + o.railMove, y0, y1); s += line(199, yy, 205, yy, INK, 1, ' opacity=".35"') + line(435, yy, 441, yy, INK, 1, ' opacity=".35"'); }
   return s;
 }
+
+// ── ركاب حقيقيين (من قدام): زيزو، والست، وفكري، وست محجبة ──
+var PASS = [
+  { shirt: "#4f7aa0", pants: "#3d4a5c", hair: "short" },                                   // زيزو: شعر غامق قصير، قميص أزرق، بنطلون كحلي
+  { dress: "#d4a23a", sleeve: "#4f7aa0", hair: "bun", ear: true },                          // الست: شعر مرفوع، فستان مسطردة بأكمام زرقا وحلق برتقالي
+  { shirt: "#5b7fa3", pants: "#6b6458", hair: "messy", glasses: true, pencil: true },        // فكري: شعر منكوش، نضارة مدورة، قلم ورا ودنه
+  { shirt: "#8a5a6a", pants: "#2f343c", hair: "hijab", skirt: "#4a4f5a" }                   // ست محجبة
+];
+function passenger(x, y, s, t, o) {
+  var g = "", sk = SKIN, sw = Math.sin(t * 1.6 + x) * 2, blink = (t * 0.7 + hash(x)) % 3 < 0.08;
+  // رجلين وجزمة
+  if (o.dress) { g += line(-7, -46, -7, -6, INK, 8) + line(7, -46, 7, -6, INK, 8) + line(-7, -46, -7, -6, sk, 5.4) + line(7, -46, 7, -6, sk, 5.4); }
+  else { g += R(-15, -88, 14, 84, o.skirt || o.pants, 1.8, 3) + R(1, -88, 14, 84, o.skirt || o.pants, 1.8, 3); if (o.skirt) g += shape("M-17 -92 L17 -92 L20 -6 L-20 -6 Z", o.skirt, true, 1.8); }
+  g += '<ellipse cx="-9" cy="-3" rx="10" ry="5" fill="#1f1c1a"/><ellipse cx="9" cy="-3" rx="10" ry="5" fill="#1f1c1a"/>';
+  // الجسم
+  if (o.dress) g += shape("M-20 -150 C-24 -120 -22 -100 -16 -92 L-26 -44 L26 -44 L16 -92 C22 -100 24 -120 20 -150 C8 -156 -8 -156 -20 -150 Z", o.dress, true, 1.8);
+  else g += shape("M-22 -150 C-24 -120 -20 -100 -17 -86 L17 -86 C20 -100 24 -120 22 -150 C8 -156 -8 -156 -22 -150 Z", o.shirt, true, 1.8) + R(-17, -90, 34, 5, "#2a2622", 0, 1);
+  if (!o.dress && o.hair !== "hijab") g += '<path d="M-7 -153 L0 -142 L7 -153" stroke="' + INK + '" stroke-width="1.6" fill="#f1ece0"/>' + line(0, -142, 0, -96, INK, 1, ' opacity=".5"');
+  // الدراعين
+  var sl = o.sleeve || o.shirt || o.dress;
+  [-1, 1].forEach(function (k) { var hx = k * (27 + Math.abs(sw) * 0.3), hy = -86 + (k > 0 ? sw : -sw) * 0.4; g += '<path d="M' + (k * 21) + ' -148 Q' + f(k * 30) + ' -120 ' + f(hx) + ' ' + f(hy - 6) + '" stroke="' + INK + '" stroke-width="12.5" fill="none" stroke-linecap="round"/><path d="M' + (k * 21) + ' -148 Q' + f(k * 30) + ' -120 ' + f(hx) + ' ' + f(hy - 6) + '" stroke="' + sl + '" stroke-width="9.5" fill="none" stroke-linecap="round"/>' + circle(hx, hy, 5.2, sk, false, 1.4); });
+  // الرقبة والراس
+  g += R(-5, -160, 10, 10, sk, 1.4);
+  if (o.hair === "hijab") g += shape("M-18 -168 C-20 -196 20 -196 18 -168 C20 -156 14 -146 0 -144 C-14 -146 -20 -156 -18 -168 Z", "#c97a8a", true, 1.8);
+  g += '<ellipse cx="0" cy="-174" rx="13" ry="15" fill="' + sk + '" stroke="' + INK + '" stroke-width="1.6"/>';
+  if (o.hair !== "hijab") g += '<ellipse cx="-13" cy="-173" rx="3" ry="4.5" fill="' + sk + '" stroke="' + INK + '" stroke-width="1.2"/><ellipse cx="13" cy="-173" rx="3" ry="4.5" fill="' + sk + '" stroke="' + INK + '" stroke-width="1.2"/>';
+  if (o.hair === "short") g += '<path d="M-13.5 -176 C-15 -192 15 -194 13.5 -176 C10 -184 -6 -186 -13.5 -176 Z" fill="' + HAIR + '" stroke="' + INK + '" stroke-width="1.2"/>';
+  if (o.hair === "messy") g += '<path d="M-14 -175 L-17 -184 L-11 -186 L-12 -194 L-4 -190 L0 -197 L5 -190 L12 -194 L11 -186 L17 -184 L14 -175 C8 -184 -8 -184 -14 -175 Z" fill="#5a3d2b" stroke="' + INK + '" stroke-width="1.2"/>';
+  if (o.hair === "bun") g += circle(0, -194, 7, "#2b211c", false, 1.2) + '<path d="M-13.5 -172 C-16 -194 16 -194 13.5 -172 C9 -184 -9 -184 -13.5 -172 Z" fill="#2b211c" stroke="' + INK + '" stroke-width="1.2"/>';
+  if (o.hair === "hijab") g += '<path d="M-13 -178 C-12 -190 12 -190 13 -178" stroke="#c97a8a" stroke-width="5" fill="none"/>';
+  // الوش
+  g += line(-8, -180, -3, -181, INK, 1.4) + line(3, -181, 8, -180, INK, 1.4);
+  g += blink ? line(-7.5, -175, -3.5, -175, INK, 1.4) + line(3.5, -175, 7.5, -175, INK, 1.4) : circle(-5.5, -175, 1.7, INK, false, 0) + circle(5.5, -175, 1.7, INK, false, 0);
+  g += '<path d="M0 -173 L-1.5 -167 L1 -167" stroke="' + INK + '" stroke-width="1.1" fill="none"/><path d="M-4 -163 Q0 -161 4 -163" stroke="' + INK + '" stroke-width="1.3" fill="none"/>';
+  if (o.glasses) g += circle(-5.5, -175, 4.5, "none", false, 1.3) + circle(5.5, -175, 4.5, "none", false, 1.3) + line(-1, -175, 1, -175, INK, 1.2);
+  if (o.pencil) g += line(10, -186, 18, -168, "#e0a23a", 2.6);
+  if (o.ear) g += circle(-13, -166, 2, ORANGE, false, 0.8) + circle(13, -166, 2, ORANGE, false, 0.8);
+  return G(x, y, s, g);
+}
 // كابينة المصعد (cx نص، cy نص): o.ppl عدد الركاب، o.jaw (0..1) الفكوك، o.spark شرر، o.rope = لو فيه حبل الـgovernor
 function cabin(cx, cy, t, o) {
   o = o || {}; var s = "";
@@ -47,8 +86,8 @@ function cabin(cx, cy, t, o) {
   s += R(cx - 112, cy - 148, 12, 300, FRAME, 1.8) + R(cx + 100, cy - 148, 12, 300, FRAME, 1.8);
   s += R(cx - 100, cy - 122, 200, 244, CABIN, 2.4, 4) + R(cx - 100, cy - 122, 200, 16, "#d8cdb3", 2, 2);
   s += '<ellipse cx="' + f(cx) + '" cy="' + f(cy - 104) + '" rx="60" ry="9" fill="url(#glowW)" opacity="' + f(0.7 + 0.3 * Math.sin(t * 6)) + '"/>' + line(cx - 92, cy + 20, cx + 92, cy + 20, GREY, 3);
-  var n = o.ppl == null ? 2 : o.ppl, cols = [SHIRT, ORANGE, OLIVE, "#7b6f5f", BLUE, TERRA];
-  for (var i = 0; i < n; i++) { var px = cx - 70 + (n === 1 ? 70 : i * 140 / (n - 1)); s += figure(px, cy + 118, 0.5, t + i, cols[i % cols.length]); }
+  var n = o.ppl == null ? 2 : o.ppl, sp = n > 3 ? 44 : 56;
+  for (var i = 0; i < n; i++) { var px = cx + (i - (n - 1) / 2) * sp; s += passenger(px, cy + 118, 1.0, t, PASS[i % PASS.length]); }
   s += R(cx - 124, cy + 122, 248, 20, FRAME, 2, 2) + hatchR(cx - 124, cy + 122, 248, 20);
   // مساكات على القضبان (فوق وتحت)
   [cx - 118, cx + 118].forEach(function (rx) { s += R(rx - 12, cy - 146, 24, 14, "#6b7279", 1.4, 2) + R(rx - 12, cy + 126, 24, 14, "#6b7279", 1.4, 2); });
