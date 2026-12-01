@@ -207,18 +207,27 @@ shot(2, camMove([320, 480, 1.15], [320, 520, 1.0]), function (u, d, t) {
   if (hl) s += label(320 - 11 * (n - 1) / 2, 380, 120, 260, "حبل واحد", ORANGE, ease((u - 3.6) / 0.6), 20) + numBox("يشيله لوحده", 320, 920, (u - 4.2) / 0.4, 22);
   return s;
 });
-// 3: كل حبل بيستحمل عشر أضعاف الوزن
-shot(3, camPush(320, 520, 1.0, 1.05), function (u, d, t) {
-  var s = paper(), base = 860, unit = 52, g = ease((u - 0.8) / 2.2);
-  s += line(100, base, 560, base, INK, 3);
-  s += R(150, base - unit, 120, unit, BLUE, 2.2) + hatchR(150, base - unit, 120, unit) + T("الوزن", 210, base + 46, 28, BLUE, 800);
-  s += R(380, base - unit * 10 * g, 120, unit * 10 * g, ORANGE, 2.2) + hatchR(380, base - unit * 10 * g, 120, unit * 10 * g) + T("يستحمل", 440, base + 46, 28, ORANGE, 800);
-  for (var i = 1; i <= Math.floor(g * 10 + 0.001); i++) s += line(372, base - unit * i, 508, base - unit * i, INK, 1.6) + T(ar(i), 352, base - unit * i + 10, 22, INK, 700);
-  s += numBox("×١٠", 210, 520, (u - 2.8) / 0.4, 34);
-  var a = t * 30, strands = "";
-  for (var k = 0; k < 6; k++) { var q = (a + k * 60) * Math.PI / 180; strands += circle(Math.cos(q) * 36, Math.sin(q) * 36, 22, "#9aa0a6", true, 1.8); }
-  s += inset(210, 260, 90, strands + circle(0, 0, 20, FRAME, false, 1.8), (u - 0.2) / 0.5);
-  return s + op(ease((u - 0.6) / 0.5), T("مقطع الحبل", 210, 390, 22, GREY, 700));
+// 3: حبل واحد ماسك المصعد، والناس جواه بتزيد لحد عشر أضعاف
+var SHIRTS = ["#4f7aa0", "#d4a23a", "#5b7fa3", "#8a5a6a", "#6b7d3c", "#c4532c", "#7b6f5f", "#3d4a5c", "#a35d3c", "#46698a"];
+shot(3, camMove([320, 560, 1.3], [320, 540, 1.18]), function (u, d, t) {
+  var cy = 620, g = clamp((u - 0.3) / 2.5), mult = 1 + Math.floor(g * 9 + 0.001), n = mult * 4, s = shaft(t * 20) + cabin(320, cy, t, { ppl: 0 });
+  // الناس: الصف اللي قدام ٤، والباقي بيتزاحم وراهم في صفوف بتطلع لفوق
+  var id = "cab" + (++CLIPN), crowdS = "";
+  for (var k = n - 1; k >= 4; k--) {
+    var r = 1 + Math.floor((k - 4) / 6), c = (k - 4) % 6, appear = pop(clamp((g * 36 - (k - 4)) / 2));
+    if (appear <= 0) continue;
+    var o = PASS[(k + r) % 4], q = {}; for (var key in o) q[key] = o[key];
+    if (q.shirt) q.shirt = SHIRTS[(k * 3) % SHIRTS.length]; if (q.dress) q.dress = SHIRTS[(k * 7 + 1) % SHIRTS.length];
+    var px = 320 - 80 + c * 32 + (r % 2 ? 16 : 0) + (hash(k) - 0.5) * 8, py = cy + 118 - r * 16;
+    crowdS += op(0.55 + 0.45 * (1 - r / 7), passenger(px, py, (1 - r * 0.05) * appear, t + k, q));
+  }
+  for (var i = 0; i < 4; i++) crowdS += passenger(320 + (i - 1.5) * 44, cy + 118, 1, t, PASS[i]);
+  s += '<clipPath id="' + id + '"><rect x="221" y="' + (cy - 106) + '" width="198" height="226"/></clipPath><g clip-path="url(#' + id + ')">' + crowdS + '</g>';
+  // الحبل الواحد: بيتشد ويترعش شوية كل ما الحمل يزيد
+  var sh = Math.sin(t * 35) * 1.2 * g;
+  s += rope(320 + sh, -700, cy - 148, 7, ORANGE) + label(320, 360, 130, 300, "حبل واحد", ORANGE, ease((u - 0.2) / 0.5), 22);
+  var pz = mult >= 10 ? 1 + 0.06 * Math.sin(t * 8) : 1;
+  return s + op(ease((u - 0.3) / 0.3), T("الركاب", 320, 850, 28, INK, 800)) + G(320, 905, pz, numBox("×" + ar(mult), 0, 0, (u - 0.3) / 0.3, 32));
 });
 // 4: البكرة فوق، والثقل الموازن في الناحية التانية
 shot(4, camMove([320, 300, 1.5], [320, 520, 1.12]), function (u, d, t) {
