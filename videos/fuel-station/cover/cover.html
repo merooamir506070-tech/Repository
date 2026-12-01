@@ -1,0 +1,40 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden}
+svg{position:absolute;inset:0}
+.h{position:absolute;left:8px;right:8px;text-align:center;font-family:"Noto Sans Arabic"}
+.h1{font:900 34px/1.25 "Noto Sans Arabic"}
+.h2{display:inline-block;margin-top:6px;padding:0 14px 6px;border:2.5px solid #2a2622;border-radius:12px;box-shadow:4px 4px 0 #2a2622;font:900 32px/1.4 "Noto Sans Arabic";transform:rotate(-2deg)}
+.sub{position:absolute;left:0;right:0;text-align:center}
+.sub span{display:inline-block;border:2px solid #2a2622;border-radius:30px;padding:4px 18px 8px;font:800 19px "Noto Sans Arabic";box-shadow:3px 3px 0 #2a2622}
+</style></head><body><div class="c" id="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<pattern id="gridB" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0 H0 V30" stroke="#35506b" stroke-width="1" fill="none"/></pattern>
+<pattern id="soilDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="5" cy="6" r="2.6" fill="#b9a98a" opacity=".55"/><circle cx="16" cy="17" r="2.6" fill="#b9a98a" opacity=".55"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+</defs></svg>
+<div class="h" id="h"><div class="h1" id="h1">إزاي البنزينة بتشتغل</div><div class="h2" id="h2">والبنزين جاي منين؟</div></div>
+<div class="sub" id="sub"><span id="subt">السر تحت رجلك!</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:21},(_,i)=>({start:i*5,end:i*5+4}))};</script>
+<script src="../style/helpers.js"></script>
+<script src="../style/panel.js"></script>
+<script src="../shots.js"></script>
+<script>
+var t=1.2,W=function(inner){return '<g transform="scale(0.5625)">'+inner+'</g>';};
+function css(el,o){for(var k in o)el.style[k]=o[k];}
+// ورق كريمي: المحطة فوق (زيزو بيمون) والخزان تحت الأرض متوصل بالمكنة
+var s=paper()+canopy(330,t);
+s+='<rect x="-600" y="'+GY+'" width="1840" height="40" fill="#d9d2c2"/>'+line(-600,GY,1240,GY,INK,3);
+s+=soil(GY+40)+line(-600,GY+40,1240,GY+40,INK,2);
+s+=tankSec(50,860,500,170,0.62,t);
+s+=pipe("M150 1000 V880 M150 900 V820 H"+DX+" V"+(GY+2),18,t,1,FUEL,90);
+s+=R(130,975,40,46,"#5b6670",2,6);
+s+=dispenser(DX,GY,1,t,{L:24.5,M:24.5*19.25})+fueling(150,1.2,t);
+s+=arrow(DX+70,950,DX+70,840,ORANGE,8,1);
+document.getElementById('s').innerHTML+=W(s);
+css(document.getElementById('h'),{top:'22px',color:'#2a2622'});css(document.getElementById('h2'),{background:'#c4532c',color:'#fff'});
+css(document.getElementById('sub'),{bottom:'22px'});css(document.getElementById('subt'),{background:'#f4efe0',color:'#2a2622'});
+</script></body></html>
