@@ -17,7 +17,7 @@ function check(x, y, k) { k = pop(k); return k <= 0 ? "" : G(x, y, k, circle(0, 
 // تيشيرت صغير
 function tshirt(x, y, s, rot, col) { return G(x, y, s, '<path d="M-14 -12 L-6 -16 Q0 -11 6 -16 L14 -12 L21 -3 L13 1 L12 16 L-12 16 L-13 1 L-21 -3 Z" fill="' + col + '" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/><path d="M-14 -12 L-6 -16 Q0 -11 6 -16 L14 -12 L21 -3 L13 1 L12 16 L-12 16 L-13 1 L-21 -3 Z" fill="url(#hatch)"/>', rot); }
 // كومة هدوم متطبقة نضيفة
-function folded(x, y, k, t) { var s = ""; for (var i = 0; i < 4; i++) s += R(x - 60 + (i % 2) * 4, y - i * 22, 120, 22, CLOTH[i], 2, 5) + line(x - 50 + (i % 2) * 4, y - i * 22 + 11, x + 50, y - i * 22 + 11, "rgba(0,0,0,.15)", 2); if (k > 0) for (var j = 0; j < 4; j++) { var a = t * 2 + j * 1.6, q = 0.5 + 0.5 * Math.sin(a * 2); s += G(x - 80 + j * 55, y - 110 + (j % 2) * 40, q * k, '<path d="M0 -14 L4 -4 L14 0 L4 4 L0 14 L-4 4 L-14 0 L-4 -4Z" fill="#f2c94c" stroke="' + INK + '" stroke-width="1.5"/>'); } return s; }
+function folded(x, y, k, t) { var s = ""; for (var i = 0; i < 4; i++) s += R(x - 110 + (i % 2) * 6, y - i * 38, 220, 38, CLOTH[i], 2.4, 8) + line(x - 95 + (i % 2) * 6, y - i * 38 + 19, x + 95, y - i * 38 + 19, "rgba(0,0,0,.15)", 2.5); if (k > 0) for (var j = 0; j < 4; j++) { var a = t * 2 + j * 1.6, q = 0.5 + 0.5 * Math.sin(a * 2); s += G(x - 140 + j * 95, y - 190 + (j % 2) * 50, q * k, '<path d="M0 -14 L4 -4 L14 0 L4 4 L0 14 L-4 4 L-14 0 L-4 -4Z" fill="#f2c94c" stroke="' + INK + '" stroke-width="1.5"/>'); } return s; }
 
 // ── الحلة من قدام (جوه الإزاز): ang زاوية الحلة، o.water مستوى المية 0..1، o.mode: "tumble" تقليب أو "press" عصر
 function drum(r, ang, t, o) {
@@ -144,15 +144,17 @@ function gauge(x, y, r, v, txt) { var a = Math.PI * (1 + v), s = '<path d="M' + 
 // 0: هدوم بتترمي في الغسالة، زرار، ساعة، وهدوم نضيفة
 shot(0, camMove([320, 560, 1.0], [320, 520, 1.08]), function (u, d, t) {
   var s = paper(), opn = u < 1.4 ? 1 : u < 3.0 ? 0 : ease((u - 3.1) / 0.4);
-  s += washer(320, 600, 1, t, { open: opn, ang: u > 1.6 ? (u - 1.6) * 200 : 0, water: u > 1.8 && u < 3.1 ? 0.35 : 0, disp: u > 1.6 && u < 3.1 ? "٠:٥٩" : "", lock: u > 1.6 && u < 3.1, btn: u > 1.4 ? 1 : 0.2 });
+  s += washer(320, 600, 1, t, { open: opn, ang: u > 1.6 ? (u - 1.6) * 200 : 0, water: u > 1.8 && u < 3.1 ? 0.35 : 0, disp: u > 1.6 && u < 3.1 ? "٠:٥٩" : "", lock: u > 1.6 && u < 3.1, btn: u > 1.4 ? 1 : 0.2, n: 4, big: 1.7 });
   // الهدوم بتطير جوه
-  for (var k = 0; k < 4; k++) { var p = clamp((u - 0.15 - k * 0.22) / 0.55); if (p > 0 && p < 1) s += tshirt(lerp(80 + k * 20, 320, p), lerp(300, 640, p) - 220 * Math.sin(p * Math.PI) * 0.6, 1.6 * (1 - p * 0.5), p * 400, CLOTH[k]); }
+  for (var k = 0; k < 4; k++) { var p = clamp((u - 0.15 - k * 0.22) / 0.55); if (p > 0 && p < 1) s += tshirt(lerp(90 + k * 25, 320, p), lerp(300, 640, p) - 220 * Math.sin(p * Math.PI) * 0.6, 3.4 * (1 - p * 0.45), p * 400, CLOTH[k]); }
+  // اللي وقع جوه الحلة يفضل باين لحد ما الباب يتقفل
+  if (u < 1.4) for (var m = 0; m < 4; m++) if (clamp((u - 0.15 - m * 0.22) / 0.55) >= 1) s += tshirt(270 + m * 34, 690 - (m % 2) * 26, 1.9, m * 50, CLOTH[m]);
   if (u < 1.2) s += hand(110, 330, 1.2, 15);
   // الزرار
   if (u > 1.2 && u < 1.9) s += finger(280, 405 - 0, 0.7, clamp((u - 1.35) / 0.15)) + ring(280, 394, 28, t, ease((u - 1.4) / 0.3));
   // الساعة
   if (u > 1.7 && u < 3.2) s += G(500, 260, pop((u - 1.7) / 0.4), clock(0, 0, 70, (u - 1.7) * 40) + T("ساعة", 0, 110, 30, INK, 900));
-  if (u > 3.2) s += folded(320, 950, 1, t) + op(ease((u - 3.4) / 0.3), T("نضيفة", 320, 260, 46, OLIVE, 900));
+  if (u > 3.2) s += G(320, 0, pop((u - 3.25) / 0.4), folded(0, 790, 1, t)) + op(ease((u - 3.4) / 0.3), T("نضيفة", 320, 260, 46, OLIVE, 900));
   return s;
 });
 // 1: طب إزاي؟
