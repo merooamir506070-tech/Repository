@@ -279,7 +279,7 @@ shot(5, camMove([320, 500, 1.05], [320, 540, 1.15]), function (u, d, t) {
   if (on > 0.4) for (var z = 0; z < 2; z++) s += '<path d="M' + (356 + z * 82) + ' 340 l-10 -18 h8 l-10 -18" stroke="#f2c94c" stroke-width="3.2" fill="none" stroke-linejoin="round" opacity="' + f(0.5 + 0.5 * Math.sin(t * 22 + z * 2)) + '"/>';
   // الخرطوم للغسالة
   var hoseB = "M300 500 Q230 500 220 560 L215 690";
-  s += tube3(hoseB, 18) + washer3(90, 700, 250, 250, t, { back: true });
+  s += tube3(hoseB, 18) + realWasher(80, 740, 0.55, t, { xray: false, ang: t * 20 });
   if (on > 0) s += flow3(t, [[425, 320], [384, 330], [380, 392], [380, 440], [300, 500], [228, 520], [215, 690]], 16, 0.55, 7);
   s += label(300, 480, 220, 380, "صمام كهربا", OLIVE, ease((u - 0.8) / 0.6), 24) + label(470, 300, 520, 140, "الحنفية", GREY, ease((u - 1.6) / 0.6), 22);
   return s;
@@ -307,87 +307,206 @@ shot(6, camMove([320, 460, 1.15], [320, 560, 1.0]), function (u, d, t) {
   s += label(P(0.3, 0.9)[0], P(0.3, 0.9)[1], 400, 215, "درج المسحوق", OLIVE, ease((u - 0.5) / 0.6), 20);
   return s;
 });
+// ── غسالة حقيقية مجسمة (نظرة ٣/٤) بجسم شفاف زي الأشعة، وجواها كل الأجزاء بتتحرك ──
+// realWasher(X, Y, S, t, o): الوش اللي قدام عرضه 320 وطوله 460، والعمق لفوق يمين (150، -90).
+// o: xray، ang زاوية الحلة، water 0..1، dirty، heat 0..1، pump (وقت الطلمبة)، shake، hl اسم الجزء، dim، noConc، extra (رسم جوه الحلة)
+var RW = { X: 0, Y: 0, S: 1 }, WDX = 150, WDY = -90, WW = 320, WH = 460, TR = 130, DRR = 112;
+function rw(lx, ly) { return [RW.X + RW.S * lx, RW.Y + RW.S * ly]; }
+function wc(d) { return [160 + WDX * d, 250 + WDY * d]; }
+function hullAt(bx, by, r, d0, d1, fill, sw, ex) {
+  var L = Math.hypot(WDX, WDY), ux = WDX / L, uy = WDY / L, nx = -uy, ny = ux, c0 = [bx + WDX * d0, by + WDY * d0], c1 = [bx + WDX * d1, by + WDY * d1];
+  var q = [[c0[0] + r * nx, c0[1] + r * ny], [c1[0] + r * nx, c1[1] + r * ny], [c1[0] - r * nx, c1[1] - r * ny], [c0[0] - r * nx, c0[1] - r * ny]];
+  sw = sw == null ? 2.4 : sw;
+  return '<circle cx="' + f(c1[0]) + '" cy="' + f(c1[1]) + '" r="' + f(r) + '" fill="' + fill + '" stroke="' + INK + '" stroke-width="' + sw + '"' + (ex || "") + '/>' + poly(q, fill, 0, ex) +
+    line(q[0][0], q[0][1], q[1][0], q[1][1], INK, sw) + line(q[2][0], q[2][1], q[3][0], q[3][1], INK, sw) +
+    '<circle cx="' + f(c0[0]) + '" cy="' + f(c0[1]) + '" r="' + f(r) + '" fill="' + fill + '" stroke="' + INK + '" stroke-width="' + sw + '"' + (ex || "") + '/>';
+}
+function hullD(bx, by, r, d0, d1) {
+  var L = Math.hypot(WDX, WDY), nx = -WDY / L, ny = WDX / L, c0 = [bx + WDX * d0, by + WDY * d0], c1 = [bx + WDX * d1, by + WDY * d1];
+  return circD(c0[0], c0[1], r) + " " + circD(c1[0], c1[1], r) + " M" + f(c0[0] + r * nx) + " " + f(c0[1] + r * ny) + " L" + f(c1[0] + r * nx) + " " + f(c1[1] + r * ny) + " L" + f(c1[0] - r * nx) + " " + f(c1[1] - r * ny) + " L" + f(c0[0] - r * nx) + " " + f(c0[1] - r * ny) + "Z";
+}
+function coil(x0, y0, x1, y1, w, n, col, sw) { var d = "M" + f(x0) + " " + f(y0), dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy), px = -dy / L, py = dx / L; for (var i = 1; i < n; i++) { var k = i / n, s = i % 2 ? 1 : -1; d += " L" + f(x0 + dx * k + px * w * s) + " " + f(y0 + dy * k + py * w * s); } d += " L" + f(x1) + " " + f(y1); return '<path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="' + (sw + 2.4) + '" stroke-linejoin="round"/><path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + sw + '" stroke-linejoin="round"/>'; }
+function tangents(a, r1, b, r2) { var dx = b[0] - a[0], dy = b[1] - a[1], dist = Math.hypot(dx, dy), base = Math.atan2(dy, dx), al = Math.acos(clamp((r1 - r2) / dist)), out = []; [1, -1].forEach(function (s) { var p = base + s * al; out.push([[a[0] + r1 * Math.cos(p), a[1] + r1 * Math.sin(p)], [b[0] + r2 * Math.cos(p), b[1] + r2 * Math.sin(p)]]); }); return out; }
+// الأماكن المهمة جوه الغسالة (محلي)
+var WP = {
+  pump: [92, 410], sensor: [45, 97], valve: [385, -48], drawer: [68, 36], motor: [300, 360], pulley: wc(0.92), heater: [250, 352], conc: [175, 86],
+  springA: [138, 60], springB: [258, -10], damperA: [140, 420], tubTop: [330, 60], drum: [300, 200]
+};
+function realWasher(X, Y, S, t, o) {
+  o = o || {}; RW = { X: X, Y: Y, S: S }; var xr = o.xray !== false, g = "", sh = (o.shake || 0) * Math.sin(t * 30) * 7, ang = o.ang || 0;
+  var dimO = function (n) { return o.dim && o.hl !== n && !(o.hl2 && o.hl2 === n) ? 0.35 : 1; };
+  var HL = function (n, col) { return o.hl === n || o.hl2 === n ? ORANGE : col; };
+  if (xr) {
+    // الحواف اللي ورا متقطعة
+    g += line(WDX, WDY, WDX, WH + WDY, GREY, 1.6, ' stroke-dasharray="6 6"') + line(WDX, WH + WDY, WW + WDX, WH + WDY, GREY, 1.6, ' stroke-dasharray="6 6"') + line(0, WH, WDX, WH + WDY, GREY, 1.6, ' stroke-dasharray="6 6"');
+    g += poly([[0, WH], [WDX, WH + WDY], [WW + WDX, WH + WDY], [WW, WH]], "rgba(120,110,90,.12)", 0);
+    // البكرة الكبيرة ورا الحلة + الموتور والسير
+    var P = wc(0.92), pr = TR * 0.82, mp = [230 + WDX * 0.9, 412 + WDY * 0.9], mr = 15;
+    var pul = circle(P[0], P[1] + sh, pr, HL("motor", "#b0b6bb"), false, 2.4) + circle(P[0], P[1] + sh, pr * 0.86, "#d5d9dc", false, 1.6);
+    for (var i = 0; i < 5; i++) { var q = (ang + i * 72) * Math.PI / 180; pul += line(P[0], P[1] + sh, P[0] + pr * 0.84 * Math.cos(q), P[1] + sh + pr * 0.84 * Math.sin(q), "#6a7177", 6); }
+    pul += circle(P[0], P[1] + sh, 12, "#6a7177", false, 2);
+    var tg = tangents([P[0], P[1] + sh], pr, mp, mr), belt = "";
+    tg.forEach(function (l2) { belt += '<path d="M' + f(l2[0][0]) + ' ' + f(l2[0][1]) + ' L' + f(l2[1][0]) + ' ' + f(l2[1][1]) + '" stroke="' + RUBBER + '" stroke-width="6"/><path d="M' + f(l2[0][0]) + ' ' + f(l2[0][1]) + ' L' + f(l2[1][0]) + ' ' + f(l2[1][1]) + '" stroke="' + (o.hl === "motor" ? ORANGE : "#8a8070") + '" stroke-width="2" stroke-dasharray="8 9" stroke-dashoffset="' + f(-ang * 2) + '"/>'; });
+    var mot = hullAt(230, 412, 30, 0.45, 0.88, HL("motor", OLIVE)) + '<path d="' + hullD(230, 412, 30, 0.45, 0.88) + '" fill="url(#hatch)"/>' + circle(mp[0], mp[1], mr, "#c9ced2", false, 2) + line(mp[0], mp[1], mp[0] + 12 * Math.cos(ang * 0.3), mp[1] + 12 * Math.sin(ang * 0.3), INK, 2);
+    g += op(dimO("motor"), pul + belt + mot);
+    // المخمدات تحت (ثابتة في الأرض، والجزء اللي فوق بيتحرك مع الحلة)
+    var dmp = "";
+    [[0.3, -48], [0.3, 48], [0.72, -48], [0.72, 48]].forEach(function (p, k) { var c = wc(p[0]), tx = c[0] + p[1], ty = c[1] + TR - 10 + sh, bx = c[0] + p[1] * 1.6, by = WH + WDY * p[0] - 10; if (k > 1) return; dmp += line(tx, ty, lerp(tx, bx, 0.55), lerp(ty, by, 0.55), "#9aa0a6", 8) + line(lerp(tx, bx, 0.4), lerp(ty, by, 0.4), bx, by, HL("damper", "#4f5358"), 15) + circle(bx, by, 6, "#ccc", false, 1.6); });
+    g += op(dimO("damper"), dmp);
+    // الحلة: بتتهز مع sh
+    var tub = '<g transform="translate(0 ' + f(sh) + ')">';
+    var c0 = wc(0.12), c1 = wc(0.88);
+    tub += op(dimO("tub"), '<circle cx="' + f(c1[0]) + '" cy="' + f(c1[1]) + '" r="' + TR + '" fill="#59626a" stroke="' + INK + '" stroke-width="2.4"/>');
+    // المية
+    var w = o.water || 0;
+    if (w > 0) { var id = "rwW" + (++CLIPN), wy = 335 - 2 * TR * w, inner = '<rect x="-50" y="' + f(wy) + '" width="600" height="400" fill="url(#' + (o.dirty ? "dG" : "wG") + ')"/><rect x="-50" y="' + f(wy - 3) + '" width="600" height="6" fill="#d4e6f2" opacity=".7"/>'; for (var x = 30; x < 470; x += 34) inner += '<path d="M' + x + ' ' + f(wy + 2 * Math.sin(x * 0.1 + t * 4)) + ' h16" stroke="#fff" stroke-width="2.4" opacity=".6" stroke-linecap="round"/>'; tub += '<clipPath id="' + id + '"><path d="' + hullD(160, 250, TR - 2, 0.12, 0.88) + '"/></clipPath><g clip-path="url(#' + id + ')">' + inner + '</g>'; }
+    // الحلة اللي جوه المخرمة بتلف
+    var dr = hullAt(160, 250, DRR, 0.18, 0.82, HL("drum", "#b9bec2"), 2.2, ' fill-opacity=".55"');
+    var Lu = Math.hypot(WDX, WDY), ux = WDX / Lu, uy = WDY / Lu;
+    for (var r2 = 0; r2 < 16; r2++) { var ph = r2 / 16 * Math.PI * 2 + ang * Math.PI / 180, cs = Math.cos(ph), sn = Math.sin(ph), fc = cs * ux + sn * uy; if (fc < 0.05) continue; for (var j = 0; j < 7; j++) { var dd = 0.2 + (j + 0.5 + (r2 % 2) * 0.5) / 7.5 * 0.6, cc = wc(dd); dr += '<circle cx="' + f(cc[0] + DRR * cs) + '" cy="' + f(cc[1] + DRR * sn) + '" r="3.2" fill="#2f3437" opacity="' + f(0.4 + 0.6 * fc) + '"/>'; } }
+    // صليبة الحلة من ورا بتلف
+    var cb = wc(0.82); for (var a2 = 0; a2 < 3; a2++) { var qa = (ang + a2 * 120) * Math.PI / 180; dr += line(cb[0], cb[1], cb[0] + DRR * 0.9 * Math.cos(qa), cb[1] + DRR * 0.9 * Math.sin(qa), "#7d868b", 7); }
+    tub += op(dimO("drum"), dr);
+    // السخان في قاع الحلة
+    var hk = o.heat || 0, hcol = hk > 0 ? "rgb(" + Math.round(lerp(120, 235, hk)) + "," + Math.round(lerp(120, 80, hk)) + "," + Math.round(lerp(125, 50, hk)) + ")" : "#7a7f84";
+    var h0 = wc(0.2), h1 = wc(0.8), hy = TR - 14, hd = "M" + f(h0[0]) + " " + f(h0[1] + hy) + " L" + f(h1[0]) + " " + f(h1[1] + hy) + " L" + f(h1[0] + 6) + " " + f(h1[1] + hy + 8) + " L" + f(h0[0] + 6) + " " + f(h0[1] + hy + 8);
+    tub += op(dimO("heater"), (hk > 0.3 ? '<ellipse cx="' + f((h0[0] + h1[0]) / 2) + '" cy="' + f((h0[1] + h1[1]) / 2 + hy) + '" rx="120" ry="40" fill="url(#glowO)" opacity="' + f(hk) + '"/>' : "") + '<path d="' + hd + '" fill="none" stroke="' + INK + '" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/><path d="' + hd + '" fill="none" stroke="' + (o.hl === "heater" && hk < 0.2 ? ORANGE : hcol) + '" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>');
+    if (o.extra) tub += o.extra;
+    // جلد الحلة الشفاف
+    tub += op(dimO("tub"), hullAt(160, 250, TR, 0.12, 0.88, "url(#glassG)", 2.6) + (o.hl === "tub" ? '<path d="' + hullD(160, 250, TR, 0.12, 0.88) + '" fill="none" stroke="' + BLUE + '" stroke-width="4" opacity=".8"/>' : "") + '<circle cx="' + f(c0[0]) + '" cy="' + f(c0[1]) + '" r="' + (TR - 18) + '" fill="none" stroke="' + RUBBER + '" stroke-width="5" opacity=".6"/>');
+    // الخرسانة فوق الحلة
+    if (!o.noConc) tub += op(dimO("concrete"), box3(110, 86, 130, 34, 45, 27, o.hl === "concrete" ? "#d0b37a" : CONC) + '<rect x="110" y="86" width="130" height="34" fill="url(#soilDots)"/>');
+    tub += '</g>';
+    // السوست من فوق للحلة (بتتمط مع الهزة)
+    var spr = "";
+    [[0.3, -40], [0.75, 40]].forEach(function (p) { var c = wc(p[0]); spr += coil(c[0] + p[1], WDY * p[0] + 6, c[0] + p[1] * 0.5, c[1] - TR + 8 + sh, 8, 12, HL("spring", "#8b8f96"), 3.2) + circle(c[0] + p[1], WDY * p[0] + 6, 4, INK, false, 1); });
+    g += op(dimO("spring"), spr) + tub;
+    // الطلمبة وخرطوم الصرف
+    var pp = WP.pump, tb = wc(0.2), pump = tube3("M" + f(tb[0]) + " " + f(tb[1] + TR + sh) + " Q" + f(tb[0] - 20) + " " + f(pp[1] - 10) + " " + f(pp[0] + 20) + " " + f(pp[1]), 10);
+    pump += tube3("M" + f(pp[0] + 10) + " " + f(pp[1] + 10) + " L" + f(pp[0] + WDX * 0.8) + " " + f(pp[1] + 10 + WDY * 0.8) + " L" + f(pp[0] + WDX * 0.8) + " " + f(pp[1] - 150 + WDY * 0.8), 10, o.hl === "drain" ? ORANGE : "#5b5650");
+    pump += circle(pp[0], pp[1], 24, HL("pump", "#8b8f96"), true, 2.4) + G(pp[0], pp[1], 1, line(-15, 0, 15, 0, INK, 3) + line(0, -15, 0, 15, INK, 3), (o.pump || 0) * 900);
+    g += op(dimO("pump"), pump);
+    // صمام المية والخرطوم للدرج والدرج للحلة
+    var vv = WP.valve;
+    g += op(dimO("valve"), tube3("M" + f(vv[0] - 20) + " " + f(vv[1] + 10) + " L" + f(120) + " " + f(22), 8) + box3(vv[0] - 22, vv[1], 44, 30, 14, 9, HL("valve", "#b9bec2")) + tube3("M120 22 Q130 60 150 " + f(105 + sh), 10));
+    // خرطوم الضغط والحساس
+    var pw = o.pWater != null ? o.pWater : 335 - 2 * TR * w, ptube = "M232 " + f(372) + " L232 392 Q232 404 220 404 L52 404 Q40 404 40 392 L40 116";
+    var pt = '<path d="' + ptube + '" fill="none" stroke="' + INK + '" stroke-width="14" stroke-linejoin="round"/><path d="' + ptube + '" fill="none" stroke="' + (o.hl === "pressure" ? "#f4efe0" : "#dfe6ea") + '" stroke-width="9.5" stroke-linejoin="round"/>';
+    if (w > 0) { var top = Math.max(118, pw); pt += '<path d="M232 380 L232 392 Q232 404 220 404 L52 404 Q40 404 40 392 L40 ' + f(top) + '" fill="none" stroke="#5f8fb3" stroke-width="8" stroke-linejoin="round"/>'; if (o.air) for (var b = 0; b < 7; b++) { var by2 = lerp(122, top - 8, (b + 0.5) / 7) + 1.5 * Math.sin(t * 9 + b); pt += circle(40, by2, 3.4, "#fff", false, 1); } }
+    pt += '<path d="M' + f(c0[0] + 72) + ' ' + f(c0[1] + 112 + sh) + ' L232 372" stroke="' + INK + '" stroke-width="3"/>' + box3(22, 82, 46, 34, 12, 8, HL("pressure", "#b9bec2"));
+    g += op(dimO("pressure"), pt);
+  }
+  // الوش اللي قدام
+  g += R(0, 0, WW, WH, BODY, 2.8, 10, xr ? ' fill-opacity=".16"' : "");
+  if (!xr) g += poly([[WW, 0], [WW + WDX, WDY], [WW + WDX, WH + WDY], [WW, WH]], "#ddd5c3") + poly([[WW, 0], [WW + WDX, WDY], [WW + WDX, WH + WDY], [WW, WH]], "rgba(0,0,0,.12)", 0) + poly([[0, 0], [WDX, WDY], [WW + WDX, WDY], [WW, 0]], "#f8f4ea");
+  else g += poly([[WW, 0], [WW + WDX, WDY], [WW + WDX, WH + WDY], [WW, WH]], "rgba(240,232,214,.14)") + poly([[0, 0], [WDX, WDY], [WW + WDX, WDY], [WW, 0]], "rgba(248,244,234,.25)");
+  // لوحة الزراير والدرج
+  g += R(0, 0, WW, 64, "#e9e2d2", 2.6, 10) + R(14, 14, 100, 36, HL("drawer", "#f8f4ea"), 2, 4) + R(30, 28, 66, 7, "#cfc7b4", 1.4, 3) + R(150, 16, 84, 32, "#2e3a35", 2, 5) + T(o.disp || "", 192, 39, 18, "#8de0a0", 800) + circle(272, 32, 19, "#d8d2c2", true, 2.2) + line(272, 32, 272 + 13 * Math.cos(-1.2), 32 + 13 * Math.sin(-1.2), INK, 3);
+  // الباب: حلقة كروم وإزاز بيبين الهدوم
+  g += '<circle cx="160" cy="250" r="118" fill="#e1dbcc" stroke="' + INK + '" stroke-width="2.6"' + (xr ? ' fill-opacity=".45"' : "") + '/>';
+  g += G(160, 250, 1, drum(98, ang, t, { water: (o.water || 0) * 0.9, dirty: o.dirty, mode: o.mode, blur: o.blur, n: 5 }));
+  g += '<circle cx="160" cy="250" r="104" fill="none" stroke="#c9ccce" stroke-width="10"/><circle cx="160" cy="250" r="104" fill="none" stroke="' + INK + '" stroke-width="1.6"/><circle cx="160" cy="250" r="110" fill="none" stroke="' + INK + '" stroke-width="1.6"/>';
+  g += R(270, 224, 12, 54, "#cfc7b4", 1.8, 5);
+  // الرجول
+  g += R(16, WH - 4, 34, 14, RUBBER, 2, 3) + R(WW - 50, WH - 4, 34, 14, RUBBER, 2, 3) + R(WW + WDX - 40, WH + WDY - 6, 24, 10, RUBBER, 1.6, 3);
+  return defs3d() + G(X, Y, S, g);
+}
+// ═════ المشاهد جوه الغسالة الحقيقية ═════
 // 7: خرطوم هوا بيتضغط، والحساس يقول كفاية
-shot(7, camMove([320, 540, 1.0], [330, 500, 1.1]), function (u, d, t) {
-  var w = clamp((u - 0.3) / (d - 2.4)) * 0.55, s = paper() + defs3d();
-  s += G(125, 600, 1, tubCut(280, 150, 0.4, t, { water: w }));
-  // مية داخلة من فوق
-  if (w < 0.54) s += flow3(t, [[240, 330], [240, 750 - 300 * w]], 6, 1.2, 6);
-  // الخرطوم الشفاف: من تحت الحلة لحد الحساس
-  var tx = 530, d1 = "M240 745 L240 790 Q240 820 270 820 L" + (tx - 30) + " 820 Q" + tx + " 820 " + tx + " 790 L" + tx + " 300";
-  s += '<path d="' + d1 + '" fill="none" stroke="' + INK + '" stroke-width="30" stroke-linejoin="round"/><path d="' + d1 + '" fill="none" stroke="#eef3f6" stroke-width="24" stroke-linejoin="round"/>';
-  var wt = 790 - 330 * w * 1.1;
-  s += '<path d="M240 750 L240 790 Q240 820 270 820 L' + (tx - 30) + ' 820 Q' + tx + ' 820 ' + tx + ' 790 L' + tx + ' ' + f(wt) + '" fill="none" stroke="#5f8fb3" stroke-width="20" stroke-linejoin="round"/>';
-  s += '<path d="' + d1 + '" fill="none" stroke="#fff" stroke-width="4" opacity=".55" stroke-linejoin="round" transform="translate(-6 -3)"/>';
-  // الهوا: كور بتتزنق كل ما المية تعلى
-  var top = 305, bot = wt - 10, n = 8; for (var i = 0; i < n; i++) { var yy = lerp(top + 6, bot, (i + 0.5) / n) + 2 * Math.sin(t * 9 + i); s += ball(tx + 3 * Math.sin(t * 7 + i * 2), yy, 6, "aG"); }
-  // الحساس: صندوق مجسم بعداد
-  var pr = clamp(w / 0.55); s += box3(tx - 70, 190, 120, 110, 36, 24, "#b9bec2") + G(tx - 10, 270, 0.7, gauge(0, 0, 60, pr * 0.8));
-  s += label(tx, 600, 450, 640, "هوا", BLUE, ease((u - 1.0) / 0.5), 22) + label(tx - 70, 240, 300, 160, "حساس الضغط", OLIVE, ease((u - 2.0) / 0.6), 24);
+shot(7, camMove([320, 560, 1.0], [320, 540, 1.08]), function (u, d, t) {
+  var w = clamp((u - 0.3) / (d - 2.4)) * 0.5, s = paper();
+  var wyL = 335 - 2 * TR * w;
+  s += realWasher(80, 400, 1.08, t, { ang: t * 20, water: w, pWater: wyL, air: true, hl: "pressure", hl2: "valve", dim: true, disp: "ملا" });
+  // نقط مية نازلة من الدرج
+  if (w < 0.49) { var a = rw(150, 110); for (var i = 0; i < 5; i++) s += ball(a[0] + (i % 2) * 8, a[1] + frac(t * 1.4 + i / 5) * 160, 5); }
+  // عداد الحساس مكبّر
+  var sp = rw(45, 97), gk = ease((u - 1.6) / 0.5);
+  s += op(gk, line(sp[0], sp[1], 150, 300, INK, 1.6) + G(150, 260, 1, R(-80, -60, 160, 110, BONE, 2.4, 10) + gauge(0, 20, 60, clamp(w / 0.5) * 0.8)));
+  s += label(rw(40, 260)[0], rw(40, 260)[1], 70, 960, "خرطوم هوا", BLUE, ease((u - 0.8) / 0.5), 22) + label(sp[0], sp[1] - 6, 330, 210, "حساس الضغط", OLIVE, ease((u - 2.0) / 0.6), 22);
   var done = ease((u - (d - 1.6)) / 0.4);
-  if (done > 0) s += G(250, 400, pop(done), R(-90, -34, 180, 68, ORANGE, 3, 34) + T("كفاية!", 0, 12, 34, "#fff", 900)) + arrow(tx - 75, 250, 350, 380, ORANGE, 3, done);
+  if (done > 0) s += G(470, 250, pop(done), R(-90, -34, 180, 68, ORANGE, 3, 34) + T("كفاية!", 0, 12, 34, "#fff", 900));
   return s;
 });
 // 8: السخان تحت بيسخن المية لأربعين أو ستين
-shot(8, camMove([320, 600, 1.15], [320, 560, 1.0]), function (u, d, t) {
-  var hk = clamp((u - 0.4) / 1.4), s = paper() + defs3d(), L = 290, r = 150;
-  var hcol = "rgb(" + Math.round(lerp(120, 235, hk)) + "," + Math.round(lerp(120, 80, hk)) + "," + Math.round(lerp(125, 50, hk)) + ")";
-  // السخان: ماسورة على شكل U في قاع الحلة، ماشية على طول المحور
-  var y1 = r * 0.7, y2 = r * 0.86, x0 = 30, x1 = L - 30, hd = "M" + x0 + " " + f(y1) + " H" + x1 + " A" + f(r * 0.4 * 0.2) + " " + f((y2 - y1) / 2) + " 0 0 1 " + x1 + " " + f(y2) + " H" + x0;
-  var heater = (hk > 0.3 ? '<ellipse cx="' + f(L / 2) + '" cy="' + f((y1 + y2) / 2) + '" rx="' + f(L * 0.55) + '" ry="40" fill="url(#glowO)" opacity="' + f(hk) + '"/>' : "") + '<path d="' + hd + '" fill="none" stroke="' + INK + '" stroke-width="14" stroke-linecap="round"/><path d="' + hd + '" fill="none" stroke="' + hcol + '" stroke-width="9" stroke-linecap="round"/><path d="' + hd + '" fill="none" stroke="#fff" stroke-width="2" opacity=".4" transform="translate(0 -2)"/>';
-  for (var i = 0; i < 12 && hk > 0.4; i++) { var bx = 40 + hash(i) * (L - 60), by = y1 - frac(t * 0.8 + hash(i + 3)) * 160; heater += ball(bx + 4 * Math.sin(t * 5 + i), by, 4 + hash(i) * 3, "aG"); }
-  s += G(120, 580, 1, tubCut(L, r, 0.4, t, { water: 0.45, inner: heater }));
+shot(8, camMove([320, 600, 1.12], [320, 560, 1.0]), function (u, d, t) {
+  var hk = clamp((u - 0.4) / 1.4), s = paper(), ex = "";
+  if (hk > 0.4) for (var i = 0; i < 12; i++) { var c = wc(0.22 + hash(i) * 0.56); ex += ball(c[0] + 4 * Math.sin(t * 5 + i), c[1] + TR - 20 - frac(t * 0.8 + hash(i + 3)) * 90, 3.5 + hash(i) * 3, "aG"); }
+  s += realWasher(60, 420, 1.05, t, { ang: t * 15, water: 0.45, heat: hk, hl: "heater", dim: true, extra: ex, disp: "٦٠°" });
   var tv = u < 2.2 ? lerp(20, 40, clamp((u - 0.6) / 1.2)) : lerp(40, 60, clamp((u - 2.4) / 1.0));
-  // ترمومتر مجسم
-  s += G(560, 210, 1, cylBody(180, 16, 0.4, "url(#glassG)") + ell(0, 0, 6.4, 16, "#fff"), 90) + ball(560, 410, 28, "rG") + R(553, 380 - (tv - 10) * 3, 14, 20 + (tv - 10) * 3, ORANGE, 1.4, 6);
-  s += T(ar(Math.round(tv)), 560, 495, 44, ORANGE, 900) + T("درجة", 560, 535, 24, INK, 800);
-  s += label(270, 695, 220, 880, "سخان", OLIVE, ease((u - 0.6) / 0.6), 26);
+  s += G(560, 170, 1, cylBody(180, 16, 0.4, "url(#glassG)") + ell(0, 0, 6.4, 16, "#fff"), 90) + ball(560, 370, 28, "rG") + R(553, 340 - (tv - 10) * 3, 14, 20 + (tv - 10) * 3, ORANGE, 1.4, 6);
+  s += T(ar(Math.round(tv)), 560, 455, 44, ORANGE, 900) + T("درجة", 560, 495, 24, INK, 800);
+  var hp = rw(250, 370);
+  s += label(hp[0], hp[1], 220, 960, "سخان", OLIVE, ease((u - 0.6) / 0.6), 26);
   return s;
 });
-// 9: حلتين: برة ثابتة، وجوه مخرمة بتطلع من جواها
-shot(9, camMove([320, 520, 1.0], [320, 520, 1.05]), function (u, d, t) {
-  var out = ease((u - 1.0) / 0.8) * (1 - ease((u - (d - 0.9)) / 0.7)) * 200, s = paper() + defs3d(), e = 0.4;
-  var tx = 260, ty = 540, L = 290, r = 165, ri = 140, Li = 270, ang = t * 40;
-  // ضل في الأرض
-  s += '<ellipse cx="' + f(tx + L / 2) + '" cy="' + f(ty + r + 40) + '" rx="' + f(L * 0.8) + '" ry="18" fill="rgba(0,0,0,.12)"/>';
-  // الحلة اللي برة
-  var hiTub = u < 2.4, hiDr = !hiTub;
-  s += G(tx, ty, 1, cylBody(L, r, e, "url(#mG)") + '<path d="' + cylD(L, r, e) + '" fill="url(#hatch)"/>' + ell(0, 0, r * e, r, "#c9ced2", 3) + ell(0, 0, ri * e * 1.02, ri * 1.02, "#3b4247", 2));
-  // الحلة اللي جوه: الجزء اللي جوه الحلة البرانية مستخبي
-  var id = "in" + (++CLIPN), dx = tx - out, inner = G(dx, ty, 1, cylBody(Li, ri, e, hiDr ? "url(#mG)" : "url(#mGd)") + drumHoles(Li, ri, ang, 14, 9) + ell(0, 0, ri * e, ri, "#d5d9dc", 2.6) + capHoles(ri, e, ang) + ell(0, 0, ri * e * 0.35, ri * 0.35, "#8f969c", 2));
-  s += '<clipPath id="' + id + '"><rect x="-600" y="-600" width="' + f(tx + 600) + '" height="2400"/><ellipse cx="' + tx + '" cy="' + ty + '" rx="' + f(ri * e * 1.02) + '" ry="' + f(ri * 1.02) + '"/></clipPath><g clip-path="url(#' + id + ')">' + inner + '</g>';
-  if (hiTub) s += G(tx, ty, 1, '<path d="' + cylD(L, r, e) + '" fill="none" stroke="' + BLUE + '" stroke-width="5" opacity=".7"/>');
-  s += label(tx + 200, ty - 120, 470, 230, "حلة برة ثابتة", BLUE, ease((u - 0.6) / 0.6), 24);
-  s += label(dx + 60, ty + 60, 300, 860, "حلة جوه مخرمة", OLIVE, ease((u - 2.6) / 0.6), 24);
+// 9: حلتين: برة ثابتة، وجوه مخرمة
+shot(9, camMove([320, 540, 1.0], [330, 520, 1.1]), function (u, d, t) {
+  var s = paper(), two = u >= 2.4;
+  s += realWasher(70, 410, 1.08, t, { ang: t * 40, water: 0.3, hl: two ? "drum" : "tub", dim: true });
+  var tp = rw(360, 70), dp = rw(300, 230);
+  s += label(tp[0], tp[1], 420, 210, "حلة برة ثابتة", BLUE, ease((u - 0.6) / 0.6), 24);
+  s += label(dp[0], dp[1], 300, 960, "حلة جوه مخرمة", OLIVE, ease((u - 2.6) / 0.6), 24);
   return s;
 });
 // 10: الموتور بيلف الحلة ناحية، يقف، ويلف الناحية التانية
-shot(10, camMove([330, 560, 1.12], [320, 560, 1.0]), function (u, d, t) {
+shot(10, camMove([330, 560, 1.08], [320, 560, 1.0]), function (u, d, t) {
   var cyc = 3.0, p = frac(u / cyc), a = p < 0.4 ? p / 0.4 : p < 0.5 ? 1 : p < 0.9 ? 1 - (p - 0.5) / 0.4 : 0, ang = a * 300;
-  var dir = p < 0.45 ? 1 : p < 0.5 || p >= 0.9 ? 0 : -1, s = paper() + defs3d(), e = 0.4;
-  // الحلة من ورا (البكرة على ضهرها)
-  var cx = 170, cy = 470, L = 300, r = 160;
-  s += G(cx, cy, 1, cylBody(L, r, e, "url(#mG)") + '<path d="' + cylD(L, r, e) + '" fill="url(#hatch)"/>' + ell(0, 0, r * e, r, "#c9ced2", 3));
-  // البكرة الكبيرة بتلف
-  var R1 = 130, pul = ell(0, 0, R1 * e, R1, "#b0b6bb", 2.6) + ell(0, 0, R1 * e * 0.88, R1 * 0.88, "#d5d9dc", 1.8);
-  for (var i = 0; i < 5; i++) { var q = (ang + i * 72) * Math.PI / 180; pul += line(0, 0, R1 * 0.85 * e * Math.cos(q), R1 * 0.85 * Math.sin(q), "#6a7177", 7); }
-  pul += ell(0, 0, 10, 22, "#6a7177", 2);
-  s += G(cx, cy, 1, pul);
-  // الموتور تحت: أسطوانة صغيرة
-  var mx = 190, my = 840, mr = 55;
-  s += G(mx, my, 1, cylBody(170, mr, e, OLIVE) + '<path d="' + cylD(170, mr, e) + '" fill="url(#hatch)"/>' + ell(0, 0, mr * e, mr, "#8a9b55", 2.6)) ;
-  for (var j = 1; j < 6; j++) s += line(mx + j * 26, my - mr + 6, mx + j * 26, my + mr - 6, "rgba(0,0,0,.25)", 3);
-  s += G(mx - 4, my, 1, ell(0, 0, 9, 22, "#c9ced2", 2) + line(0, 0, 8 * Math.cos(ang * 0.2), 20 * Math.sin(ang * 0.2), INK, 2));
-  // السير
-  var belt = "M" + f(cx - R1 * e) + " " + cy + " L" + f(mx - 4 - 9) + " " + my + " M" + f(cx + R1 * e) + " " + cy + " L" + f(mx - 4 + 9) + " " + my;
-  s += '<path d="' + belt + '" stroke="' + RUBBER + '" stroke-width="7"/><path d="' + belt + '" stroke="#8a8070" stroke-width="2" stroke-dasharray="8 10" stroke-dashoffset="' + f(-ang * 2) + '"/>';
-  s += ell(cx, cy, R1 * e, R1, "none", 6, ' stroke="' + RUBBER + '"');
-  s += label(mx + 100, my, 460, 960, "الموتور", OLIVE, ease((u - 0.3) / 0.6), 26) + label(cx + 20, cy + 300, 120, 980, "سير", GREY, ease((u - 1.0) / 0.6), 20);
-  // اتجاه اللف حوالين البكرة
-  if (dir !== 0) { var a0 = dir > 0 ? -2.4 : -0.7, a1 = dir > 0 ? -0.7 : -2.4, pa = ""; for (var m = 0; m <= 12; m++) { var qq = lerp(a0, a1, m / 12); pa += (m ? " L" : "M") + f(cx + 190 * e * Math.cos(qq)) + " " + f(cy + 190 * Math.sin(qq)); } s += '<path d="' + pa + '" fill="none" stroke="' + ORANGE + '" stroke-width="7" stroke-linecap="round"/>' + arrow(cx + 190 * e * Math.cos(lerp(a0, a1, 0.9)), cy + 190 * Math.sin(lerp(a0, a1, 0.9)), cx + 190 * e * Math.cos(a1), cy + 190 * Math.sin(a1), ORANGE, 7, 1); }
-  else s += T("وقفة", cx, cy - 210, 30, ORANGE, 900);
-  // شباك من قدام بيبين اتجاه الهدوم
-  s += G(480, 210, 1, circle(0, 0, 100, "#d8d2c2", true, 3) + drum(82, ang, t, { water: 0.3, ph: a * 0.8, dir: 1 }));
+  var dir = p < 0.45 ? 1 : p < 0.5 || p >= 0.9 ? 0 : -1, s = paper();
+  s += realWasher(70, 420, 1.08, t, { ang: ang, water: 0.3, hl: "motor", dim: true });
+  var mp = rw(300, 372), dc = rw(160, 250);
+  s += label(mp[0], mp[1], 470, 960, "الموتور", OLIVE, ease((u - 0.3) / 0.6), 26) + label(rw(330, 230)[0], rw(330, 230)[1], 560, 230, "سير", GREY, ease((u - 1.0) / 0.6), 22);
+  if (dir !== 0) { var a0 = dir > 0 ? -2.6 : -0.5, a1 = dir > 0 ? -0.5 : -2.6, pa = "", R0 = 150; for (var m = 0; m <= 14; m++) { var qq = lerp(a0, a1, m / 14); pa += (m ? " L" : "M") + f(dc[0] + R0 * Math.cos(qq)) + " " + f(dc[1] + R0 * Math.sin(qq)); } s += '<path d="' + pa + '" fill="none" stroke="' + ORANGE + '" stroke-width="7" stroke-linecap="round"/>' + arrow(dc[0] + R0 * Math.cos(lerp(a0, a1, 0.9)), dc[1] + R0 * Math.sin(lerp(a0, a1, 0.9)), dc[0] + R0 * Math.cos(a1), dc[1] + R0 * Math.sin(a1), ORANGE, 7, 1); }
+  else s += T("وقفة", dc[0], dc[1] - 165, 32, ORANGE, 900);
+  return s;
+});
+// 12: الوسخ على التيشيرت بيطلع، زي الفرك بالإيد
+var SHIRT = "M-14 -12 L-6 -16 Q0 -11 6 -16 L14 -12 L21 -3 L13 1 L12 16 L-12 16 L-13 1 L-21 -3 Z";
+shot(12, camMove([320, 520, 1.1], [320, 540, 1.0]), function (u, d, t) {
+  var s = paper(), sc = 11, id = "sh" + (++CLIPN), cx = 320, cy = 450, clean = clamp((u - 0.6) / (d - 1.4));
+  var g = '<rect x="-30" y="-30" width="60" height="60" fill="#5b7fa3"/>';
+  for (var i = -24; i < 24; i += 1.6) g += '<path d="M' + i + ' -30 V30" stroke="#4a6d90" stroke-width=".5"/><path d="M-30 ' + i + ' H30" stroke="#6b8fb3" stroke-width=".4"/>';
+  // البقع
+  var ST = [[-6, -4, 5], [5, 3, 4], [-3, 9, 3.5], [8, -8, 2.6], [-10, 2, 2.4], [2, -9, 2]];
+  ST.forEach(function (p, k) { var o2 = clamp(1 - clean * 1.2 + hash(k) * 0.3); if (o2 <= 0) return; var bl = "M" + f(p[0] + p[2]) + " " + f(p[1]); for (var a = 1; a <= 10; a++) { var q = a / 10 * Math.PI * 2, rr = p[2] * (0.75 + 0.35 * hash(k * 13 + a)); bl += " L" + f(p[0] + rr * Math.cos(q)) + " " + f(p[1] + rr * Math.sin(q)); } g += '<path d="' + bl + 'Z" fill="' + DIRT + '" opacity="' + f(o2 * 0.85) + '"/><path d="' + bl + 'Z" fill="url(#hatch)" opacity="' + f(o2) + '"/>'; });
+  s += G(cx, cy, sc, '<clipPath id="' + id + '"><path d="' + SHIRT + '"/></clipPath><g clip-path="url(#' + id + ')">' + g + '</g><path d="' + SHIRT + '" fill="none" stroke="' + INK + '" stroke-width=".26" stroke-linejoin="round"/><path d="M-6 -16 Q0 -10 6 -16" fill="none" stroke="' + INK + '" stroke-width=".22"/>');
+  // حبيبات وسخ طالعة من البقع مع المية
+  for (var k = 0; k < 26; k++) { var p0 = ST[k % ST.length], q2 = frac(t * 0.5 + hash(k)), lift = clamp((u - 0.5 - hash(k) * 1.2) / 1.2); if (lift <= 0) continue; var x = cx + sc * p0[0] + (hash(k + 5) - 0.5) * 60, y = cy + sc * p0[1] - q2 * 220 * lift; s += circle(x + 10 * Math.sin(t * 3 + k), y, 4 + hash(k) * 4, DIRT, false, 0.8); }
+  s += arrows(t, 140, 700, 140, 260, 4, WATER, 300) + flow3(t, [[540, 260], [540, 700]], 6, 0.8, 6);
+  s += label(cx + sc * -6, cy + sc * -4, 160, 190, "الوسخ", DIRT, ease((u - 0.4) / 0.5), 26);
+  // إيدين بتفرك التيشيرت
+  var rub = Math.sin(t * 8) * 26;
+  s += op(ease((u - 1.8) / 0.5), hand(230 + rub, 590, 1.5, -8) + G(410 - rub, 605, 1.5, '<g transform="scale(-1 1)">' + hand(0, 0, 1, -8) + '</g>'));
+  return s;
+});
+// 13: الطلمبة بتشفط المية الوسخة لخرطوم الصرف
+shot(13, camMove([260, 720, 1.25], [320, 600, 1.0]), function (u, d, t) {
+  var w = 0.4 * (1 - clamp((u - 0.5) / (d - 0.8))), s = paper();
+  s += realWasher(70, 400, 1.08, t, { ang: t * 10, water: w, dirty: true, pump: t, hl: u < 2.2 ? "pump" : "drain", hl2: u < 2.2 ? "drain" : "pump", dim: true });
+  var tb = wc(0.2), pp = WP.pump, pts = [[tb[0], tb[1] + TR], [pp[0] + 20, pp[1]], [pp[0] + 10, pp[1] + 10], [pp[0] + WDX * 0.8, pp[1] + 10 + WDY * 0.8], [pp[0] + WDX * 0.8, pp[1] - 150 + WDY * 0.8]];
+  pts = pts.map(function (p) { return rw(p[0], p[1]); });
+  s += flow3(t, pts, 16, 0.7, 5.5, "dG");
+  var pw = rw(pp[0], pp[1]);
+  s += label(pw[0], pw[1], 120, 960, "طلمبة", ORANGE, ease((u - 0.5) / 0.6), 26) + label(pts[4][0], pts[4][1], 420, 300, "الصرف", OLIVE, ease((u - 2.4) / 0.6), 24);
+  return s;
+});
+// 19: سوست، ومخمدات، وكتل خرسانة
+shot(19, camMove([320, 540, 1.0], [320, 520, 1.06]), function (u, d, t) {
+  var hl = u < 1.0 ? "spring" : u < 1.9 ? "damper" : "concrete", s = paper();
+  s += realWasher(70, 420, 1.08, t, { ang: t * 600, mode: "press", blur: true, shake: 0.7, hl: hl, dim: true, disp: "عصر" });
+  var sp = rw(WP.springA[0], WP.springA[1] + 10), dp = rw(130, 400), cp = rw(WP.conc[0], WP.conc[1]);
+  s += label(sp[0], sp[1], 330, 330, "سوست", ORANGE, ease((u - 0.2) / 0.5), 24) + label(dp[0], dp[1], 300, 980, "مخمدات", ORANGE, ease((u - 1.0) / 0.5), 24);
+  s += label(cp[0], cp[1], 440, 250, "خرسانة", ORANGE, ease((u - 2.0) / 0.5), 28) + G(470, 170, 1, numBox("+٢٠ كيلو", 0, 0, (u - 2.8) / 0.4, 26));
+  return s;
+});
+// 20: حجارة أسمنت جوه غسالتك
+shot(20, camMove([320, 540, 1.0], [320, 540, 1.06]), function (u, d, t) {
+  var k = ease((u - 0.3) / 0.9), s = paper();
+  s += realWasher(40, 450, 0.92, t, { ang: t * 30, noConc: true });
+  var a = rw(110, 86), x = lerp(a[0], 330, k), y = lerp(a[1], 840, k * k), sc = 0.92 + k * 1.0;
+  if (k > 0.95) s += '<ellipse cx="' + f(x + 85 * sc) + '" cy="' + f(y + 40 * sc) + '" rx="' + f(110 * sc * 0.8) + '" ry="12" fill="rgba(0,0,0,.18)"/>';
+  s += G(x, y, sc, box3(0, 0, 130, 34, 45, 27, "#c9b48a") + '<rect x="0" y="0" width="130" height="34" fill="url(#soilDots)"/>');
+  s += op(ease((u - 1.3) / 0.4), T("حجارة أسمنت!", 320, 220, 48, ORANGE, 900));
+  s += check(540, 330, (u - 2.2) / 0.4) + op(ease((u - 2.3) / 0.4), T("ثابتة", 540, 400, 30, OLIVE, 900));
   return s;
 });
 
@@ -396,26 +515,6 @@ shot(11, camMove([320, 520, 1.0], [320, 520, 1.15]), function (u, d, t) {
   var ang = u * 70, s = paper() + G(320, 520, 1, circle(0, 0, 250, "#d8d2c2", true, 3) + drum(225, ang, t, { water: 0.35, n: 4, ph: u * 0.35, hlLift: true, big: 1.2 }));
   var sp = frac(u * 0.35 + 0.0); if (sp > 0.6 && sp < 0.75) for (var i = 0; i < 6; i++) s += drop(320 + (i - 2.5) * 30, 650 - Math.sin((sp - 0.6) / 0.15 * Math.PI) * 50 * (1 + (i % 2)), 1.2);
   s += label(320 + 205 * Math.cos((ang + 90) * Math.PI / 180), 520 + 205 * Math.sin((ang + 90) * Math.PI / 180), 200, 880, "بروزات", ORANGE, ease((u - 0.4) / 0.6), 26);
-  return s;
-});
-// 12: الوسخ بيطلع من القماش، زي الفرك بالإيد
-shot(12, camMove([320, 500, 1.1], [320, 520, 1.0]), function (u, d, t) {
-  var s = paper(), id = "fab" + (++CLIPN), g = R(-600, -600, 1840, 2000, "#46698a", 0);
-  for (var i = 0; i < 20; i++) g += line(60 + i * 26, 200, 60 + i * 26, 640, "#2f4c66", 8) + line(60, 210 + i * 22, 580, 210 + i * 22, "#5b7fa3", 7);
-  // نقط وسخ بتخرج
-  for (var k = 0; k < 22; k++) { var q = frac(t * 0.35 + hash(k)), x = 90 + hash(k + 9) * 460, y0 = 280 + hash(k + 3) * 300, lift = clamp((u - 0.4 - hash(k) * 1.6) / 1.4); g += '<circle cx="' + f(x + lift * 60 * Math.sin(k)) + '" cy="' + f(y0 - lift * 180 - q * 10) + '" r="' + f(6 + hash(k) * 5) + '" fill="' + DIRT + '" opacity="' + f(1 - lift * 0.8) + '"/>'; }
-  s += clip(id, "M60 200 H580 V640 H60Z", g) + R(60, 200, 520, 440, "none", 3, 8);
-  s += arrows(t, 120, 620, 120, 240, 4, WATER, 380) + label(220, 380, 220, 150, "الوسخ", DIRT, ease((u - 0.8) / 0.5), 26);
-  // إيدين بتفرك
-  var rub = Math.sin(t * 8) * 30;
-  s += op(ease((u - 2.0) / 0.5), R(170, 740, 300, 120, "#5b7fa3", 2.5, 10) + hatchR(170, 740, 300, 120) + hand(250 + rub, 800, 1.6, 0) + G(390 - rub, 830, 1.6, '<g transform="scale(-1 1)">' + hand(0, 0, 1, 0) + '</g>'));
-  return s;
-});
-// 13: الطلمبة بتشفط المية الوسخة لخرطوم الصرف
-shot(13, camMove([280, 700, 1.25], [320, 600, 1.0]), function (u, d, t) {
-  var w = 0.4 * (1 - clamp((u - 0.5) / (d - 0.8))), s = paper() + section(320, 520, 1.0, t, { ang: t * 10, water: w, dirty: true, pump: t, hl: u < 2.2 ? "pump" : "drain", dim: true });
-  s += flow(t, [[190, 650], [180, 700], [180, 735], [354, 735], [410, 760], [410, 1000]], 16, DIRT, 0.7, 6);
-  s += label(180, 735, 260, 900, "طلمبة", ORANGE, ease((u - 0.5) / 0.6), 26) + label(410, 850, 330, 960, "الصرف", OLIVE, ease((u - 2.4) / 0.6), 24);
   return s;
 });
 // 14: شطف ×٢ ×٣
@@ -463,22 +562,4 @@ shot(18, camMove([320, 560, 1.05], [320, 540, 1.1]), function (u, d, t) {
   s += G(320, 630 - j, 0.9, washer(0, -10, 1, t, { ang: t * 900, mode: "press", blur: true, lock: true, disp: "عصر" }), r);
   for (var i = 0; i < 3; i++) s += line(90 - i * 10, 520 + i * 60, 60 - i * 10, 520 + i * 60, INK, 3) + line(550 + i * 10, 520 + i * 60, 580 + i * 10, 520 + i * 60, INK, 3);
   return s + qMark(500, 250, (u - 0.4) / 0.35);
-});
-// 19: سوست، ومخمدات، وكتل خرسانة
-shot(19, camMove([320, 520, 1.0], [320, 500, 1.06]), function (u, d, t) {
-  var hl = u < 1.0 ? "spring" : u < 1.9 ? "damper" : "concrete", s = paper() + section(320, 540, 1.0, t, { ang: t * 600, shake: 0.6, hl: hl, dim: true });
-  s += label(170, 400, 200, 180, "سوست", ORANGE, ease((u - 0.2) / 0.5), 24) + label(205, 760, 230, 930, "مخمدات", ORANGE, ease((u - 1.0) / 0.5), 24);
-  s += label(320, 360, 470, 160, "خرسانة", ORANGE, ease((u - 2.0) / 0.5), 28) + G(470, 230, 1, numBox("+٢٠ كيلو", 0, 0, (u - 2.8) / 0.4, 28));
-  return s;
-});
-// 20: حجارة أسمنت جوه غسالتك
-shot(20, camMove([320, 520, 1.0], [320, 520, 1.08]), function (u, d, t) {
-  var k = ease((u - 0.3) / 0.9), s = paper() + section(240, 560, 0.85, t, { ang: t * 600, concOut: true });
-  // الكتلة طالعة برة وبتقع جنب الغسالة
-  var x = lerp(240 - 51, 420, k), y = lerp(560 - 174, 800, k * k);
-  s += G(x, y, 1 + k * 1.0, concBlock(0, 0, 102, 39, true));
-  if (k > 0.95) s += '<ellipse cx="' + f(x + 80) + '" cy="' + f(y + 66) + '" rx="110" ry="10" fill="rgba(0,0,0,.18)"/>';
-  s += op(ease((u - 1.3) / 0.4), T("حجارة أسمنت!", 320, 240, 48, ORANGE, 900));
-  s += check(520, 380, (u - 2.2) / 0.4) + op(ease((u - 2.3) / 0.4), T("ثابتة", 520, 450, 30, OLIVE, 900));
-  return s;
 });
