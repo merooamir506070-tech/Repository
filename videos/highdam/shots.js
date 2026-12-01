@@ -105,6 +105,24 @@ function egypt(t, o) {
   return s;
 }
 
+// لمبة حقيقية متعلقة: دواية، وقلاووظ، وإزازة كمترية، وفتلة منورة (x,y = أول الدواية من فوق)
+function bulb(x, y, t, sc) {
+  var fl = 0.85 + 0.15 * Math.sin(t * 9) * Math.sin(t * 3.3), s = "";
+  s += '<circle cx="0" cy="175" r="' + f(170 * fl) + '" fill="url(#glowW)"/>';
+  for (var i = 0; i < 10; i++) { var q = (i / 10) * Math.PI * 2 + 0.3, r0 = 105 + 6 * Math.sin(t * 4 + i), r1 = r0 + 26 + 10 * Math.sin(t * 5 + i * 2); s += op(0.7 * fl, line(Math.cos(q) * r0, 175 + Math.sin(q) * r0, Math.cos(q) * r1, 175 + Math.sin(q) * r1, "#e0a93a", 4)); }
+  s += R(-24, 0, 48, 46, "#4a4440", 2.4, 6) + R(-24, 0, 48, 46, "url(#hatchW)", 0, 6);
+  s += shape("M-20 46 H20 L19 84 Q0 92 -19 84 Z", "#b9bec4", false, 2.2);
+  for (var k = 0; k < 4; k++) s += '<path d="M-21 ' + f(52 + k * 8) + ' Q0 ' + f(60 + k * 8) + ' 21 ' + f(52 + k * 8) + '" stroke="' + INK + '" stroke-width="1.6" fill="none"/>';
+  var glass = "M-18 86 C-18 110 -72 122 -72 176 A72 72 0 0 0 72 176 C72 122 18 110 18 86 Z";
+  s += '<path d="' + glass + '" fill="#fff4cc" opacity=".92" stroke="' + INK + '" stroke-width="2.6"/>';
+  s += '<circle cx="0" cy="160" r="' + f(46 * fl) + '" fill="url(#glowO)" opacity=".55"/>';
+  s += line(-8, 90, -22, 156, INK, 2) + line(8, 90, 22, 156, INK, 2) + line(0, 90, 0, 128, INK, 1.6);
+  var c = "M-22 156"; for (var j = 0; j < 8; j++) c += " Q" + f(-22 + j * 5.5 + 2.75) + " " + f(j % 2 ? 166 : 146) + " " + f(-22 + (j + 1) * 5.5) + " 156";
+  s += '<path d="' + c + '" stroke="#fff1a8" stroke-width="7" fill="none" opacity="' + f(0.8 * fl) + '"/><path d="' + c + '" stroke="' + ORANGE + '" stroke-width="2.6" fill="none"/>';
+  s += '<path d="M-48 150 Q-52 186 -30 214" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>';
+  return G(x, y, sc || 1, s);
+}
+
 // ════════════════ المشاهد ════════════════
 // 0: لمبة الأوضة، والسلك طالع من الشباك لحد السد في أسوان
 shot(0, camMove([250, 500, 1.35], [320, 520, 1.0]), function (u, d, t) {
@@ -114,9 +132,9 @@ shot(0, camMove([250, 500, 1.35], [320, 520, 1.0]), function (u, d, t) {
   var win = '<rect x="360" y="260" width="240" height="320" fill="' + SKY + '"/>' + water(360, 600, 470, 600, t, 3) + R(372, 440, 216, 24, "#d8cfbe", 1.6) + hatchR(372, 440, 216, 24) + shape("M360 470 L360 440 L380 430 L380 470 Z", ROCK, false, 1) + sunS(540, 320, 22, t);
   s += clipR(360, 260, 240, 320, win) + R(350, 250, 260, 340, "none", 10) + R(350, 250, 260, 340, "none", 3) + line(480, 250, 480, 590, INK, 4);
   // السلك من السقف للشباك ونبضات ماشية للمبة
-  var wire = [[470, 455], [470, 230], [470, 150], [200, 150], [200, 330]];
+  var wire = [[470, 455], [470, 230], [470, 150], [200, 150], [200, 300]];
   s += poly(wire, INK, 3.4) + pulses(t, wire, 4, 150);
-  s += lamp(200, 400, t, true, 2);
+  s += bulb(200, 300, t, 1.15);
   s += label(470, 452, 520, 700, "أسوان", ORANGE, ease((u - 1.6) / 0.8));
   return s;
 });
