@@ -2,7 +2,7 @@
 import json, os, subprocess
 D = os.path.dirname(os.path.abspath(__file__)) + "/.."
 T = json.loads(open(D + "/build/timing.js", encoding="utf-8").read().split("=", 1)[1].rstrip().rstrip(";"))
-L = T["lines"]; SIZES = [4, 3, 3, 4, 5]; os.makedirs(D + "/build/clips", exist_ok=True)
+L = T["lines"]; SIZES = [3, 4, 4, 3, 4]; os.makedirs(D + "/build/clips", exist_ok=True)
 part = [p for p, n in enumerate(SIZES, 1) for _ in range(n)]
 for i, l in enumerate(L):
     a = 0 if i == 0 else l["start"] - 0.15
