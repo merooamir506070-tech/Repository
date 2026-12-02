@@ -248,7 +248,6 @@ shot(5, camMove([280, 520, 1.08], [320, 580, 0.98]), function (u, d, t) {
 shot(6, camMove([320, 600, 1.1], [320, 640, 1.65]), function (u, d, t) {
   var s = sect(t, { walls: 1, lvl: BED });
   s += worker(244, BED, 0.5, t, CREW[0]) + worker(296, BED, 0.5, t + 1, CREW[2]) + worker(350, BED, 0.52, t + 2, CREW[1]) + worker(398, BED, 0.5, t + 3, CREW[3]);
-  s += op(ease((u - 0.6) / 0.5), T("عمال", 270, BED - 122, 22, OLIVE, 800) + line(232, BED - 116, 308, BED - 116, OLIVE, 2)) + op(ease((u - 1.2) / 0.5), T("مهندسين", 372, BED - 122, 18, OLIVE, 800) + line(336, BED - 116, 412, BED - 116, OLIVE, 2));
   for (var i = 0; i < 4; i++) { var q = wrap(t * 0.8 + i * 0.25, 0, 1); s += circle(DL + 10, WS + 40 + q * 250, 3, WATERD, false, 0.8) + circle(DR - 10, WS + 80 + q * 210, 3, WATERD, false, 0.8); }
   return s + numBox("ناشفة", 320, 470, (u - 0.8) / 0.4, 26);
 });
