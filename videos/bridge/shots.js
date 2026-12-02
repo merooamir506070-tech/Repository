@@ -141,14 +141,29 @@ shot(0, camMove([320, 560, 0.9], [320, 520, 1.05]), function (u, d, t) {
   s += arrows(t, 120, 780, 520, 780, 4, BLUE, 140);
   return s + qMark(320, 200, (u - 2.6) / 0.5);
 });
-// 1: طب إزاي يصبّوا خرسانة في مكان كله مية؟ جردل بيتصب والخرسانة بتسيح في المية
+// 1: طب إزاي يصبّوا خرسانة في مكان كله مية؟ بمب خرسانة بخرطوم بيصب والخرسانة بتسيح في المية
 shot(1, camMove([320, 520, 1.15], [320, 560, 1.05]), function (u, d, t) {
   var s = sky() + clouds(t, 120) + ground(-700, 1340, BED, ROCK) + water(-700, 1340, WS, BED, t);
-  var tip = ease((u - 0.2) / 0.6) * 70;
-  s += G(250, 300, 1.4, R(-40, -50, 80, 80, STEEL, 2.2, 6) + hatchR(-40, -50, 80, 80) + line(0, -50, 0, -300, INK, 2.4), tip);
-  var p = clamp((u - 0.6) / 1.2);
-  for (var i = 0; i < 18; i++) { var q = wrap(t * 0.9 + hash(i), 0, 1) * p, x = 300 + q * 30 + (hash(i + 2) - 0.5) * 20 + q * q * 260 * hash(i + 5), y = 340 + q * 340; s += op(1 - q * 0.8, circle(x, y, 10 + q * 26, "#bdb6a8", false, 1.2)); }
-  return s + crossMark(450, 520, 1.2, (u - 1.4) / 0.4);
+  // البر على الشمال وعليه عربية البمب، والدراع ممدود فوق المية وخرطوم بيصب خرسانة
+  s += shape("M-600 330 H120 L180 " + BED + " H-600 Z", "#c9b48a", true, 2) + R(-600, 320, 720, 12, GRASS, 1.6);
+  s += R(-70, 262, 200, 40, ORANGE, 2, 4) + hatchR(-70, 262, 200, 40) + R(90, 226, 50, 40, ORANGE, 2, 6) + R(104, 234, 26, 18, "#cfe0e8", 1.4, 3) + R(-60, 240, 60, 24, "#7b6f5f", 1.6, 3);
+  [-40, 20, 100].forEach(function (x) { s += circle(x, 306, 15, INK, false, 1) + circle(x, 306, 6, STEEL, false, 1); });
+  var sw = Math.sin(t * 1.3) * 4, J0 = [20, 250], J1 = [170, 120 + sw * 0.5], J2 = [330, 150 + sw], J3 = [372, 205 + sw];
+  s += members(seg(J0[0], J0[1], J1[0], J1[1]) + seg(J1[0], J1[1], J2[0], J2[1]) + seg(J2[0], J2[1], J3[0], J3[1]), 9, "#e0a23a");
+  [J0, J1, J2].forEach(function (j) { s += circle(j[0], j[1], 8, STEEL, false, 1.6); });
+  s += R(4, 236, 34, 26, "#7b6f5f", 1.6, 3);
+  var hx = 380 + Math.sin(t * 2.2) * 6, hy = 330;
+  s += '<path d="M' + f(J3[0]) + ' ' + f(J3[1]) + ' Q' + f(J3[0] + 14) + ' ' + f((J3[1] + hy) / 2) + ' ' + f(hx) + ' ' + f(hy) + '" stroke="' + INK + '" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M' + f(J3[0]) + ' ' + f(J3[1]) + ' Q' + f(J3[0] + 14) + ' ' + f((J3[1] + hy) / 2) + ' ' + f(hx) + ' ' + f(hy) + '" stroke="#3a3a3a" stroke-width="10" fill="none" stroke-linecap="round"/>';
+  var p = clamp((u - 0.5) / 0.6);
+  if (p > 0) {
+    var sy = hy + (WS - hy) * p;
+    s += '<path d="M' + f(hx - 6) + ' ' + f(hy) + ' Q' + f(hx - 8) + ' ' + f((hy + sy) / 2) + ' ' + f(hx - 4) + ' ' + f(sy) + ' L' + f(hx + 6) + ' ' + f(sy) + ' Q' + f(hx + 8) + ' ' + f((hy + sy) / 2) + ' ' + f(hx + 6) + ' ' + f(hy) + ' Z" fill="#a9a294" stroke="' + INK + '" stroke-width="1.4"/>';
+    s += line(hx, hy + 6, hx, sy, "#d8d2c4", 2, ' stroke-dasharray="6 8" stroke-dashoffset="' + f(-t * 120) + '"');
+  }
+  var pp = clamp((u - 1.0) / 1.2);
+  for (var i = 0; i < 18; i++) { var q = wrap(t * 0.9 + hash(i), 0, 1) * pp, x = hx + (hash(i + 2) - 0.5) * 20 + q * q * 220 * hash(i + 5), y = WS + 10 + q * 270; s += op(1 - q * 0.85, circle(x, y, 8 + q * 24, "#bdb6a8", false, 1.2)); }
+  s += label(120, 262, 190, 352, "بمب خرسانة", OLIVE, ease((u - 0.3) / 0.5), 18) + label(hx + 8, 290, 520, 260, "خرطوم", OLIVE, ease((u - 0.8) / 0.5), 18);
+  return s + crossMark(500, 560, 1.1, (u - 1.6) / 0.4);
 });
 // 2: بيحفروا في القاع ياخدوا عينات عشان يعرفوا الأرض الصلبة فين
 shot(2, camMove([320, 480, 1.05], [320, 620, 0.98]), function (u, d, t) {
