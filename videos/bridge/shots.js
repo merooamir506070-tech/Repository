@@ -255,10 +255,13 @@ shot(6, camMove([320, 600, 1.1], [320, 640, 1.65]), function (u, d, t) {
 // 7: طين القاع ضعيف: بلوك تقيل بيغطس فيه
 shot(7, camMove([320, 640, 1.5], [320, 660, 1.7]), function (u, d, t) {
   var s = sect(t, { walls: 1, lvl: BED }), sink = 60 * ease((u - 0.6) / 1.8);
-  s += R(260, BED - 70 + sink, 120, 70, "#7b6f5f", 2.4, 4) + hatchR(260, BED - 70 + sink, 120, 70) + T("آلاف الأطنان", 320, BED - 28 + sink, 18, "#fff", 900);
-  s += '<path d="M250 ' + f(BED) + ' q-12 ' + f(-sink * 0.3) + ' -26 0 M390 ' + f(BED) + ' q12 ' + f(-sink * 0.3) + ' 26 0" stroke="' + INK + '" stroke-width="2" fill="' + MUD + '"/>';
-  s += arrows(t, 320, 520, 320, 600, 3, ORANGE, 80);
-  return s + label(450, 760, 520, 860, "طين ضعيف", ORANGE, ease((u - 1.2) / 0.5), 20);
+  // كتلة وزن حديد (شكل الوزن المعروف بشبه منحرف ومقبض فوق) بتغطس في الطين
+  var wy = BED + sink, wob = Math.sin(t * 14) * 1.2 * (sink < 59 ? 1 : 0);
+  s += G(320 + wob, wy, 1, '<path d="M-30 -112 C-30 -150 30 -150 30 -112" stroke="' + INK + '" stroke-width="20" fill="none"/><path d="M-30 -112 C-30 -150 30 -150 30 -112" stroke="#4a4744" stroke-width="15" fill="none"/>'
+    + shape("M-50 -112 H50 L72 0 H-72 Z", "#4a4744", false, 2.6) + '<path d="M-50 -112 H50 L72 0 H-72 Z" fill="url(#hatchW)"/>' + line(-44, -104, 44, -104, "#8b8f96", 3) + T("طن", 0, -30, 40, "#fff", 900));
+  s += '<path d="M248 ' + f(BED) + ' q-12 ' + f(-sink * 0.3) + ' -26 0 M392 ' + f(BED) + ' q12 ' + f(-sink * 0.3) + ' 26 0" stroke="' + INK + '" stroke-width="2" fill="' + MUD + '"/>' + numBox("آلاف الأطنان", 320, 410, (u - 0.3) / 0.4, 16);
+  s += arrows(t, 320, 450, 320, 525, 3, ORANGE, 90);
+  return s + op(ease((u - 1.2) / 0.5), T("طين ضعيف", 320, 845, 30, ORANGE, 900));
 });
 // 8: بيدقوا خوازيق لحد ما توصل للصخر
 shot(8, camMove([320, 620, 1.0], [320, 720, 1.0]), function (u, d, t) {

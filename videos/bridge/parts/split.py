@@ -8,6 +8,8 @@ os.makedirs(D + "/build", exist_ok=True)
 T, frames, t, li = [], b"\x00\x00" * int(0.3 * SR), 0.3, 0
 # حدود مظبوطة بالإيد (بداية السكتة بالثانية) للأجزاء اللي التقسيم التلقائي غلط فيها
 FORCE = {}
+# مقاطع اتقالت مرتين في التسجيل وبتتشال (بالثانية بعد قص السكوت من الأول)
+CUTS = {3: [(12.64, 14.40)]}
 GAP = b"\x00\x00" * int(0.35 * SR)
 for p, n in enumerate(SIZES, 1):
     src = f"{D}/parts/p{p}.wav"
@@ -17,6 +19,9 @@ for p, n in enumerate(SIZES, 1):
             frames += b"\x00\x00" * int(dur * SR) + GAP; t += dur + 0.35; li += 1
         print(f"part {p}: missing, estimated"); continue
     tmp = D + "/build/tmp.wav"; V.decode(src, tmp, trim=True); fr = V.wav_frames(tmp)
+    for c0, c1 in sorted(CUTS.get(p, []), reverse=True):
+        fr = fr[:int(c0 * SR) * 2] + fr[int(c1 * SR) * 2:]
+    if p in CUTS: V.write_wav(tmp, fr)
     sg, total = V.speech_segments(tmp, 0.08 if p in FORCE else 0.12)
     # نختار حدود السطور من بين السكتات: أقرب سكتة للحد المتوقع (بنسبة عدد الحروف)، ونفضّل السكتات الطويلة
     a0, a1 = sg[0][0], sg[-1][1]; L_ = [len(lines[li + k].replace(" ", "")) for k in range(n)]
