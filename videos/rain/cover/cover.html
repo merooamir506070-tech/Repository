@@ -1,0 +1,44 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#ede4cf}
+svg{position:absolute;inset:0}
+.h{position:absolute;left:8px;right:8px;top:22px;text-align:center;color:#2a2622}
+.h1{font:900 34px/1.25 "Noto Sans Arabic"}
+.h2{display:inline-block;margin-top:6px;padding:0 14px 6px;border:2.5px solid #2a2622;border-radius:12px;box-shadow:4px 4px 0 #2a2622;font:900 32px/1.4 "Noto Sans Arabic";transform:rotate(-2deg);background:#c4532c;color:#fff}
+.sub{position:absolute;left:0;right:0;bottom:22px;text-align:center}
+.sub span{display:inline-block;border:2px solid #2a2622;border-radius:30px;padding:4px 18px 8px;font:800 19px "Noto Sans Arabic";box-shadow:3px 3px 0 #2a2622;background:#f4efe0;color:#2a2622}
+</style></head><body><div class="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowR" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3b2a" stop-opacity=".9"/><stop offset="1" stop-color="#ff3b2a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowA" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb020" stop-opacity=".95"/><stop offset="1" stop-color="#ffb020" stop-opacity="0"/></radialGradient>
+<linearGradient id="beamUp" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff3c8" stop-opacity=".85"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></linearGradient>
+<linearGradient id="beamL" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff3c8" stop-opacity=".85"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></linearGradient>
+<linearGradient id="skyR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f939d"/><stop offset="1" stop-color="#b8c3c2"/></linearGradient>
+<pattern id="aggr" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="6" cy="7" r="2.2" fill="#6d6964"/><circle cx="18" cy="19" r="1.8" fill="#6d6964"/><circle cx="20" cy="6" r="1.4" fill="#3d3a37"/></pattern>
+</defs></svg>
+<div class="h"><div class="h1">إزاي تسوق</div><div class="h2">تحت المطر؟</div></div>
+<div class="sub"><span>من غير ما تتزحلق!</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:24},(_,i)=>({start:i*5,end:i*5+4}))};</script>
+<script src="../style/helpers.js"></script>
+<script src="../style/panel.js"></script>
+<script src="../shots.js"></script>
+<script>
+var t=2.3,gy=860,s=paper();
+s+='<rect x="-20" y="-20" width="700" height="'+(gy+20)+'" fill="url(#skyR)" opacity=".55"/>';
+s+='<rect x="-20" y="'+gy+'" width="700" height="400" fill="'+ASPH+'"/>'+line(-20,gy,700,gy,INK,2.4);
+for(var x=-40;x<700;x+=120)s+='<rect x="'+x+'" y="'+(gy+80)+'" width="60" height="8" fill="#f1ead6"/>';
+s+=ripples(t,0.8,-20,660,gy+10,gy+250);
+s+=cloud(170,330,2.3,"#8f979b")+cloud(480,380,1.8,"#7f878b");
+s+=rain(t,1.5,-20,660,360,gy);
+// بركة قدام العربية ورشاش
+s+='<ellipse cx="150" cy="'+(gy+4)+'" rx="150" ry="13" fill="'+WATER+'" stroke="'+INK+'" stroke-width="2"/>';
+for(var i=0;i<16;i++){var a=-3.0+i*0.07,r=60+hash(i)*90;s+='<circle cx="'+f(150+Math.cos(a)*r)+'" cy="'+f(gy-6+Math.sin(a)*r*0.8)+'" r="'+f(4+hash(i+5)*5)+'" fill="'+WATERD+'" stroke="'+INK+'" stroke-width="1"/>';}
+s+=carSide(355,gy+6,t,{s:1.3,spin:0,beam:1,wiper:true,driver:true});
+s+=bubble(560,560,1,shape("M0 -56 L56 40 L-56 40 Z","#f2c26a",false,3)+T("!",0,30,60,INK,900));
+document.getElementById('s').innerHTML+='<g transform="scale(0.5625)">'+s+'</g>';
+</script></body></html>
