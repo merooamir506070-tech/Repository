@@ -43,29 +43,37 @@ function uterus(t, o) {
   return s;
 }
 
-// ── اللولب: الرأس (نص الدراعات) عند 0,0 والساق نازلة لحد 190 ──
-// type: "cu" نحاسي، "h" هرموني، "" سادة. open: 0 مضموم لفوق، 1 مفرود
+// ── اللولب (شكل حقيقي): الرأس عند 0,0 والساق نازلة لحد 190 ──
+// type: "cu" نحاسي (Copper T: سلك نحاس ملفوف على الساق + جلبتين نحاس على الدراعات)، "h" هرموني (خزان أبيض أسطواني على الساق)
+// open: 0 مضموم لفوق، 1 مفرود
 function iud(x, y, s, type, open, t, rot) {
-  var a = lerp(-80, 0, clamp(open == null ? 1 : open)), g = "";
-  // الساق
-  g += R(-7, -4, 14, 196, BONE, 2.2, 6);
-  if (type === "h") { g += R(-14, 22, 28, 140, HORM, 2.2, 10) + '<rect x="-14" y="22" width="28" height="140" rx="10" fill="url(#hatch)"/>'; for (var i = 0; i < 6; i++) g += circle(lerp(-6, 6, hash(i)), 36 + i * 22 + Math.sin(t * 2 + i) * 3, 3.2, "#fff", false, 0); }
-  if (type === "cu") { for (var j = 0; j < 22; j++) { var yy = 24 + j * 7; g += '<path d="M-10 ' + f(yy) + ' L10 ' + f(yy + 5) + '" stroke="' + INK + '" stroke-width="4.6" stroke-linecap="round"/><path d="M-10 ' + f(yy) + ' L10 ' + f(yy + 5) + '" stroke="' + (j % 3 === Math.floor(t * 4) % 3 ? CUL : CU) + '" stroke-width="2.6" stroke-linecap="round"/>'; } }
-  g += circle(0, 194, 8, BONE, false, 2.2) + circle(0, 194, 3, PAPER, false, 1.4);
-  // الدراعات
+  var a = lerp(-82, 0, clamp(open == null ? 1 : open)), g = "", sh = 0.5 + 0.5 * Math.sin(t * 1.6);
+  // الدراعات: بلاستيك أبيض رفيع مقوّس شوية لتحت، وفي آخره كورة صغيرة
   [1, -1].forEach(function (m) {
-    var arm = R(0, -6, 74, 12, BONE, 2.2, 6) + circle(74, 0, 9, BONE, false, 2.2);
-    if (type === "cu") arm += R(34, -8, 30, 16, CU, 2, 4) + line(40, -8, 40, 8, CUL, 2) + line(50, -8, 50, 8, CUL, 2);
+    var arm = '<path d="M0 0 Q44 -1 84 9" stroke="' + INK + '" stroke-width="10.5" fill="none" stroke-linecap="round"/><path d="M0 0 Q44 -1 84 9" stroke="#f7f5ef" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M4 -2 Q44 -3 80 6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".9"/>' + circle(86, 10, 8.5, "#f7f5ef", false, 2);
+    if (type === "cu") arm += '<g transform="translate(56 4) rotate(8)"><rect x="-15" y="-7.5" width="30" height="15" rx="3" fill="url(#cuV)" stroke="' + INK + '" stroke-width="1.8"/><path d="M-15 -2 H15" stroke="#fff" stroke-width="1.4" opacity=".55"/></g>';
     g += '<g transform="scale(' + m + ' 1) rotate(' + f(a) + ')">' + arm + '</g>';
   });
-  g += circle(0, 0, 9, BONE, false, 2.2);
+  // الساق
+  g += R(-5, -2, 10, 192, "url(#plH)", 2, 4);
+  if (type === "cu") {
+    g += R(-9.5, 26, 19, 152, "url(#cuH)", 2, 3);
+    for (var yy = 28; yy < 176; yy += 3.4) g += '<path d="M-9 ' + f(yy) + ' L9 ' + f(yy + 1.6) + '" stroke="#6a3110" stroke-width=".9" opacity=".55"/>';
+    g += '<rect x="-3" y="26" width="3" height="152" fill="#fff" opacity="' + f(0.25 + 0.3 * sh) + '"/>';
+  }
+  if (type === "h") {
+    g += R(-11, 30, 22, 112, "url(#resH)", 2, 10) + '<rect x="-13" y="27" width="26" height="118" rx="12" fill="none" stroke="#9aa3a8" stroke-width="1.2" opacity=".8"/>';
+    g += '<rect x="-5" y="36" width="3" height="100" rx="1.5" fill="#fff" opacity=".9"/>';
+    for (var i = 0; i < 5; i++) g += circle(lerp(-5, 5, hash(i)), 48 + i * 20 + Math.sin(t * 2 + i) * 3, 2.2, HORM, false, 0);
+  }
+  g += circle(0, 192, 6.5, "#f7f5ef", false, 2) + circle(0, 0, 7, "#f7f5ef", false, 2);
   return G(x, y, s, g, rot);
 }
-// الخيطين من تحت الساق
-function strings(x, y, len, t, p) {
+// الخيطين من تحت الساق (خيط نايلون)
+function strings(x, y, len, t, p, col) {
   var s = "", L_ = len * clamp(p == null ? 1 : p);
   if (L_ < 2) return "";
-  [-1, 1].forEach(function (m, k) { var sw = Math.sin(t * 1.8 + k) * 8; s += '<path d="M' + f(x + m * 2) + ' ' + f(y) + ' Q' + f(x + m * 4 + sw) + ' ' + f(y + L_ * 0.55) + ' ' + f(x + m * 7 + sw * 1.6) + ' ' + f(y + L_) + '" stroke="' + INK + '" stroke-width="2.2" fill="none"/>'; });
+  [-1, 1].forEach(function (m, k) { var sw = Math.sin(t * 1.8 + k) * 8, d = 'M' + f(x + m * 1.5) + ' ' + f(y) + ' Q' + f(x + m * 4 + sw) + ' ' + f(y + L_ * 0.55) + ' ' + f(x + m * 7 + sw * 1.6) + ' ' + f(y + L_); s += '<path d="' + d + '" stroke="' + INK + '" stroke-width="3.4" fill="none"/><path d="' + d + '" stroke="' + (col || "#5d7fa3") + '" stroke-width="1.8" fill="none"/>'; });
   return s;
 }
 // حيوان منوي: الراس عند x,y وبيبص ناحية ang (بالدرجات)، wig = قوة هزة الديل
@@ -129,13 +137,13 @@ shot(0, camMove([320, 420, 1.45], [320, 440, 1.2]), function (u, d, t) {
 });
 // 1: طب حاجة صغيرة كده بتعمل ده إزاي؟
 shot(1, camPush(320, 520, 1.0, 1.12), function (u, d, t) {
-  return paper() + dots(t, 120, 260, 400, 520, 14, PUTTY, 0.5) + iud(300, 330, 1.15, "", 1, t, Math.sin(t * 1.5) * 8) + qMark(470, 300, (u - 0.6) / 0.5);
+  return paper() + dots(t, 120, 260, 400, 520, 14, PUTTY, 0.5) + iud(300, 330, 1.15, "cu", 1, t, Math.sin(t * 1.5) * 8) + qMark(470, 300, (u - 0.6) / 0.5);
 });
 // 2: شكله زي حرف T، وطوله حوالي ٣٫٥ سم
 shot(2, camPush(320, 520, 1.0, 1.08), function (u, d, t) {
   var s = paper(), k = ease(u / 0.9);
   s += op(1 - k * 0.85, '<text x="320" y="700" text-anchor="middle" style="font:900 520px Noto Sans Arabic, sans-serif;fill:' + PUTTY + '">T</text>');
-  s += op(k, iud(320, 300, 1.6, "", 1, t));
+  s += op(k, iud(320, 300, 1.6, "cu", 1, t));
   s += op((u - 1.3) / 0.3, line(470, 290, 500, 290, INK, 2) + line(470, 610, 500, 610, INK, 2)) + dim(485, 290, 485, 610, ease((u - 1.4) / 0.6));
   s += nb(ar(3) + "٫" + ar(5) + " سم", 485, 700, (u - 1.9) / 0.4, 22);
   s += op((u - 0.6) / 0.4, pill("حرف T", 170, 700, false, 22));
@@ -144,20 +152,20 @@ shot(2, camPush(320, 520, 1.0, 1.08), function (u, d, t) {
 // 3: الدكتورة بتدخّله جوه الرحم في دقايق، ودراعاته بتتفرد
 shot(3, camMove([320, 560, 1.15], [320, 500, 1.3]), function (u, d, t) {
   var up = ease((u - 0.9) / 1.6), y = lerp(860, 352, up), open = ease((u - 2.7) / 0.7), tube = 1 - ease((u - 3.3) / 0.6);
-  var inner = iud(320, y, 1, "", open, t) + op(tube, R(310, y + 40, 20, 600, "#f1efe6", 2, 8)) + op(tube, R(310, y - 8, 20, 60, "#f1efe6", 2, 8) + '<rect x="310" y="' + f(y - 8) + '" width="20" height="60" fill="url(#glass)" opacity=".5"/>');
+  var inner = iud(320, y, 1, "cu", open, t) + op(tube, R(310, y + 40, 20, 600, "#f1efe6", 2, 8)) + op(tube, R(310, y - 8, 20, 60, "#f1efe6", 2, 8) + '<rect x="310" y="' + f(y - 8) + '" width="20" height="60" fill="url(#glass)" opacity=".5"/>');
   var s = paper() + op(ease(u / 0.5), uterus(t, { inner: inner }));
   // الجزء اللي تحت التجويف (جوه القناة والمهبل) باين برا القص
-  if (y > 600) s += iud(320, y, 1, "", 0, t);
+  if (y > 600) s += iud(320, y, 1, "cu", 0, t);
   s += op(tube, R(310, Math.max(y + 40, 772), 20, 300, "#f1efe6", 2, 8));
   s += label(440, 400, 450, 230, "الرحم", OLIVE, ease((u - 0.5) / 0.8));
   // ساعة: دقايق
-  var c = bubble(110, 200, (u - 1.8) / 0.4, circle(0, 0, 46, BONE, false, 3) + line(0, 0, Math.sin(t * 4) * 32, -Math.cos(t * 4) * 32, ORANGE, 4) + line(0, 0, 0, -22, INK, 4) + circle(0, 0, 4, INK, false, 0));
-  s += c + op((u - 2.0) / 0.4, T("دقايق", 110, 290, 24, INK, 800));
+  var c = bubble(175, 175, (u - 1.8) / 0.4, circle(0, 0, 46, BONE, false, 3) + line(0, 0, Math.sin(t * 4) * 32, -Math.cos(t * 4) * 32, ORANGE, 4) + line(0, 0, 0, -22, INK, 4) + circle(0, 0, 4, INK, false, 0));
+  s += c + op((u - 2.0) / 0.4, T("دقايق", 265, 185, 26, INK, 800));
   return s;
 });
 // 4: خيطين رفيعين لتحت
 shot(4, camMove([320, 520, 1.25], [320, 720, 1.7]), function (u, d, t) {
-  var s = paper() + uterus(t, { inner: iud(320, 352, 1, "", 1, t) }) + strings(320, 546, 330, t, ease(u / 1.2));
+  var s = paper() + uterus(t, { inner: iud(320, 352, 1, "cu", 1, t) }) + strings(320, 546, 330, t, ease(u / 1.2));
   s += label(328, 840, 410, 930, "خيطين", OLIVE, ease((u - 1.0) / 0.8));
   s += bubble(170, 880, (u - 2.6) / 0.4, circle(0, 0, 40, BONE, false, 3) + '<path d="M-16 0 L-4 12 L18 -12" stroke="' + OLIVE + '" stroke-width="7" fill="none" stroke-linecap="round"/>');
   return s;
