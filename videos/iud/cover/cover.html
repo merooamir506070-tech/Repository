@@ -15,6 +15,10 @@ svg{position:absolute;inset:0}
 <pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern><pattern id="hatchD" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V8" stroke="#2a2622" stroke-width="1.2" opacity=".28"/></pattern>
 <radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
 <radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+<linearGradient id="cuH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d3f17"/><stop offset=".3" stop-color="#d98a4a"/><stop offset=".45" stop-color="#f6c08a"/><stop offset=".65" stop-color="#c7743a"/><stop offset="1" stop-color="#6e3512"/></linearGradient>
+<linearGradient id="cuV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d3f17"/><stop offset=".3" stop-color="#d98a4a"/><stop offset=".45" stop-color="#f6c08a"/><stop offset=".65" stop-color="#c7743a"/><stop offset="1" stop-color="#6e3512"/></linearGradient>
+<linearGradient id="plH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9d6cc"/><stop offset=".4" stop-color="#ffffff"/><stop offset="1" stop-color="#cfcbc0"/></linearGradient>
+<linearGradient id="resH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d8d2c2"/><stop offset=".35" stop-color="#fbf8ef"/><stop offset=".55" stop-color="#f1ecdf"/><stop offset="1" stop-color="#c9c2b0"/></linearGradient>
 </defs></svg>
 <div class="h" id="h"><div class="h1" id="h1">إزاي اللولب</div><div class="h2" id="h2">بيمنع الحمل؟</div></div>
 <div class="sub" id="sub"><span id="subt">نحاس ولا هرمون؟</span></div>
@@ -31,6 +35,7 @@ var ut=uterus(t,{inner:iud(320,352,1,"cu",1,t)+ions(t,46,1)+sw.svg});
 ut+='<circle cx="320" cy="430" r="120" fill="url(#glowO)" opacity=".35"/>';
 
 s+='<g transform="translate(320 650) scale(1.05) translate(-320 -560)">'+ut+'</g>';
+s+='<circle cx="110" cy="850" r="110" fill="url(#glowO)" opacity=".45"/>'+iud(110,760,0.95,"cu",1,t,-8)+'<circle cx="530" cy="850" r="110" fill="url(#glowW)"/>'+iud(530,760,0.95,"h",1,t,8);
 var h=document.getElementById('h'),h2=document.getElementById('h2'),sub=document.getElementById('sub'),subt=document.getElementById('subt');
 h.style.top='22px';h.style.color='#2a2622';h2.style.background='#c4532c';h2.style.color='#fff';sub.style.bottom='22px';subt.style.background='#f4efe0';subt.style.color='#2a2622';
 document.getElementById('s').innerHTML+=W(s);
