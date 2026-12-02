@@ -102,11 +102,11 @@ function hdrops(t, n, k) {
   return s;
 }
 // صباع (عقلة الصباع) طالع من تحت
-function finger(x, y, t) {
+function finger(x, y, t, sc) {
   var g = R(-50, 0, 100, 700, SKIN, 3, 50) + '<rect x="-50" y="0" width="100" height="700" rx="50" fill="url(#hatch)"/>';
   g += R(-30, 10, 60, 70, "#f1d3c3", 2.2, 26) + '<path d="M-22 22 Q0 14 22 22" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>';
   g += '<path d="M-38 175 Q0 186 38 175 M-30 188 Q0 196 30 188" stroke="' + INK + '" stroke-width="2" fill="none"/>';
-  return G(x, y, 1, g, Math.sin(t * 0.8) * 1.5);
+  return G(x, y, sc || 1, g, Math.sin(t * 0.8) * 1.2);
 }
 // ورقة نتيجة بتتقلب برقم
 function calPage(x, y, txt, flip) {
@@ -126,10 +126,12 @@ function oldRing(x, y, r, t, cu) {
 // 0: حتة بلاستيك قد عقلة الصباع… بتمنع الحمل سنين
 shot(0, camMove([320, 420, 1.45], [320, 440, 1.2]), function (u, d, t) {
   var s = paper();
-  s += finger(430, 360, t);
-  s += bubble(230, 300, (u - 0.3) / 0.5, iud(0, -95, 1, "cu", 1, t, Math.sin(t * 1.2) * 6));
-  s += dim(140, 205, 140, 400, ease((u - 1.2) / 0.6));
-  s += op((u - 1.4) / 0.4, T("≈ عقلة صباع", 230, 470, 24, INK, 800));
+  // الصباع واللولب جنب بعض بنفس الطول: من راس الصباع لأول تنية = طول اللولب
+  s += finger(440, 205, t, 1.09);
+  s += bubble(240, 300, (u - 0.3) / 0.5, iud(0, -95, 1, "cu", 1, t, Math.sin(t * 1.2) * 3));
+  s += op((u - 1.0) / 0.4, line(110, 205, 520, 205, GREY, 2, ' stroke-dasharray="8 8"') + line(110, 397, 520, 397, GREY, 2, ' stroke-dasharray="8 8"'));
+  s += dim(352, 205, 352, 397, ease((u - 1.2) / 0.6));
+  s += op((u - 1.4) / 0.4, T("≈ عقلة صباع", 235, 470, 26, INK, 800));
   // سنين بتعدّي
   var yr = counter(u, 3.2, 6.0, 1, 10);
   if (u > 2.9) s += bubble(230, 620, (u - 2.9) / 0.4, calPage(0, 0, ar(yr), wrap(u * 1.6, 0, 1) < 0.25 && u < 6 ? wrap(u * 1.6, 0, 1) * 4 : 0)) + op((u - 3.2) / 0.4, T("سنين", 230, 745, 30, ORANGE, 900));
