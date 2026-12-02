@@ -175,6 +175,11 @@ function carSide(x, y, t, o) {
   var body = "M-195 -40 L-195 -78 Q-190 -100 -150 -104 L-90 -110 L-42 -165 Q-32 -176 8 -176 L108 -176 Q140 -173 160 -140 L186 -106 Q198 -98 198 -80 L198 -40 Q198 -24 182 -24 L-180 -24 Q-195 -24 -195 -40 Z";
   s += shape(body, o.col || ZCAR, true, 2.4);
   s += shape("M-80 -112 L-36 -160 L22 -160 L22 -112 Z", GLASS, false, 1.8) + shape("M34 -112 L34 -160 L104 -160 Q126 -158 140 -134 L150 -112 Z", GLASS, false, 1.8);
+  if (o.driver) {   // زيزو ورا الدريكسيون، باين من الشباك القدامي
+    var br = Math.sin(t * 1.8) * 0.8, hd = '<g transform="translate(0 ' + f(-128 + br) + ') scale(0.52)">' + shape("M-26 -6 C-30 -40 -14 -66 12 -66 C40 -66 52 -44 50 -18 C48 8 34 24 10 26 C-2 27 -10 24 -14 18 L-22 18 C-26 14 -24 10 -22 8 L-30 2 C-34 0 -32 -4 -28 -6 Z", SKIN, false, 2.6) + shape("M-18 -42 C-14 -70 30 -78 48 -52 C56 -38 54 -20 46 -8 C42 -22 34 -30 26 -30 C10 -30 0 -40 -18 -42 Z", "#2b2b2b", false, 2.6) + '<circle cx="-8" cy="-20" r="4.4" fill="' + INK + '"/><path d="M-16 -32 Q-8 -36 0 -31" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/></g>';
+    var inner = shape("M-22 -96 Q-4 -108 22 -104 L30 -80 L-30 -80 Z", SHIRT, true, 1.6) + R(-5, -114 + br, 10, 14, SKIN, 1.2, 2) + hd + '<path d="M-14 -100 Q-36 -104 -50 -116" stroke="' + INK + '" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M-14 -100 Q-36 -104 -50 -116" stroke="' + SHIRT + '" stroke-width="6" stroke-linecap="round" fill="none"/>' + G(-56, -118, 1, '<ellipse rx="4" ry="16" fill="none" stroke="#2b2826" stroke-width="4"/>', -20) + circle(-50, -116, 3.4, SKIN, false, 1);
+    s += clip("dw" + (++CLIPN), "M-80 -112 L-36 -160 L22 -160 L22 -112 Z", inner) + '<path d="M-80 -112 L-36 -160 L22 -160 L22 -112 Z" fill="#dfe8ec" opacity=".25" stroke="' + INK + '" stroke-width="1.8"/>';
+  }
   s += line(28, -110, 28, -40, INK, 1.6) + line(-90, -70, -60, -70, INK, 2.4) + line(50, -70, 80, -70, INK, 2.4);
   s += '<ellipse cx="-188" cy="-72" rx="8" ry="12" fill="#fff3c8" stroke="' + INK + '" stroke-width="1.4"/>' + R(188, -86, 10, 22, RED, 1.4, 3);
   if (o.hazard && on) s += '<circle cx="-190" cy="-58" r="30" fill="url(#glowA)"/><circle cx="194" cy="-58" r="30" fill="url(#glowA)"/>';
@@ -210,7 +215,7 @@ function card(x, y, w, h, k, inner, id) {
 
 // ══════════════════ المشاهد ══════════════════
 // 0: من بره: العربية ماشية على الطريق والمطر نازل فوقها من السحاب
-shot(0, camMove([320, 600, 0.9], [330, 620, 1.12]), function (u, d, t) {
+shot(0, camMove([320, 600, 0.9], [330, 680, 1.32]), function (u, d, t) {
   var off = wrap(t * 300, 0, 120), gy = 780, s = paper();
   var fl = Math.max(0, Math.sin(t * 1.3) > 0.97 ? 1 : 0);   // برق خفيف
   s += '<rect x="-600" y="-600" width="1840" height="' + (600 + gy) + '" fill="url(#skyR)" opacity=".55"/>' + op(fl * 0.5, '<rect x="-600" y="-600" width="1840" height="' + (600 + gy) + '" fill="#fff"/>');
@@ -219,7 +224,7 @@ shot(0, camMove([320, 600, 0.9], [330, 620, 1.12]), function (u, d, t) {
   s += ripples(t, 0.7, -300, 940, gy + 10, gy + 200);
   s += cloud(wrap(180 + t * 12, -200, 840), 200, 2.2, "#8f979b") + cloud(wrap(470 + t * 9, -200, 840), 250, 1.7, "#7f878b") + cloud(wrap(-40 + t * 10, -200, 840), 270, 1.5, "#9aa1a4");
   s += rain(t, 1.6, -300, 940, 220, gy);
-  s += carSide(330, gy + 6, t, { s: 1.15, spin: 7, beam: 1, wiper: true });
+  s += carSide(330, gy + 6, t, { s: 1.15, spin: 7, beam: 1, wiper: true, driver: true });
   // نقط بتخبط في سقف العربية وتطرطش
   for (var i = 0; i < 8; i++) { var q = (t * 1.5 + hash(i + 70)) % 1, px = 330 + (hash(i + 80) - 0.5) * 260, py = gy + 6 - 1.15 * (i % 2 ? 176 : 110); s += '<circle cx="' + f(px - q * 10) + '" cy="' + f(py - q * 18 + q * q * 30) + '" r="' + f(3 * (1 - q) + 1) + '" fill="' + WATERD + '" opacity="' + f(1 - q) + '"/><circle cx="' + f(px + q * 10) + '" cy="' + f(py - q * 14 + q * q * 26) + '" r="' + f(2.5 * (1 - q) + 1) + '" fill="' + WATERD + '" opacity="' + f(1 - q) + '"/>'; }
   return s;
