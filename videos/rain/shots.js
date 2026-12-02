@@ -224,14 +224,15 @@ shot(0, camMove([320, 600, 0.9], [330, 620, 1.12]), function (u, d, t) {
   for (var i = 0; i < 8; i++) { var q = (t * 1.5 + hash(i + 70)) % 1, px = 330 + (hash(i + 80) - 0.5) * 260, py = gy + 6 - 1.15 * (i % 2 ? 176 : 110); s += '<circle cx="' + f(px - q * 10) + '" cy="' + f(py - q * 18 + q * q * 30) + '" r="' + f(3 * (1 - q) + 1) + '" fill="' + WATERD + '" opacity="' + f(1 - q) + '"/><circle cx="' + f(px + q * 10) + '" cy="' + f(py - q * 14 + q * q * 26) + '" r="' + f(2.5 * (1 - q) + 1) + '" fill="' + WATERD + '" opacity="' + f(1 - q) + '"/>'; }
   return s;
 });
-// 1: الطريق من فوق، عربية زيزو ماشية في المطر
-shot(1, camMove([400, 700, 1.7], [330, 560, 1.0]), function (u, d, t) {
-  return road(t, { v: 260 }) + carTop(LANE_R, 330, OCAR, t, {}) + carTop(LANE_R, 720, ZCAR, t, { beam: 0 }) + label(LANE_R - 40, 720, 120, 860, "إنت", ORANGE, ease((u - 0.4) / 0.6), 20) + rain(t, 0.5);
+// 1: الطريق من فوق، العربيات ماشية في المطر (بتطلع لفوق)، وآخر المشهد بيوصل لنفس أماكن مشهد 2
+shot(1, camMove([380, 780, 1.45], [330, 560, 1.0]), function (u, d, t) {
+  var k = clamp(u / d), dy = 280 * (1 - k);
+  return road(t, { v: 140 }) + carTop(LANE_L, wrap(1150 - u * 420, -200, 1300), "#a3603f", t, { beam: 0.6 }) + carTop(LANE_R, 330 + dy, OCAR, t, {}) + carTop(LANE_R, 720 + dy, ZCAR, t, {}) + tag(LANE_R, 720 + dy + 120, (u - 0.3) / 0.4, "إنت", ORANGE, 90) + rain(t, 0.5);
 });
 // 2: العربية اللي قدام فرملت فجأة
 shot(2, camMove([360, 560, 1.0], [405, 420, 1.6]), function (u, d, t) {
   var br = u > 0.5;
-  return road(t, { v: lerp(260, 180, clamp(u - 0.5)) }) + carTop(LANE_R, 330, OCAR, t, { brake: br }) + carTop(LANE_R, 720, ZCAR, t, {}) + (br ? ring(LANE_R, 410, 60, t, ease((u - 0.6) / 0.5)) : "") + rain(t, 0.5);
+  return road(t, { v: lerp(260, 180, clamp(u - 0.5)) }) + carTop(LANE_L, 1150 - (u + L(2) - L(1)) * 420, "#a3603f", t, { beam: 0.6 }) + carTop(LANE_R, 330, OCAR, t, { brake: br }) + carTop(LANE_R, 720, ZCAR, t, {}) + (br ? ring(LANE_R, 410, 60, t, ease((u - 0.6) / 0.5)) : "") + rain(t, 0.5);
 });
 // 3: زيزو داس فرامل بس العربية بتتزحلق
 shot(3, camMove([405, 560, 1.4], [405, 480, 1.15]), function (u, d, t) {
