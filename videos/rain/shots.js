@@ -209,8 +209,21 @@ function card(x, y, w, h, k, inner, id) {
 }
 
 // ══════════════════ المشاهد ══════════════════
-// 0: من جوه العربية، المطر على الزجاج والمساحات شغالة
-shot(0, camMove([320, 560, 0.95], [320, 470, 1.18]), function (u, d, t) { return cockpit(t, {}); });
+// 0: من بره: العربية ماشية على الطريق والمطر نازل فوقها من السحاب
+shot(0, camMove([320, 600, 0.9], [330, 620, 1.12]), function (u, d, t) {
+  var off = wrap(t * 300, 0, 120), gy = 780, s = paper();
+  var fl = Math.max(0, Math.sin(t * 1.3) > 0.97 ? 1 : 0);   // برق خفيف
+  s += '<rect x="-600" y="-600" width="1840" height="' + (600 + gy) + '" fill="url(#skyR)" opacity=".55"/>' + op(fl * 0.5, '<rect x="-600" y="-600" width="1840" height="' + (600 + gy) + '" fill="#fff"/>');
+  s += '<rect x="-600" y="' + gy + '" width="1840" height="900" fill="' + ASPH + '"/>' + line(-600, gy, 1240, gy, INK, 2.4);
+  for (var x = -600; x < 1300; x += 120) s += '<rect x="' + f(x + off) + '" y="' + (gy + 70) + '" width="60" height="8" fill="#f1ead6"/>';
+  s += ripples(t, 0.7, -300, 940, gy + 10, gy + 200);
+  s += cloud(wrap(180 + t * 12, -200, 840), 200, 2.2, "#8f979b") + cloud(wrap(470 + t * 9, -200, 840), 250, 1.7, "#7f878b") + cloud(wrap(-40 + t * 10, -200, 840), 270, 1.5, "#9aa1a4");
+  s += rain(t, 1.6, -300, 940, 220, gy);
+  s += carSide(330, gy + 6, t, { s: 1.15, spin: 7, beam: 1, wiper: true });
+  // نقط بتخبط في سقف العربية وتطرطش
+  for (var i = 0; i < 8; i++) { var q = (t * 1.5 + hash(i + 70)) % 1, px = 330 + (hash(i + 80) - 0.5) * 260, py = gy + 6 - 1.15 * (i % 2 ? 176 : 110); s += '<circle cx="' + f(px - q * 10) + '" cy="' + f(py - q * 18 + q * q * 30) + '" r="' + f(3 * (1 - q) + 1) + '" fill="' + WATERD + '" opacity="' + f(1 - q) + '"/><circle cx="' + f(px + q * 10) + '" cy="' + f(py - q * 14 + q * q * 26) + '" r="' + f(2.5 * (1 - q) + 1) + '" fill="' + WATERD + '" opacity="' + f(1 - q) + '"/>'; }
+  return s;
+});
 // 1: الطريق من فوق، عربية زيزو ماشية في المطر
 shot(1, camMove([400, 700, 1.7], [330, 560, 1.0]), function (u, d, t) {
   return road(t, { v: 260 }) + carTop(LANE_R, 330, OCAR, t, {}) + carTop(LANE_R, 720, ZCAR, t, { beam: 0 }) + label(LANE_R - 40, 720, 120, 860, "إنت", ORANGE, ease((u - 0.4) / 0.6), 20) + rain(t, 0.5);
