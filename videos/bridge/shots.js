@@ -274,35 +274,3 @@ shot(17, camMove([320, 420, 1.3], [320, 540, 0.95]), function (u, d, t) {
   var s = elev(t, { full: true, asph: clamp((u - 0.2) / 1.0), rail: clamp((u - 1.0) / 1.0), lamps: clamp((u - 1.8) / 1.2), cars: u > 3.0 });
   return s + bubble(320, 200, (u - 3.0) / 0.4, R(-80, -30, 160, 54, OLIVE, 2.4, 12) + T("جاهز ✓", 0, 10, 26, "#fff", 900));
 });
-// 18: الهوا المضغوط في القيسون كان له تمن (العداد بيعلى وضربات قلب)
-shot(18, camPush(320, 560, 1.0, 1.12), function (u, d, t) {
-  var s = dark("#1f2a30") + '<rect x="40" y="360" width="560" height="380" fill="#3a4a52" stroke="#000" stroke-width="2"/>', v = clamp(0.2 + u / 3.5);
-  for (var m = 0; m < 3; m++) s += person(180 + m * 140, 730, 1.2, t + m, { hat: "cap", coat: ["#6d5d4e", COAT, "#7b6f5f"][m], arm: 0.3 });
-  s += gauge(320, 220, 90, v, t);
-  var hb = "M120 900 H250 l14 -40 l18 80 l16 -60 l10 20 H520", k = clamp(u / 1.5);
-  s += '<path d="' + hb + '" stroke="' + ORANGE + '" stroke-width="4" fill="none" stroke-dasharray="600" stroke-dashoffset="' + f(600 * (1 - wrap(t * 0.8, 0, 1))) + '"/>';
-  return s + op(ease((u - 1.2) / 0.4), T("تمن", 320, 340, 40, ORANGE, 900));
-});
-// 19: كوبري بروكلين، عمال طالعين من القيسون بوجع وشلل
-shot(19, camMove([320, 520, 0.85], [320, 640, 1.1]), function (u, d, t) {
-  var s = oldPaper() + water(-700, 1340, 700, 1100, t) + brooklyn(t, 700) + quay() + numBox("نيويورك", 320, 120, (u - 0.4) / 0.4, 24);
-  for (var m = 0; m < 4; m++) { var x = 120 + m * 130, k = clamp((u - 2.0 - m * 0.4) / 0.6); s += op(k, person(x, 960, 1.1, t + m, { hat: "cap", coat: ["#6d5d4e", COAT, "#7b6f5f", "#4a5a3c"][m], arms: [0.8 + Math.sin(t * 3 + m) * 0.2, 0.6], hurt: true })); }
-  return s + label(300, 860, 520, 1000, "وجع في المفاصل", ORANGE, ease((u - 3.4) / 0.5), 18);
-});
-// 20: المهندس واشنطن روبلينج اتشل، قاعد ورا الشباك ومش قادر ينزل
-shot(20, camMove([320, 520, 1.0], [300, 540, 1.15]), function (u, d, t) {
-  var s = oldPaper() + R(320, 200, 260, 320, "#cfe0e8", 3) + G(0, 0, 1, '<g transform="translate(450 470) scale(0.35)">' + brooklyn(t, 0) + '</g>') + line(450, 200, 450, 520, INK, 3) + line(320, 360, 580, 360, INK, 3);
-  s += person(200, 760, 1.6, t, { sit: true, beard: true, arm: 1.2 + Math.sin(t) * 0.05, coat: COAT, flip: true });
-  s += line(230, 610, 330, 560, "#6c7076", 6);
-  return s + label(200, 600, 120, 860, "واشنطن روبلينج", ORANGE, ease((u - 0.8) / 0.6), 20) + crossMark(450, 760, 0.6, (u - 2.6) / 0.4);
-});
-// 21: مراته إميلي بتوصّل تعليماته للعمال لحد ما الكوبري اتفتح سنة ١٨٨٣
-shot(21, camMove([320, 600, 1.05], [320, 520, 0.85]), function (u, d, t) {
-  var open = clamp((u - 3.4) / 0.4), s = oldPaper() + water(-700, 1340, 700, 1100, t) + brooklyn(t, 700) + quay();
-  s += R(60, 780, 200, 120, BONE, 2, 4) + line(80, 810, 230, 810, BLUE, 2) + line(80, 840, 200, 840, BLUE, 2) + '<path d="M90 880 Q160 830 230 880" stroke="' + BLUE + '" stroke-width="2" fill="none"/>';
-  s += person(310, 980, 1.3, t, { dress: "#7a3f4a", bun: true, arm: 2.2 + Math.sin(t * 2) * 0.15, flip: true });
-  for (var m = 0; m < 3; m++) s += person(420 + m * 70, 990, 1.1, t + m, { hat: "cap", coat: ["#6d5d4e", COAT, "#7b6f5f"][m], flip: true });
-  s += label(300, 840, 160, 1010, "إميلي", ORANGE, ease((u - 0.4) / 0.5), 22);
-  if (open > 0) s += firework(170, 200, t, 0) + firework(470, 160, t, 0.4) + firework(320, 260, t, 0.7);
-  return s + numBox("١٨٨٣", 320, 120, (u - 3.4) / 0.4, 30);
-});
