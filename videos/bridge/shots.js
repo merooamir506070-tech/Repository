@@ -55,9 +55,55 @@ function sect(t, o) {
     var wl = sheetWall(DL, dn(o.walls * 1.3), 450) + sheetWall(DR, dn(o.walls * 1.3 - 0.3), 450);
     s += op(1 - ease((o.lift || 0) * 1.4 - 0.4), wl);
   }
-  if (o.men) for (var m = 0; m < o.men; m++) s += figure(250 + m * 55, BED - (o.cap ? 42 : 0), 0.28, t + m * 1.3, ["#d4a23a", "#4f7aa0", "#c4532c"][m % 3]) + '<path d="M' + f(240 + m * 55) + ' ' + f(BED - 58 - (o.cap ? 42 : 0)) + ' a10 7 0 0 1 20 0 z" fill="#f2c94c" stroke="' + INK + '" stroke-width="1.2"/>';
+  if (o.men) for (var m = 0; m < o.men; m++) s += worker(255 + m * 65, BED - (o.cap ? 42 : 0), 0.34, t + m * 1.3, CREW[m % CREW.length]);
   return s;
 }
+// ── عمال ومهندسين بشكل حقيقي (من قدام): خوذة، صديري عاكس، بنطلون شغل، بوت، وفي إيده أداة ──
+// o: {helmet, vest, shirt, pants, skin, tool: "shovel"|"plans"|"drill"|"tablet", eng: مهندس (قميص وخوذة بيضا)، look: لفة الراس}
+var CREW = [
+  { helmet: "#f2c94c", vest: "#e8772e", shirt: "#4f6d8a", pants: "#3d4a5c", skin: "#c98d6c", tool: "shovel" },
+  { helmet: "#ffffff", vest: "#d7e04a", shirt: "#e9e4d6", pants: "#5a5650", skin: "#d9a184", tool: "plans", eng: true },
+  { helmet: "#f2c94c", vest: "#e8772e", shirt: "#7b5a44", pants: "#2f343c", skin: "#a8714f", tool: "drill" },
+  { helmet: "#2f6fb0", vest: "#d7e04a", shirt: "#e9e4d6", pants: "#3d4a5c", skin: "#c98d6c", tool: "tablet", eng: true }
+];
+function worker(x, y, s, t, o) {
+  o = o || CREW[0]; var g = "", sk = o.skin || SKIN, br = Math.sin(t * 1.8 + x) * 1.2, act = o.tool === "shovel" ? Math.sin(t * 3 + x) : 0;
+  // رجلين وبوت
+  g += shape("M-17 -96 L-3 -96 L-4 -14 L-18 -14 Z", o.pants, false, 1.8) + shape("M3 -96 L17 -96 L18 -14 L4 -14 Z", o.pants, false, 1.8);
+  g += line(-11, -60, -11, -50, INK, 1, ' opacity=".35"') + line(11, -60, 11, -50, INK, 1, ' opacity=".35"');
+  g += '<path d="M-20 -16 H-2 V-2 H-24 Q-24 -12 -20 -16 Z M2 -16 H20 Q24 -12 24 -2 H2 Z" fill="#5a3d2b" stroke="' + INK + '" stroke-width="1.6"/>' + R(-25, -3, 23, 4, "#2a2622", 0) + R(2, -3, 23, 4, "#2a2622", 0);
+  // حزام وجسم بالقميص
+  g += R(-19, -102, 38, 7, "#2a2622", 1.2, 2) + R(-3, -101, 6, 5, "#c9a24a", 0.8);
+  g += shape("M-22 -160 C-25 -135 -22 -112 -19 -100 L19 -100 C22 -112 25 -135 22 -160 C10 -168 -10 -168 -22 -160 Z", o.shirt, true, 1.8);
+  // الصديري العاكس بشريطين
+  g += '<path d="M-21 -158 L-8 -160 L-6 -104 L-19 -102 C-22 -120 -24 -140 -21 -158 Z M21 -158 L8 -160 L6 -104 L19 -102 C22 -120 24 -140 21 -158 Z" fill="' + o.vest + '" stroke="' + INK + '" stroke-width="1.6"/>';
+  g += R(-21, -132, 15, 5, "#eef0ee", 0.8) + R(6, -132, 15, 5, "#eef0ee", 0.8) + R(-20, -118, 14, 5, "#eef0ee", 0.8) + R(6, -118, 14, 5, "#eef0ee", 0.8);
+  if (o.eng) g += '<path d="M-5 -162 L0 -150 L5 -162" stroke="' + INK + '" stroke-width="1.4" fill="#fff"/>' + line(0, -150, 0, -104, INK, 1, ' opacity=".4"') + R(10, -150, 6, 8, "#46698a", 0.8);
+  // الدراعين حسب الأداة
+  var arm = function (sx, sy, ex, ey, col) { return '<path d="M' + f(sx) + ' ' + f(sy) + ' Q' + f((sx + ex) / 2 + (sx > 0 ? 6 : -6)) + ' ' + f((sy + ey) / 2) + ' ' + f(ex) + ' ' + f(ey) + '" stroke="' + INK + '" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M' + f(sx) + ' ' + f(sy) + ' Q' + f((sx + ex) / 2 + (sx > 0 ? 6 : -6)) + ' ' + f((sy + ey) / 2) + ' ' + f(ex) + ' ' + f(ey) + '" stroke="' + col + '" stroke-width="10" fill="none" stroke-linecap="round"/>' + circle(ex, ey, 5.5, sk, false, 1.4); };
+  var tool = "", aL, aR;
+  if (o.tool === "shovel") { var py = -118 + act * 10; aL = [-24, py]; aR = [24, py + 20]; tool = line(-40, py - 40, 34, py + 60, WOOD, 4) + '<path d="M28 ' + f(py + 54) + ' L46 ' + f(py + 50) + ' L50 ' + f(py + 82) + ' L34 ' + f(py + 86) + ' Z" fill="' + STEEL + '" stroke="' + INK + '" stroke-width="1.6"/>'; }
+  else if (o.tool === "plans") { aL = [-18, -128]; aR = [18, -128 + br]; tool = G(0, -136 + br, 1, '<path d="M-34 -14 L34 -18 L36 16 L-32 18 Z" fill="#d9e6ef" stroke="' + INK + '" stroke-width="1.6"/>' + line(-26, -6, 24, -9, BLUE, 1.6) + line(-24, 4, 10, 2, BLUE, 1.6) + R(14, -2, 12, 10, "none", 1.2) + circle(-36, 0, 4, BONE, false, 1) + circle(38, -1, 4, BONE, false, 1)); }
+  else if (o.tool === "drill") { var vib = Math.sin(t * 40) * 1.5; aL = [-14, -112 + vib]; aR = [14, -112 + vib]; tool = R(-24 + vib, -124 + vib, 48, 14, "#c9a24a", 1.6, 3) + R(-7 + vib, -114 + vib, 14, 70, "#c9a24a", 1.6, 3) + line(vib, -44, vib, -6, STEEL, 5) + (Math.sin(t * 20) > 0.3 ? '<path d="M-10 -4 l-8 -6 M10 -4 l8 -6 M0 -2 v-8" stroke="' + MUD + '" stroke-width="3" stroke-linecap="round"/>' : ""); }
+  else { aL = [-12, -130]; aR = [22, -112 + br]; tool = R(-26, -150, 26, 34, "#2a2622", 1.4, 3) + R(-23, -147, 20, 26, "#9fc3d6", 0.6, 2) + line(-20, -140, -8, -140, "#fff", 1.4, ' opacity=".8"'); }
+  g += arm(-20, -154, aL[0], aL[1], o.shirt) + arm(20, -154, aR[0], aR[1], o.shirt) + tool;
+  // الرقبة والراس
+  var lk = o.look || Math.sin(t * 0.7 + x) * 1.5;
+  g += R(-6, -172, 12, 12, sk, 1.4);
+  g += '<g transform="translate(' + f(lk) + ' 0)">';
+  g += '<ellipse cx="0" cy="-186" rx="14" ry="16" fill="' + sk + '" stroke="' + INK + '" stroke-width="1.6"/><ellipse cx="-14" cy="-185" rx="3" ry="5" fill="' + sk + '" stroke="' + INK + '" stroke-width="1.2"/><ellipse cx="14" cy="-185" rx="3" ry="5" fill="' + sk + '" stroke="' + INK + '" stroke-width="1.2"/>';
+  var blink = (t * 0.6 + hash(x)) % 3 < 0.08;
+  g += line(-9, -192, -3, -193, INK, 1.6) + line(3, -193, 9, -192, INK, 1.6);
+  g += blink ? line(-8, -187, -4, -187, INK, 1.4) + line(4, -187, 8, -187, INK, 1.4) : circle(-6, -187, 1.8, INK, false, 0) + circle(6, -187, 1.8, INK, false, 0);
+  g += '<path d="M0 -185 L-2 -178 L1.5 -178" stroke="' + INK + '" stroke-width="1.1" fill="none"/>';
+  if (o.eng) g += '<path d="M-5 -174 Q0 -171 5 -174" stroke="' + INK + '" stroke-width="1.3" fill="none"/>';
+  else g += '<path d="M-10 -180 Q-8 -168 0 -167 Q8 -168 10 -180 Q6 -173 0 -173 Q-6 -173 -10 -180 Z" fill="#3a2a22" opacity=".75"/>' + line(-4, -175, 4, -175, INK, 1.3);
+  // الخوذة
+  g += '<path d="M-17 -194 C-17 -214 17 -214 17 -194 Z" fill="' + o.helmet + '" stroke="' + INK + '" stroke-width="1.8"/>' + R(-21, -196, 42, 5, o.helmet, 1.6, 2) + line(0, -212, 0, -196, INK, 1, ' opacity=".35"');
+  g += '</g>';
+  return G(x, y, s, g);
+}
+
 // دقاق خوازيق فوق (x, top) بيخبط
 function hammer(x, top, t, on) { var b = on ? Math.abs(Math.sin(t * 7)) * 36 : 10, s = line(x - 26, top - 210, x - 26, 330, "#6c7076", 5) + line(x + 26, top - 210, x + 26, 330, "#6c7076", 5) + R(x - 36, top - 220, 72, 14, CR, 1.8); s += R(x - 20, top - 20 - b - 50, 40, 50, ORANGE, 2, 4) + hatchR(x - 20, top - 70 - b, 40, 50); if (on && b < 8) s += '<path d="M' + f(x - 34) + ' ' + f(top - 6) + ' l-14 -8 M' + f(x + 34) + ' ' + f(top - 6) + ' l14 -8 M' + f(x - 30) + ' ' + f(top + 4) + ' l-16 2 M' + f(x + 30) + ' ' + f(top + 4) + ' l16 2" stroke="' + ORANGE + '" stroke-width="3" stroke-linecap="round"/>'; return s; }
 // طلمبة على حرف السد والخرطوم بيرمي المية بره
@@ -200,7 +246,9 @@ shot(5, camMove([280, 520, 1.08], [320, 580, 0.98]), function (u, d, t) {
 });
 // 6: أوضة ناشفة في نص النهر يشتغلوا فيها
 shot(6, camMove([320, 600, 1.1], [320, 640, 1.65]), function (u, d, t) {
-  var s = sect(t, { walls: 1, lvl: BED, men: 3 });
+  var s = sect(t, { walls: 1, lvl: BED });
+  s += worker(244, BED, 0.5, t, CREW[0]) + worker(296, BED, 0.5, t + 1, CREW[2]) + worker(350, BED, 0.52, t + 2, CREW[1]) + worker(398, BED, 0.5, t + 3, CREW[3]);
+  s += op(ease((u - 0.6) / 0.5), T("عمال", 270, BED - 122, 22, OLIVE, 800) + line(232, BED - 116, 308, BED - 116, OLIVE, 2)) + op(ease((u - 1.2) / 0.5), T("مهندسين", 372, BED - 122, 18, OLIVE, 800) + line(336, BED - 116, 412, BED - 116, OLIVE, 2));
   for (var i = 0; i < 4; i++) { var q = wrap(t * 0.8 + i * 0.25, 0, 1); s += circle(DL + 10, WS + 40 + q * 250, 3, WATERD, false, 0.8) + circle(DR - 10, WS + 80 + q * 210, 3, WATERD, false, 0.8); }
   return s + numBox("ناشفة", 320, 470, (u - 0.8) / 0.4, 26);
 });
