@@ -312,17 +312,17 @@ shot(16, camMove([380, 700, 1.0], [405, 380, 1.7]), function (u, d, t) {
   var k = 0.5 + 0.5 * Math.sin(t * 6);
   return road(t, { v: 0, off: 40 }) + puddleTop(LANE_R, 380, 120, t) + carTop(LANE_R, 820, ZCAR, t, { beam: 1 }) + bubble(LANE_R, 250, (u - 0.5) / 0.4, G(0, 0, 1 + 0.06 * k, shape("M0 -56 L56 40 L-56 40 Z", "#f2c26a", false, 3) + T("!", 0, 30, 60, INK, 900))) + rain(t, 0.4);
 });
-// 17: مياه متجمعة قدامك، ماتفتكرش إنك تعديها عادي: تحت المية حفرة
-shot(17, camMove([300, 560, 1.0], [360, 640, 1.15]), function (u, d, t) {
-  var gy = 720, s = paper() + rain(t, 0.6, -300, 940, -400, gy), cx = lerp(-60, 200, ease(u / 3.6));
-  s += '<path d="M-600 ' + gy + ' L330 ' + gy + ' L360 ' + (gy + 30) + ' Q420 ' + (gy + 150) + ' 500 ' + (gy + 30) + ' L520 ' + gy + ' L1240 ' + gy + ' L1240 1800 L-600 1800 Z" fill="' + ASPH + '" stroke="' + INK + '" stroke-width="2.4"/>';
+// 17: مياه متجمعة قدامك، ماتفتكرش إنك تعديها عادي: تحت المية حفرة (العربية جاية من اليمين ووشها للشمال، والبركة قدامها)
+shot(17, camMove([400, 600, 0.9], [380, 650, 0.96]), function (u, d, t) {
+  var gy = 720, s = paper() + rain(t, 0.6, -300, 940, -400, gy), cx = lerp(820, 520, outQ(u / 3.6));
+  s += '<path d="M-600 ' + gy + ' L70 ' + gy + ' L100 ' + (gy + 30) + ' Q160 ' + (gy + 150) + ' 240 ' + (gy + 30) + ' L260 ' + gy + ' L1240 ' + gy + ' L1240 1800 L-600 1800 Z" fill="' + ASPH + '" stroke="' + INK + '" stroke-width="2.4"/>';
   s += '<path d="M-600 ' + gy + ' L1240 ' + gy + ' L1240 1800 L-600 1800 Z" fill="url(#aggr)" opacity=".4"/>';
-  var d = "M260 " + gy;
-  for (var x = 260; x <= 600; x += 10) d += " L" + x + " " + f(gy - 8 + Math.sin(x / 18 + t * 4) * 2);
-  s += '<path d="' + d + ' L600 ' + gy + ' L520 ' + gy + ' L500 ' + (gy + 30) + ' Q420 ' + (gy + 150) + ' 360 ' + (gy + 30) + ' L330 ' + gy + ' Z" fill="' + WATER + '" opacity=".92"/><path d="' + d + '" stroke="' + INK + '" stroke-width="1.6" fill="none"/>';
-  s += op(ease((u - 1.0) / 0.6), '<path d="M360 ' + (gy + 30) + ' Q420 ' + (gy + 150) + ' 500 ' + (gy + 30) + '" stroke="' + ORANGE + '" stroke-width="5" fill="none" stroke-dasharray="10 8"/>') + label(430, gy + 100, 300, gy + 230, "حفرة", ORANGE, ease((u - 1.2) / 0.6), 22);
-  s += carSide(cx, gy, t, { s: 0.85, spin: 3, beam: 1, col: ZCAR }).replace("", "");
-  s += tag(430, 300, (u - 2.4) / 0.4, "مش عادي!", ORANGE);
+  var d = "M0 " + gy;
+  for (var x = 0; x <= 340; x += 10) d += " L" + x + " " + f(gy - 8 + Math.sin(x / 18 + t * 4) * 2);
+  s += '<path d="' + d + ' L340 ' + gy + ' L260 ' + gy + ' L240 ' + (gy + 30) + ' Q160 ' + (gy + 150) + ' 100 ' + (gy + 30) + ' L70 ' + gy + ' Z" fill="' + WATER + '" opacity=".92"/><path d="' + d + '" stroke="' + INK + '" stroke-width="1.6" fill="none"/>';
+  s += op(ease((u - 1.0) / 0.6), '<path d="M100 ' + (gy + 30) + ' Q160 ' + (gy + 150) + ' 240 ' + (gy + 30) + '" stroke="' + ORANGE + '" stroke-width="5" fill="none" stroke-dasharray="10 8"/>') + label(170, gy + 100, 360, gy + 230, "حفرة", ORANGE, ease((u - 1.2) / 0.6), 22);
+  s += carSide(cx, gy, t, { s: 0.85, spin: 3 * (1 - outQ(u / 3.6)) + 0.3, beam: 1, col: ZCAR });
+  s += tag(200, 300, (u - 2.4) / 0.4, "مش عادي!", ORANGE);
   return s;
 });
 // 18: المية بتخلي الكاوتش يفقد تماسكه، والعربية تنزلق
