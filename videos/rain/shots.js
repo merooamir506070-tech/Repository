@@ -147,7 +147,15 @@ function seat(t, o) {
   s += line(40, 760, 150, 690, "#2b2826", 18) + G(170, 670, 1, '<ellipse rx="26" ry="128" fill="none" stroke="' + INK + '" stroke-width="22"/><ellipse rx="26" ry="128" fill="none" stroke="#2b2826" stroke-width="16"/>', -22);
   // زيزو
   var br = Math.sin(t * 1.8) * 1.5, x = 400, y = 960, sh = o.shake ? Math.sin(t * 12) * 9 * o.shake : 0, shk = o.shock || 0, fg = o.finger || 0;
-  var z = shape("M-62 " + f(-360 + br) + " Q0 " + f(-385 + br) + " 52 " + f(-350 + br) + " Q76 -200 60 0 L-58 0 Q-82 -190 -62 " + f(-360 + br) + " Z", SHIRT, true);
+  var z = "";
+  if (o.legs) {   // جسمه كامل: الرجلين قاعدين، والرجل اللي قدام داسة على الفرامل
+    var TR = "#3d4a5c", pr = 0.5 + 0.5 * Math.sin(t * 3), ky = -24, ax = -236, ay = 168 + pr * 6;
+    z += shape("M-60 -40 L80 -40 L110 40 L-60 40 Z", "#6a6460", true);   // قاعدة الكرسي
+    z += '<path d="M-10 -30 L-190 ' + ky + ' L' + ax + ' ' + f(ay) + '" fill="none" stroke="' + INK + '" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -30 L-190 ' + ky + ' L' + ax + ' ' + f(ay) + '" fill="none" stroke="' + TR + '" stroke-width="45" stroke-linecap="round" stroke-linejoin="round"/>';
+    z += G(ax, ay, 1, shape("M10 -14 L-62 -4 Q-80 8 -66 22 L18 22 Q26 4 10 -14 Z", "#2b2b2b", false, 2.2), -8);   // الجزمة على الدواسة
+    z += G(ax - 30, ay + 22, 1, line(30, -240, 10, 0, "#5f6368", 10) + R(-44, 0, 84, 22, ORANGE, 2.4, 6), -8);   // دواسة الفرامل تحت الجزمة
+  }
+  z += shape("M-62 " + f(-360 + br) + " Q0 " + f(-385 + br) + " 52 " + f(-350 + br) + " Q76 -200 60 0 L-58 0 Q-82 -190 -62 " + f(-360 + br) + " Z", SHIRT, true);
   z += R(-15, -405 + br, 28, 50, SKIN, 1.8, 4);
   var eye = lerp(3.6, 6, shk), brow = lerp(-32, -44, shk);
   z += '<g transform="translate(0 ' + f(-410 + br) + ') rotate(' + f(-6 + sh) + ') scale(1.35)">' + shape("M-26 -6 C-30 -40 -14 -66 12 -66 C40 -66 52 -44 50 -18 C48 8 34 24 10 26 C-2 27 -10 24 -14 18 L-22 18 C-26 14 -24 10 -22 8 L-30 2 C-34 0 -32 -4 -28 -6 Z", SKIN, false);
@@ -368,8 +376,8 @@ shot(19, camMove([320, 600, 1.0], [320, 540, 1.0]), function (u, d, t) {
 // 20: المطر شديد لدرجة إنك مش شايف الطريق
 shot(20, camMove([320, 480, 1.0], [320, 420, 1.3]), function (u, d, t) { return cockpit(t, { heavy: true, fog: ease((u - 0.2) / 1.2) * 0.95, wipeSp: 5, ahead: 0.3 }); });
 // 21: ماتكملش بالعافية!
-shot(21, camMove([350, 520, 1.15], [340, 540, 1.05]), function (u, d, t) {
-  return seat(t, { shake: 1, heavy: true }) + bubble(470, 300, u / 0.3, '<path d="M-29 -70 L29 -70 L70 -29 L70 29 L29 70 L-29 70 L-70 29 L-70 -29 Z" fill="' + ORANGE + '" stroke="' + INK + '" stroke-width="3"/>' + T("قف", 0, 16, 46, "#fff", 900));
+shot(21, camMove([320, 690, 0.8], [320, 700, 0.84]), function (u, d, t) {
+  return seat(t, { shake: 1, heavy: true, legs: true }) + label(140, 1150, 330, 1230, "الفرامل", OLIVE, ease((u - 0.3) / 0.5), 22) + bubble(470, 300, u / 0.3, '<path d="M-29 -70 L29 -70 L70 -29 L70 29 L29 70 L-29 70 L-70 29 L-70 -29 Z" fill="' + ORANGE + '" stroke="' + INK + '" stroke-width="3"/>' + T("قف", 0, 16, 46, "#fff", 900));
 });
 // 22: هدّي بهدوء، واطلع على جنب في مكان آمن، واستنى لحد ما الرؤية تتحسن
 shot(22, camMove([420, 600, 1.0], [470, 560, 1.05]), function (u, d, t) {
