@@ -66,13 +66,18 @@ shot(1, camPush(180, 360, 1.0, 1.08), function (u, d, t) {
 });
 // ── 2: ١ يسمعها ─────────────────────────────────────────
 shot(2, camPush(180, 340, 1.0, 1.06), function (u, d, t) { return numCard(1, "يسمعها", u, t, ear(70, 290, 0.9, t)); });
-// ── 3: على الكنبة: هي بتحكي، وهو بيحط الموبايل على الترابيزة ويبصلها ─────
+// ── 3: على الكنبة: هي بتحكي، زيزو بيسيب الموبايل على الترابيزة الأول، وبعدين يلف ويبصلها ─────
 shot(3, camPush(180, 420, 1.0, 1.12), function (u, d, t) {
-  var k = ease((u - 0.8) / 1.0), s = room(t) + sofa(180, 540) + table(180, 572, 120);
-  s += zizo(120, 548, 0.42, t, { sit: true, mood: k > 0.5 ? "happy" : "n", look: lerp(-0.6, 1, k), arms: [[-70, -200], [lerp(20, 130, k), lerp(-330, -120, k)]] });
-  s += woman(250, 548, 0.42, t, { sit: true, talk: true, mood: "happy", look: -1, flip: true, arms: [[-80, -260], [80, -168]] });
-  s += phoneS(lerp(132, 178, k), lerp(395, 560, k), 0.8, lerp(-10, 80, k), k < 0.9, t);
-  if (k > 0.9) s += floatHearts(t, 245, 300, 5, 90, 9) + label(186, 560, 280, 600, "الموبايل", BLUE, (u - 1.8) / 0.6, 16);
+  var k = ease((u - 1.3) / 0.9), kb = ease((u - 2.25) / 0.35), kl = ease((u - 2.5) / 0.55), s = room(t) + sofa(180, 540) + table(180, 572, 120);
+  // الإيد: ماسك الموبايل قدامه ← بينزله للترابيزة ← بيرجّع إيده على رجله
+  var hx = lerp(lerp(70, 140, k), 70, kb), hy = lerp(lerp(-250, -30, k), -150, kb);
+  s += zizo(120, 548, 0.42, t, { sit: true, mood: kl > 0.5 ? "happy" : "n", look: lerp(0.3, 1, kl), tilt: 6 * kl, arms: [[-70, -200], [hx, hy]] });
+  s += woman(250, 548, 0.42, t, { sit: true, talk: true, mood: kl > 0.8 ? "laugh" : "happy", look: -1, flip: true, arms: [[-80, -260], [80, -168]] });
+  var px = lerp(120 + 70 * 0.42, 180, k), py = lerp(548 - 250 * 0.42 - 6, 561, k);
+  s += phoneS(px, py, 0.8, lerp(0, 90, k), k < 0.98, t);
+  if (k > 0.98) s += label(180, 561, 90, 615, "الموبايل", BLUE, (u - 2.2) / 0.5, 16);
+  if (kl > 0) s += '<path d="M150 ' + f(368) + ' Q190 ' + f(350) + ' ' + f(lerp(150, 232, kl)) + ' 372" stroke="' + ORANGE + '" stroke-width="2.4" stroke-dasharray="5 6" fill="none" opacity="' + f(kl) + '"/>';
+  if (kl > 0.8) s += heart(191, 352, 8, ROSE) + floatHearts(t, 200, 300, 6, 120, 9);
   return s;
 });
 // ── 4: كلام صغير رايح جاي، وكل رد بينوّر، وجوتمان ─────────────────
