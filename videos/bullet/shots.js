@@ -55,19 +55,30 @@ function pistol(mx, my, s, flash) {
 }
 // حامل المسدس (منجلة على عمود)
 function stand(x, yTop, yG) { return R(x - 6, yTop, 12, yG - yTop, STEELD, 2) + R(x - 34, yG - 10, 68, 10, "#5c5f66", 2, 2) + R(x - 26, yTop - 8, 52, 16, "#7b6f5f", 2, 3) + hatchR(x - 26, yTop - 8, 52, 16); }
-// مانيكان اختبار (بتاع اختبارات العربيات): واقف وبصّ يمين، رجليه عند (x, yG)، وراسه عند (x, yG - 440*s)
-function dummy(x, yG, s, t, o) {
-  o = o || {}; var b = Math.sin(t * 2) * 1.5, fl = o.flinch || 0, g = "";
-  g += R(-24, -210, 22, 206, DUMMY, 2, 8) + R(4, -210, 22, 206, DUMMY, 2, 8) + circle(-13, -105, 8, INK, false, 0) + circle(15, -105, 8, INK, false, 0);
-  g += '<ellipse cx="-10" cy="-4" rx="20" ry="7" fill="' + INK + '"/><ellipse cx="18" cy="-4" rx="20" ry="7" fill="' + INK + '"/>';
-  g += '<g transform="rotate(' + f(-fl * 10) + ' 0 -210)">';
-  g += shape("M-36 -380 C-44 -320 -40 -250 -32 -206 H34 C40 -250 44 -320 36 -380 C14 -392 -14 -392 -36 -380 Z", DUMMY, true, 2.2) + R(-34, -300, 68, 10, INK, 0, 2);
-  g += R(-9, -400, 18, 24, "#c9a24a", 2) + circle(0, -430 + b, 34, DUMMY, false, 2.4);
-  g += '<path d="M0 ' + f(-430 + b) + ' L0 ' + f(-464 + b) + ' A34 34 0 0 1 34 ' + f(-430 + b) + ' Z" fill="' + INK + '"/><path d="M0 ' + f(-430 + b) + ' L0 ' + f(-396 + b) + ' A34 34 0 0 1 -34 ' + f(-430 + b) + ' Z" fill="' + INK + '"/>';
-  g += circle(0, -430 + b, 34, "none", false, 2.4);
-  var ax = 30 + fl * 30, ay = -300 - fl * 70;
-  g += '<path d="M18 -366 Q34 -330 ' + f(ax) + ' ' + f(ay) + '" stroke="' + INK + '" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M18 -366 Q34 -330 ' + f(ax) + ' ' + f(ay) + '" stroke="' + DUMMY + '" stroke-width="17" fill="none" stroke-linecap="round"/>' + circle(24, -360, 7, INK, false, 0);
-  return G(x, yG, s, g + '</g>');
+// زيزو (الراجل من فيديو الـATM: بروفايل، قميص أزرق، بنطلون كحلي، شعر غامق قصير) واقف وباصص يمين، رجليه عند (x, yG).
+// الاسم dummy متساب زي ما هو عشان كل المشاهد بتناديه. o.flinch من 0 لـ1: بيرفع دراعه يحمي وشه
+function shade(hex, k) { var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; function m(v) { return Math.max(0, Math.min(255, Math.round(k > 0 ? v + (255 - v) * k : v * (1 + k)))); } return "#" + ((1 << 24) + (m(r) << 16) + (m(g) << 8) + m(b)).toString(16).slice(1); }
+function dummy(x, yG, sc, t, o) {
+  o = o || {}; var fl = clamp(o.flinch || 0), br = Math.sin(t * 1.8) * 1.5, SH = "#4f7aa0", TR = "#3d4a5c", s = "";
+  s += '<ellipse cx="0" cy="4" rx="70" ry="9" fill="' + INK + '" opacity=".15"/>';
+  s += shape("M-2 -290 L30 -290 L28 -22 L4 -22 Z", shade(TR, -0.25)) + shape("M-6 -24 Q-14 -6 -26 -2 L24 -2 L26 -24 Z", "#2b2b2b");
+  s += '<path d="M14 ' + f(-500 + br) + ' Q34 -420 22 -340" fill="none" stroke="' + shade(SH, -0.3) + '" stroke-width="26" stroke-linecap="round"/>' + circle(22, -332, 12, shade(SKIN, -0.15), false, 1.6);
+  s += shape("M-26 -290 L6 -290 L2 -22 L-24 -22 Z", TR, true) + shape("M-30 -24 Q-44 -6 -58 -2 L6 -2 L4 -24 Z", INK);
+  s += shape("M-34 " + f(-512 + br) + " Q4 " + f(-530 + br) + " 36 " + f(-506 + br) + " Q48 -420 32 -282 L-30 -282 Q-44 -400 -34 " + f(-512 + br) + " Z", SH, true);
+  s += R(-36, -296, 70, 16, "#2b2b2b", 1.6, 3);
+  var tilt = 4 - fl * 14;
+  s += R(-10, -548 + br, 22, 40, SKIN, 1.8, 4);
+  s += '<g transform="translate(0 ' + f(-552 + br) + ') rotate(' + f(-tilt) + ')">';
+  s += shape("M-26 -6 C-30 -40 -14 -66 12 -66 C40 -66 52 -44 50 -18 C48 8 34 24 10 26 C-2 27 -10 24 -14 18 L-22 18 C-26 14 -24 10 -22 8 L-30 2 C-34 0 -32 -4 -28 -6 Z", SKIN, false);
+  s += shape("M-18 -42 C-14 -70 30 -78 48 -52 C56 -38 54 -20 46 -8 C42 -22 34 -30 26 -30 C10 -30 0 -40 -18 -42 Z", "#2b2b2b", false);
+  var blink = (t * 0.7) % 3 < 0.08 || fl > 0.5;
+  s += '<path d="M22 -22 C28 -20 28 -6 22 -4" fill="none" stroke="' + INK + '" stroke-width="1.8"/>' + (blink ? '<path d="M-12 -20 h8" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/>' : '<circle cx="-8" cy="-20" r="3.6" fill="' + INK + '"/>') + '<path d="M-16 -32 Q-8 -36 0 -31" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/>' + (fl > 0.3 ? '<ellipse cx="-14" cy="11" rx="4" ry="5" fill="' + INK + '"/>' : '<path d="M-16 10 h8" stroke="' + INK + '" stroke-width="1.8" stroke-linecap="round"/>');
+  s += '</g>';
+  // الدراع اللي قدام: نازل جنبه، ولما يتخض بيترفع قدام وشه
+  var hx = lerp(-10, -58, fl), hy = lerp(-318, -600, fl), cx = lerp(-22, -70, fl), cy = lerp(-420, -470, fl), path = 'M-6 ' + f(-500 + br) + ' Q' + f(cx) + ' ' + f(cy) + ' ' + f(hx) + ' ' + f(hy + 8);
+  s += '<path d="' + path + '" fill="none" stroke="' + INK + '" stroke-width="30" stroke-linecap="round"/><path d="' + path + '" fill="none" stroke="' + SH + '" stroke-width="26" stroke-linecap="round"/>' + circle(hx, hy, 12, SKIN, false, 1.6);
+  sc = (sc || 1) * 0.74;
+  return '<g transform="translate(' + f(x) + ' ' + f(yG) + ') scale(' + f(-sc) + ' ' + f(sc) + ')">' + s + '</g>';
 }
 function floorS(y) { return '<rect x="-600" y="' + y + '" width="1840" height="900" fill="' + FLOOR + '"/><rect x="-600" y="' + y + '" width="1840" height="900" fill="url(#soilDots)" opacity=".5"/>' + line(-600, y, 1240, y, INK, 3); }
 // المشهد الكامل: الأرض، المانيكان، المسدس على الحامل، والأنبوبة
