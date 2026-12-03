@@ -116,6 +116,12 @@ shot(7, camMove([140, 420, 1.12], [240, 430, 1.0]), function (u, d, t) {
 shot(8, camPush(180, 340, 1.0, 1.06), function (u, d, t) { return numCard(3, "الشكر", u, t, G(70, 290, 1, beatHeart(0, 0, 26, t))); });
 // ── 9: قاعدين على سفرة الأكل، الأكل بيطلع منه بخار، وزيزو بيرفع صباعه ويقول تسلم إيدك ─────────────
 function plateN(x, y, col) { return sh2("M" + (x - 38) + " " + y + " q38 22 76 0z", BONE) + sh2("M" + (x - 26) + " " + (y - 2) + " q26 -26 52 0z", col || "#c98a4a", 1); }
+function dressH(x, y, sc, rot) {   // فستان على شماعة
+  var b = ln2("M0 -66 v-8 q0 -8 7 -8 q7 0 7 7", 2.4) + ln2("M-34 -52 L0 -66 L34 -52", 3);
+  b += sh2("M-14 -60 Q0 -52 14 -60 L30 -48 L22 -30 L16 -36 L18 -6 L40 54 Q0 64 -40 54 L-18 -6 L-16 -36 L-22 -30 L-30 -48Z", "#b86a8a", 1);
+  b += ln2("M-18 -6 Q0 0 18 -6", 2.4) + c2(-12, 20, 3, BONE, 1) + c2(8, 32, 3, BONE, 1) + c2(16, 12, 3, BONE, 1) + c2(-6, 42, 3, BONE, 1);
+  return G(x, y, sc, b, rot);
+}
 function chair(x, y) { return R(x - 34, y, 68, 96, WOOD, 2.4, 6) + '<rect x="' + f(x - 34) + '" y="' + y + '" width="68" height="96" fill="url(#hatch)"/>' + R(x - 22, y + 12, 44, 30, "#c9a06e", 2, 4); }
 function diningTable(x, y, w) {   // سفرة بمفرش، بتغطي رجلين القاعدين وراها
   var s = sh2("M" + f(x - w / 2) + " " + y + " h" + w + " v150 h" + (-w) + "z", WOOD, 1);
@@ -166,7 +172,9 @@ shot(15, camMove([180, 380, 1.08], [180, 400, 1.0]), function (u, d, t) {
   for (var i = 0; i < 2; i++) { var a = 0.4 + i * 1.0, p = clamp((u - a) / 0.7); if (p > 0 && p < 1) s += spoon(130 + 10, lerp(170, 280, ease(p)), lerp(-30, 0, p), p < 0.8); }
   s += numBox(ar(u > 2.1 ? 2 : 1) + " معلقة", 230, 210, (u - 1.0) / 0.4, 18);
   var k = ease((u - half) / 0.8);
-  s += op(k, bag(255, 470 - 20 * (1 - k), 1.3, G(0, -66 + Math.sin(t * 4) * 3, 1, R(-14, -18, 28, 26, "#b86a8a", 2, 4) + T("✿", 0, 2, 16, "#fff", 700))));
+  var kd = ease((u - half - 0.6) / 0.8);   // فستان طالع من الشنطة على شماعة
+  s += op(k, G(255, 470 - 20 * (1 - k), 1.3, dressH(0, lerp(-20, -96, kd) + Math.sin(t * 3) * 2 * kd, 0.8, Math.sin(t * 2) * 4 * kd)) + bag(255, 470 - 20 * (1 - k), 1.3));
+  if (kd > 0.9) s += sparkle(205, 300, 9, t) + sparkle(310, 320, 8, t + 1);
   s += woman(80, 640, 0.42, t, { mood: k > 0.7 ? "laugh" : "happy", arms: [[-84, -170], [84, -170]] });
   return s + (k > 0.8 ? floatHearts(t, 80, 380, 4, 60, 8) : "");
 });
