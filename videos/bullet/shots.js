@@ -277,17 +277,31 @@ function soldier(x, yG, t, hy) {
 }
 function brickWall(x, y, w, h) { var s = R(x, y, w, h, "#c8a98a", 2.6); for (var r = 0; y + r * 28 < y + h - 4; r++) { s += line(x, y + r * 28, x + w, y + r * 28, INK, 1.4, ' opacity=".55"'); for (var c = (r % 2 ? 18 : 0); c < w; c += 36) s += line(x + c, y + r * 28, x + c, Math.min(y + h, y + r * 28 + 28), INK, 1.4, ' opacity=".55"'); } return s + hatchR(x, y, w, h); }
 function target(x, y, t) { var s = R(x - 4, y, 8, 820 - y, "#7a6a50", 2); for (var i = 3; i >= 1; i--) s += circle(x, y, i * 16, i % 2 ? BONE : ORANGE, false, 2); return s; }
-shot(17, camMove([390, 580, 1.05], [410, 560, 1.15]), function (u, d, t) {
-  var s = '<rect x="-600" y="-600" width="1840" height="2200" fill="' + SEPIA + '"/><rect x="-600" y="-600" width="1840" height="2200" fill="url(#grid)" opacity=".5"/>' + floorS(820);
-  var mx = 440, my = 372, a = 30 / 57.3, r0 = 70, ex1 = mx + Math.sin(a) * r0, ey1 = my + r0 * (1 - Math.cos(a)), ex = ex1 + Math.cos(a) * 40, ey = ey1 + Math.sin(a) * 40;
-  s += target(640, ey + Math.tan(a) * (640 - ex), t);
-  s += soldier(290, 820, t, my + 4);
-  s += rifle(mx, my, 0.8, 0) + '<path d="M' + mx + ' ' + my + ' A' + r0 + ' ' + r0 + ' 0 0 1 ' + f(ex1) + ' ' + f(ey1) + ' L' + f(ex) + ' ' + f(ey) + '" stroke="' + INK + '" stroke-width="15" fill="none"/><path d="M' + mx + ' ' + my + ' A' + r0 + ' ' + r0 + ' 0 0 1 ' + f(ex1) + ' ' + f(ey1) + ' L' + f(ex) + ' ' + f(ey) + '" stroke="' + STEELD + '" stroke-width="10" fill="none"/>';
-  s += brickWall(400, 450, 70, 370);
-  s += line(mx, my, mx + 240, my, BLUE, 3, ' stroke-dasharray="9 8"');
-  var ak = ease((u - 2.2) / 0.8); if (ak > 0) s += '<path d="M' + f(mx + 150) + ' ' + f(my) + ' A150 150 0 0 1 ' + f(mx + 150 * Math.cos(a * ak)) + ' ' + f(my + 150 * Math.sin(a * ak)) + '" stroke="' + ORANGE + '" stroke-width="4" fill="none"/>' + numBox("٣٠ درجة", mx + 110, my - 50, (u - 2.8) / 0.4, 16);
-  if (u > 1.0) { var k = ((u - 1.0) % 1.6) / 1.6, dd = k * (640 - ex) / Math.cos(a); s += line(ex, ey, ex + Math.cos(a) * dd, ey + Math.sin(a) * dd, ORANGE, 2, ' stroke-dasharray="6 6"') + bullet(ex + Math.cos(a) * dd, ey + Math.sin(a) * dd, 30, { s: 1.1 }) + (k < 0.12 ? sparks(ex, ey, t, 0.5, 30) : ""); }
-  return s + op(ease((u - 0.4) / 0.5), pill("Krummlauf", 300, 250, true, 30));
+// جندي من فوق (منظر علوي) باصص يمين: كتاف، خوذة، ودراعين ماسكين البندقية عند y = ry
+function soldierTop(x, y, t, ry) {
+  var UNI = "#6b6f5a", br = Math.sin(t * 2) * 1, s = '<ellipse cx="' + f(x + 6) + '" cy="' + f(y + 8) + '" rx="40" ry="58" fill="' + INK + '" opacity=".15"/>';
+  s += '<ellipse cx="' + f(x - 22) + '" cy="' + f(y) + '" rx="20" ry="30" fill="#5c5a48" stroke="' + INK + '" stroke-width="2"/>';   // شنطة على ضهره
+  s += '<ellipse cx="' + f(x) + '" cy="' + f(y) + '" rx="' + f(26 + br) + '" ry="48" fill="' + UNI + '" stroke="' + INK + '" stroke-width="2.4"/><ellipse cx="' + f(x) + '" cy="' + f(y) + '" rx="26" ry="48" fill="url(#hatch)"/>';
+  [[y - 38, x + 52], [y + 38, x + 96]].forEach(function (a) { var d = "M" + f(x + 4) + " " + f(a[0]) + " Q" + f(x + 30) + " " + f(lerp(a[0], ry, 0.3)) + " " + f(a[1]) + " " + f(ry + 6); s += '<path d="' + d + '" stroke="' + INK + '" stroke-width="17" fill="none" stroke-linecap="round"/><path d="' + d + '" stroke="' + UNI + '" stroke-width="13" fill="none" stroke-linecap="round"/>' + circle(a[1], ry + 6, 7, SKIN, false, 1.6); });
+  s += circle(x + 4, y, 27, UNI, true, 2.4) + circle(x + 4, y, 19, shade(UNI, -0.18), false, 1.4) + '<path d="M' + f(x + 25) + ' ' + f(y - 14) + ' Q' + f(x + 36) + ' ' + f(y) + ' ' + f(x + 25) + ' ' + f(y + 14) + '" stroke="' + INK + '" stroke-width="2.4" fill="none"/>';
+  return s;
+}
+function rifleTop(x0, x1, y) { return R(x0, y - 7, 60, 14, WOODC, 2, 4) + hatchR(x0, y - 7, 60, 14) + R(x0 + 60, y - 6, 100, 12, GUN, 2, 2) + R(x0 + 160, y - 6, 50, 12, WOODC, 2, 3) + R(x0 + 210, y - 3, x1 - x0 - 210, 6, GUN, 1.6, 1); }
+function targetTop(x, y) { var s = ""; for (var i = 3; i >= 1; i--) s += circle(x, y, i * 18, i % 2 ? BONE : ORANGE, false, 2.2); return s; }
+// 17: الجندي واقف ورا الحيطة (منظر من فوق)، والماسورة بتلف من جنب الحيطة ٣٠ درجة لحد الهدف
+shot(17, camMove([330, 540, 1.0], [335, 520, 1.06]), function (u, d, t) {
+  var s = '<rect x="-600" y="-600" width="1840" height="2200" fill="' + SEPIA + '"/><rect x="-600" y="-600" width="1840" height="2200" fill="url(#grid)" opacity=".5"/>';
+  var ry = 565, xb = 380, r0 = 70, a = 30 / 57.3, bp = bentPath(xb - 10, ry, 10, r0, 30, 40), ex = bp.ex, ey = bp.ey, tx = 570, ty = ey - Math.tan(a) * (tx - ex);
+  s += brickWall(-300, 496, 700, 44) + T("حيطة", 120, 527, 22, INK, 800);
+  s += targetTop(tx, ty);
+  // خط نظر الهدف للجندي: الحيطة سادّاه
+  s += op(ease((u - 0.3) / 0.5), line(tx, ty, 412, 494, GREY, 2, ' stroke-dasharray="4 7"') + crossMark(404, 496, 0.35, (u - 0.6) / 0.3));
+  s += rifleTop(120, xb, ry) + '<path d="' + bp.d + '" stroke="' + INK + '" stroke-width="10" fill="none"/><path d="' + bp.d + '" stroke="' + STEELD + '" stroke-width="6" fill="none"/>';
+  s += soldierTop(150, 600, t, ry);
+  s += line(xb, ry, xb + 300, ry, BLUE, 3, ' stroke-dasharray="9 8"');
+  var ak = ease((u - 2.2) / 0.8); if (ak > 0) s += '<path d="M' + f(xb + 170) + ' ' + f(ry) + ' A170 170 0 0 0 ' + f(xb + 170 * Math.cos(a * ak)) + ' ' + f(ry - 170 * Math.sin(a * ak)) + '" stroke="' + ORANGE + '" stroke-width="4" fill="none"/>' + numBox("٣٠ درجة", xb + 150, ry + 70, (u - 2.8) / 0.4, 16);
+  if (u > 1.0) { var k = ((u - 1.0) % 1.6) / 1.6, dd = k * (tx - ex) / Math.cos(a); s += line(ex, ey, ex + Math.cos(a) * dd, ey - Math.sin(a) * dd, ORANGE, 2, ' stroke-dasharray="6 6"') + bullet(ex + Math.cos(a) * dd, ey - Math.sin(a) * dd, -30, { s: 1.1 }) + (k < 0.12 ? sparks(ex, ey, t, 0.5, -30) : ""); }
+  return s + op(ease((u - 0.4) / 0.5), pill("Krummlauf", 320, 330, true, 30) + pill("منظر من فوق", 170, 740, false, 18));
 });
 // 18: الماسورة بتبوظ بعد حوالي ٣٠٠ طلقة من الاحتكاك (مقطع فيها)
 shot(18, camMove([300, 540, 1.1], [320, 520, 1.2]), function (u, d, t) {
