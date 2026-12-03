@@ -72,13 +72,18 @@ function dummy(x, yG, sc, t, o) {
   s += shape("M-26 -6 C-30 -40 -14 -66 12 -66 C40 -66 52 -44 50 -18 C48 8 34 24 10 26 C-2 27 -10 24 -14 18 L-22 18 C-26 14 -24 10 -22 8 L-30 2 C-34 0 -32 -4 -28 -6 Z", SKIN, false);
   s += shape("M-18 -42 C-14 -70 30 -78 48 -52 C56 -38 54 -20 46 -8 C42 -22 34 -30 26 -30 C10 -30 0 -40 -18 -42 Z", "#2b2b2b", false);
   var blink = (t * 0.7) % 3 < 0.08 || fl > 0.5;
-  s += '<path d="M22 -22 C28 -20 28 -6 22 -4" fill="none" stroke="' + INK + '" stroke-width="1.8"/>' + (blink ? '<path d="M-12 -20 h8" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/>' : '<circle cx="-8" cy="-20" r="3.6" fill="' + INK + '"/>') + '<path d="M-16 -32 Q-8 -36 0 -31" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/>' + (fl > 0.3 ? '<ellipse cx="-14" cy="11" rx="4" ry="5" fill="' + INK + '"/>' : '<path d="M-16 10 h8" stroke="' + INK + '" stroke-width="1.8" stroke-linecap="round"/>');
+  s += '<path d="M22 -22 C28 -20 28 -6 22 -4" fill="none" stroke="' + INK + '" stroke-width="1.8"/>' + (blink ? '<path d="M-12 -20 h8" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/>' : '<circle cx="-8" cy="-20" r="3.6" fill="' + INK + '"/>') + '<path d="' + (o.scared ? 'M-18 -36 Q-10 -46 0 -40' : 'M-16 -32 Q-8 -36 0 -31') + '" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/>' + (o.scared ? '<circle cx="-8" cy="-20" r="5.5" fill="#fff" stroke="' + INK + '" stroke-width="1.6"/><circle cx="-9" cy="-20" r="2.4" fill="' + INK + '"/>' : '') + (fl > 0.3 ? '<ellipse cx="-14" cy="11" rx="4" ry="5" fill="' + INK + '"/>' : '<path d="M-16 10 h8" stroke="' + INK + '" stroke-width="1.8" stroke-linecap="round"/>');
   s += '</g>';
   // الدراع اللي قدام: نازل جنبه، ولما يتخض بيترفع قدام وشه
   var hx = lerp(-10, -58, fl), hy = lerp(-318, -600, fl), cx = lerp(-22, -70, fl), cy = lerp(-420, -470, fl), path = 'M-6 ' + f(-500 + br) + ' Q' + f(cx) + ' ' + f(cy) + ' ' + f(hx) + ' ' + f(hy + 8);
   s += '<path d="' + path + '" fill="none" stroke="' + INK + '" stroke-width="30" stroke-linecap="round"/><path d="' + path + '" fill="none" stroke="' + SH + '" stroke-width="26" stroke-linecap="round"/>' + circle(hx, hy, 12, SKIN, false, 1.6);
+  if (o.scared) {   // خايف: بيترعش ومايل لورا وعرقان
+    for (var k = 0; k < 3; k++) { var ph = (t * 0.9 + k / 3) % 1; s += op(1 - ph, '<path d="M' + f(30 + k * 14) + ' ' + f(-600 + k * 22 + ph * 50) + ' q-6 10 0 14 q6 -4 0 -14 Z" fill="#9fc7e0" stroke="' + INK + '" stroke-width="1.4"/>'); }
+    for (var q = 0; q < 3; q++) s += '<path d="M' + f(-70 - q * 4) + ' ' + f(-640 + q * 24) + ' l-16 -6" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>';
+    s = '<g transform="rotate(' + f(6 + Math.sin(t * 38) * 0.8) + ')">' + s + '</g>';
+  }
   sc = (sc || 1) * 0.74;
-  return '<g transform="translate(' + f(x) + ' ' + f(yG) + ') scale(' + f(-sc) + ' ' + f(sc) + ')">' + s + '</g>';
+  return '<g transform="translate(' + f(x + (o.scared ? Math.sin(t * 45) * 1.6 : 0)) + ' ' + f(yG) + ') scale(' + f(-sc) + ' ' + f(sc) + ')">' + s + '</g>';
 }
 function floorS(y) { return '<rect x="-600" y="' + y + '" width="1840" height="900" fill="' + FLOOR + '"/><rect x="-600" y="' + y + '" width="1840" height="900" fill="url(#soilDots)" opacity=".5"/>' + line(-600, y, 1240, y, INK, 3); }
 // المشهد الكامل: الأرض، المانيكان، المسدس على الحامل، والأنبوبة
@@ -219,7 +224,7 @@ shot(12, camMove([320, 520, 1.0], [320, 540, 1.04]), function (u, d, t) {
 });
 // 13: بتطلع مشوهة وبتتقلب، محدش يعرف هتروح فين
 shot(13, camMove([170, 430, 1.35], [140, 430, 1.3]), function (u, d, t) {
-  var s = lab(t), k = ease(u / d), bx = lerp(X0 + 10, 90, k), by = YU + Math.sin(u * 3) * 30 * k;
+  var s = lab(t, { flinch: 0.75 * ease(u / 0.5), scared: ease(u / 0.3) > 0 ? 1 : 0 }), k = ease(u / d), bx = lerp(X0 + 10, 90, k), by = YU + Math.sin(u * 3) * 30 * k;
   for (var i = 0; i < 5; i++) { var a = (-40 + i * 20) / 57.3; s += op(ease((u - 0.8 - i * 0.15) / 0.4), '<path d="M' + X0 + ' ' + YU + ' L' + f(X0 - Math.cos(a) * 300) + ' ' + f(YU + Math.sin(a) * 300) + '" stroke="' + ORANGE + '" stroke-width="2.4" stroke-dasharray="8 8" opacity=".7"/>'); }
   s += bullet(bx, by, 180 + u * 420, { df: 0.7 });
   return s + qMark(260, 230, (u - 2) / 0.4);
