@@ -246,17 +246,32 @@ shot(16, camMove([320, 520, 1.0], [320, 540, 1.1]), function (u, d, t) {
   for (var i = 0; i < 3; i++) { var xx = (hash(i + Math.floor(t * 8)) * 640); s += line(xx, 0, xx, 1045, INK, 1, ' opacity=".12"'); }
   return s;
 });
-// 17: اسمها Krummlauf، بتلف الرصاصة ٣٠ درجة عشان يضرب من ورا الحيطة (منظر من فوق)
-shot(17, camMove([270, 500, 1.35], [320, 470, 1.45]), function (u, d, t) {
-  var s = '<rect x="-600" y="-600" width="1840" height="2200" fill="' + SEPIA + '"/><rect x="-600" y="-600" width="1840" height="2200" fill="url(#grid)" opacity=".5"/>';
-  s += R(-200, 430, 600, 70, "#b9a98a", 2.6) + hatchR(-200, 430, 600, 70) + T("حيطة", 120, 478, 34, INK, 800);
-  s += circle(120, 580, 30, "#6b6f5a", true, 2.4) + R(100, 610, 40, 26, "#7a6a50", 2, 8);
-  var bp = bentPath(140, 560, 250, 70, 30, 40);
-  s += '<path d="' + bp.d + '" stroke="' + INK + '" stroke-width="16" fill="none"/><path d="' + bp.d + '" stroke="' + STEELD + '" stroke-width="11" fill="none"/>';
-  s += line(bp.bx, bp.by, bp.bx + 260, bp.by, BLUE, 3, ' stroke-dasharray="9 8"');
-  var ak = ease((u - 2.2) / 0.8); if (ak > 0) s += '<path d="M' + f(bp.bx + 150) + ' ' + f(bp.by) + ' A150 150 0 0 0 ' + f(bp.bx + 150 * Math.cos(0.52 * ak)) + ' ' + f(bp.by - 150 * Math.sin(0.52 * ak)) + '" stroke="' + ORANGE + '" stroke-width="4" fill="none"/>' + numBox("٣٠°", bp.bx + 200, bp.by - 50, (u - 2.8) / 0.4, 16);
-  var k = ((u - 1.0) % 1.6) / 1.6; if (u > 1.0) { var dd = k * 360; s += bullet(bp.ex + Math.cos(0.52) * dd, bp.ey - Math.sin(0.52) * dd, -30, { s: 1.2 }) + line(bp.ex, bp.ey, bp.ex + Math.cos(0.52) * dd, bp.ey - Math.sin(0.52) * dd, ORANGE, 2, ' stroke-dasharray="6 6"'); }
-  return s + op(ease((u - 0.4) / 0.5), pill("Krummlauf", 300, 300, true, 30));
+// 17: اسمها Krummlauf، بتلف الرصاصة ٣٠ درجة عشان يضرب من ورا الحيطة (جندي واقف ورا حيطة، منظر جانبي)
+// جندي من الجنب باصص يمين، رجليه عند (x, yG)، وإيديه ماسكين البندقية فوق راسه عند hy
+function soldier(x, yG, t, hy) {
+  var UNI = "#6b6f5a", b = Math.sin(t * 2) * 1.2, g = "";
+  g += R(-16, -150, 15, 128, UNI, 2, 4) + R(2, -150, 15, 128, UNI, 2, 4) + R(-18, -30, 19, 30, "#2f2a26", 2, 3) + R(1, -30, 19, 30, "#2f2a26", 2, 3) + R(-20, -4, 26, 6, INK, 0, 2) + R(1, -4, 30, 6, INK, 0, 2);
+  g += shape("M-26 -300 C-32 -250 -30 -190 -24 -146 H26 C30 -190 32 -250 26 -300 C10 -308 -10 -308 -26 -300 Z", UNI, true, 2.2) + R(-26, -186, 52, 9, "#3b3324", 1.6, 2) + R(-4, -186, 10, 9, "#b8a46a", 1.2, 1);
+  for (var k = 0; k < 4; k++) g += circle(18, -290 + k * 26, 2.2, "#b8a46a", false, 0.8);
+  g += R(-7, -318, 14, 18, SKIN, 1.6) + circle(0, -340 + b, 20, SKIN, false, 1.8) + circle(10, -344 + b, 2, INK, false, 0) + line(16, -334 + b, 20, -332 + b, INK, 1.4);
+  g += G(0, -350 + b, 0.3, shape("M-90 20 C-92 -60 -40 -96 10 -94 C62 -92 92 -50 90 6 L110 26 L110 40 L60 40 L58 22 L-70 22 L-90 40 L-110 40 Z", UNI, true, 6) + line(-70, 22, 58, 22, INK, 5));
+  var ay = hy - yG;
+  [[-14, -36], [14, 44]].forEach(function (a) { var d = "M" + a[0] + " -292 Q" + f(a[0] + a[1] * 0.3) + " " + f((-292 + ay) / 2 - 10) + " " + f(a[1]) + " " + f(ay + 8); g += '<path d="' + d + '" stroke="' + INK + '" stroke-width="16" fill="none" stroke-linecap="round"/><path d="' + d + '" stroke="' + UNI + '" stroke-width="12" fill="none" stroke-linecap="round"/>' + circle(a[1], ay + 8, 7, SKIN, false, 1.6); });
+  return G(x, yG, 1, g);
+}
+function brickWall(x, y, w, h) { var s = R(x, y, w, h, "#c8a98a", 2.6); for (var r = 0; y + r * 28 < y + h - 4; r++) { s += line(x, y + r * 28, x + w, y + r * 28, INK, 1.4, ' opacity=".55"'); for (var c = (r % 2 ? 18 : 0); c < w; c += 36) s += line(x + c, y + r * 28, x + c, Math.min(y + h, y + r * 28 + 28), INK, 1.4, ' opacity=".55"'); } return s + hatchR(x, y, w, h); }
+function target(x, y, t) { var s = R(x - 4, y, 8, 820 - y, "#7a6a50", 2); for (var i = 3; i >= 1; i--) s += circle(x, y, i * 16, i % 2 ? BONE : ORANGE, false, 2); return s; }
+shot(17, camMove([390, 580, 1.05], [410, 560, 1.15]), function (u, d, t) {
+  var s = '<rect x="-600" y="-600" width="1840" height="2200" fill="' + SEPIA + '"/><rect x="-600" y="-600" width="1840" height="2200" fill="url(#grid)" opacity=".5"/>' + floorS(820);
+  var mx = 440, my = 372, a = 30 / 57.3, r0 = 70, ex1 = mx + Math.sin(a) * r0, ey1 = my + r0 * (1 - Math.cos(a)), ex = ex1 + Math.cos(a) * 40, ey = ey1 + Math.sin(a) * 40;
+  s += target(640, ey + Math.tan(a) * (640 - ex), t);
+  s += soldier(290, 820, t, my + 4);
+  s += rifle(mx, my, 0.8, 0) + '<path d="M' + mx + ' ' + my + ' A' + r0 + ' ' + r0 + ' 0 0 1 ' + f(ex1) + ' ' + f(ey1) + ' L' + f(ex) + ' ' + f(ey) + '" stroke="' + INK + '" stroke-width="15" fill="none"/><path d="M' + mx + ' ' + my + ' A' + r0 + ' ' + r0 + ' 0 0 1 ' + f(ex1) + ' ' + f(ey1) + ' L' + f(ex) + ' ' + f(ey) + '" stroke="' + STEELD + '" stroke-width="10" fill="none"/>';
+  s += brickWall(400, 450, 70, 370);
+  s += line(mx, my, mx + 240, my, BLUE, 3, ' stroke-dasharray="9 8"');
+  var ak = ease((u - 2.2) / 0.8); if (ak > 0) s += '<path d="M' + f(mx + 150) + ' ' + f(my) + ' A150 150 0 0 1 ' + f(mx + 150 * Math.cos(a * ak)) + ' ' + f(my + 150 * Math.sin(a * ak)) + '" stroke="' + ORANGE + '" stroke-width="4" fill="none"/>' + numBox("٣٠ درجة", mx + 110, my - 50, (u - 2.8) / 0.4, 16);
+  if (u > 1.0) { var k = ((u - 1.0) % 1.6) / 1.6, dd = k * (640 - ex) / Math.cos(a); s += line(ex, ey, ex + Math.cos(a) * dd, ey + Math.sin(a) * dd, ORANGE, 2, ' stroke-dasharray="6 6"') + bullet(ex + Math.cos(a) * dd, ey + Math.sin(a) * dd, 30, { s: 1.1 }) + (k < 0.12 ? sparks(ex, ey, t, 0.5, 30) : ""); }
+  return s + op(ease((u - 0.4) / 0.5), pill("Krummlauf", 300, 250, true, 30));
 });
 // 18: الماسورة بتبوظ بعد حوالي ٣٠٠ طلقة من الاحتكاك (مقطع فيها)
 shot(18, camMove([300, 540, 1.1], [320, 520, 1.2]), function (u, d, t) {
@@ -274,7 +289,7 @@ shot(18, camMove([300, 540, 1.1], [320, 520, 1.2]), function (u, d, t) {
 shot(19, camMove([300, 560, 1.05], [330, 540, 1.15]), function (u, d, t) {
   var s = '<rect x="-600" y="-600" width="1840" height="2200" fill="' + SEPIA + '"/><rect x="-600" y="-600" width="1840" height="2200" fill="url(#grid)" opacity=".5"/>';
   var r0 = 110, x0 = -60, xb = 300, y0 = 720, d0 = "M" + x0 + " " + y0 + " H" + xb + " A" + r0 + " " + r0 + " 0 0 0 " + (xb + r0) + " " + (y0 - r0) + " V200";
-  s += tube({ d: d0 }) + numBox("٩٠°", 220, 560, (u - 0.3) / 0.4, 18);
+  s += tube({ d: d0 }) + numBox("٩٠ درجة", 220, 560, (u - 0.3) / 0.4, 18);
   var k = clamp((u - 0.8) / 1.4), cornerT = 0.6;
   if (k < cornerT) s += bullet(lerp(x0, xb + 40, k / cornerT), y0, 0);
   else {
@@ -288,5 +303,5 @@ shot(19, camMove([300, 560, 1.05], [330, 540, 1.15]), function (u, d, t) {
 shot(20, camMove([360, 540, 1.1], [320, 520, 0.96]), function (u, d, t) {
   var s = lab(t, { trail: ease(u / 1.4) }), k = ease((u - 0.3) / 1.2);
   s += '<path d="M' + XB + ' ' + (YL + 70) + ' A' + (RR + 70) + ' ' + (RR + 70) + ' 0 0 0 ' + XB + ' ' + (YU - 70) + '" stroke="' + ORANGE + '" stroke-width="6" fill="none" pathLength="1000" stroke-dasharray="' + f(k * 1000) + ' 2000"/>';
-  return s + numBox("١٨٠°", CX - 10, CY - 220, (u - 0.9) / 0.4, 24) + bulletAt(LEG + ARC * 0.5);
+  return s + numBox("١٨٠ درجة", CX - 10, CY - 220, (u - 0.9) / 0.4, 24) + bulletAt(LEG + ARC * 0.5);
 });
