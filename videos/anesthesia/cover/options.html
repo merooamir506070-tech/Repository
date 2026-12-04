@@ -28,11 +28,11 @@ if(S==='A'){ // طبي نضيف: أبيض ونعناعي، سرنجة كبيرة
 }
 if(S==='B'){ // قبل وبعد: صاحي بيعد فوق، نايم تحت
   art='<rect width="360" height="320" fill="#f6e7c8"/><rect y="320" width="360" height="320" fill="#24304a"/><rect width="360" height="320" fill="url(#hatch)" opacity=".5"/>';
-  art+=sleeper(-30,-179,0.66,1);
+  art+='<clipPath id="topH"><rect width="360" height="320"/></clipPath><g clip-path="url(#topH)">'+sleeper(-30,-179,0.66,1)+'</g>';
   art+='<text x="70" y="150" style="font:900 46px Noto Sans Arabic;fill:#c4532c">١٠</text><text x="140" y="120" style="font:900 36px Noto Sans Arabic;fill:#c4532c;opacity:.7">٩</text><text x="190" y="100" style="font:900 28px Noto Sans Arabic;fill:#c4532c;opacity:.45">٨…</text>';
   art+=sleeper(-30,141,0.66,0)+zzz(285,450,t,1,'#8fd3f0')+'<ellipse cx="270" cy="600" rx="140" ry="40" fill="url(#glowW)" opacity=".2"/>';
   H='<div class="x" style="top:20px;'+F+'font-weight:900;font-size:26px;color:#2a2622;text-align:right;padding-right:22px">قبل البنج</div>'
-   +'<div class="x" style="top:350px;'+F+'font-weight:900;font-size:26px;color:#fff;text-align:left;padding-left:22px">بعد ٣٠ ثانية</div>'
+   +'<div class="x" style="top:362px;'+F+'font-weight:900;font-size:26px;color:#fff;text-align:left;padding-left:22px">بعد ٣٠ ثانية</div>'
    +'<div class="x" style="top:296px"><span style="background:#c4532c;color:#fff;'+F+'font-weight:900;font-size:24px;line-height:1.7;padding:0 14px 4px;border-radius:6px;box-shadow:0 0 0 3px #fff">إزاي البنج بينيمك؟</span></div>';
 }
 if(S==='C'){ // المخ والزرار: نص منور ونص مطفي
