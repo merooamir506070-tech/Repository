@@ -1,0 +1,41 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- غلاف استايل ٣ (ليل): سما كحلي بنجوم، والرسمة الأساسية منوّرة بالليل، وعنوان أبيض والجملة المهمة برتقالي، وتوهج برتقالي في الركن -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;font-family:"Noto Sans Arabic"}
+svg{position:absolute;inset:0}.x{position:absolute;left:0;right:0;text-align:center}</style></head><body><div class="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".9"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowM" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".7"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+<radialGradient id="cabinLight" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#5a4f45"/><stop offset="1" stop-color="#2a2733"/></radialGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1220"/><stop offset="1" stop-color="#2a2f45"/></linearGradient>
+<linearGradient id="skyW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141a30"/><stop offset="1" stop-color="#3a4466"/></linearGradient>
+<clipPath id="win"><rect x="-90" y="-140" width="180" height="280" rx="88"/></clipPath>
+</defs></svg>
+<div id="ov"></div></div>
+<script>window.TIMING={duration:120,lines:Array.from({length:22},(_,i)=>({start:i*5,end:i*5+4}))};</script>
+<script src="../style/helpers.js"></script><script src="../style/panel.js"></script><script src="../shots.js"></script>
+<script>
+var svg=document.getElementById('s'), art='';
+function W(x,y,sc,inner){return '<g transform="translate('+x+' '+y+') scale('+sc+')">'+inner+'</g>';}
+art='<rect width="360" height="640" fill="url(#sky)"/>';
+for(var i=0;i<46;i++) art+='<circle cx="'+(hash(i)*360).toFixed(1)+'" cy="'+(hash(i+70)*640).toFixed(1)+'" r="'+(0.6+hash(i+9)*1.3).toFixed(1)+'" fill="#fff" opacity="'+(0.25+hash(i+3)*0.6).toFixed(2)+'"/>';
+// سحاب غامق تحت (بدل الطريق)
+for(var j=0;j<6;j++) art+=W(-20+j*80,600+hash(j)*20,1.1,'<path d="M-60 20 Q-70 -6 -40 -10 Q-34 -40 -2 -34 Q20 -56 44 -30 Q74 -30 68 0 Q80 20 56 22 Z" fill="#2f3650" stroke="#000" stroke-width="2"/>');
+// الشباك من جوه بالليل
+var win='<rect x="-150" y="-205" width="300" height="410" rx="40" fill="url(#cabinLight)" stroke="#000" stroke-width="3"/>';
+win+='<rect x="-110" y="-160" width="220" height="320" rx="100" fill="#3d3733" stroke="#000" stroke-width="3"/>';
+var inside='<rect x="-100" y="-150" width="200" height="300" fill="url(#skyW)"/>';
+for(var k=0;k<14;k++) inside+='<circle cx="'+(-90+hash(k+30)*180).toFixed(1)+'" cy="'+(-140+hash(k+50)*170).toFixed(1)+'" r="'+(0.8+hash(k+5)*1.2).toFixed(1)+'" fill="#fff" opacity=".8"/>';
+inside+='<circle cx="40" cy="-70" r="60" fill="url(#glowM)"/><circle cx="40" cy="-70" r="24" fill="#efe6cf" stroke="#000" stroke-width="2"/><circle cx="52" cy="-78" r="21" fill="#1c2340"/>';
+inside+='<path d="M-110 70 Q-60 40 -20 64 Q20 36 60 58 Q90 44 120 60 V160 H-110 Z" fill="#4a5478" stroke="#000" stroke-width="2"/>';
+win+='<g clip-path="url(#win)">'+inside+'</g><rect x="-90" y="-140" width="180" height="280" rx="88" fill="none" stroke="#000" stroke-width="2.6"/>';
+win+='<path d="M-62 -100 Q-72 -40 -64 10" stroke="#fff" stroke-width="5" fill="none" opacity=".25" stroke-linecap="round"/>';
+win+='<circle cx="0" cy="108" r="30" fill="url(#glowO)"/><circle cx="0" cy="108" r="4.5" fill="#1c1d20"/>';
+win+='<circle cx="0" cy="108" r="17" fill="none" stroke="#ff8a3a" stroke-width="3"/>';
+art+=W(180,405,0.9,win);
+// توهج في الركن: عدسة مكبّرة على الخرم
+art+=W(300,575,1,'<circle r="62" fill="url(#glowO)"/><circle r="34" fill="#f39a3a" stroke="#000" stroke-width="3"/><circle r="22" fill="#b9d3e0" stroke="#1c1d20" stroke-width="3"/><circle r="5" fill="#1c1d20"/><path d="M24 24 L44 44" stroke="#1c1d20" stroke-width="7" stroke-linecap="round"/>');
+svg.innerHTML+=art;
+document.getElementById('ov').innerHTML='<div class="x" style="top:34px;font:900 38px/1.3 Noto Sans Arabic;color:#fff;text-shadow:0 3px 0 #000">ليه شباك الطيارة<br><span style="color:#ff8a3a">فيه خرم؟</span></div>'
+ +'<div class="x" style="top:152px;font:700 18px Noto Sans Arabic;color:#c9cbd6">الخرم الصغير ده بيحميك وإنت طاير…</div>';
+</script></body></html>
