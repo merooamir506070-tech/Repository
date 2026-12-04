@@ -1,0 +1,56 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;font-family:"Noto Sans Arabic"}
+svg{position:absolute;inset:0}.x{position:absolute;left:0;right:0;text-align:center}</style></head><body><div class="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7ee08a" stop-opacity=".8"/><stop offset="1" stop-color="#7ee08a" stop-opacity="0"/></radialGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".55"/><stop offset="1" stop-color="#fff6d8" stop-opacity=".05"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1220"/><stop offset="1" stop-color="#2a2f45"/></linearGradient>
+</defs></svg><div id="ov"></div></div>
+<script>window.TIMING={duration:120,lines:Array.from({length:22},(_,i)=>({start:i*5,end:i*5+4}))};</script>
+<script src="../style/helpers.js"></script><script src="../style/panel.js"></script><script src="../shots.js"></script>
+<script>
+var S=(location.hash||"#A").slice(1), svg=document.getElementById('s'), t=1.3, art='', H='';
+function W(x,y,sc,inner,rot){return '<g transform="translate('+x+' '+y+')'+(rot?' rotate('+rot+')':'')+' scale('+sc+')">'+inner+'</g>';}
+function sleeper(x,y,sc,eyes){return W(x,y,sc, table()+patient(t,{eyes:eyes})+mask(HX-28,HY-20,eyes>0.5?0:1));}
+var F='font-family:Noto Sans Arabic;';
+if(S==='A'){ // طبي نضيف: أبيض ونعناعي، سرنجة كبيرة مايلة
+  art='<rect width="360" height="640" fill="#e8f3f0"/><rect width="360" height="640" fill="url(#grid)" opacity=".6"/>';
+  art+='<circle cx="300" cy="300" r="120" fill="#cfe7e1"/>'+W(190,330,0.75,syringe(0,0,1,0.8,0,t),-30);
+  art+='<g transform="translate(60 250)"><rect x="-26" y="-9" width="52" height="18" rx="4" fill="#d0453a"/><rect x="-9" y="-26" width="18" height="52" rx="4" fill="#d0453a"/></g>';
+  art+=sleeper(-30,111,0.66,0)+zzz(280,420,t,1,'#3d7f72');
+  H='<div class="x" style="top:36px;'+F+'font-weight:900;font-size:36px;line-height:1.3;color:#1f4f47">إزاي البنج<br><span style="display:inline-block;margin-top:8px;background:#1f4f47;color:#fff;padding:0 12px 6px;border-radius:8px">بينيمك في ثواني؟</span></div>'
+   +'<div class="x" style="bottom:34px;'+F+'font-weight:800;font-size:19px;color:#1f4f47">نقطة بيضا… <span style="color:#d0453a">وتطفي المخ</span></div>';
+}
+if(S==='B'){ // قبل وبعد: صاحي بيعد فوق، نايم تحت
+  art='<rect width="360" height="320" fill="#f6e7c8"/><rect y="320" width="360" height="320" fill="#24304a"/><rect width="360" height="320" fill="url(#hatch)" opacity=".5"/>';
+  art+=sleeper(-30,-179,0.66,1);
+  art+='<text x="70" y="150" style="font:900 46px Noto Sans Arabic;fill:#c4532c">١٠</text><text x="140" y="120" style="font:900 36px Noto Sans Arabic;fill:#c4532c;opacity:.7">٩</text><text x="190" y="100" style="font:900 28px Noto Sans Arabic;fill:#c4532c;opacity:.45">٨…</text>';
+  art+=sleeper(-30,141,0.66,0)+zzz(285,450,t,1,'#8fd3f0')+'<ellipse cx="270" cy="600" rx="140" ry="40" fill="url(#glowW)" opacity=".2"/>';
+  H='<div class="x" style="top:20px;'+F+'font-weight:900;font-size:26px;color:#2a2622;text-align:right;padding-right:22px">قبل البنج</div>'
+   +'<div class="x" style="top:350px;'+F+'font-weight:900;font-size:26px;color:#fff;text-align:left;padding-left:22px">بعد ٣٠ ثانية</div>'
+   +'<div class="x" style="top:296px"><span style="background:#c4532c;color:#fff;'+F+'font-weight:900;font-size:24px;line-height:1.7;padding:0 14px 4px;border-radius:6px;box-shadow:0 0 0 3px #fff">إزاي البنج بينيمك؟</span></div>';
+}
+if(S==='C'){ // المخ والزرار: نص منور ونص مطفي
+  art='<rect width="360" height="640" fill="#3a2f4a"/><rect x="0" width="180" height="640" fill="#f3d9a8"/>';
+  art+='<circle cx="120" cy="360" r="150" fill="url(#glowW)"/>'+W(180,360,0.95,brainS(0,0,1,t,0));
+  art+='<rect x="180" y="200" width="180" height="320" fill="#1c1626" opacity=".55"/>';
+  art+=W(180,560,1,'<rect x="-34" y="-50" width="68" height="100" rx="12" fill="#f4efe0" stroke="#2a2622" stroke-width="3"/><rect x="-14" y="-30" width="28" height="60" rx="6" fill="#d9dcd6" stroke="#2a2622" stroke-width="2.4"/><rect x="-14" y="2" width="28" height="28" rx="6" fill="#c4532c" stroke="#2a2622" stroke-width="2.4"/>');
+  art+='<text x="90" y="600" text-anchor="middle" style="font:900 22px Noto Sans Arabic;fill:#2a2622">صاحي</text><text x="270" y="600" text-anchor="middle" style="font:900 22px Noto Sans Arabic;fill:#cbbfe0">OFF</text>';
+  H='<div class="x" style="top:34px;'+F+'font-weight:900;font-size:36px;line-height:1.35;color:#2a2622;text-shadow:0 0 0 #000"><span style="display:inline-block;background:#fff;padding:0 10px 4px;border:3px solid #2a2622">مين اللي بيطفي</span><br><span style="display:inline-block;margin-top:8px;background:#c4532c;color:#fff;padding:0 10px 4px;border:3px solid #2a2622">مخك في ثواني؟</span></div>';
+}
+if(S==='D'){ // بوستر برتقالي بأرقام العد الكبيرة
+  art='<rect width="360" height="640" fill="#f08a3a"/>';
+  for(var i=0;i<18;i++){var a=i/18*6.283;art+='<path d="M180 330 L'+(180+Math.cos(a)*600)+' '+(330+Math.sin(a)*600)+' L'+(180+Math.cos(a+0.17)*600)+' '+(330+Math.sin(a+0.17)*600)+' Z" fill="#f6a457"/>';}
+  var N=['١٠','٩','٨','٧'],P=[[90,250,88],[200,220,70],[280,290,54],[300,360,40]];
+  for(var j=0;j<4;j++) art+='<text x="'+P[j][0]+'" y="'+P[j][1]+'" text-anchor="middle" style="font:900 '+P[j][2]+'px Noto Sans Arabic;fill:#fff;stroke:#2a2622;stroke-width:4;paint-order:stroke;opacity:'+(1-j*0.2)+'">'+N[j]+'</text>';
+  art+='<text x="320" y="410" style="font:900 40px Noto Sans Arabic;fill:#2a2622;opacity:.5">…</text>';
+  art+=sleeper(-30,121,0.66,0)+zzz(285,430,t,1,'#2a2622');
+  H='<div class="x" style="top:28px;'+F+'font-weight:900;font-size:34px;line-height:1.3;color:#2a2622">ليه عمرك ما بتكمل<br><span style="color:#fff;-webkit-text-stroke:0;text-shadow:0 3px 0 #2a2622">العد تحت البنج؟</span></div>';
+}
+svg.innerHTML+=art; document.getElementById('ov').innerHTML=H;
+</script></body></html>
