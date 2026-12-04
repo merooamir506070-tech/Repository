@@ -1,0 +1,32 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden}
+svg{position:absolute;inset:0}
+.h{position:absolute;left:8px;right:8px;top:22px;text-align:center;font-family:"Noto Sans Arabic";color:#2a2622}
+.h1{font:900 34px/1.25 "Noto Sans Arabic"}
+.h2{display:inline-block;margin-top:6px;padding:0 14px 6px;border:2.5px solid #2a2622;border-radius:12px;box-shadow:4px 4px 0 #2a2622;font:900 32px/1.4 "Noto Sans Arabic";transform:rotate(-2deg);background:#c4532c;color:#fff}
+.sub{position:absolute;left:0;right:0;bottom:22px;text-align:center}
+.sub span{display:inline-block;border:2px solid #2a2622;border-radius:30px;padding:4px 18px 8px;font:800 19px "Noto Sans Arabic";box-shadow:3px 3px 0 #2a2622;background:#f4efe0;color:#2a2622}
+</style></head><body><div class="c" id="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchD" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V8" stroke="#2a2622" stroke-width="1.2" opacity=".28"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+</defs></svg>
+<div class="h"><div class="h1">ليه دماغ البيبي</div><div class="h2">فيها حتة طرية؟</div></div>
+<div class="sub"><span>السر في اليافوخ!</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:23},(_,i)=>({start:i*5,end:i*5+4}))};</script>
+<script src="../style/helpers.js"></script>
+<script src="../style/panel.js"></script>
+<script src="../shots.js"></script>
+<script>
+var t=0.3, cx=320, cy=650, s=1.62, a=[cx, cy - 52 * s];
+var w='<rect x="-600" y="-600" width="1840" height="2400" fill="'+PAPER+'"/><rect x="-600" y="-600" width="1840" height="2400" fill="url(#grid)"/>'
+ + '<circle cx="'+a[0]+'" cy="'+a[1]+'" r="180" fill="url(#glowW)" opacity=".7"/>'
+ + skullTop(cx, cy, s, { afG: 0.9, pfG: 0.5 }, t)
+ + ring(a[0], a[1], 100, 0, 1)
+ + hand(a[0] + 8, a[1] - 6, 38, 0.95);
+document.getElementById('s').innerHTML += '<g transform="scale(0.5625)">' + w + '</g>';
+</script></body></html>
