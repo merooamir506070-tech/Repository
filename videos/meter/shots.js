@@ -175,6 +175,30 @@ function gasLamp(x, y, on, t) {
 function brickWall(col) { var s = '<rect x="-600" y="-600" width="1840" height="2200" fill="' + (col || "#d8b49a") + '"/>'; for (var r = 0; r < 38; r++) for (var c = 0; c < 20; c++) s += '<rect x="' + (-600 + c * 96 + (r % 2) * 48) + '" y="' + (-600 + r * 56) + '" width="92" height="52" fill="none" stroke="#a06a50" stroke-width="2"/>'; return s; }
 function wall() { return paper() + '<rect x="-600" y="-600" width="1840" height="2200" fill="' + WALLC + '" opacity=".7"/>'; }
 
+
+function shade(hex, k) { var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; function m(v) { return Math.max(0, Math.min(255, Math.round(k > 0 ? v + (255 - v) * k : v * (1 + k)))); } return "#" + ((1 << 24) + (m(r) << 16) + (m(g) << 8) + m(b)).toString(16).slice(1); }
+// زيزو (نفس الراجل من فيديو الـATM): واقف بروفايل ووشه للشمال، قميص أزرق وبنطلون كحلي. o.hand = [dx, dy] مكان إيده اللي قدام بالنسبة لرجليه
+function zizo(x, y, t, o) {
+  o = o || {}; var br = Math.sin(t * 1.8) * 1.5, SH = "#4f7aa0", TR = "#3d4a5c", s = '<g transform="translate(' + f(x) + ' ' + f(y) + ')">';
+  s += '<ellipse cx="0" cy="4" rx="70" ry="9" fill="' + INK + '" opacity=".15"/>';
+  s += shape("M-2 -290 L30 -290 L28 -22 L4 -22 Z", shade(TR, -0.25)) + shape("M-6 -24 Q-14 -6 -26 -2 L24 -2 L26 -24 Z", "#2b2b2b");
+  s += '<path d="M14 ' + f(-500 + br) + ' Q34 -420 22 -340" fill="none" stroke="' + shade(SH, -0.3) + '" stroke-width="26" stroke-linecap="round"/>' + circle(22, -332, 12, shade(SKIN, -0.15), false, 1.6);
+  s += shape("M-26 -290 L6 -290 L2 -22 L-24 -22 Z", TR, true) + shape("M-30 -24 Q-44 -6 -58 -2 L6 -2 L4 -24 Z", INK);
+  s += shape("M-34 " + f(-512 + br) + " Q4 " + f(-530 + br) + " 36 " + f(-506 + br) + " Q48 -420 32 -282 L-30 -282 Q-44 -400 -34 " + f(-512 + br) + " Z", SH, true);
+  s += R(-36, -296, 70, 16, "#2b2b2b", 1.6, 3);
+  s += R(-10, -548 + br, 22, 40, SKIN, 1.8, 4);
+  s += '<g transform="translate(0 ' + f(-552 + br) + ') rotate(-6)">';
+  s += shape("M-26 -6 C-30 -40 -14 -66 12 -66 C40 -66 52 -44 50 -18 C48 8 34 24 10 26 C-2 27 -10 24 -14 18 L-22 18 C-26 14 -24 10 -22 8 L-30 2 C-34 0 -32 -4 -28 -6 Z", SKIN, false);
+  s += shape("M-18 -42 C-14 -70 30 -78 48 -52 C56 -38 54 -20 46 -8 C42 -22 34 -30 26 -30 C10 -30 0 -40 -18 -42 Z", "#2b2b2b", false);
+  s += '<path d="M22 -22 C28 -20 28 -6 22 -4" fill="none" stroke="' + INK + '" stroke-width="1.8"/>' + '<circle cx="-8" cy="-20" r="3.6" fill="' + INK + '"/>' + '<path d="M-16 -32 Q-8 -36 0 -31" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/>' + '<path d="M-16 10 h8" stroke="' + INK + '" stroke-width="1.8" stroke-linecap="round"/>';
+  s += '</g>';
+  var h = o.hand || [-90, -440], px = h[0], py = h[1], mx = (-6 + px) / 2 - 10, my = Math.max(-500, py) + 40;
+  var path = 'M-6 ' + f(-500 + br) + ' Q' + f(mx) + ' ' + f(my) + ' ' + f(px + 14) + ' ' + f(py);
+  s += '<path d="' + path + '" fill="none" stroke="' + INK + '" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="' + path + '" fill="none" stroke="' + SH + '" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>';
+  s += circle(px + 4, py, 13, SKIN, false, 1.6) + '<path d="M' + f(px - 6) + ' ' + f(py - 6) + ' l-8 -6" stroke="' + INK + '" stroke-width="7" stroke-linecap="round"/><path d="M' + f(px - 6) + ' ' + f(py - 6) + ' l-8 -6" stroke="' + SKIN + '" stroke-width="4.5" stroke-linecap="round"/>';
+  return s + '</g>';
+}
+
 // ═══════════════ المشاهد ═══════════════
 // ── السطر 0: العداد على الحيطة، الرصيد بيعد لحد صفر، والنور يقطع ──
 shot(0, camMove([300, 520, 1.0], [300, 500, 1.1]), function (u, d, t) {
@@ -185,11 +209,14 @@ shot(0, camMove([300, 520, 1.0], [300, 500, 1.1]), function (u, d, t) {
   return s + qMark(320, 920, (u - 3.6) / 0.4, t);
 });
 // ── السطر 1: كارت صغير بيدخّل فلوس في الحيطة ──
-shot(1, camMove([320, 520, 1.05], [320, 520, 1.12]), function (u, d, t) {
-  var s = brickWall() + R(380, 260, 220, 330, PLAST, 2.4, 14) + R(400, 290, 180, 60, LCD, 1.6, 4) + T("؟", 490, 336, 40, LCDD, 900);
-  s += hand(150, 700, 1.0, 20) + eCard(170, 620, 0.9, -12, {});
-  for (var i = 0; i < 4; i++) { var ph = ((u * 0.7 + i / 4) % 1); if (u > 0.4) s += G(lerp(220, 460, ph), lerp(560, 380, ph) - Math.sin(ph * 3.14) * 120, 1, circle(0, 0, 24, GOLD, false, 2.4) + T("ج", 0, 9, 24, INK, 900)); }
-  return s + qMark(320, 180, (u - 1.6) / 0.4, t);
+shot(1, camMove([300, 560, 1.0], [280, 520, 1.1]), function (u, d, t) {
+  var MX = 190, MY = 400, MS = 0.8, ins = ease((u - 0.5) / 1.1);
+  var s = wall() + R(-600, 1040, 1840, 400, "#d6ccb4", 2.4, 0) + meterFront(MX, MY, MS, t, { credit: 0, ins: ins, text: ins > 0.9 ? "؟" : null });
+  // نقطة مسكة الكارت (طرفه اللي تحت) بتطلع مع الكارت وهو بيدخل
+  var vis = lerp(220, 90, ins), dy = (1 - ins) * 120, hx = MX, hy = MY + (SLOTY + dy + vis - 20) * MS;
+  s += zizo(470, 1040, t, { hand: [hx - 470, hy - 1040] });
+  for (var i = 0; i < 4; i++) { var ph = ((u * 0.7 + i / 4) % 1); if (ins > 0.9) s += G(lerp(hx, MX, ph) + 40 * Math.sin(ph * 6), lerp(hy, MY - 120, ph), 1 - ph * 0.5, circle(0, 0, 22, GOLD, false, 2.4) + T("ج", 0, 8, 22, INK, 900)); }
+  return s + qMark(470, 170, (u - 1.9) / 0.4, t);
 });
 // ── السطر 2: الشريحة الدهبي = ذاكرة زي شريحة الموبايل ──
 shot(2, camMove([320, 500, 1.0], [300, 470, 1.15]), function (u, d, t) {
