@@ -192,14 +192,16 @@ function fikri(x, y, s, t, o) {
   var st = Math.sin(t * 1.3) * 2;   // رجلين: بنطلون سكراب وجزمة طبية بيضا
   g += shape("M-40 112 L-36 300 L-8 300 L-2 130 L2 130 L8 300 L36 300 L40 112 Z", SCRUBD, true, 2.4) + line(0, 130, 0, 300, INK, 1.6, ' opacity=".5"');
   g += shape("M" + f(-40 + st) + " 300 h34 q4 0 4 8 v8 h-46 q-2 -16 8 -16 Z", "#f4efe0", false, 2.2) + shape("M" + f(6 - st) + " 300 h34 q10 0 8 16 h-46 v-8 q0 -8 4 -8 Z", "#f4efe0", false, 2.2);
-  g += shape("M-46 120 Q-48 20 -30 0 Q0 -12 30 0 Q48 20 46 120 Z", SCRUB, true, 2.4);
-  g += '<path d="M-12 0 L0 18 L12 0" stroke="' + SCRUBD + '" stroke-width="3" fill="none"/>' + R(-8, -24, 16, 26, SKIN, 2, 4);
+  var TOP = o.col || SCRUB;
+  g += shape("M-46 120 Q-48 20 -30 0 Q0 -12 30 0 Q48 20 46 120 Z", TOP, true, 2.4);
+  if (o.col) g += '<path d="M-26 4 L-6 40 M26 4 L6 40 M0 40 V118" stroke="' + INK + '" stroke-width="1.6" fill="none"/>' + R(14, 60, 18, 14, TOP, 1.4, 2);   // ياقة وزراير البالطو
+  g += '<path d="M-12 0 L0 18 L12 0" stroke="' + SCRUBD + '" stroke-width="3" fill="none"/>'  + R(-8, -24, 16, 26, SKIN, 2, 4);
   g += E(0, -52, 30, 34, SKIN, 2.4);
   var hair = "M-30 -64"; for (var i = 0; i <= 8; i++) hair += " L" + f(-30 + i * 7.5) + " " + f(-84 - (i % 2 ? 12 : 0) - Math.sin(t * 3 + i) * 1.5); g += '<path d="' + hair + ' L30 -64 Q0 -80 -30 -64 Z" fill="#2f2a26" stroke="' + INK + '" stroke-width="1.6" stroke-linejoin="round"/>';
   g += '<circle cx="-12" cy="-52" r="9" fill="#fff" fill-opacity=".35" stroke="' + INK + '" stroke-width="2.2"/><circle cx="14" cy="-52" r="9" fill="#fff" fill-opacity=".35" stroke="' + INK + '" stroke-width="2.2"/>' + line(-3, -53, 5, -53, INK, 2) + '<circle cx="-12" cy="-52" r="2.4" fill="' + INK + '"/><circle cx="14" cy="-52" r="2.4" fill="' + INK + '"/>';
   g += '<path d="M-8 -34 q8 5 16 0" stroke="' + INK + '" stroke-width="2" fill="none" stroke-linecap="round"/>' + line(28, -70, 40, -88, "#e0b44a", 3.4);   // القلم ورا الودن
   var h = clamp(o.hand || 0), hx = lerp(30, o.hx || 80, h), hy = lerp(80, o.hy || 40, h);
-  g += '<path d="M30 20 Q' + f(lerp(50, hx, 0.5)) + ' ' + f(lerp(70, hy + 10, 0.5)) + ' ' + f(hx) + ' ' + f(hy) + '" stroke="' + INK + '" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M30 20 Q' + f(lerp(50, hx, 0.5)) + ' ' + f(lerp(70, hy + 10, 0.5)) + ' ' + f(hx) + ' ' + f(hy) + '" stroke="' + SCRUB + '" stroke-width="14" fill="none" stroke-linecap="round"/>' + E(hx, hy, 10, 9, SKIN, 2);
+  g += '<path d="M30 20 Q' + f(lerp(50, hx, 0.5)) + ' ' + f(lerp(70, hy + 10, 0.5)) + ' ' + f(hx) + ' ' + f(hy) + '" stroke="' + INK + '" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M30 20 Q' + f(lerp(50, hx, 0.5)) + ' ' + f(lerp(70, hy + 10, 0.5)) + ' ' + f(hx) + ' ' + f(hy) + '" stroke="' + TOP + '" stroke-width="14" fill="none" stroke-linecap="round"/>' + E(hx, hy, 10, 9, SKIN, 2);
   return G(x, y + b, s || 1, g + (o.extra || ""));
 }
 // ماسك البنج (يتحط على الوش)
@@ -421,6 +423,26 @@ function dome(t, crowdK) {
   return s;
 }
 
+// ══ مونتاج السطر 18 (العلماء مش فاهمين) ══════════════════════════════
+function microscope(x, y, s, t) {
+  var d = R(-60, 120, 120, 18, "#3b3f46", 2.4, 4) + shape("M30 120 L30 40 Q30 -20 -10 -60 L10 -76 Q56 -30 54 40 L54 120 Z", "#5e7f8f", true, 2.4);
+  d += G(-20, -50, 1, R(-14, -70, 28, 110, "#cfd3d8", 2.2, 4) + R(-10, -92, 20, 24, "#3b3f46", 2, 3), -32) + R(-50, 40, 90, 12, "#3b3f46", 2, 3) + circle(-8, 30, 6, "#fff3c8", false, 1.4) + '<circle cx="-8" cy="30" r="' + f(16 + Math.sin(t * 6) * 3) + '" fill="url(#glowW)"/>';
+  return G(x, y, s, d);
+}
+function board(x, y, s, t, k) {
+  var d = R(-220, -150, 440, 300, "#2f3b35", 3, 8) + R(-226, -156, 452, 312, "none", 3, 10);
+  d += op(k, brainS(-90, 0, 0.5, t, 0).replace(/stroke="#2a2622"/g, 'stroke="#efe6cf"'));
+  var eq = ["GABA → ؟", "المهاد → ؟", "الوعي = ؟"];
+  for (var i = 0; i < 3; i++) d += op(clamp(k * 3 - i), T(eq[i], 110, -70 + i * 60, 30, "#efe6cf", 700));
+  d += op(clamp(k * 2 - 1), '<path d="M0 -110 L200 100 M200 -110 L0 100" stroke="' + ORANGE + '" stroke-width="7" stroke-linecap="round" opacity=".85"/>');
+  return G(x, y, s, d);
+}
+function paperStack(x, y, t, n) {
+  var d = "";
+  for (var i = 0; i < n; i++) { var w = hash(i) * 10 - 5, a = (hash(i + 3) - 0.5) * 8; d += G(x + w, y - i * 16, 1, R(-110, -8, 220, 16, i % 3 ? BONE : "#f3ecdc", 1.8, 2), a); }
+  return d;
+}
+
 // ══════════════════ المشاهد ══════════════════
 
 // 0: زيزو على ترابيزة العمليات، فكري حاطط الماسك، والأرقام بتطلع وبتبطّأ، وعينه بتقفل
@@ -540,11 +562,28 @@ shot(17, camMove([320, 520, 1.0], [320, 500, 1.06]), function (u, d, t) {
   return s;
 });
 // 18: العلماء مش فاهمين
-shot(18, camMove([320, 520, 1.0], [320, 520, 1.12]), function (u, d, t) {
-  var s = paper() + brainS(320, 520, 1.5, t, 0.4);
-  for (var i = 0; i < 5; i++) { var a = t * 0.6 + i / 5 * 6.283, r = 270; s += qMark(320 + Math.cos(a) * r, 520 + Math.sin(a) * r * 0.75, (u - 0.6 - i * 0.25) / 0.4, t + i, 0.55); }
-  return s;
+shot(18, camMove([320, 522, 1.0], [320, 522, 1.0]), function (u, d, t) {
+  // مونتاج: ٤ لقطات سريعة، كل واحدة بكاميرا بتقرب لوحدها، وفلاش أبيض بين اللقطات
+  var C = [0, 1.35, 2.7, 4.0, 99], c = 0; while (u >= C[c + 1]) c++;
+  var v = u - C[c], z = 1 + v * 0.08, s;
+  if (c == 0) {   // عالم (فكري بالبالطو) قدام الميكروسكوب، بيهرش في راسه
+    s = paper() + R(-600, 700, 1840, 40, WOOD, 2.6) + '<rect x="-600" y="700" width="1840" height="40" fill="url(#hatch)"/>' + microscope(440, 560, 1.15, t) + fikri(210, 460, 1.25, t, { col: "#f4f1e8", hand: 0.5 + 0.5 * Math.abs(Math.sin(t * 5)), hx: 10, hy: -110 }) + qMark(240, 200, v / 0.35, t, 0.6);
+  } else if (c == 1) {   // سبورة عليها أسئلة من غير إجابة
+    s = paper() + board(320, 500, 1.2, t, clamp(v / 1.0)) + qMark(520, 260, (v - 0.4) / 0.35, t, 0.55);
+  } else if (c == 2) {   // أبحاث كتير، والعدسة بتدور
+    var n = Math.min(14, Math.floor(v * 16) + 4);
+    s = paper() + paperStack(200, 880, t, n) + paperStack(450, 880, t + 1, Math.max(0, n - 3)) + tag("أبحاث", 320, 210, v / 0.3, BLUE, 34);
+    var mx = 320 + Math.sin(t * 2.4) * 140, my = 560 + Math.cos(t * 2) * 60;
+    s += G(mx, my, 1, '<circle r="70" fill="#dfeef2" fill-opacity=".55" stroke="' + INK + '" stroke-width="7"/><path d="M50 50 L120 120" stroke="' + INK + '" stroke-width="18" stroke-linecap="round"/>' + T("؟", 0, 24, 70, ORANGE, 900));
+  } else {   // المخ وحواليه علامات استفهام بتلف
+    s = paper() + brainS(320, 520, 1.5, t, 0.4);
+    for (var i = 0; i < 5; i++) { var a = t * 0.9 + i / 5 * 6.283; s += qMark(320 + Math.cos(a) * 270, 520 + Math.sin(a) * 200, (v - i * 0.08) / 0.3, t + i, 0.55); }
+  }
+  s = '<g transform="translate(320 522) scale(' + f(z) + ') translate(-320 -522)">' + s + '</g>';
+  var fl = c > 0 ? 1 - clamp(v / 0.18) : 0;
+  return s + (fl > 0 ? '<rect x="-600" y="-600" width="1840" height="2200" fill="#fff" opacity="' + f(fl * 0.85) + '"/>' : "");
 });
+STILL[18] = 1;
 // 19: زمان: عملية والعيان صاحي، وساعة رملية
 shot(19, camMove([340, 580, 1.25], [330, 600, 1.35]), function (u, d, t) {
   var s = sepia() + oldPatient(300, 700, t, 1);
