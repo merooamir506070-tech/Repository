@@ -585,10 +585,15 @@ shot(18, camMove([320, 522, 1.0], [320, 522, 1.0]), function (u, d, t) {
 });
 STILL[18] = 1;
 // 19: زمان: عملية والعيان صاحي، وساعة رملية
-shot(19, camMove([340, 580, 1.25], [330, 600, 1.35]), function (u, d, t) {
-  var s = sepia() + oldPatient(300, 700, t, 1);
-  s += oldMan(200, 600, 1.25, t, { arm: 60 + Math.sin(t * 9) * 10, hold: saw() });
-  s += hourglass(520, 330, 1.1, t, clamp(u / d));
+shot(19, camMove([300, 600, 1.2], [290, 620, 1.3]), function (u, d, t) {
+  // الجراح واقف على الأرض جنب رجلين العيان، والمنشار على رجله
+  var s = sepia() + '<rect x="-600" y="840" width="1840" height="600" fill="#d6c094"/>' + line(-600, 840, 1240, 840, INK, 2.4);
+  var sw = Math.sin(t * 9) * 14;
+  s += oldMan(80, 745, 1.25, t, { arm: 58 });
+  s += oldPatient(300, 700, t, 1);
+  s += shape("M110 672 C140 664 200 664 240 668 L240 698 C200 700 140 700 110 698 Q98 685 110 672 Z", SKIN, false, 2.2) + E(104, 684, 12, 16, SKIN, 2);   // رجل العيان باينة
+  s += op(1, G(80, 745, 1.25, '<g transform="translate(' + f(10 + Math.sin(58 * 0.0174) * 70) + ' ' + f(-96 + Math.cos(58 * 0.0174) * 70) + ')">' + G(sw, -12, 1, saw()) + '</g>'));
+  s += hourglass(470, 330, 1.1, t, clamp(u / d));
   s += tag("أقل من ٣ دقايق", 250, 270, (u - 2.0) / 0.5, ORANGE, 26);
   return s;
 });
