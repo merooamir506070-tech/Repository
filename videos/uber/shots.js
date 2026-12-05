@@ -181,11 +181,12 @@ function lockIcon(x, y, k, s) { k = clamp(k); return G(x, y, s || 1, '<path d="M
 // ══ المشاهد ══════════════════════════════════════════════════
 function streetBg(yG, t) { return road(yG, t * 6) ; }
 // ── السطر 0: زيزو ماسك الموبايل، والخريطة فيها عربيات حوالين النقطة الزرقا، وبعدين السعر ──
-shot(0, camMove([300, 560, 1.0], [330, 470, 1.12]), function (u, d, t) {
-  var s = road(780, 0) + car(820 - ((u * 260) % 1400), 900, 0.8, { rot: -u * 500, empty: 1, col: "#6b7d3c" }) + zizo(150, 780, 1.5, t, { lit: 1 });
-  s += op(ease((u - 0.2) / 0.4), line(230, 560, 330, 470, INK, 2, ' stroke-dasharray="6 6"'));
-  s += phone(440, 380, 1.05 * pop((u - 0.2) / 0.5), miniMap(t, { n: 5 }));
-  return s + tag("السعر؟", 450, 150, (u - 2.4) / 0.3, ORANGE, 34) + qMark(560, 640, (u - 2.8) / 0.4, t);
+shot(0, camMove([320, 560, 1.0], [330, 500, 1.1]), function (u, d, t) {
+  var k = clamp(u / 2.2), cx = lerp(-460, 230, 1 - (1 - k) * (1 - k)), rot = (cx + 460) / (36 * 1.9) * 57.3;
+  var s = road(780, 0) + zizo(560, 780, 1.2, t, { lit: 1, flip: 1 }) + car(cx, 905, 1.9, { rot: rot, empty: 1, col: "#6b7d3c", brake: k >= 1 ? 1 : 0 }) + (k < 1 ? speedLines(cx - 300, 800, t, 4, 70) : "");
+  s += op(ease((u - 0.2) / 0.4), line(505, 610, 395, 500, INK, 2, ' stroke-dasharray="6 6"'));
+  s += phone(300, 330, 1.05 * pop((u - 0.2) / 0.5), miniMap(t, { n: 5 }));
+  return s + tag("السعر؟", 300, 95, (u - 2.4) / 0.3, ORANGE, 34) + qMark(530, 300, (u - 2.8) / 0.4, t);
 });
 // ── السطر 1: أوبر معندهاش ولا عربية ──
 shot(1, camMove([320, 520, 1.0], [320, 540, 1.1]), function (u, d, t) {
