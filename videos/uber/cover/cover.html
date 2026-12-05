@@ -1,0 +1,45 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;font-family:"Noto Sans Arabic"}
+svg{position:absolute;inset:0}
+.x{position:absolute;left:0;right:0;text-align:center}
+.box{display:inline-block}
+</style></head><body><div class="c" id="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<pattern id="gridB" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0 H0 V24" stroke="#3b5f86" stroke-width="1" fill="none"/></pattern>
+<pattern id="dotsY" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.8" fill="#2a2622" opacity=".12"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowR" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3b2a" stop-opacity=".9"/><stop offset="1" stop-color="#ff3b2a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+<linearGradient id="cone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff6d8" stop-opacity=".75"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient>
+<radialGradient id="glowB" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#6fa8ff" stop-opacity=".8"/><stop offset="1" stop-color="#6fa8ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1220"/><stop offset="1" stop-color="#2a2f45"/></linearGradient>
+</defs></svg>
+<div id="ov"></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:21},(_,i)=>({start:i*5,end:i*5+4}))};</script>
+<script src="../style/helpers.js"></script>
+<script src="../style/panel.js"></script>
+<script src="../shots.js"></script>
+<script>
+var S=(location.hash||"#C").slice(1), svg=document.getElementById('s'), ov=document.getElementById('ov'), t=1.3;
+function W(x,y,sc,inner){return '<g transform="translate('+x+' '+y+') scale('+sc+')">'+inner+'</g>';}
+function html(h){ov.innerHTML=h;}
+var art='';
+if(S==='C'){ // ليل: استايل ٣
+  art='<rect width="360" height="640" fill="url(#sky)"/>';
+  for(var i=0;i<40;i++) art+='<circle cx="'+(hash(i)*360).toFixed(1)+'" cy="'+(hash(i+70)*330).toFixed(1)+'" r="'+(0.6+hash(i+9)*1.3).toFixed(1)+'" fill="#fff" opacity="'+(0.3+hash(i+3)*0.6).toFixed(2)+'"/>';
+  art+='<rect y="470" width="360" height="170" fill="#22252d"/><path d="M0 470 H360" stroke="#000" stroke-width="3"/><path d="M0 540 H360" stroke="#d9c38a" stroke-width="5" stroke-dasharray="34 26" opacity=".7"/>';
+  art+='<circle cx="250" cy="300" r="90" fill="url(#glowB)"/>'+W(250,300,1,'<path d="M0 46 C-10 22 -40 6 -40 -24 A40 40 0 0 1 40 -24 C40 6 10 22 0 46 Z" fill="#3d6fb0" stroke="#000" stroke-width="3"/><circle cy="-24" r="16" fill="#fff"/>');
+  art+='<path d="M335 405 L380 365 L380 455 Z" fill="url(#cone)"/>';
+  art+=W(205,470,0.85,car(0,0,1,{rot:30,col:"#dfe2e6",empty:0}));
+  art+='<ellipse cx="300" cy="505" rx="90" ry="12" fill="url(#glowW)" opacity=".4"/>';
+  art+=W(0,0,1,zizo(48,470,0.78,1.3,{lit:1}))+'<circle cx="80" cy="358" r="26" fill="url(#glowB)"/>';
+  art+=W(296,560,0.36,'<circle r="150" fill="url(#glowB)"/>'+phone(0,0,1,miniMap(1.3,{n:5})));
+  html('<div class="x" style="top:44px;font:900 38px/1.3 Noto Sans Arabic;color:#fff;text-shadow:0 3px 0 #000">أوبر بيعرف<br><span style="color:#ff8a3a">مكانك إزاي؟</span></div>'
+   +'<div class="x" style="top:190px;font:700 18px Noto Sans Arabic;color:#c9cbd6">وبيحسب السعر ده منين…</div>');
+}
+svg.innerHTML+=art;
+</script></body></html>
