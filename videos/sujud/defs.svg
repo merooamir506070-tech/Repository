@@ -1,0 +1,40 @@
+<filter id="lit" x="-10%" y="-10%" width="120%" height="120%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="b"/>
+  <feDiffuseLighting in="b" surfaceScale="7" diffuseConstant="1.05" lighting-color="#ffffff" result="d"><feDistantLight azimuth="225" elevation="48"/></feDiffuseLighting>
+  <feSpecularLighting in="b" surfaceScale="7" specularConstant=".55" specularExponent="22" lighting-color="#ffe9df" result="s"><feDistantLight azimuth="225" elevation="52"/></feSpecularLighting>
+  <feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.25" k2="0" k3="0" k4="0" result="m"/>
+  <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+  <feComposite in="m" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".75" k4="0" result="o"/>
+  <feComposite in="o" in2="SourceAlpha" operator="in"/>
+</filter>
+<filter id="litS" x="-10%" y="-10%" width="120%" height="120%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/>
+  <feDiffuseLighting in="b" surfaceScale="4" diffuseConstant="1.05" lighting-color="#ffffff" result="d"><feDistantLight azimuth="225" elevation="50"/></feDiffuseLighting>
+  <feSpecularLighting in="b" surfaceScale="4" specularConstant=".7" specularExponent="20" lighting-color="#ffffff" result="s"><feDistantLight azimuth="225" elevation="55"/></feSpecularLighting>
+  <feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.2" k2="0" k3="0" k4="0" result="m"/>
+  <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+  <feComposite in="m" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".8" k4="0" result="o"/>
+  <feComposite in="o" in2="SourceAlpha" operator="in"/>
+</filter>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="glowB" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+<filter id="blur10" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+<linearGradient id="musG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2453f"/><stop offset=".55" stop-color="#9a2629"/><stop offset="1" stop-color="#5c1214"/></linearGradient>
+<linearGradient id="musD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a2224"/><stop offset="1" stop-color="#3e0b0d"/></linearGradient>
+<linearGradient id="boneG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6ecd8"/><stop offset=".6" stop-color="#e2d0ad"/><stop offset="1" stop-color="#b59c74"/></linearGradient>
+<linearGradient id="skullG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7efe2"/><stop offset=".6" stop-color="#e6d6be"/><stop offset="1" stop-color="#b9a283"/></linearGradient>
+<linearGradient id="tendG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ece0"/><stop offset="1" stop-color="#c9b8a2"/></linearGradient>
+<radialGradient id="brainG" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#e4f2ff"/><stop offset=".35" stop-color="#7fb6ff"/><stop offset=".8" stop-color="#2f6fd8"/><stop offset="1" stop-color="#1b3f96"/></radialGradient>
+<radialGradient id="brainGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9ccaff" stop-opacity=".9"/><stop offset="1" stop-color="#4b8df0" stop-opacity="0"/></radialGradient>
+<radialGradient id="heartG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e0504a"/><stop offset=".6" stop-color="#a1252a"/><stop offset="1" stop-color="#5a0e12"/></radialGradient>
+<linearGradient id="glassF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8eeff"/><stop offset="1" stop-color="#8fb8d8"/></linearGradient>
+<linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2e33"/><stop offset=".6" stop-color="#4a4844"/><stop offset="1" stop-color="#2c2f31"/></linearGradient>
+<linearGradient id="colG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f877a"/><stop offset=".35" stop-color="#e8e2d6"/><stop offset=".6" stop-color="#cfc7b8"/><stop offset="1" stop-color="#6f685d"/></linearGradient>
+<linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173a40"/><stop offset=".4" stop-color="#1f4c54"/><stop offset="1" stop-color="#0f2a2f"/></linearGradient>
+<linearGradient id="rugG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e2a22"/><stop offset="1" stop-color="#5e1712"/></linearGradient>
+<linearGradient id="rayG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4d8" stop-opacity=".55"/><stop offset="1" stop-color="#fff4d8" stop-opacity="0"/></linearGradient>
+<linearGradient id="archG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121417"/><stop offset="1" stop-color="#23272b"/></linearGradient>
+<radialGradient id="vign" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+<radialGradient id="hotG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff1b0" stop-opacity="1"/><stop offset=".4" stop-color="#ff9a3a" stop-opacity=".8"/><stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/></radialGradient>
+<pattern id="rugP" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M13 3 L23 13 L13 23 L3 13 Z" fill="none" stroke="#c9973a" stroke-width="1.2" opacity=".55"/><circle cx="13" cy="13" r="2.6" fill="#d9b25a" opacity=".6"/><circle cx="0" cy="0" r="2" fill="#2d4f6a" opacity=".6"/></pattern>

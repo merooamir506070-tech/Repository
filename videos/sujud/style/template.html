@@ -5,11 +5,11 @@
   /* مرجع «المقطع الهندسي»: ورق كريمي، كارت بإطار رفيع مالي الشاشة، لوحة رسم كبيرة فوق، وتحتها سطر ترجمة واحد والكلمة المنطوقة بالبرتقالي الطوبي. 360×640. */
   html, body { margin: 0; background: #ede4cf; }
   .canvas { position: relative; width: 360px; height: 640px; background: #ede4cf; overflow: hidden; font-family: "Noto Sans Arabic", sans-serif; color: #2a2622; }
-  .card { position: absolute; left: 14px; top: 14px; right: 14px; bottom: 14px; border: 1.1px solid #2a2622; }
-  .panel { position: absolute; left: 0; right: 0; top: 70px; bottom: 0; overflow: hidden; }
+  .card { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+  .panel { position: absolute; left: 0; right: 0; top: 0; bottom: 0; overflow: hidden; background: #14181c; }
   .panel svg { display: block; width: 100%; height: 100%; }
   /* الكلام في برواز من فوق: كارت فاتح بإطار غامق وضل ناشف (نفس روح الغلاف) */
-  .cap { position: absolute; left: 10px; right: 10px; top: 11px; height: 50px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 5px; text-align: center; white-space: nowrap;
+  .cap { position: absolute; left: 16px; right: 16px; top: 18px; height: 50px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 5px; text-align: center; white-space: nowrap;
          font: 800 18px/1 "Noto Sans Arabic", sans-serif; background: #f8f2e4; border: 1.8px solid #2a2622; border-radius: 10px; box-shadow: 3px 3px 0 #2a2622; }
   .cap .w { display: inline-block; transition: none; }
   .cap .txt { display: flex; gap: 5px; }
@@ -20,7 +20,7 @@
 <body>
 <div class="canvas">
   <div class="card">
-    <div class="panel"><svg id="panel" viewBox="0 0 640 1045"></svg></div>
+    <div class="panel"><svg id="panel" viewBox="0 0 640 1138"></svg></div>
     <div class="cap" id="cap"></div>
   </div>
 </div>
