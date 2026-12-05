@@ -25,7 +25,7 @@
 <linearGradient id="boneG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6ecd8"/><stop offset=".6" stop-color="#e2d0ad"/><stop offset="1" stop-color="#b59c74"/></linearGradient>
 <linearGradient id="skullG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7efe2"/><stop offset=".6" stop-color="#e6d6be"/><stop offset="1" stop-color="#b9a283"/></linearGradient>
 <linearGradient id="tendG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ece0"/><stop offset="1" stop-color="#c9b8a2"/></linearGradient>
-<radialGradient id="brainG" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#e4f2ff"/><stop offset=".35" stop-color="#7fb6ff"/><stop offset=".8" stop-color="#2f6fd8"/><stop offset="1" stop-color="#1b3f96"/></radialGradient>
+<radialGradient id="brainG" cx=".42" cy=".38" r=".72"><stop offset="0" stop-color="#f4faff"/><stop offset=".4" stop-color="#a9d2ff"/><stop offset=".85" stop-color="#4f8fe8"/><stop offset="1" stop-color="#2c63c4"/></radialGradient>
 <radialGradient id="brainGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9ccaff" stop-opacity=".9"/><stop offset="1" stop-color="#4b8df0" stop-opacity="0"/></radialGradient>
 <radialGradient id="heartG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e0504a"/><stop offset=".6" stop-color="#a1252a"/><stop offset="1" stop-color="#5a0e12"/></radialGradient>
 <linearGradient id="glassF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8eeff"/><stop offset="1" stop-color="#8fb8d8"/></linearGradient>
