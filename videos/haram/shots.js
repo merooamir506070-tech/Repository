@@ -7,7 +7,7 @@ var STILL = {};
 var SHIRT = "#4f7aa0", PANTS = "#3d4a5c", HAIRC = "#2f2a26", SKINB = "#f2c7a6",
     SKY = "#cfe0ea", NIGHT = "#1d2a3e", MARBLE = "#f8f6ef", MARBLED = "#e6e1d4", KAABA = "#1f1e22", GOLD = "#d4a640",
     ASPH = "#3b3b3f", WATER = "#6fa6d6", WATERD = "#3f78ad", FIRE = "#ff8a3a", FIREY = "#ffd23a", COOL = "#8fc3e8",
-    STONE = "#e8dcc4", STONED = "#cdbd9c", SEA = "#a9c9df", LAND = "#e2d3ad", HELMET = "#f0c230", FSHIRT = "#7fa7c9";
+    IHR = "#fbfaf5", STONE = "#e8dcc4", STONED = "#cdbd9c", SEA = "#a9c9df", LAND = "#e2d3ad", HELMET = "#f0c230", FSHIRT = "#7fa7c9";
 var SY = 520, SH_ = 230;   // وش البلاطة في القطاع وسُمكها
 
 function ar(n) { return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
@@ -44,12 +44,19 @@ function zizo(x, y, s, t, o) {
   o = o || {}; s = s || 1; var b = Math.sin(t * 2.2) * 1.5, lean = o.lean || 0, w = o.walk ? Math.sin(t * (o.run ? 11 : 7)) * (o.run ? 1.9 : 1) : 0, g = "", sh = o.shirt || SHIRT;
   var foot = function (xx) { return o.bare ? '<path d="M' + f(xx - 14) + ' -2 C' + f(xx - 16) + ' -16 ' + f(xx + 22) + ' -18 ' + f(xx + 36) + ' -6 C' + f(xx + 40) + ' 0 ' + f(xx + 30) + ' 4 ' + f(xx + 18) + ' 4 L' + f(xx - 12) + ' 4 Z" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2"/>' : E(xx + 10, -6, 28, 11, "#1e1e22", 2); };
   var legs = function (a, col) { var lx = -8 + a * 30; return '<path d="M-6 -250 L' + f(lx) + ' -22" stroke="' + INK + '" stroke-width="31" stroke-linecap="round"/><path d="M-6 -250 L' + f(lx) + ' -22" stroke="' + col + '" stroke-width="25" stroke-linecap="round"/>' + (o.bare ? R(lx - 9, -34, 18, 28, SKINB, 1.8, 6) : "") + foot(lx); };
-  g += legs(-w, "#33404f") + legs(w, PANTS);
+  if (o.ihram) {   // إحرام: رجلين عريانة من تحت الإزار
+    var legI = function (a, col) { var lx = -8 + a * 30; return '<path d="M-6 -250 L' + f(lx) + ' -22" stroke="' + INK + '" stroke-width="27" stroke-linecap="round"/><path d="M-6 -250 L' + f(lx) + ' -22" stroke="' + col + '" stroke-width="21" stroke-linecap="round"/>' + foot(lx); };
+    g += legI(-w, "#e3b594") + legI(w, SKINB);
+  } else g += legs(-w, "#33404f") + legs(w, PANTS);
   var hx = (o.hand || [70, -300])[0], hy = (o.hand || [70, -300])[1] + b, sx = 6, sy = -425 + b, L1 = 120, dx = hx - sx, dy = hy - sy, dd = Math.max(1, Math.hypot(dx, dy)), mx = (sx + hx) / 2, my = (sy + hy) / 2, off = Math.sqrt(Math.max(0, L1 * L1 - dd * dd / 4)), ex = mx - dy / dd * off * -1, ey = my + dx / dd * off;
   if (ey < my) { ex = mx + dy / dd * off * -1; ey = my - dx / dd * off; }
   var body = "";
-  body += '<path d="M-6 -425 L-16 -265" stroke="' + INK + '" stroke-width="25" stroke-linecap="round"/><path d="M-6 -425 L-16 -265" stroke="#41678a" stroke-width="19" stroke-linecap="round"/>' + circle(-16, -258, 10, SKINB, false, 1.8);
-  body += shape("M-34 -258 L-38 -430 Q-2 -462 36 -432 L32 -258 Z", sh, true, 2.4) + R(-35, -268, 68, 12, "#1e1e22", 1.4, 2) + line(16, -440, 12, -276, INK, 1.4, ' opacity=".5"');
+  body += '<path d="M-6 -425 L-16 -265" stroke="' + INK + '" stroke-width="25" stroke-linecap="round"/><path d="M-6 -425 L-16 -265" stroke="' + (o.ihram ? "#e3b594" : "#41678a") + '" stroke-width="19" stroke-linecap="round"/>' + circle(-16, -258, 10, SKINB, false, 1.8);
+  if (o.ihram) {   // الإزار من الوسط للركبة، والرداء على الكتف الشمال والكتف اليمين مكشوف
+    body += shape("M-44 -282 L40 -282 L48 -118 Q0 -108 -52 -118 Z", IHR, true, 2.4) + line(-20, -276, -26, -124, "#d8d2c2", 2.4) + line(14, -276, 18, -122, "#d8d2c2", 2.4) + line(-44, -272, 40, -268, "#d8d2c2", 3);
+    body += shape("M-34 -258 L-38 -430 Q-2 -462 36 -432 L32 -258 Z", SKINB, false, 2.4);
+    body += shape("M-36 -262 L-36 -378 L6 -458 Q24 -452 36 -432 L34 -262 Z", IHR, true, 2.4) + line(-30, -372, 30, -300, "#d8d2c2", 2.6) + line(0, -440, 28, -380, "#d8d2c2", 2.4);
+  } else body += shape("M-34 -258 L-38 -430 Q-2 -462 36 -432 L32 -258 Z", sh, true, 2.4) + R(-35, -268, 68, 12, "#1e1e22", 1.4, 2) + line(16, -440, 12, -276, INK, 1.4, ' opacity=".5"');
   body += R(-9, -474, 18, 26, SKINB, 2) + circle(4, -508, 40, SKINB, false, 2.4) + '<path d="M42 -512 q12 10 0 18" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2.2"/>';
   if (o.helmet) body += '<path d="M-40 -522 C-40 -580 48 -580 48 -522 Z" fill="' + HELMET + '" stroke="' + INK + '" stroke-width="2.4"/>' + R(-46, -526, 104, 10, HELMET, 2.2, 4) + R(0, -572, 10, 46, "#e0ae1c", 1.4, 3);
   else if (o.messy) body += '<path d="M-38 -500 C-50 -540 -30 -560 -14 -552 C-10 -572 14 -570 18 -556 C30 -566 50 -552 42 -532 C48 -526 44 -520 40 -524 C22 -536 2 -534 -8 -522 C-14 -512 -22 -496 -38 -500 Z" fill="' + HAIRC + '" stroke="' + INK + '" stroke-width="1.8"/>';
@@ -61,6 +68,7 @@ function zizo(x, y, s, t, o) {
   if (o.glasses) body += '<circle cx="24" cy="-513" r="11" fill="#e8f0f4" fill-opacity=".35" stroke="' + INK + '" stroke-width="2.4"/>' + line(13, -514, -6, -518, INK, 2.2);
   if (o.pencil) body += '<g transform="rotate(-30 -14 -520)">' + R(-36, -524, 44, 8, HELMET, 1.4, 2) + '<path d="M8 -524 L18 -520 L8 -516 Z" fill="' + INK + '"/></g>';
   body += '<path d="M' + f(sx) + ' ' + f(sy) + ' L' + f(ex) + ' ' + f(ey) + ' L' + f(hx) + ' ' + f(hy) + '" stroke="' + INK + '" stroke-width="25" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M' + f(sx) + ' ' + f(sy) + ' L' + f(ex) + ' ' + f(ey) + ' L' + f(hx) + ' ' + f(hy) + '" stroke="' + sh + '" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+  if (o.ihram) body += '<path d="M' + f(sx) + ' ' + f(sy) + ' L' + f(ex) + ' ' + f(ey) + ' L' + f(hx) + ' ' + f(hy) + '" stroke="' + SKINB + '" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M' + f(sx) + ' ' + f(sy) + ' L' + f(lerp(sx, ex, 0.75)) + ' ' + f(lerp(sy, ey, 0.75)) + '" stroke="' + INK + '" stroke-width="30" stroke-linecap="round"/><path d="M' + f(sx) + ' ' + f(sy) + ' L' + f(lerp(sx, ex, 0.75)) + ' ' + f(lerp(sy, ey, 0.75)) + '" stroke="' + IHR + '" stroke-width="24" stroke-linecap="round"/>';
   body += circle(hx, hy, 11, SKINB, false, 2);
   if (o.hold) body += o.hold(hx, hy);
   g += '<g transform="rotate(' + f(lean) + ' 0 -250)">' + body + '</g>';
@@ -219,14 +227,14 @@ function dome(x, y, s) { return G(x, y, s || 1, R(-60, -10, 120, 70, STONE, 2.4,
 // 0: رخام الحرم ساقع تحت رجلك، والجو فوق ٤٥
 shot(0, camMove([330, 560, 1.0], [190, 860, 1.45]), function (u, d, t) {
   var v = counter(u, 0.6, 2.4, 20, 45);
-  return haram(t, { heat: 1, cool: clamp((u - 1.4) / 1), z: { bare: true, walk: true } }) +
+  return haram(t, { heat: 1, cool: clamp((u - 1.4) / 1), z: { bare: true, walk: true, ihram: true } }) +
     pbub(470, 330, (u - 0.5) / 0.4, card(-80, -60, 160, 110) + T(ar(v) + "°", 0, 26, 54, ORANGE, 900)) +
     op(clamp((u - 1.6) / 0.6), '<ellipse cx="140" cy="1000" rx="110" ry="22" fill="' + COOL + '" opacity=".5"/>') + label(170, 1000, 300, 940, "ساقع", BLUE, ease((u - 2.0) / 0.6));
 });
 // 1: إزاي حجر تحت الشمس طول النهار وما يسخنش؟
 shot(1, camMove([320, 540, 1.0], [320, 520, 1.04]), function (u, d, t) {
   var a = Math.PI * clamp(u / (d - 0.3)), sun = [320 - Math.cos(a) * 300, 360 - Math.sin(a) * 260];
-  return haram(t, { sun: sun, cool: 0.6, z: { bare: true, walk: true } }) + qMark(470, 860, (u - 1.2) / 0.4, t, 1);
+  return haram(t, { sun: sun, cool: 0.6, z: { bare: true, walk: true, ihram: true } }) + qMark(470, 860, (u - 1.2) / 0.4, t, 1);
 });
 // 2: الأرض العادية بتسخن إزاي
 shot(2, camMove([320, 600, 1.12], [320, 540, 1.0]), function (u, d, t) {
