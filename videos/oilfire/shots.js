@@ -65,7 +65,7 @@ function clockF(x, y, s, a, k) { return pbub(x, y, k, G(0, 0, s || 1, circle(0, 
 
 // ══ زيزو من الجنب (وشه لليمين): رجله عند (x,y). o: {hand: [dx,dy], hold: fn(hx,hy), lean, flip, walk, scared} ══
 function zizo(x, y, s, t, o) {
-  o = o || {}; s = s || 1; var b = Math.sin(t * 2.2) * 1.5, lean = o.lean || 0, w = o.walk ? Math.sin(t * 7) : 0, g = "";
+  o = o || {}; s = s || 1; var b = Math.sin(t * 2.2) * 1.5, lean = o.lean || 0, w = o.walk ? Math.sin(t * (o.run ? 11 : 7)) * (o.run ? 1.9 : 1) : 0, g = "";
   var legs = function (a, col) { return '<path d="M-6 -250 L' + f(-8 + a * 30) + ' -10" stroke="' + INK + '" stroke-width="31" stroke-linecap="round"/><path d="M-6 -250 L' + f(-8 + a * 30) + ' -10" stroke="' + col + '" stroke-width="25" stroke-linecap="round"/>' + E(-8 + a * 30 + 10, -6, 28, 11, "#1e1e22", 2); };
   g += legs(-w, "#33404f") + legs(w, PANTS);
   var hx = (o.hand || [70, -300])[0], hy = (o.hand || [70, -300])[1] + b, sx = 6, sy = -425 + b, L1 = 120, dx = hx - sx, dy = hy - sy, dd = Math.max(1, Math.hypot(dx, dy)), mx = (sx + hx) / 2, my = (sy + hy) / 2, off = Math.sqrt(Math.max(0, L1 * L1 - dd * dd / 4)), ex = mx - dy / dd * off * -1, ey = my + dx / dd * off;
@@ -97,7 +97,7 @@ function kitchen(t, o) {
   s += '<rect x="-700" y="-400" width="2000" height="1400" fill="' + WALLK + '"/><rect x="-700" y="-400" width="2000" height="1400" fill="url(#grid)" opacity=".5"/>';
   s += '<rect x="-700" y="-400" width="2000" height="490" fill="#e2d5b8"/><rect x="-700" y="-400" width="2000" height="490" fill="url(#hatch)"/>' + line(-700, 90, 1300, 90, INK, 3);   // السقف
   // الحوض ناحية الشمال
-  s += R(-420, TOP, 300, 260, WOODL, 2.4, 2) + '<rect x="-420" y="' + TOP + '" width="300" height="260" fill="url(#hatch)"/>' + R(-430, TOP - 16, 320, 18, "#ddd8cc", 2.4, 3) + R(-360, TOP - 10, 180, 30, "#b9c3c9", 2, 6) + '<path d="M-270 ' + (TOP - 16) + ' V' + (TOP - 90) + ' H-230 V' + (TOP - 70) + '" stroke="' + INK + '" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M-270 ' + (TOP - 16) + ' V' + (TOP - 90) + ' H-230 V' + (TOP - 70) + '" stroke="#c9ccd2" stroke-width="7" fill="none" stroke-linecap="round"/>' + R(-400, 700, 120, 170, "#d9bb8c", 2, 4) + R(-260, 700, 120, 170, "#d9bb8c", 2, 4);
+  s += R(-420, TOP, 300, 260, WOODL, 2.4, 2) + '<rect x="-420" y="' + TOP + '" width="300" height="260" fill="url(#hatch)"/>' + R(-430, TOP - 16, 320, 18, "#ddd8cc", 2.4, 3) + R(-360, TOP - 10, 180, 30, "#b9c3c9", 2, 6) + (function () { var fx = o.faucet || -230, dd = 'M' + (fx - 40) + ' ' + (TOP - 16) + ' V' + (TOP - 110) + ' H' + fx + ' V' + (TOP - 64); return '<path d="' + dd + '" stroke="' + INK + '" stroke-width="17" fill="none" stroke-linecap="round"/><path d="' + dd + '" stroke="#c9ccd2" stroke-width="11" fill="none" stroke-linecap="round"/>'; })() + R(-400, 700, 120, 170, "#d9bb8c", 2, 4) + R(-260, 700, 120, 170, "#d9bb8c", 2, 4);
   // الدواليب اللي فوق
   var cf = o.cabFire || 0;
   for (var c = 0; c < 3; c++) { var cx = 250 + c * 125; s += R(cx, 200, 120, 240, WOODL, 2.4, 3) + '<rect x="' + cx + '" y="200" width="120" height="240" fill="url(#hatch)"/>' + R(cx + 12, 214, 96, 212, "#d7b98c", 1.6, 3) + R(cx + (c % 2 ? 16 : 92), 390, 10, 30, INK, 0, 4); }
@@ -166,9 +166,14 @@ function panSec(t, o) {
 }
 
 // ══ المشاهد ═══════════════════════════════════════════════════
-// 0: الطاسة ولعت، وزيزو ماسك كوباية مية
-shot(0, camMove([300, 560, 1.15], [320, 540, 1.0]), function (u, d, t) {
-  return kitchen(t, { fire: 0.7 + 0.1 * Math.sin(t * 3), z: { hand: [96, -318], hold: function (x, y) { return cup(x + 6, y - 10, 1.1, 0); } } }) + qMark(140, 260, (u - (d - 1.6)) / 0.5, t);
+// 0: الطاسة ولعت، وزيزو بيجري على الحوض يجيب كوباية مية
+function run0(u) { return lerp(170, -96, ease(u / 1.9)); }
+shot(0, function (u, d) { var zx = run0(u); return [Math.min(300, zx + 140), 560, lerp(1.0, 0.92, clamp(u / d))]; }, function (u, d, t) {
+  var zx = run0(u), stop = u > 1.9, fl = clamp((u - 2.1) / (d - 2.4));
+  var stream = stop ? '<path d="M-200 578 V' + f(600 + 40 * (1 - fl)) + '" stroke="' + WATER + '" stroke-width="7" stroke-linecap="round" opacity=".85"/>' : "";
+  var trail = ""; if (!stop) for (var i = 0; i < 3; i++) trail += line(zx + 60 + i * 18, 620 + i * 50, zx + 120 + i * 30, 620 + i * 50, INK, 3, ' opacity=".4"');
+  return kitchen(t, { fire: 0.7 + 0.1 * Math.sin(t * 3), smoke: 0.4, faucet: -200, z: { flip: true, walk: stop ? 0 : 1, run: 1, lean: stop ? 0 : 12, hand: stop ? [100, -300] : [50 + 45 * Math.sin(t * 11), -330 + 20 * Math.cos(t * 11)], hold: stop ? function (x, y) { return cup(x + 4, y - 12, 1.1, 0, fl); } : null }, zx: zx }) +
+    stream + trail + qMark(-90, 280, (u - (d - 1.2)) / 0.5, t);
 });
 // 1: اوعى! المية بتعمل كورة نار توصل للسقف
 shot(1, camMove([320, 520, 1.0], [320, 500, 0.95]), function (u, d, t) {
