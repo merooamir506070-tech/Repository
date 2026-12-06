@@ -1,0 +1,38 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- استايل ١ «ورق كريمي»: ورق كريمي بمربعات خفيفة، رسمة الفيديو في النص، العنوان فوق (سطر غامق + سطر في بوكس برتقالي مايل)، وكبسولة تحت. -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#ede4cf}
+svg{position:absolute;inset:0}
+.t{position:absolute;left:0;right:0;top:46px;text-align:center}
+.l1{font:900 29px/1.25 "Noto Sans Arabic";color:#2a2622}
+.l2{display:inline-block;margin-top:8px;padding:0 16px 6px;background:#c4532c;color:#fff;font:900 36px/1.35 "Noto Sans Arabic";transform:rotate(-2deg);border:2.5px solid #2a2622;box-shadow:4px 4px 0 #2a2622}
+.sub{position:absolute;left:0;right:0;bottom:46px;text-align:center}.sub span{display:inline-block;background:#f8f2e4;color:#2a2622;border:2px solid #2a2622;border-radius:30px;padding:2px 18px 6px;font:800 20px "Noto Sans Arabic";box-shadow:3px 3px 0 #2a2622}
+</style></head><body><div class="c" id="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+</defs><g id="g"></g></svg>
+<div class="t"><div class="l1">اوعى تطفي طاسة الزيت</div><div class="l2">بالمية!</div></div>
+<div class="sub"><span>هتعمل كورة نار!</span></div>
+</div>
+<script>window.TIMING={duration:100,lines:Array.from({length:23},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 1.3, w = "";
+w += '<rect x="-100" y="-100" width="900" height="1300" fill="url(#grid)"/>';
+// البوتاجاز تحت
+w += R(110, 860, 420, 150, STOVE, 2.6, 6) + R(110, 860, 420, 40, "#ddd8cc", 2.4, 4);
+[190, 270, 370, 450].forEach(function (x) { w += circle(x, 880, 13, "#2c2c30", false, 2) + line(x, 880, x, 869, "#fff", 3); });
+w += R(200, 846, 240, 14, "#2c2c30", 2, 2);
+for (var i = 0; i < 6; i++) w += G(240 + i * 32, 846, 1.1, '<path d="M0 0 C-6 -6 -4 -14 0 -20 C4 -14 6 -6 0 0 Z" fill="' + GAS + '" stroke="' + INK + '" stroke-width="1.2"/>');
+w += fireball(330, 790, 0.95, t, 380);
+w += G(330, 846, 1.55, panSide(0, 0, 1, t));
+w += flame(270, 780, 0.6, t + 1) + flame(390, 780, 0.6, t + 2);
+// الكوباية بتتقلب والمية طايرة
+var P0 = [150, 600], P1 = [300, 770];
+for (var k = 0; k < 7; k++) { var q = 0.15 + k * 0.12, x = P0[0] + (P1[0] - P0[0]) * q, y = P0[1] + (P1[1] - P0[1]) * q - 60 * 4 * q * (1 - q); w += '<ellipse cx="' + x + '" cy="' + y + '" rx="' + (12 - k) + '" ry="' + (9 - k * 0.6) + '" fill="' + WATER + '" stroke="' + INK + '" stroke-width="1.8"/>'; }
+w += cup(110, 590, 2.0, 70, 0.5) + crossMark(110, 590, 1.3, 1);
+document.getElementById("g").innerHTML = '<g transform="scale(0.5625)">' + w + '</g>';
+</script></body></html>
