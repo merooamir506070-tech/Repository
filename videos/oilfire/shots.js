@@ -175,11 +175,17 @@ shot(0, function (u, d) { var zx = run0(u); return [Math.min(300, zx + 140), 560
   return kitchen(t, { fire: 0.7 + 0.1 * Math.sin(t * 3), smoke: 0.4, faucet: -200, z: { flip: true, walk: stop ? 0 : 1, run: 1, lean: stop ? 0 : 12, hand: stop ? [100, -300] : [50 + 45 * Math.sin(t * 11), -330 + 20 * Math.cos(t * 11)], hold: stop ? function (x, y) { return cup(x + 4, y - 12, 1.1, 0, fl); } : null }, zx: zx }) +
     stream + trail + qMark(-90, 280, (u - (d - 1.2)) / 0.5, t);
 });
-// 1: اوعى! المية بتعمل كورة نار توصل للسقف
-shot(1, camMove([320, 520, 1.0], [320, 500, 0.95]), function (u, d, t) {
-  var th = ease((u - 0.4) / 0.5), bx = lerp(260, PX, th), by = lerp(560, PRIM, th) - Math.sin(Math.PI * th) * 80, ball = ease((u - 0.9) / 1.4);
-  return kitchen(t, { fire: 0.7 * (1 - ball * 0.5), ball: ball, z: { hand: [100, -330], lean: -8 * ball, scared: ball > 0.2, hold: function (x, y) { return cup(x + 6, y - 10, 1.1, -70 * th, 1 - th); } } }) +
-    (th > 0 && th < 1 ? drop(bx, by, 1.1) : "") + tag("اوعى!", 470, 160, (u - 0.1) / 0.5, ORANGE, 40) + crossMark(260, 560, 1.1, (u - (d - 1.0)) / 0.4);
+// 1: زيزو بيرمي المية على النار برمية واحدة، والنار بتنفجر كورة للسقف
+shot(1, camMove([320, 540, 1.05], [320, 500, 0.95]), function (u, d, t) {
+  var wind = ease(u / 0.35), sw = ease((u - 0.35) / 0.3), ball = ease((u - 1.0) / 1.3), back = ease((u - 1.0) / 0.4);
+  var hx = lerp(lerp(70, 20, wind), 150, sw), hy = lerp(lerp(-330, -300, wind), -380, sw), tilt = lerp(lerp(0, -25, wind), 115, sw);
+  if (back > 0) { hx = lerp(hx, 40, back); hy = lerp(hy, -470, back); }
+  var full = 1 - ease((u - 0.45) / 0.35), w = "", P0 = [90 + 150 + 26, 900 - 380 - 22], P1 = [PX, PRIM - 4], pr = (u - 0.45) / 0.5;
+  for (var i = 0; i < 12; i++) { var q = clamp(pr - i * 0.045); if (q <= 0 || q >= 1 || pr - i * 0.045 > 1) continue;
+    var x = lerp(P0[0], P1[0], q), y = lerp(P0[1], P1[1], q) - 70 * 4 * q * (1 - q); w += '<ellipse cx="' + f(x) + '" cy="' + f(y) + '" rx="' + f(11 - i * 0.5) + '" ry="' + f(8 - i * 0.3) + '" fill="' + WATER + '" stroke="' + INK + '" stroke-width="1.6" transform="rotate(' + f(lerp(-30, 40, q)) + ' ' + f(x) + ' ' + f(y) + ')"/>'; }
+  var hit = u > 0.92 && u < 1.25 ? sparks(PX, PRIM - 10, t, 1, 70) : "";
+  return kitchen(t, { fire: 0.7 * (1 - ball * 0.4), ball: ball, zx: 90, z: { hand: [hx, hy], lean: lerp(lerp(0, -6, wind), 8, sw) - 18 * back, scared: back > 0.3, hold: function (x, y) { return cup(x + 4, y - 12, 1.1, tilt, full); } } }) +
+    w + hit + tag("اوعى!", 470, 160, (u - 1.4) / 0.4, ORANGE, 40) + crossMark(90 + 40, 900 - 480, 0.9, (u - (d - 1.0)) / 0.4);
 });
 // 2: المية بتطفي النار... إزاي تولّعها أكتر؟
 shot(2, camMove([320, 520, 1.0], [320, 520, 1.06]), function (u, d, t) {
