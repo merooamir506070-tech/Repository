@@ -1,5 +1,5 @@
 // ليه مقارنة الطفل بغيره بتضره: مشهد لكل سطر (0 لـ21)، بستايل السكتش. العالم 640×1045، والكاميرا [x, y, zoom] والنص هو (320, 522).
-// الأم (mom) والطفل (أصفر) وأخوه (أزرق، BRO). قطاع المخ (brainSec) للسطور 4 و6، وجسم الطفل من قدام (kidFront) للسطر 5. الفصل (classroom) للسطور 10–12.
+// الأم (mom: شعر كعكة وفستان مستردة بأكمام زرقا) والطفل (قميص أحمر طوبي) وأخوه (أزرق، BRO). قطاع المخ (brainSec) للسطور 4 و6، وجسم الطفل من قدام (kidFront) للسطر 5. الفصل (classroom) للسطور 10–12.
 function ar(n) { return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
 function E(cx, cy, rx, ry, fill, sw, ex) { return '<ellipse cx="' + f(cx) + '" cy="' + f(cy) + '" rx="' + f(rx) + '" ry="' + f(ry) + '" fill="' + fill + '" stroke="' + INK + '" stroke-width="' + (sw == null ? 2 : sw) + '"' + (ex || "") + '/>'; }
 function G(x, y, s, inner, rot) { return '<g transform="translate(' + f(x) + ' ' + f(y) + ')' + (rot ? ' rotate(' + f(rot) + ')' : "") + ' scale(' + f(s) + ')">' + inner + '</g>'; }
@@ -27,7 +27,7 @@ function dropS(x, y, s, col) { return G(x, y, s || 1, shape("M0 -34 C14 -12 22 0
 function heart(x, y, s, col) { return G(x, y, s, shape("M0 18 C-30 -4 -26 -26 -12 -26 C-4 -26 0 -18 0 -14 C0 -18 4 -26 12 -26 C26 -26 30 -4 0 18 Z", col || ORANGE, false, 2.4)); }
 
 // ── الألوان ──
-var SHIRT = "#4f7aa0", PANTS = "#3d4a5c", HAIRC = "#2f2a26", SKINB = "#f2c7a6", SKINS = "#dca383", KIDSH0 = "#e0a43a", KIDSH = KIDSH0, BRO = "#5a9bd5", KIDPA = "#5c7590",
+var SHIRT = "#4f7aa0", PANTS = "#3d4a5c", HAIRC = "#2f2a26", SKINB = "#f2c7a6", SKINS = "#dca383", KIDSH0 = "#d0644a", KIDSH = KIDSH0, BRO = "#5a9bd5", KIDPA = "#5c7590",
     WALL = "#e9dcc2", FLOOR = "#cdb48e", SOFA = "#8fa77a", BRAIN = "#f0c3c3", BRAIND = "#d99a9a", AMY = "#e0643a", PFC = "#b9cf8e", PATH = "#7fb0d0",
     CORT = "#e8902e", CALM = "#7aa35a", LION = "#d9a043", MANE = "#a8642a", MRI = "#e8ecef", MRIB = "#5a9bd5";
 
@@ -60,7 +60,7 @@ function zizo(x, y, s, t, o) {
 }
 
 // ══ «الأم»: شخصية بنت جديدة من الجنب (وشها لليمين) ══ نفس اختيارات زيزو: o.shout، o.kneel، o.smile، o.hand
-var DRESSM = "#3f8f8a", DRESSD = "#2f6f6b", HAIRM = "#3a2418", LIPS = "#c4535a";
+var DRESSM = "#d6a12f", DRESSD = "#b5832a", SLEEVE = "#4f7aa0", SLEEVED = "#3e6385", HAIRM = "#3a2418", LIPS = "#c4535a";
 function mom(x, y, s, t, o) {
   o = o || {}; s = s || 1; var b = Math.sin(t * 2.2) * 1.5, g = "", sway = Math.sin(t * 1.8) * 3;
   var leg2 = function (P, col) { var d = poly(P); return '<path d="' + d + '" stroke="' + INK + '" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="' + d + '" stroke="' + col + '" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'; };
@@ -75,22 +75,22 @@ function mom(x, y, s, t, o) {
   if (ey < my) { ex = mx - dy / dd * off; ey = my - dx / dd * off; }
   var body = "";
   // الشعر اللي ورا (ديل حصان طويل)
-  body += '<path d="M-30 -530 C-70 -520 -78 -470 -64 -420 C-56 -390 -66 -360 -80 -340 C-60 -344 -40 -370 -40 -410 C-40 -440 -30 -470 -14 -490 Z" fill="' + HAIRM + '" stroke="' + INK + '" stroke-width="1.8" transform="rotate(' + f(sway) + ' -30 -500)"/>';
+  body += circle(-44, -536, 26, HAIRM, false, 1.8) + '<path d="M-60 -546 q14 -12 30 -4 M-62 -530 q16 -8 34 0" stroke="#5a3a28" stroke-width="2" fill="none"/>';
   // الدراع اللي ورا
-  body += '<path d="M-6 -420 L-14 -268" stroke="' + INK + '" stroke-width="22" stroke-linecap="round"/><path d="M-6 -420 L-14 -268" stroke="' + DRESSD + '" stroke-width="16" stroke-linecap="round"/>' + circle(-14, -262, 9, SKINB, false, 1.8);
+  body += '<path d="M-6 -420 L-14 -268" stroke="' + INK + '" stroke-width="22" stroke-linecap="round"/><path d="M-6 -420 L-14 -268" stroke="' + SLEEVED + '" stroke-width="16" stroke-linecap="round"/>' + circle(-14, -262, 9, SKINB, false, 1.8);
   // الفستان
   body += shape("M-30 -428 Q2 -456 32 -430 L40 -300 L62 -110 Q4 -96 -58 -110 L-36 -300 Z", DRESSM, true, 2.4) + '<path d="M-36 -300 Q2 -290 40 -300" stroke="' + INK + '" stroke-width="2.4" fill="none"/>' + line(8, -290, 14, -114, INK, 1.4, ' opacity=".45"');
   // الرقبة والراس
   body += R(-8, -470, 16, 26, SKINB, 2) + circle(4, -506, 38, SKINB, false, 2.4) + '<path d="M40 -510 q11 9 0 17" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2.2"/>';
   // الشعر من فوق وقدام
-  body += '<path d="M-34 -496 C-44 -556 20 -568 44 -526 C34 -532 18 -536 6 -530 C0 -518 -8 -510 -16 -504 C-20 -490 -26 -478 -34 -496 Z" fill="' + HAIRM + '" stroke="' + INK + '" stroke-width="1.8"/>' + circle(-36, -528, 14, HAIRM, false, 1.8);
+  body += '<path d="M-34 -496 C-44 -556 20 -568 44 -526 C34 -532 18 -536 6 -530 C0 -518 -8 -510 -16 -504 C-20 -490 -26 -478 -34 -496 Z" fill="' + HAIRM + '" stroke="' + INK + '" stroke-width="1.8"/>' + "";
   body += circle(-10, -500, 7, SKINB, false, 1.6) + circle(-10, -488, 4, ORANGE, false, 1.2);   // الودن والحلق
   body += circle(24, -512, 4, INK, false, 0) + line(24, -516, 34, -520, INK, 2) + line(26, -518, 32, -524, INK, 1.6);   // العين والرموش
   if (o.shout) { var m = 0.75 + 0.25 * Math.abs(Math.sin(t * 9)); body += line(12, -530, 32, -522, INK, 3.2) + E(30, -484, 7, 11 * m, "#5a2a22", 1.8, ' style="stroke:' + LIPS + '"') + '<path d="M2 -470 q14 6 30 -2" stroke="' + SKINS + '" stroke-width="2" fill="none"/>'; }
   else if (o.smile) body += line(16, -528, 30, -528, INK, 2.6) + '<path d="M22 -490 q8 6 14 -2" stroke="' + LIPS + '" stroke-width="3" fill="none" stroke-linecap="round"/>' + circle(14, -494, 7, "#f0a58e", false, 0);
   else body += line(16, -526, 30, -524, INK, 2.6) + line(24, -486, 34, -487, LIPS, 3);
   // الدراع اللي قدام
-  body += '<path d="M' + f(sx) + ' ' + f(sy) + ' L' + f(ex) + ' ' + f(ey) + ' L' + f(hx) + ' ' + f(hy) + '" stroke="' + INK + '" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M' + f(sx) + ' ' + f(sy) + ' L' + f(ex) + ' ' + f(ey) + ' L' + f(hx) + ' ' + f(hy) + '" stroke="' + DRESSM + '" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' + circle(hx, hy, 10, SKINB, false, 2);
+  body += '<path d="M' + f(sx) + ' ' + f(sy) + ' L' + f(ex) + ' ' + f(ey) + ' L' + f(hx) + ' ' + f(hy) + '" stroke="' + INK + '" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M' + f(sx) + ' ' + f(sy) + ' L' + f(ex) + ' ' + f(ey) + ' L' + f(hx) + ' ' + f(hy) + '" stroke="' + SLEEVE + '" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' + circle(hx, hy, 10, SKINB, false, 2);
   g += '<g transform="translate(0 ' + dy0 + ')">' + body + '</g>';
   return '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + f(s) + ')">' + g + '</g>';
 }
@@ -333,8 +333,8 @@ function scoreCard(x, y, s, val, k) { return pbub(x, y, k, G(0, 0, s, R(-90, -11
 // الصالة (room): الأرض y = 900. الأم شمال، والطفل في النص (أصفر)، وأخوه/ابن الجيران يمين (أزرق).
 // 0: الأم بتشاور على الأخ اللي بيلمع… والطفل زعلان
 shot(0, camMove([320, 600, 1.0], [330, 580, 1.1]), function (u, d, t) {
-  var s = room(t) + mom(110, 900, 0.95, t, { hand: [150, -400] }) + kid(470, 900, 0.95, t, { shirt: BRO, smile: 1, hand: [-40, -300] });
-  s += sparkle(470, 640, t, ease((u - 0.4) / 0.6), 6, 110) + paperSheet(430, 590, 0.75, "١٠/١٠", OLIVE, -8);
+  var s = room(t) + mom(110, 900, 0.95, t, { hand: [150, -400] }) + kid(470, 900, 0.95, t, { shirt: BRO, smile: 1, hand: [-50, -220] });
+  s += sparkle(470, 640, t, ease((u - 0.4) / 0.6), 6, 110) + paperSheet(395, 720, 0.7, "١٠/١٠", OLIVE, -8);
   s += kid(290, 900, 0.95, t, { cry: u > 2.0 });
   s += qMark(290, 380, (u - 2.6) / 0.4, t);
   return s;
@@ -477,7 +477,7 @@ shot(16, camMove([320, 520, 1.0], [320, 520, 1.06]), function (u, d, t) {
   var n = counter(u, 0.6, 2.6, 0, 40);
   for (var i = 0; i < 40; i++) s += house(90 + (i % 8) * 66, 240 + Math.floor(i / 8) * 70, 1.1, i < n);
   s += nb("≈ " + ar(counter(u, 0.6, 2.6, 0, 380)) + " عيلة", 320, 620, (u - 0.6) / 0.4, 26);
-  s += pbub(320, 860, (u - 3.0) / 0.4, card(-200, -110, 400, 220) + seat(-80, 10, 1.6, t, "#e0a43a", "") + seat(80, 10, 1.6, t, BRO, "smile") + star(80, -90, 22, "#f2c14e", t * 20) + T("أشطر", 80, 96, 24, ORANGE, 900));
+  s += pbub(320, 860, (u - 3.0) / 0.4, card(-200, -110, 400, 220) + seat(-80, 10, 1.6, t, KIDSH0, "") + seat(80, 10, 1.6, t, BRO, "smile") + star(80, -90, 22, "#f2c14e", t * 20) + T("أشطر", 80, 96, 24, ORANGE, 900));
   return s;
 });
 // 17: درجات ده علِيت… ودرجات أخوه وقعت
@@ -487,7 +487,7 @@ shot(17, camMove([320, 540, 1.0], [320, 520, 1.06]), function (u, d, t) {
   for (var i = 0; i <= 20; i++) { var x = 130 + i * 20 * k, p = i / 20; up.push([x, 460 - 160 * p * k]); dn.push([x, 460 + 150 * p * k]); }
   s += tube(up, 6, OLIVE) + tube(dn, 6, ORANGE);
   var eu = up[20], ed = dn[20];
-  s += seat(eu[0] + 10, eu[1] - 20, 1.0, t, BRO, "smile") + seat(ed[0] + 10, ed[1] + 10, 1.0, t, "#e0a43a", "sad");
+  s += seat(eu[0] + 10, eu[1] - 20, 1.0, t, BRO, "smile") + seat(ed[0] + 10, ed[1] + 10, 1.0, t, KIDSH0, "sad");
   s += T("السنة اللي بعدها", 320, 720, 24, GREY, 800);
   return s;
 });
