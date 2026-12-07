@@ -1,0 +1,35 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- استايل ١ «ورق كريمي»: ورق كريمي بمربعات خفيفة، رسمة الفيديو في النص، العنوان فوق (سطر غامق + سطر في بوكس برتقالي مايل)، وكبسولة تحت. -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#ede4cf}
+svg{position:absolute;inset:0}
+.t{position:absolute;left:0;right:0;top:46px;text-align:center}
+.l1{font:900 34px/1.25 "Noto Sans Arabic";color:#2a2622}
+.l2{display:inline-block;margin-top:8px;padding:0 16px 6px;background:#c4532c;color:#fff;font:900 36px/1.35 "Noto Sans Arabic";transform:rotate(-2deg);border:2.5px solid #2a2622;box-shadow:4px 4px 0 #2a2622}
+.sub{position:absolute;left:0;right:0;bottom:46px;text-align:center}.sub span{display:inline-block;background:#f8f2e4;color:#2a2622;border:2px solid #2a2622;border-radius:30px;padding:2px 18px 6px;font:800 20px "Noto Sans Arabic";box-shadow:3px 3px 0 #2a2622}
+</style></head><body><div class="c" id="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+</defs><g id="g"></g></svg>
+<div class="t"><div class="l1">إزاي الطبيب الشرعي</div><div class="l2">بيعرف مات إزاي؟</div></div>
+<div class="sub"><span>الجسم بيقول كل اللي حصل!</span></div>
+</div>
+<script>window.TIMING={duration:100,lines:Array.from({length:23},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 1.3, w = "";
+// مسرح الجريمة: ظابطين والدكتور جنب بعض والميت قدامهم
+w += '<rect x="-100" y="0" width="900" height="1400" fill="url(#grid)"/><path d="M-100 560 H760 V1400 H-100 Z" fill="#dcd0b6" opacity=".85"/>' + line(-100, 560, 760, 560, INK, 2.4);
+w += '<circle cx="90" cy="470" r="150" fill="#7fa7d9" opacity=".25"/><circle cx="560" cy="470" r="150" fill="#e07a6e" opacity=".22"/>';
+w += tape(-40, 600, 700, 540, t);
+w += cop(150, 470, 0.88, t, { mus: 1 }) + cop(490, 470, 0.88, t, { radio: 1, i: 2 });
+w += fikri(320, 466, 0.9, t, { hand: 1, hx: 70, hy: 30, held: '<circle cx="18" cy="-18" r="22" fill="#dff0f7" fill-opacity=".6" stroke="' + INK + '" stroke-width="4"/>' + line(2, -2, -14, 16, INK, 7) });
+w += G(330, 860, 1.15, shape("M-180 0 C-170 -40 -130 -48 -90 -36 C-30 -52 50 -48 100 -38 C140 -44 170 -30 176 0 Z", SHEETC, true, 2.4) + E(-180, -6, 22, 14, SHEETC, 2));
+w += G(70, 820, 1, '<path d="M0 0 L40 0 L20 -36 Z" fill="#f2d24a" stroke="' + INK + '" stroke-width="2"/>' + T("١", 20, -6, 22, INK, 900));
+w += tape(-40, 960, 700, 1000, t);
+w += qMark(520, 760, 1, 0.3, 0.75);
+document.getElementById("g").innerHTML = '<g transform="translate(20 0) scale(0.5)">' + w + '</g>';
+</script></body></html>
