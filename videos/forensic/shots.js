@@ -76,6 +76,30 @@ function fikri(x, y, s, t, o) {
 }
 function camIcon(flash) { return R(-26, -18, 52, 36, "#3b3f46", 2, 5) + circle(0, 0, 11, "#9fb3c2", false, 2) + R(10, -24, 12, 7, "#3b3f46", 1.4, 2) + (flash > 0 ? '<circle cx="14" cy="-20" r="' + f(60 * flash) + '" fill="url(#glowW)" opacity="' + f(flash) + '"/>' : ""); }
 
+// ── ظابط شرطة: بدلة كحلي، كاب بشعار، حزام، ولاسلكي. o.radio يرفع اللاسلكي لودنه، o.point يشاور ──
+var NAVY = "#2c3a55", NAVYD = "#1e2940";
+function cop(x, y, s, t, o) {
+  o = o || {}; var b = Math.sin(t * 2 + (o.i || 0)) * 1.2, g = "";
+  g += shape("M-38 112 L-34 300 L-8 300 L-2 130 L2 130 L8 300 L34 300 L38 112 Z", NAVYD, true, 2.4) + line(-22, 130, -20, 296, "#c9a640", 2) + line(22, 130, 20, 296, "#c9a640", 2);
+  g += shape("M-42 300 h36 v16 h-44 q-2 -16 8 -16 Z", "#111", false, 2) + shape("M6 300 h36 q10 0 8 16 h-44 Z", "#111", false, 2);
+  g += shape("M-46 120 Q-50 20 -30 0 Q0 -12 30 0 Q50 20 46 120 Z", NAVY, true, 2.4);
+  g += R(-46, 104, 92, 14, "#111", 2, 3) + R(-8, 104, 16, 14, "#c9a640", 1.6, 2) + R(28, 96, 14, 24, "#111", 1.4, 3);   // الحزام والجراب
+  g += '<path d="M-14 0 L0 22 L14 0" fill="#e8ecef" stroke="' + INK + '" stroke-width="1.6"/>' + line(0, 22, 0, 100, INK, 1.4, ' opacity=".6"');
+  g += '<path d="M-30 4 h-14 M30 4 h14" stroke="#c9a640" stroke-width="5"/>' + '<path d="M-26 40 l6 -8 l6 8 l-6 8 Z" fill="#c9a640" stroke="' + INK + '" stroke-width="1.2"/>';   // كتافات ونجمة
+  g += R(-8, -24, 16, 26, SKIN, 2, 4) + E(0, -52, 30, 34, SKIN, 2.4);
+  g += '<circle cx="-11" cy="-52" r="2.6" fill="' + INK + '"/><circle cx="11" cy="-52" r="2.6" fill="' + INK + '"/><path d="M-12 -62 h8 M4 -62 h8" stroke="' + INK + '" stroke-width="2.4"/>';
+  g += o.mus ? '<path d="M-12 -38 q12 -6 24 0 q-12 6 -24 0 Z" fill="#2f2a26"/>' : "";
+  g += '<path d="M-8 -30 h16" stroke="' + INK + '" stroke-width="2" stroke-linecap="round"/>';
+  g += '<path d="M-34 -74 Q0 -100 34 -74 L32 -70 L-32 -70 Z" fill="' + NAVY + '" stroke="' + INK + '" stroke-width="2"/>' + R(-34, -76, 68, 10, NAVYD, 1.6, 2) + '<path d="M-36 -66 Q0 -58 38 -66 L30 -72 L-30 -72 Z" fill="#111"/>' + circle(0, -82, 6, "#c9a640", false, 1.4);   // الكاب
+  // الدراعين
+  var arm = function (x0, hx, hy, col) { return '<path d="M' + x0 + ' 20 Q' + f((x0 + hx) / 2) + ' ' + f((20 + hy) / 2 + 10) + ' ' + f(hx) + ' ' + f(hy) + '" stroke="' + INK + '" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M' + x0 + ' 20 Q' + f((x0 + hx) / 2) + ' ' + f((20 + hy) / 2 + 10) + ' ' + f(hx) + ' ' + f(hy) + '" stroke="' + NAVY + '" stroke-width="14" fill="none" stroke-linecap="round"/>' + E(hx, hy, 9, 9, SKIN, 2); };
+  g += arm(-34, -40, 96);
+  if (o.radio) g += arm(34, 30, -44) + R(18, -78, 16, 34, "#3b3f46", 1.8, 3) + line(28, -78, 28, -98, INK, 2.4);
+  else if (o.point) g += arm(34, 110, -10);
+  else g += arm(34, 40, 96);
+  return G(x, y + b, s || 1, g);
+}
+
 // ══ المشرحة (رسمة واحدة للسطور 1–5) ══════════════════════════════════
 function morgue(t) {
   var s = '<rect x="-600" y="-600" width="1840" height="' + (TY + 784) + '" fill="' + TILE + '"/>', d = "";
@@ -281,9 +305,11 @@ shot(0, camMove([330, 600, 1.4], [340, 610, 1.55]), function (u, d, t) {
   s += '<path d="M-600 560 H1240 V2000 H-600 Z" fill="#cbbf a6"/>'.replace("cbbf a6", "cbbfa6") + line(-600, 560, 1240, 560, INK, 2.4);
   var bl = Math.sin(t * 8) > 0; s += '<circle cx="120" cy="300" r="' + f(170) + '" fill="' + (bl ? "#7fa7d9" : "#e07a6e") + '" opacity=".22"/>';
   s += shape("M150 760 C160 720 200 712 240 724 C300 708 380 712 430 722 C470 716 500 730 506 760 Z", SHEETC, true, 2.4) + E(150, 754, 22, 14, SHEETC, 2);
-  s += fikri(lerp(720, 470, ease(u / 2.2)), 470, 0.95, t, { hand: 0.4, hx: 60, hy: 110, held: R(-30, 0, 60, 44, "#5a4636", 2.2, 6) + R(-12, -10, 24, 12, "none", 3, 4) });
+  s += fikri(lerp(720, 430, ease(u / 2.2)), 470, 0.95, t, { hand: 0.4, hx: 60, hy: 110, held: R(-30, 0, 60, 44, "#5a4636", 2.2, 6) + R(-12, -10, 24, 12, "none", 3, 4) });
+  s += cop(280, 430, 0.68, t, { radio: 1, mus: 1, i: 1 });
   s += tape(-40, 640, 700, 520, t) + tape(-40, 880, 700, 940, t);
-  s += tag("إمتى؟", 210, 330, (u - 2.4) / 0.5, BLUE, 40) + tag("إزاي؟", 400, 330, (u - 3.6) / 0.5, ORANGE, 40);
+  s += cop(170, 560, 0.92, t, { point: 1, mus: 1 }) + cop(515, 610, 0.9, t, { i: 2 });
+  s += tag("إمتى؟", 210, 310, (u - 2.4) / 0.5, BLUE, 40) + tag("إزاي؟", 440, 310, (u - 3.6) / 0.5, ORANGE, 40);
   return s;
 });
 // 1: المشرحة: الجسم ساكت، وعلامة استفهام
