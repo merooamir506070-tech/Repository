@@ -1,0 +1,40 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- استايل ٤ «لافتة تحذير»: خلفية فحمي غامقة، شريط تحذير أصفر وأسود فوق وتحت، العنوان أبيض والكلمة المهمة على شريط أصفر مايل، والرسمة في النص بتوهج أحمر، وعلامة ⚠ في الركن. -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#1c1b1f}
+svg{position:absolute;inset:0}
+.t{position:absolute;left:0;right:0;top:58px;text-align:center;font-family:"Noto Sans Arabic"}
+.l1{font:900 36px/1.2 "Noto Sans Arabic";color:#fff;text-shadow:3px 3px 0 #000}
+.l2{display:inline-block;margin-top:10px;padding:0 16px 6px;background:#ffd23a;color:#1c1b1f;font:900 32px/1.4 "Noto Sans Arabic";white-space:nowrap;transform:rotate(-3deg);border:3px solid #000;box-shadow:5px 5px 0 #d23a2a}
+.sub{position:absolute;left:40px;right:0;bottom:62px;text-align:center}.sub span{display:inline-block;background:#000;color:#ffd23a;border:2px solid #ffd23a;border-radius:30px;padding:2px 16px 6px;font:800 19px "Noto Sans Arabic"}
+</style></head><body><div class="c" id="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".07"/></pattern>
+<pattern id="tape" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="28" height="28" fill="#ffd23a"/><rect width="14" height="28" fill="#111"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowR" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3a2a" stop-opacity=".55"/><stop offset="1" stop-color="#ff3a2a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+</defs><g id="g"></g></svg>
+<div class="t"><div class="l1">الزعيق على ابنك</div><div class="l2">بيعمل إيه في مخه؟</div></div>
+<div class="sub"><span>أثره زي الضرب!</span></div>
+</div>
+<script>window.TIMING={duration:100,lines:Array.from({length:22},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 1.3, s = "";
+s += '<rect width="360" height="640" fill="url(#hatchW)"/>';
+s += '<ellipse cx="250" cy="320" rx="170" ry="150" fill="url(#glowR)"/>';
+// الرسمة: الأم بتزعق والطفل خايف، وفوق راسه دايرة فيها اللوزة منورة
+var g = "";
+g += '<rect x="40" y="900" width="560" height="14" rx="7" fill="#3a3840"/>';
+g += mom(190, 900, 1, t, { shout: 1, hand: [96, -380] }) + shoutWaves(234, 414, t + 0.3, 1, 240, "#ffd23a", 4) + kid(470, 900, 1, t, { scared: 1, cry: 1 });
+g += inset(470, 330, 120, G(0, 0, 0.62, '<g transform="translate(-' + AMYX + ' -' + (AMYY - 40) + ')">' + brainSec(t, { alarm: 1 }) + '</g>'), 1);
+g += '<path d="M470 452 L476 548" stroke="#ffd23a" stroke-width="4" stroke-dasharray="8 8"/>';
+s += G(39, 140, 0.44, g);
+// شريط التحذير فوق وتحت
+s += '<rect x="-10" y="-6" width="380" height="36" fill="url(#tape)" stroke="#000" stroke-width="3" transform="rotate(-2 180 12)"/>';
+s += '<rect x="-10" y="602" width="380" height="40" fill="url(#tape)" stroke="#000" stroke-width="3" transform="rotate(2 180 620)"/>';
+// علامة تحذير
+s += G(52, 545, 0.9, '<path d="M0 -40 L40 32 H-40 Z" fill="#ffd23a" stroke="#000" stroke-width="4" stroke-linejoin="round"/><rect x="-4" y="-16" width="8" height="28" rx="3" fill="#000"/><circle cy="22" r="4.5" fill="#000"/>', -8);
+document.getElementById("g").innerHTML = s;
+</script></body></html>
