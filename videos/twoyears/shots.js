@@ -230,13 +230,27 @@ function brainHead(x, y, s, t, k, o) {
 function ribbon(x, y, s) { return G(x, y, s, '<path d="M-30 90 L20 -10 C40 -50 30 -90 0 -90 C-30 -90 -40 -50 -20 -10 L30 90" stroke="' + INK + '" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-30 90 L20 -10 C40 -50 30 -90 0 -90 C-30 -90 -40 -50 -20 -10 L30 90" stroke="' + RIB + '" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'); }
 function journal(x, y, s, k) { return pbub(x, y, k, G(0, 0, s, card(-150, -200, 300, 400, "#fbfaf4") + R(-150, -200, 300, 90, "#b8353a", 2.6, 14) + '<text x="0" y="-140" text-anchor="middle" style="font:700 40px Georgia,serif;fill:#fff;direction:ltr">THE LANCET</text>' + line(-110, -60, 110, -60, INK, 3) + line(-110, -20, 80, -20, GREY, 3) + line(-110, 20, 100, 20, GREY, 3) + line(-110, 60, 60, 60, GREY, 3) + line(-110, 100, 90, 100, GREY, 3))); }
 function kidHead(x, y, s, t, col) { return G(x, y, s, R(-24, 26, 48, 50, col || SLEEVE, 2.2, 14) + circle(0, 0, 26, BSK, false, 2.2) + '<path d="M-10 -24 q8 -10 18 0" stroke="' + HAIR + '" stroke-width="3" fill="none"/><path d="M-12 -2 q5 4 10 0 M4 -2 q5 4 10 0 M-6 12 q6 5 12 0" stroke="' + INK + '" stroke-width="2.2" fill="none" stroke-linecap="round"/>'); }
-// مصحف مفتوح على حامل
+// مصحف مفتوح على رحلة خشب: غلاف أخضر، إطار دهبي، وخانة اسم السورة
+var MGREEN = "#2f6b4f", MGOLD = "#c9a24a";
+function QT(text, x, y, sz, col, op_) { return '<text x="' + f(x) + '" y="' + f(y) + '" text-anchor="middle" opacity="' + (op_ == null ? 1 : f(op_)) + '" style="font:' + sz + 'px \'Amiri Quran\', serif;fill:' + (col || INK) + ';direction:rtl">' + text + '</text>'; }
 function mushaf(x, y, s, t, k) {
-  var g = '<circle cx="0" cy="-20" r="' + f(260 + Math.sin(t * 2) * 10) + '" fill="url(#glowW)" opacity="' + f(0.9 * k) + '"/>';
-  g += '<path d="M-200 120 L0 200 L200 120 L180 150 L0 230 L-180 150 Z" fill="#9a6a3e" stroke="' + INK + '" stroke-width="2.6"/>';
-  g += '<path d="M0 -60 C-60 -100 -150 -100 -210 -70 L-210 130 C-150 100 -60 100 0 140 Z" fill="#fbf4df" stroke="' + INK + '" stroke-width="2.6"/><path d="M0 -60 C60 -100 150 -100 210 -70 L210 130 C150 100 60 100 0 140 Z" fill="#fbf4df" stroke="' + INK + '" stroke-width="2.6"/>';
-  g += '<path d="M-190 -58 C-140 -80 -60 -80 -16 -48 L-16 116 C-60 90 -140 86 -190 110 Z" fill="none" stroke="#c8a04a" stroke-width="3"/><path d="M190 -58 C140 -80 60 -80 16 -48 L16 116 C60 90 140 86 190 110 Z" fill="none" stroke="#c8a04a" stroke-width="3"/>';
-  for (var i = 0; i < 5; i++) { g += line(-170, -30 + i * 28, -36, -24 + i * 28, GREY, 2.4, ' opacity=".7"') + line(36, -24 + i * 28, 170, -30 + i * 28, GREY, 2.4, ' opacity=".7"'); }
+  var g = '<circle cx="0" cy="-20" r="' + f(280 + Math.sin(t * 2) * 10) + '" fill="url(#glowW)" opacity="' + f(0.9 * k) + '"/>';
+  // الرحلة (حامل المصحف) على شكل X
+  g += '<path d="M-210 250 L190 70 L210 96 L-180 280 Z" fill="#9a6a3e" stroke="' + INK + '" stroke-width="2.6"/><path d="M210 250 L-190 70 L-210 96 L180 280 Z" fill="#b07f4e" stroke="' + INK + '" stroke-width="2.6"/>';
+  // الغلاف الأخضر من ورا
+  g += '<path d="M0 -70 C-70 -112 -160 -112 -226 -82 L-226 150 C-160 120 -70 120 0 160 C70 120 160 120 226 150 L226 -82 C160 -112 70 -112 0 -70 Z" fill="' + MGREEN + '" stroke="' + INK + '" stroke-width="2.6"/>';
+  // الصفحتين
+  g += '<path d="M0 -58 C-60 -98 -150 -98 -212 -70 L-212 136 C-150 106 -60 106 0 146 Z" fill="#fbf4df" stroke="' + INK + '" stroke-width="2.4"/><path d="M0 -58 C60 -98 150 -98 212 -70 L212 136 C150 106 60 106 0 146 Z" fill="#fbf4df" stroke="' + INK + '" stroke-width="2.4"/>';
+  [-1, 1].forEach(function (d) {
+    g += '<g transform="scale(' + d + ' 1)">';
+    g += '<path d="M16 -46 C60 -78 140 -80 196 -58 L196 118 C140 96 60 96 16 124 Z" fill="none" stroke="' + MGOLD + '" stroke-width="4"/>';
+    g += '<path d="M26 -36 C64 -64 136 -66 186 -48 L186 108 C136 88 64 88 26 112 Z" fill="none" stroke="' + MGREEN + '" stroke-width="1.6"/>';
+    g += '<path d="M46 -30 C80 -48 130 -50 168 -40 L168 -14 C130 -24 80 -22 46 -4 Z" fill="' + MGREEN + '" stroke="' + MGOLD + '" stroke-width="2"/>';   // خانة اسم السورة
+    for (var i = 0; i < 5; i++) g += '<path d="M40 ' + f(10 + i * 20) + ' C80 ' + f(-4 + i * 18) + ' 130 ' + f(-6 + i * 18) + ' 174 ' + f(2 + i * 18) + '" stroke="' + GREY + '" stroke-width="2.4" fill="none" opacity=".55"/>';
+    g += '</g>';
+  });
+  g += QT("سُورَةُ البَقَرَةِ", 107, -13, 20, "#fff3cf") + QT("سُورَةُ البَقَرَةِ", -107, -13, 20, "#fff3cf");
+  g += line(0, -58, 0, 146, INK, 2.4);
   return G(x, y, s, g);
 }
 
@@ -389,10 +403,11 @@ shot(20, camMove([320, 560, 1.0], [320, 540, 1.15]), function (u, d, t) {
   return s;
 });
 // 21: «والوالدات يرضعن أولادهن حولين كاملين»
-shot(21, camMove([320, 560, 1.15], [320, 460, 1.0]), function (u, d, t) {
-  var s = paper() + mushaf(320, 640, 1.0, t, 1), W = ["والوالدات", "يرضعن", "أولادهن", "حولين", "كاملين"], n = Math.min(5, Math.floor(u / 0.5) + 1);
-  s += card(40, 170, 560, 230, "#fbf4df");
-  s += T(W.slice(0, Math.min(n, 3)).join(" "), 320, 260, 42, INK, 800);
-  if (n > 3) s += T(W.slice(3, n).join(" "), 320, 340, 46, n > 3 ? ORANGE : INK, 900);
+shot(21, camMove([320, 560, 1.0], [320, 520, 1.06]), function (u, d, t) {
+  var s = paper() + mushaf(320, 720, 1.25, t, 1);
+  var L1 = ["وَٱلۡوَٰلِدَٰتُ", "یُرۡضِعۡنَ"], L2 = ["أَوۡلَـٰدَهُنَّ", "حَوۡلَیۡنِ", "كَامِلَیۡنِۖ"], n = u / 0.55;
+  s += card(30, 120, 580, 330, "#fbf4df") + R(46, 136, 548, 298, "none", 0, 10) + '<rect x="46" y="136" width="548" height="298" rx="10" fill="none" stroke="' + MGOLD + '" stroke-width="4"/><rect x="58" y="148" width="524" height="274" rx="8" fill="none" stroke="' + MGREEN + '" stroke-width="1.6"/>';
+  s += QT("﴿ " + L1.join(" "), 320, 255, 58, INK, 1).replace('opacity="1"', 'opacity="' + f(clamp(n / 2)) + '"');
+  s += QT(L2.join(" ") + " ﴾", 320, 370, 58, MGREEN, 1).replace('opacity="1"', 'opacity="' + f(clamp((n - 2) / 3)) + '"');
   return s;
 });
