@@ -1,1 +1,350 @@
-[]
+[
+ {
+  "line": 0,
+  "at": 0.8,
+  "fx": "zap",
+  "gain": 0.4
+ },
+ {
+  "line": 0,
+  "at": 2.8,
+  "fx": "tick",
+  "gain": 0.5
+ },
+ {
+  "line": 1,
+  "at": 0.2,
+  "fx": "pop",
+  "gain": 0.5
+ },
+ {
+  "line": 1,
+  "at": 1.0,
+  "fx": "pop",
+  "gain": 0.5
+ },
+ {
+  "line": 2,
+  "at": 0.3,
+  "fx": "wind",
+  "gain": 0.35
+ },
+ {
+  "line": 2,
+  "at": 1.4,
+  "fx": "pop",
+  "gain": 0.45
+ },
+ {
+  "line": 2,
+  "at": 2.4,
+  "fx": "pop",
+  "gain": 0.45
+ },
+ {
+  "line": 3,
+  "at": 0.6,
+  "fx": "clink",
+  "gain": 0.45
+ },
+ {
+  "line": 3,
+  "at": 3.0,
+  "fx": "clink",
+  "gain": 0.45
+ },
+ {
+  "line": 4,
+  "at": 0.2,
+  "fx": "pop",
+  "gain": 0.5
+ },
+ {
+  "line": 4,
+  "at": 3.4,
+  "fx": "thud",
+  "gain": 0.5
+ },
+ {
+  "line": 5,
+  "at": 3.0,
+  "fx": "whoosh",
+  "gain": 0.4
+ },
+ {
+  "line": 5,
+  "at": 4.2,
+  "fx": "thud",
+  "gain": 0.55
+ },
+ {
+  "line": 6,
+  "at": 0.4,
+  "fx": "wind",
+  "gain": 0.35
+ },
+ {
+  "line": 6,
+  "at": 2.6,
+  "fx": "chime",
+  "gain": 0.45
+ },
+ {
+  "line": 7,
+  "at": 0.4,
+  "fx": "beep",
+  "gain": 0.35
+ },
+ {
+  "line": 7,
+  "at": 1.2,
+  "fx": "beep",
+  "gain": 0.35
+ },
+ {
+  "line": 7,
+  "at": 2.0,
+  "fx": "beep",
+  "gain": 0.35
+ },
+ {
+  "line": 7,
+  "at": 3.0,
+  "fx": "tick",
+  "gain": 0.5
+ },
+ {
+  "line": 8,
+  "at": 0.4,
+  "fx": "tick",
+  "gain": 0.5
+ },
+ {
+  "line": 9,
+  "at": 0.2,
+  "fx": "pop",
+  "gain": 0.5
+ },
+ {
+  "line": 11,
+  "at": 0.8,
+  "fx": "pop",
+  "gain": 0.45
+ },
+ {
+  "line": 12,
+  "at": 0.2,
+  "fx": "pop",
+  "gain": 0.45
+ },
+ {
+  "line": 12,
+  "at": 2.4,
+  "fx": "pop",
+  "gain": 0.6
+ },
+ {
+  "line": 13,
+  "at": 0.2,
+  "fx": "pop",
+  "gain": 0.45
+ },
+ {
+  "line": 14,
+  "at": 1.4,
+  "fx": "pop",
+  "gain": 0.5
+ },
+ {
+  "line": 16,
+  "at": 0.4,
+  "fx": "wind",
+  "gain": 0.4
+ },
+ {
+  "line": 16,
+  "at": 1.0,
+  "fx": "pop",
+  "gain": 0.6
+ },
+ {
+  "line": 16,
+  "at": 3.0,
+  "fx": "pop",
+  "gain": 0.6
+ },
+ {
+  "line": 17,
+  "at": 2.0,
+  "fx": "beep",
+  "gain": 0.45
+ },
+ {
+  "line": 18,
+  "at": 1.0,
+  "fx": "notify",
+  "gain": 0.5
+ },
+ {
+  "line": 19,
+  "at": 3.0,
+  "fx": "chime",
+  "gain": 0.45
+ },
+ {
+  "line": 20,
+  "at": 0.8,
+  "fx": "clank",
+  "gain": 0.35
+ },
+ {
+  "line": 20,
+  "at": 3.8,
+  "fx": "beep",
+  "gain": 0.4
+ },
+ {
+  "line": 21,
+  "at": 0.2,
+  "fx": "creak",
+  "gain": 0.35
+ },
+ {
+  "line": 21,
+  "at": 1.6,
+  "fx": "bell",
+  "gain": 0.4
+ },
+ {
+  "line": 22,
+  "at": 0.8,
+  "fx": "pop",
+  "gain": 0.5
+ },
+ {
+  "line": 22,
+  "at": 4.4,
+  "fx": "chime",
+  "gain": 0.5
+ },
+ {
+  "line": 10,
+  "at": 0.3,
+  "fx": "thud",
+  "gain": 0.45
+ },
+ {
+  "line": 10,
+  "at": 0.96,
+  "fx": "thud",
+  "gain": 0.45
+ },
+ {
+  "line": 10,
+  "at": 1.62,
+  "fx": "thud",
+  "gain": 0.45
+ },
+ {
+  "line": 10,
+  "at": 2.28,
+  "fx": "thud",
+  "gain": 0.45
+ },
+ {
+  "line": 10,
+  "at": 2.94,
+  "fx": "thud",
+  "gain": 0.45
+ },
+ {
+  "line": 11,
+  "at": 1.2,
+  "fx": "tick",
+  "gain": 0.45
+ },
+ {
+  "line": 11,
+  "at": 1.8,
+  "fx": "tick",
+  "gain": 0.45
+ },
+ {
+  "line": 11,
+  "at": 2.4,
+  "fx": "tick",
+  "gain": 0.45
+ },
+ {
+  "line": 11,
+  "at": 3.01,
+  "fx": "tick",
+  "gain": 0.45
+ },
+ {
+  "line": 11,
+  "at": 3.61,
+  "fx": "tick",
+  "gain": 0.45
+ },
+ {
+  "line": 13,
+  "at": 1.4,
+  "fx": "thud",
+  "gain": 0.45
+ },
+ {
+  "line": 13,
+  "at": 2.1,
+  "fx": "thud",
+  "gain": 0.45
+ },
+ {
+  "line": 13,
+  "at": 2.8,
+  "fx": "thud",
+  "gain": 0.45
+ },
+ {
+  "line": 13,
+  "at": 3.5,
+  "fx": "thud",
+  "gain": 0.45
+ },
+ {
+  "line": 13,
+  "at": 4.2,
+  "fx": "thud",
+  "gain": 0.45
+ },
+ {
+  "line": 15,
+  "at": 0.3,
+  "fx": "thud",
+  "gain": 0.45
+ },
+ {
+  "line": 15,
+  "at": 1.14,
+  "fx": "thud",
+  "gain": 0.45
+ },
+ {
+  "line": 15,
+  "at": 1.97,
+  "fx": "thud",
+  "gain": 0.45
+ },
+ {
+  "line": 15,
+  "at": 2.81,
+  "fx": "thud",
+  "gain": 0.45
+ },
+ {
+  "line": 15,
+  "at": 3.64,
+  "fx": "thud",
+  "gain": 0.45
+ }
+]
