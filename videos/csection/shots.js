@@ -332,7 +332,7 @@ function bellyFront(t, o) {
 
 
 // ══════════════ نسخة «رسم طبي ملوّن ناعم» (تجربة للمشاهد ٠–٣) ══════════════
-var SOFT = true;
+var SOFT = false;
 function shotSk(l, c, d) { if (!SOFT) shot(l, c, d); }
 function shotSo(l, c, d) { if (SOFT) shot(l, c, d); }
 function softDefs() {
