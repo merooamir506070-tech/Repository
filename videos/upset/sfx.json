@@ -1,15 +1,33 @@
 [
  {
   "line": 0,
-  "at": 0.6,
-  "fx": "thud",
-  "gain": 0.4
+  "at": 1.0,
+  "fx": "boom",
+  "gain": 0.45
  },
  {
   "line": 0,
-  "at": 1.4,
+  "at": 1.1,
+  "fx": "zap",
+  "gain": 0.35
+ },
+ {
+  "line": 0,
+  "at": 1.15,
+  "fx": "clink",
+  "gain": 0.5
+ },
+ {
+  "line": 0,
+  "at": 2.1,
   "fx": "pop",
   "gain": 0.5
+ },
+ {
+  "line": 0,
+  "at": 2.5,
+  "fx": "pop",
+  "gain": 0.4
  },
  {
   "line": 1,
