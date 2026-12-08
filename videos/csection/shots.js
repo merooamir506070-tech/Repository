@@ -330,19 +330,118 @@ function bellyFront(t, o) {
   return s;
 }
 
+
+// ══════════════ نسخة «رسم طبي ملوّن ناعم» (تجربة للمشاهد ٠–٣) ══════════════
+var SOFT = true;
+function shotSk(l, c, d) { if (!SOFT) shot(l, c, d); }
+function shotSo(l, c, d) { if (SOFT) shot(l, c, d); }
+function softDefs() {
+  var g = function (id, a, b, x2, y2) { return '<linearGradient id="' + id + '" x1="0" y1="0" x2="' + (x2 || 0) + '" y2="' + (y2 == null ? 1 : y2) + '"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient>'; };
+  return '<defs>' + g("sSkin", "#f7d6bf", "#d89c80") + g("sSkinH", "#fbe3d2", "#e2ab8f", 1, 0) + g("sScrub", "#68b8aa", "#2c7268") + g("sScrubL", "#8fd0c4", "#4f9a8e") + g("sDrape", "#9cc2df", "#47759c") + g("sBone", "#fcf3e0", "#d7bf95", 1, 0) + g("sSteel", "#f2f5f7", "#7f8a94", 0, 1) + g("sDisc", "#c3dbe6", "#7ea4ba") + g("sFluid", "#a9dcf5", "#4b8fc0", 1, 0) + g("sHair", "#5a3a28", "#2a1a12") + g("sCone", "rgba(255,243,207,.42)", "rgba(255,243,207,0)") + g("sTable", "#5d6770", "#2c3238") +
+    '<radialGradient id="sBg" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#26333c"/><stop offset="1" stop-color="#0e1317"/></radialGradient>' +
+    '<radialGradient id="sNumb" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#7fc4ff" stop-opacity=".75"/><stop offset="1" stop-color="#3f7fc0" stop-opacity=".45"/></radialGradient>' +
+    '<radialGradient id="sGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2cc" stop-opacity=".55"/><stop offset="1" stop-color="#fff2cc" stop-opacity="0"/></radialGradient>' +
+    '<radialGradient id="sVig" cx=".5" cy=".5" r=".7"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs>';
+}
+function sp(d, fill, ex) { return '<path d="' + d + '" fill="' + fill + '"' + (ex || "") + '/>'; }
+function se(cx, cy, rx, ry, fill, ex) { return '<ellipse cx="' + f(cx) + '" cy="' + f(cy) + '" rx="' + f(rx) + '" ry="' + f(ry) + '" fill="' + fill + '"' + (ex || "") + '/>'; }
+function shade(cx, cy, rx, ry, o) { return se(cx, cy, rx, ry, "#000", ' opacity="' + (o || 0.22) + '" filter="url(#soft)"'); }
+function hilite(cx, cy, rx, ry, o) { return se(cx, cy, rx, ry, "#fff", ' opacity="' + (o || 0.3) + '" filter="url(#soft2)"'); }
+function softBg() { return softDefs() + '<rect x="-600" y="-600" width="1840" height="2000" fill="url(#sBg)"/>'; }
+function softTag(text, x, y, k, col, sz) { k = pop(k); if (k <= 0) return ""; sz = sz || 28; var w = text.length * sz * 0.62 + 40; return G(x, y, k, '<rect x="' + f(-w / 2) + '" y="' + f(-sz * 0.95) + '" width="' + f(w) + '" height="' + f(sz * 1.8) + '" rx="' + f(sz * 0.9) + '" fill="#0d1215" opacity=".78"/>' + T(text, 0, sz * 0.36, sz, col || "#fff", 800)); }
+function softLabel(px, py, lx, ly, text, col, k, sz) { if (k <= 0) return ""; return op(k, '<circle cx="' + f(px) + '" cy="' + f(py) + '" r="5" fill="#fff"/><path d="M' + f(px) + ' ' + f(py) + ' L' + f(lx) + ' ' + f(ly) + '" stroke="#fff" stroke-width="2" opacity=".8"/>' + softTag(text, lx, ly - 14, 1, col, (sz || 24) * 0.85)); }
+// جرّاح بالسكراب والماسك (نص فوقاني)، fl = -1 بيبص شمال
+function surgeonS(x, y, s, t, fl) {
+  var b = Math.sin(t * 1.8 + x) * 2, g = "";
+  g += sp("M-95 260 C-100 120 -80 40 -30 20 L30 20 C80 40 100 120 95 260 Z", "url(#sScrub)") + shade(40, 140, 40, 90, 0.18) + sp("M-18 20 L0 52 L18 20 Z", "#245f57");
+  g += sp("M-70 70 C-110 140 -70 230 -10 250", "none", ' stroke="url(#sScrub)" stroke-width="34" stroke-linecap="round"') + se(-6, 252, 20, 15, "#e9f2ef");
+  g += sp("M-14 -8 L14 -8 L16 24 L-16 24 Z", "url(#sSkin)");
+  g += se(0, -48, 38, 46, "url(#sSkinH)") + shade(14, -40, 18, 30, 0.15);
+  g += sp("M-40 -56 C-42 -100 42 -100 40 -56 C30 -70 -30 -70 -40 -56 Z", "url(#sScrubL)");
+  g += sp("M-34 -36 C-20 -40 20 -40 34 -36 L30 -6 C10 4 -10 4 -30 -6 Z", "#d6ecea") + '<path d="M-30 -24 q30 6 60 0 M-30 -14 q30 6 60 0" stroke="#a9cbc7" stroke-width="1.6" fill="none"/>';
+  g += se(-14, -54, 4.5, 3.4, "#2a1a12") + se(14, -54, 4.5, 3.4, "#2a1a12") + '<path d="M-22 -64 q8 -4 15 0 M7 -64 q8 -4 15 0" stroke="#6b4a36" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+  return '<g transform="translate(' + f(x) + ' ' + f(y + b) + ') scale(' + f(s * (fl || 1)) + ' ' + f(s) + ')">' + g + '</g>';
+}
+var SHX = 520, SHY = 650;
+function momSoft(t, o) {
+  o = o || {}; var br = Math.sin(t * 1.6) * 3, s = "";
+  // الدرابية والبطن
+  var d = "M40 720 C60 690 120 680 170 676 C190 560 360 552 390 668 C420 672 470 676 500 690 L500 730 L40 730 Z";
+  s += sp(d, "url(#sDrape)") + hilite(280, 610 - br, 70, 30, 0.35) + shade(300, 720, 240, 18, 0.3);
+  s += '<path d="M190 660 C240 690 330 690 380 668" stroke="#3d6688" stroke-width="2" fill="none" opacity=".6"/>';
+  // الراس بروفايل والوش لفوق
+  s += sp("M488 700 L512 690 L520 724 L496 728 Z", "url(#sSkin)");
+  s += se(SHX, SHY, 40, 36, "url(#sSkinH)") + shade(SHX + 14, SHY + 12, 22, 18, 0.18);
+  s += sp("M" + (SHX - 6) + " " + (SHY - 34) + " q8 -16 16 -4 q-2 6 -8 8 Z", "#e7b394");
+  s += sp("M" + (SHX + 8) + " " + (SHY - 30) + " C" + (SHX + 56) + " " + (SHY - 24) + " " + (SHX + 60) + " " + (SHY + 34) + " " + (SHX + 18) + " " + (SHY + 38) + " C" + (SHX + 28) + " " + (SHY + 12) + " " + (SHX + 24) + " " + (SHY - 8) + " " + (SHX + 4) + " " + (SHY - 16) + " Z", "url(#sScrubL)");
+  var e = (o.eyes == null ? 1 : o.eyes) * ((t % 3.2) < 0.15 ? 0.1 : 1);
+  if (e > 0.2) s += se(SHX - 16, SHY - 20, 7, 5 * e, "#fff") + se(SHX - 17, SHY - 21, 3, 3 * e, "#3a2418");
+  else s += '<path d="M' + (SHX - 23) + ' ' + (SHY - 20) + ' q7 4 14 0" stroke="#5a3a28" stroke-width="2.2" fill="none"/>';
+  s += '<path d="M' + (SHX - 25) + ' ' + (SHY - 31) + ' q9 -5 17 -1" stroke="#5a3a28" stroke-width="2.6" fill="none" stroke-linecap="round"/>' + '<path d="M' + (SHX - 32) + ' ' + (SHY + 4) + ' q5 5 12 2" stroke="#b56a5a" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  // الترابيزة
+  s += sp("M30 730 L520 730 L520 750 L30 750 Z", "url(#sSteel)") + sp("M250 750 L300 750 L300 900 L250 900 Z", "url(#sTable)") + sp("M180 900 L370 900 L370 916 L180 916 Z", "url(#sTable)");
+  return s;
+}
+function orSoft(t, o) {
+  o = o || {}; var s = softBg();
+  s += sp("M250 60 L390 60 L640 980 L0 980 Z", "url(#sCone)") + se(320, 70, 120, 26, "url(#sGlow)") + se(320, 66, 80, 16, "#fff6dc") + sp("M240 66 Q320 0 400 66 Z", "url(#sSteel)");
+  // شاشة المراقبة بتنوّر أخضر
+  var ecgP = ""; for (var i = 0; i <= 40; i++) { var k = (i / 40 + t * 0.9) % 1, yy = 0; if (k > .4 && k < .44) yy = -(k - .4) * 700; else if (k >= .44 && k < .48) yy = -28 + (k - .44) * 1000; ecgP += (i ? "L" : "M") + f(-70 + i * 3.5) + " " + f(yy); }
+  s += G(80, 420, 1, '<rect x="-90" y="-60" width="180" height="120" rx="10" fill="#0b1416"/><ellipse rx="110" ry="80" fill="#7ee08a" opacity=".08" filter="url(#soft)"/><path d="' + ecgP + '" stroke="#7ee08a" stroke-width="3" fill="none"/>' + T(ar(88), 56, -28, 24, "#7ee08a", 900) + T("HR", -60, -36, 14, "#7ee08a", 900));
+  var on = Math.sin(t * 4) > 0; s += G(545, 240, 1, (on ? se(0, 0, 110, 50, "#ff5a4a", ' opacity=".25" filter="url(#soft)"') : "") + '<rect x="-70" y="-26" width="140" height="52" rx="10" fill="' + (on ? "#c8322a" : "#5a1e1a") + '"/>' + T("عمليات", 0, 11, 26, on ? "#fff" : "#c99a94", 900));
+  s += surgeonS(200, 520, 1, t, 1) + surgeonS(430, 500, 0.95, t, -1);
+  s += momSoft(t, o);
+  s += '<rect x="-600" y="-600" width="1840" height="2000" fill="url(#sVig)"/>';
+  return s;
+}
+function spineSoft(t, o) {
+  o = o || {}; var s = softBg();
+  s += sp("M300 -100 C340 200 380 500 360 1200 L900 1200 L900 -100 Z", "url(#sSkinH)") + sp("M300 -100 C340 200 380 500 360 1200 L330 1200 C350 500 310 200 270 -100 Z", "#c9846a", ' opacity=".6"');
+  s += sp("M214 -100 L260 -100 L260 1200 L214 1200 Z", "url(#sFluid)", ' opacity=".85"');
+  var dr = ease(o.drug || 0); if (dr > 0) s += se(237, 560, 40, 300 * dr, "#7fc4ff", ' opacity=".65" filter="url(#soft2)"') + dots(t, 220, 560 - 280 * dr, 34, 560 * dr, 10, "#dff3ff", 0.4).replace(/stroke="[^"]*"/g, 'stroke="none"');
+  s += '<path d="M237 -100 V1200" stroke="#f2d27a" stroke-width="5" opacity=".85"/>';
+  for (var i = 0; i < 6; i++) { var y = 40 + i * 175; s += sp("M82 " + y + " h106 a22 22 0 0 1 22 22 v96 a22 22 0 0 1 -22 22 h-106 a22 22 0 0 1 -22 -22 v-96 a22 22 0 0 1 22 -22 Z", "url(#sBone)") + hilite(110, y + 40, 30, 20, 0.35) + shade(180, y + 110, 30, 20, 0.2) + se(307, y + 70, 46, 50, "url(#sBone)") + sp("M66 " + (y + 142) + " h138 a6 6 0 0 1 6 6 v24 a6 6 0 0 1 -6 6 h-138 a6 6 0 0 1 -6 -6 v-24 a6 6 0 0 1 6 -6 Z", "url(#sDisc)"); }
+  var nd = ease(o.needle || 0), tip = lerp(470, 240, nd);
+  s += sp("M" + f(tip) + " 556 L" + f(tip + 560) + " 554 L" + f(tip + 560) + " 562 L" + f(tip) + " 560 Z", "url(#sSteel)") + sp("M" + f(tip + 330) + " 538 h70 a6 6 0 0 1 6 6 v24 a6 6 0 0 1 -6 6 h-70 Z", "#e6eef2");
+  return s + '<rect x="-600" y="-600" width="1840" height="2000" fill="url(#sVig)"/>';
+}
+function bodySoft(x, y, sc, t, k) {
+  var id = "sb" + (++CLIPN), d = softBg() + se(x, y, 330, 460, "url(#sGlow)");
+  var g = sp(BODY_D, "url(#sSkinH)") + se(0, -300, 44, 50, "url(#sSkinH)") + sp("M-17 -260 L17 -260 L19 -206 L-19 -206 Z", "url(#sSkin)");
+  g += se(0, -356, 20, 16, "url(#sHair)") + sp("M-47 -292 C-54 -362 54 -362 47 -292 C42 -320 22 -334 0 -334 C-22 -334 -42 -320 -47 -292 Z", "url(#sHair)");
+  g += se(-16, -296, 6, 4.5, "#fff") + se(16, -296, 6, 4.5, "#fff") + se(-16, -296, 3, 3, "#3a2418") + se(16, -296, 3, 3, "#3a2418") + '<path d="M-8 -268 q8 5 16 0" stroke="#b56a5a" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  g += se(130, 84, 14, 22, "url(#sSkin)") + se(-130, 84, 14, 22, "url(#sSkin)") + se(52, 340, 22, 12, "url(#sSkin)") + se(-52, 340, 22, 12, "url(#sSkin)");
+  g += shade(60, 0, 40, 200, 0.14) + hilite(-50, -120, 30, 80, 0.22);
+  g += op(0.35, organs().replace(/stroke="#2a2622"/g, 'stroke="none"'));
+  g += '<clipPath id="' + id + '"><path d="' + BODY_D + '"/></clipPath><g clip-path="url(#' + id + ')"><rect x="-200" y="-190" width="400" height="' + f(560 * k) + '" fill="url(#sNumb)"/></g>';
+  return d + G(x, y, sc, g) + '<rect x="-600" y="-600" width="1840" height="2000" fill="url(#sVig)"/>';
+}
+shotSo(0, camMove([320, 520, 0.95], [330, 560, 1.08]), function (u, d, t) { return orSoft(t, {}) + softTag("الولادة القيصرية", 320, 200, (u - 0.6) / 0.4, "#ffb469", 30); });
+shotSo(1, camMove([505, 650, 1.9], [520, 650, 2.05]), function (u, d, t) { return orSoft(t, {}) + softTag("صاحية", 590, 560, (u - 0.2) / 0.3, "#9fe0a8", 24) + softTag("؟", 455, 600, (u - 0.6) / 0.3, "#ffb469", 30); });
+shotSo(2, camMove([300, 560, 1.0], [270, 560, 1.15]), function (u, d, t) {
+  var s = spineSoft(t, { needle: (u - 0.4) / 1.4, drug: (u - 2.2) / 1.5 });
+  s += softLabel(135, 250, 120, 150, "الفقرات", "#f3e3c0", ease((u - 0.3) / 0.6), 26) + softTag("بنج نصفي", 470, 380, (u - 1.0) / 0.4, "#ffb469", 30) + softLabel(236, 700, 470, 780, "الحبل الشوكي", "#a9dcf5", ease((u - 2.4) / 0.6), 24);
+  return s;
+});
+shotSo(3, camMove([320, 560, 1.05], [320, 520, 1.12]), function (u, d, t) {
+  var k = ease((u - 0.4) / 2.2), s = bodySoft(320, 600, 1.15, t, k);
+  for (var i = 0; i < 3; i++) { var p = (t * 0.7 + i / 3) % 1; s += '<path d="M' + f(390 + p * 50) + ' 230 q14 30 0 60" stroke="#a9dcf5" stroke-width="3" fill="none" opacity="' + f((1 - p) * ease((u - 3) / 0.5)) + '"/>'; }
+  return s + softTag("مخدّر", 520, 700, (u - 1.4) / 0.4, "#a9dcf5", 28) + softTag("صاحية", 140, 230, (u - 3.0) / 0.4, "#9fe0a8", 26);
+});
+
 // ══════════════ المشاهد ══════════════
 // 0: أوضة العمليات: النور، والدكتور، والأم
-shot(0, camMove([320, 500, 0.95], [340, 540, 1.1]), function (u, d, t) {
+shotSk(0, camMove([320, 500, 0.95], [340, 540, 1.1]), function (u, d, t) {
   return orRoom(t, {}) + tag("الولادة القيصرية", 320, 120, (u - 0.6) / 0.4, ORANGE, 30);
 });
 // 1: وش الأم: صاحية، ومش حاسة بوجع
-shot(1, camMove([440, 600, 1.6], [450, 600, 1.75]), function (u, d, t) {
+shotSk(1, camMove([440, 600, 1.6], [450, 600, 1.75]), function (u, d, t) {
   var s = orRoom(t, { sign: false });
   s += tag("صاحية", 520, 470, (u - 0.2) / 0.3, OLIVE, 26) + qMark(360, 470, (u - 0.6) / 0.3, t, 0.6);
   return s;
 });
 // 2: بنج نصفي: الإبرة بين الفقرات
-shot(2, camMove([300, 560, 1.0], [270, 560, 1.15]), function (u, d, t) {
+shotSk(2, camMove([300, 560, 1.0], [270, 560, 1.15]), function (u, d, t) {
   var s = spineSec(t, { needle: (u - 0.4) / 1.4, drug: (u - 2.2) / 1.5 });
   s += label(135, 250, 120, 150, "الفقرات", OLIVE, ease((u - 0.3) / 0.6), 26);
   s += tag("بنج نصفي", 470, 380, (u - 1.0) / 0.4, ORANGE, 30);
@@ -350,7 +449,7 @@ shot(2, camMove([300, 560, 1.0], [270, 560, 1.15]), function (u, d, t) {
   return s;
 });
 // 3: البنج بيقفل الإحساس من الصدر لتحت، والأم صاحية وسامعة
-shot(3, camMove([320, 560, 1.05], [320, 520, 1.12]), function (u, d, t) {
+shotSk(3, camMove([320, 560, 1.05], [320, 520, 1.12]), function (u, d, t) {
   var k = ease((u - 0.4) / 2.2), clipId = "nb" + (++CLIPN);
   var inner = '<clipPath id="' + clipId + '"><path d="' + BODY_D + '"/></clipPath><g clip-path="url(#' + clipId + ')"><rect x="-200" y="-190" width="400" height="' + f(560 * k) + '" fill="#7fb0d0" opacity=".55"/></g>';
   inner += line(-150, -190, 150, -190, BLUE, 3, ' stroke-dasharray="8 6" opacity="' + f(k > 0 ? 1 : 0) + '"');
