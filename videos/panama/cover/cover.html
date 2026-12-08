@@ -1,0 +1,31 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- غلاف استايل ٢ (قبل وبعد): فوق كريمي = المركب تحت في البحر قدام سلم الهويسات، تحت كحلي = المركب فوق الجبل في البحيرة بالليل، وفي النص السؤال في بوكس برتقالي -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;font-family:"Noto Sans Arabic"}
+svg{position:absolute;inset:0}.x{position:absolute;left:0;right:0;text-align:center}</style></head><body><div class="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+</defs></svg><div id="ov"></div></div>
+<script>window.TIMING={duration:120,lines:Array.from({length:23},(_,i)=>({start:i*5,end:i*5+4}))};</script>
+<script src="../style/helpers.js"></script><script src="../style/panel.js"></script><script src="../shots.js"></script>
+<script>
+var svg=document.getElementById('s'), t=1.3, F='font-family:Noto Sans Arabic;', art='';
+function V(cx,cy,sc,inner,ty){return '<g transform="translate(180 '+ty+') scale('+sc+') translate('+(-cx)+' '+(-cy)+')">'+inner+'</g>';}
+// فوق: كريمي، المركب في البحر وقدامه سلم الهويسات والسهم لفوق
+var paper0=paper; paper=function(){return '<rect x="-4000" y="-600" width="10000" height="3000" fill="#f6e7c8"/><rect x="-4000" y="-600" width="10000" height="3000" fill="url(#hatch)" opacity=".5"/>';};
+var topA=canal(t,{ships:[[-140,800,SS*1.2]]})+dashPath([[-40,700],[60,640],[120,640],[230,560],[330,560],[440,470],[560,420]],1,ORANGE,7)+arrow(500,450,560,420,ORANGE,7,1);
+art+='<clipPath id="topH"><rect width="360" height="320"/></clipPath><g clip-path="url(#topH)">'+V(215,640,0.4,topA,175)+'</g>';
+// تحت: كحلي بالليل، المركب فوق الجبل في البحيرة
+var bot=canal(t,{ships:[]})+'<rect x="-4000" y="-600" width="10000" height="3000" fill="#24304a" opacity=".72"/>';
+for(var j=0;j<40;j++)bot+='<circle cx="'+(450+hash(j)*900)+'" cy="'+(-60+hash(j+9)*260)+'" r="'+(2.4+hash(j+4)*3)+'" fill="#efe6cf" opacity="'+(0.35+0.5*hash(j+2))+'"/>';
+bot+='<circle cx="1120" cy="40" r="30" fill="#efe6cf" stroke="#15171c" stroke-width="2"/>';
+bot+='<ellipse cx="860" cy="400" rx="260" ry="120" fill="url(#glowW)" opacity=".55"/>'+ship(860,420,1.25,t);
+art+='<clipPath id="botH"><rect y="320" width="360" height="320"/></clipPath><g clip-path="url(#botH)">'+V(860,360,0.42,bot,520)+'</g>';
+paper=paper0; svg.innerHTML+=art;
+document.getElementById('ov').innerHTML='<div class="x" style="top:16px;'+F+'font-weight:900;font-size:26px;color:#2a2622;text-align:right;padding-right:22px;text-shadow:0 0 6px #f6e7c8,0 0 6px #f6e7c8,0 0 3px #f6e7c8">تحت في البحر</div>'
+ +'<div class="x" style="top:352px;'+F+'font-weight:900;font-size:26px;color:#fff;text-align:left;padding-left:22px;text-shadow:0 2px 0 #24304a,0 0 8px #24304a">فوق الجبل بـ٢٦ متر!</div>'
+ +'<div class="x" style="top:296px"><span style="background:#c4532c;color:#fff;'+F+'font-weight:900;font-size:24px;line-height:1.7;padding:0 14px 4px;border-radius:6px;box-shadow:0 0 0 3px #fff">إزاي المركب بيطلع الجبل؟</span></div>';
+</script></body></html>
