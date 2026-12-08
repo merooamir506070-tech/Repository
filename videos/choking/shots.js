@@ -639,21 +639,105 @@ function behind(t, push) {
   s += fist(bel[0] - push * 6, bel[1] - push * 8, 1);
   return { s: s, p: bel };
 }
-shot(14, camMove([330, 600, 1.0], [360, 640, 1.2]), function (u, d, t) {
-  var b = behind(t, 0), s = b.s;
-  s += inset(480, 330, 120, '<rect x="-130" y="-130" width="260" height="260" fill="' + GDRESS + '"/>' + '<rect x="-130" y="-130" width="260" height="260" fill="url(#hatch)" opacity=".3"/>' +
-    '<path d="M-90 -90 Q0 -40 90 -90 M-100 -60 Q0 -10 100 -60" stroke="' + BONE + '" stroke-width="9" fill="none"/>' + circle(0, 70, 7, INK, false, 0) + fist(0, 22, 1.2) +
-    T("الضلوع", 0, -96, 20, INK, 800) + T("السُرة", 0, 108, 20, INK, 800), (u - 1.4) / 0.5);
-  s += line(b.p[0], b.p[1], 420, 420, INK, 2, ' stroke-dasharray="6 6"').replace("<path", '<path opacity="' + f(ease((u - 1.6) / 0.4)) + '"');
+// ══ المسكة من قدام: البنت من قدام والأم وراها ودراعاتها لافّة حوالين وسطها ══
+// o.k: دخول الدراعات 0..1، o.grab: الإيد التانية على القبضة 0..1، o.push: الضغطة 0..1، o.xray: الضلوع والسُرة 0..1
+var FISTX = 320, FISTY = 616;
+function fistFront(x, y, grab, s) {
+  var g = "";
+  // القبضة (الإبهام ناحية البطن، فاحنا شايفين ضهر الصوابع)
+  g += R(-40, -30, 80, 60, SKINB, 2.6, 22);
+  for (var i = 0; i < 3; i++) g += line(-40 + (i + 1) * 20, -24, -40 + (i + 1) * 20, 24, SKINS, 2.2);
+  g += circle(-30, -10, 4, SKINS, false, 0) + circle(-10, -14, 4, SKINS, false, 0) + circle(10, -14, 4, SKINS, false, 0) + circle(30, -10, 4, SKINS, false, 0);
+  // الإيد التانية بتلف على القبضة من اليمين
+  if (grab > 0) {
+    var dx = (1 - ease(grab)) * 120;
+    var hand = R(14, -38, 52, 76, "#f6d2b6", 2.6, 16);   // ضهر الإيد التانية
+    var Y = [-27, -9, 9, 27];
+    for (var j = 0; j < 4; j++) hand += R(-46 + j * 3, Y[j] - 8, 70 - j * 3, 16, "#f6d2b6", 2.2, 8) + line(-42 + j * 3, Y[j] + 4, 16, Y[j] + 4, SKINS, 1.4);   // الصوابع لافّة على القبضة
+    hand += shape("M20 34 C6 48 -20 48 -30 38 C-20 30 0 28 14 24 Z", "#f6d2b6", false, 2.2) + R(60, -24, 30, 48, "#f6d2b6", 2.2, 8) + R(84, -32, 60, 64, SLEEVE, 2.4, 10);
+    g += op(clamp(grab * 3), G(dx, 0, 1, hand));
+  }
+  return G(x, y, s || 1, g);
+}
+function frontHug(t, o) {
+  o = o || {}; var k = ease(o.k == null ? 1 : o.k), pu = o.push || 0, jy = -pu * 16, s = "";
+  // الأم ورا (راسها وكتافها)
+  s += R(388, 220, 32, 90, SKINB, 2.2);
+  s += shape("M150 330 Q320 290 490 330 Q520 340 516 380 L500 780 Q320 800 140 780 L124 380 Q120 340 150 330 Z", DRESSM, true, 2.6) + '<path d="M300 300 Q404 330 440 300" stroke="' + INK + '" stroke-width="2" fill="none"/>';
+  s += circle(416, 200, 58, SKINB, false, 2.6) + circle(470, 150, 30, HAIRM, false, 2) + '<path d="M362 196 C350 130 450 112 474 170 C452 160 420 158 400 172 C388 182 376 196 362 196 Z" fill="' + HAIRM + '" stroke="' + INK + '" stroke-width="2"/>' + circle(398, 206, 5, INK, false, 0) + circle(436, 206, 5, INK, false, 0) + line(404, 232, 428, 232, LIPS, 3);
+  // الدراعات اللي فوق (من الكتف للكوع) ورا البنت
+  var eL = [lerp(150, 176, k), lerp(520, 600, k)], eR = [lerp(490, 464, k), lerp(520, 600, k)];
+  s += circle(150, 360, 30, SLEEVE, false, 2.4) + circle(490, 360, 30, SLEEVE, false, 2.4) + line(150, 380, eL[0], eL[1], INK, 46) + line(150, 380, eL[0], eL[1], SLEEVE, 40) + line(490, 380, eR[0], eR[1], INK, 46) + line(490, 380, eR[0], eR[1], SLEEVE, 40);
+  // البنت من قدام
+  var gs = '<g transform="translate(0 ' + f(jy * 0.4) + ')">';
+  gs += R(274, 760, 36, 140, SKINB, 2.4, 14) + R(330, 760, 36, 140, SKINB, 2.4, 14) + E(288, 904, 30, 12, "#c8433f", 2.2) + E(352, 904, 30, 12, "#c8433f", 2.2);
+  gs += shape("M244 430 Q320 404 396 430 L440 770 Q320 792 200 770 Z", GDRESS, true, 2.8);
+  var xr = clamp(o.xray || 0);
+  if (xr > 0) {   // شباك أشعة: الضلوع وطرف عضمة القص والسُرة
+    var X = E(320, 600, 112, 170, "#f6ece0", 2, ' opacity=".9"');
+    for (var r = 0; r < 4; r++) X += '<path d="M' + (226 + r * 4) + ' ' + (470 + r * 22) + ' Q320 ' + (446 + r * 26) + ' ' + (414 - r * 4) + ' ' + (470 + r * 22) + '" stroke="' + BONE + '" stroke-width="7" fill="none"/><path d="M' + (226 + r * 4) + ' ' + (470 + r * 22) + ' Q320 ' + (446 + r * 26) + ' ' + (414 - r * 4) + ' ' + (470 + r * 22) + '" stroke="' + INK + '" stroke-width="1" fill="none" opacity=".4"/>';
+    X += '<path d="M222 548 Q270 500 320 540 Q370 500 418 548" stroke="' + BONE + '" stroke-width="10" fill="none"/><path d="M222 548 Q270 500 320 540 Q370 500 418 548" stroke="' + INK + '" stroke-width="1.6" fill="none"/>';
+    X += R(312, 440, 16, 96, BONE, 1.6, 6) + circle(320, 700, 7, "#b06a5a", false, 1.8);
+    gs += op(xr, X);
+  }
+  // دراعات البنت: إيديها على زورها
+  gs += '<path d="M250 444 Q196 470 296 398" stroke="' + INK + '" stroke-width="24" stroke-linecap="round" fill="none"/><path d="M250 444 Q196 470 296 398" stroke="' + SKINB + '" stroke-width="18" stroke-linecap="round" fill="none"/>';
+  gs += '<path d="M390 444 Q444 470 344 398" stroke="' + INK + '" stroke-width="24" stroke-linecap="round" fill="none"/><path d="M390 444 Q444 470 344 398" stroke="' + SKINB + '" stroke-width="18" stroke-linecap="round" fill="none"/>';
+  gs += R(304, 372, 32, 34, SKINB, 2.2) + circle(320, 320, 70, SKINB, false, 2.8) + circle(320, 320, 69, BLUEF, false, 0).replace('<circle', '<circle opacity=".3"');
+  gs += '<path d="M250 314 C246 236 394 236 390 314 C370 270 270 270 250 314 Z" fill="' + GHAIR + '" stroke="' + INK + '" stroke-width="2"/>' + circle(240, 300, 22, GHAIR, false, 2) + circle(400, 300, 22, GHAIR, false, 2) + circle(250, 280, 9, ORANGE, false, 1.6) + circle(390, 280, 9, ORANGE, false, 1.6);
+  gs += circle(294, 318, 10, "#fff", false, 2) + circle(346, 318, 10, "#fff", false, 2) + circle(294, 320, 4.5, INK, false, 0) + circle(346, 320, 4.5, INK, false, 0) + line(278, 296, 304, 304, INK, 3) + line(362, 296, 336, 304, INK, 3) + E(320, 362, 8, 10, "#5a2a2a", 2);
+  gs += circle(296, 398, 12, SKINB, false, 2) + circle(344, 398, 12, SKINB, false, 2);
+  gs += '</g>';
+  s += gs;
+  // الساعدين قدام البنت لحد القبضة
+  var fx = FISTX, fy = FISTY + jy, hL = [lerp(200, fx - 40, k), fy], hR = [lerp(440, fx + 40, k), fy];
+  s += line(eL[0], eL[1], hL[0], hL[1], INK, 40) + line(eL[0], eL[1], hL[0], hL[1], SLEEVE, 34);
+  if (!(o.grab > 0)) s += line(eR[0], eR[1], hR[0], hR[1], INK, 40) + line(eR[0], eR[1], hR[0], hR[1], SLEEVE, 34);
+  else s += line(eR[0], eR[1], lerp(hR[0] + 100, hR[0] + 44, ease(o.grab)), fy, INK, 40) + line(eR[0], eR[1], lerp(hR[0] + 100, hR[0] + 44, ease(o.grab)), fy, SLEEVE, 34);
+  if (k > 0.95) s += fistFront(fx, fy, o.grab || 0, 1); else s += circle(hL[0], hL[1], 22, SKINB, false, 2.4) + circle(hR[0], hR[1], 22, SKINB, false, 2.4);
+  return s;
+}
+// ══ قطاع جنب للبطن والصدر: القبضة بتدخل لجوه ولفوق ══ p: الضغطة 0..1
+var JP = [[200, 70], [120, 62], [80, 30], [70, -20]];
+function sideSec(t, p, n) {
+  var s = "";
+  s += shape("M-150 -220 C-170 -100 -170 60 -140 180 L130 180 C170 120 176 40 150 -40 C140 -120 120 -180 90 -220 Z", SKINB, false, 2.8);
+  for (var v = 0; v < 8; v++) s += R(-150, -200 + v * 48, 34, 40, BONE, 1.8, 6);   // العمود الفقري
+  var dz = -p * 36;
+  s += shape("M-100 -190 C-60 -210 40 -200 90 -170 C110 -100 110 -40 " + f(100) + " " + f(-10 + dz) + " C40 " + f(-40 + dz) + " -60 " + f(-40 + dz) + " -110 " + f(-10 + dz) + " Z", "#f0b3b3", true, 2.2);   // الرئة
+  s += '<path d="M-120 ' + f(10 + dz) + ' C-60 ' + f(-50 + dz) + ' 60 ' + f(-50 + dz) + ' 136 ' + f(10 + dz) + '" stroke="' + ORANGE + '" stroke-width="7" fill="none"/>';   // الحجاب الحاجز
+  s += E(20, 90 + dz * 0.3, 90, 60, "#f3d2a8", 2, "") + '<path d="M-40 90 q20 -20 40 0 t40 0 M-30 120 q20 -20 40 0 t40 0" stroke="#d9a877" stroke-width="3" fill="none"/>';
+  s += tube([[-20, -190], [-20, -260]], 22, AIRC);
+  if (p > 0.2) s += op(p, flow([[-20, -120], [-20, -200], [-20, -280]], t, 4, "#fff", 1.4, 5, 1, BLUE));
+  // سهم J: لجوه وبعدين لفوق
+  s += '<path d="M' + JP.map(function (q) { return f(q[0]) + " " + f(q[1]); }).join(" L") + '" stroke="' + ORANGE + '" stroke-width="5" fill="none" stroke-dasharray="10 7" stroke-linejoin="round"/>' + arrow(74, 0, 70, -24, ORANGE, 5);
+  var q = along(JP, p * 0.75);
+  s += line(q[0] + 30, q[1], 260, q[1] + 6, INK, 30) + line(q[0] + 30, q[1], 260, q[1] + 6, SLEEVE, 24) + fist(q[0] + 10, q[1], 1.1);
+  return s;
+}
+shot(14, camMove([320, 600, 1.0], [320, 590, 1.06]), function (u, d, t) {
+  var s = paper();
+  s += frontHug(t, { k: u / 1.2, xray: ease((u - 1.0) / 0.6) });
+  s += tag("المسكة من قدام", 150, 150, (u - 0.1) / 0.4, INK, 24);
+  var k1 = ease((u - 1.5) / 0.7), k2 = ease((u - 2.3) / 0.7);
+  s += op(k1, line(320, 542, 150, 470, BLUE, 2.4) + circle(320, 542, 6, BLUE, false, 0)) + tag("تحت الضلوع", 130, 460, (u - 1.6) / 0.4, BLUE, 24);
+  s += op(k2, line(320, 700, 150, 800, OLIVE, 2.4) + circle(320, 700, 6, OLIVE, false, 0)) + tag("فوق السُرة", 130, 810, (u - 2.4) / 0.4, OLIVE, 24);
+  var zk = ease((u - 3.0) / 0.5);
+  s += op(zk, '<path d="M470 548 L490 548 L490 700 L470 700" stroke="' + ORANGE + '" stroke-width="4" fill="none"/>' + T("هنا", 530, 634, 30, ORANGE, 900)) + op(zk, ring(FISTX, FISTY, 58, t, zk));
   return s;
 });
-// 15: اسحب لجوه ولفوق خمس مرات
-shot(15, camMove([350, 640, 1.15], [360, 640, 1.25]), function (u, d, t) {
-  var per = (d - 0.6) / 5, uu = u - 0.3, n = uu < 0 ? 0 : Math.min(5, Math.floor(uu / per) + 1), ph = uu < 0 ? 0.6 : wrap(uu, 0, per) / per, push = ph < 0.3 ? Math.sin(ph / 0.3 * Math.PI) : 0;
-  var b = behind(t, push), s = b.s;
-  s += op(0.4 + 0.6 * push, arrow(b.p[0] + 90, b.p[1], b.p[0] + 20, b.p[1], ORANGE, 6) + arrow(b.p[0] + 50, b.p[1] + 70, b.p[0] + 50, b.p[1] - 20, ORANGE, 6));
-  s += T("لجوه", b.p[0] + 120, b.p[1] + 10, 26, ORANGE, 900) + T("لفوق", b.p[0] + 80, b.p[1] + 110, 26, ORANGE, 900);
-  s += op(uu > 0 ? 1 : 0, numBox(ar(Math.max(1, n)) + " / ٥", 480, 360, 1, 28));
+// 15: امسك قبضتك بإيدك التانية… واسحب لجوه ولفوق ٥ مرات
+shot(15, camMove([320, 560, 1.0], [320, 560, 1.03]), function (u, d, t) {
+  var t0 = 1.7, per = (d - t0 - 0.2) / 5, uu = u - t0, n = uu < 0 ? 0 : Math.min(5, Math.floor(uu / per) + 1), ph = uu < 0 ? 1 : wrap(uu, 0, per) / per;
+  var p = uu < 0 ? 0 : (ph < 0.45 ? ease(ph / 0.45) : 1 - ease((ph - 0.45) / 0.55));
+  var s = paper();
+  // فوق: زوم على المسكة من قدام
+  s += inset(320, 360, 210, G(-FISTX * 1.7, -FISTY * 1.7 + 40, 1.7, frontHug(t, { k: 1, grab: u / 1.1, push: p, xray: 0 })), 1);
+  s += tag("الإيد التانية تمسك القبضة", 290, 600, (u - 0.6) / 0.4, BLUE, 22);
+  // تحت: قطاع من الجنب بيبين الحركة
+  s += pbub(320, 830, (u - 1.2) / 0.4, card(-280, -200, 560, 400) + G(-60, 30, 0.86, sideSec(t, p, n)) + T("لجوه", 200, -60, 30, ORANGE, 900) + T("ولفوق", 200, -22, 30, ORANGE, 900) +
+    line(10, -5 - p * 31, 120, -140, ORANGE, 2) + T("الحجاب الحاجز", 180, -146, 20, ORANGE, 800) + T("ضهر", -230, 170, 20, GREY, 800) + T("بطن", 120, 170, 20, GREY, 800) + T("من الجنب", -230, -168, 20, INK, 800));
+  s += op(uu > 0 ? 1 : 0, numBox(ar(Math.max(1, n)) + " / ٥", 90, 170, 1, 26));
   return s;
 });
 // 16: الضغطة بتزق الهوا لفوق… والعنبة تطير زي السدادة
