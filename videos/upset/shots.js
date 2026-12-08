@@ -397,12 +397,29 @@ function sign(x, y, txt, k, rot) { return pbub(x, y, k, G(0, 0, 1, R(-6, 0, 12, 
 
 // ════════════════ المشاهد ════════════════
 // الصالة (room): الأرض y = 900. الست شمال (وشها لليمين) وزيزو يمين (وشه للشمال).
-// 0: الست زعلانة… وزيزو مستغرب: حاجة تافهة؟
-shot(0, camMove([320, 600, 1.0], [320, 570, 1.1]), function (u, d, t) {
-  var s = room(t) + momUpset(190, 900, 0.95, t, { hand: [60, -280] }) + flip(450, zizoQ(450, 900, 0.95, t, { hand: [90, -330] }));
-  s += storm(190, 300, 0.9, t, (u - 0.6) / 0.4);
-  s += qMark(470, 300, (u - 1.4) / 0.4, t);
-  s += tag("حاجة تافهة؟", 320, 150, (u - 2.0) / 0.4, ORANGE, 30);
+// قلب بيتكسر نصين: c من 0 لـ1
+function brokenHeart(x, y, s, c, t) {
+  if (c < 0.02) return heart(x, y, s * (1 + 0.06 * Math.sin(t * 7)), "#e05a6a");
+  var o = c * 14, r = c * 18, L = "M0 18 C-30 -4 -26 -26 -12 -26 C-4 -26 0 -18 0 -14 L-4 -6 L3 2 L-3 10 Z", Rr = "M0 -14 C0 -18 4 -26 12 -26 C26 -26 30 -4 0 18 L-3 10 L3 2 L-4 -6 Z";
+  var g = G(-o, o * 0.4, 1, shape(L, "#e05a6a", false, 2.4), -r) + G(o, o * 0.4, 1, shape(Rr, "#e05a6a", false, 2.4), r);
+  return G(x, y + c * 20, s * (1 + 0.06 * Math.sin(t * 7) * (1 - c)), g);
+}
+// 0: قرّب على وش الست الزعلانة… القلب بيتكسر… الكاميرا ترجع ويظهر زيزو مستغرب
+shot(0, function (u, d) {
+  var k = ease((u - 0.7) / 1.0), sh = (u > 1.05 && u < 1.45) ? Math.sin(u * 70) * 8 : 0;
+  return [lerp(200, 330, k) + sh, lerp(430, 580, k) + sh * 0.5, lerp(2.1, 1.05, k)];
+}, function (u, d, t) {
+  var turn = u > 1.5, sigh = Math.sin(t * 2.6) * 4, s = room(t);
+  var mo = momUpset(190, 900 + sigh, 0.95, t, { hand: [14, -290] });
+  s += turn ? flip(190, mo) : mo;
+  var tp = wrap((u - 0.3) * 0.7, 0, 1); if (u > 0.3) s += op(1 - tp, dropS(turn ? 190 - 27 : 190 + 27, 900 - 470 * 0.95 + tp * 50, 0.22, "#bfe0ef"));
+  var zw = ease((u - 0.6) / 1.2), zx = lerp(640, 470, zw);
+  s += flip(zx, zizoQ(zx, 900, 0.95, t, { hand: [lerp(90, 120, zw), lerp(-300, -380, ease((u - 1.8) / 0.4)) ] }));
+  s += brokenHeart(335, 250, 1.7, ease((u - 1.1) / 0.5), t);
+  s += storm(190, 300, 1.0, t, (u - 1.0) / 0.4);
+  s += op(u > 1.05 && u < 1.25 ? 0.6 : 0, R(-400, -300, 1440, 1600, "#fffbe8", 0, 0));
+  s += qMark(490, 300, (u - 2.1) / 0.4, t);
+  s += tag("حاجة تافهة؟", 330, 150, (u - 2.5) / 0.4, ORANGE, 30);
   return s;
 });
 // 1: موبايل: «وصلت؟» … والرد «ماشي» بس
