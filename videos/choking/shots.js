@@ -662,12 +662,15 @@ function fistFront(x, y, grab, s) {
 function frontHug(t, o) {
   o = o || {}; var k = ease(o.k == null ? 1 : o.k), pu = o.push || 0, jy = -pu * 16, s = "";
   // الأم ورا (راسها وكتافها)
-  s += R(388, 220, 32, 90, SKINB, 2.2);
-  s += shape("M150 330 Q320 290 490 330 Q520 340 516 380 L500 780 Q320 800 140 780 L124 380 Q120 340 150 330 Z", DRESSM, true, 2.6) + '<path d="M300 300 Q404 330 440 300" stroke="' + INK + '" stroke-width="2" fill="none"/>';
-  s += circle(416, 200, 58, SKINB, false, 2.6) + circle(470, 150, 30, HAIRM, false, 2) + '<path d="M362 196 C350 130 450 112 474 170 C452 160 420 158 400 172 C388 182 376 196 362 196 Z" fill="' + HAIRM + '" stroke="' + INK + '" stroke-width="2"/>' + circle(398, 206, 5, INK, false, 0) + circle(436, 206, 5, INK, false, 0) + line(404, 232, 428, 232, LIPS, 3);
+  // الأم ورا البنت في النص: جسم بكتاف ورقبة متصلة، وراسها فوق راس البنت
+  s += shape("M176 318 Q320 278 464 318 Q498 330 494 380 L468 720 Q320 740 172 720 L146 380 Q142 330 176 318 Z", DRESSM, true, 2.6);
+  s += G(0, 34, 1, R(320, 214, 34, 60, SKINB, 2.2) + circle(337, 168, 56, SKINB, false, 2.6) + circle(337, 98, 28, HAIRM, false, 2) + '<path d="M281 172 C270 104 404 104 393 172 C378 132 296 132 281 172 Z" fill="' + HAIRM + '" stroke="' + INK + '" stroke-width="2"/>' +
+    circle(281, 172, 9, SKINB, false, 1.6) + circle(393, 172, 9, SKINB, false, 1.6) + circle(281, 186, 4, ORANGE, false, 1.2) + circle(393, 186, 4, ORANGE, false, 1.2) +
+    circle(318, 178, 5, INK, false, 0) + circle(356, 178, 5, INK, false, 0) + line(308, 164, 326, 162, INK, 2.6) + line(366, 164, 348, 162, INK, 2.6) + line(328, 200, 346, 200, LIPS, 3));
+  s += '<path d="M290 300 Q337 330 384 300" stroke="' + INK + '" stroke-width="2.2" fill="' + DRESSM + '"/>';
   // الدراعات اللي فوق (من الكتف للكوع) ورا البنت
   var eL = [lerp(150, 176, k), lerp(520, 600, k)], eR = [lerp(490, 464, k), lerp(520, 600, k)];
-  s += circle(150, 360, 30, SLEEVE, false, 2.4) + circle(490, 360, 30, SLEEVE, false, 2.4) + line(150, 380, eL[0], eL[1], INK, 46) + line(150, 380, eL[0], eL[1], SLEEVE, 40) + line(490, 380, eR[0], eR[1], INK, 46) + line(490, 380, eR[0], eR[1], SLEEVE, 40);
+  s += circle(170, 350, 30, SLEEVE, false, 2.4) + circle(470, 350, 30, SLEEVE, false, 2.4) + line(170, 370, eL[0], eL[1], INK, 46) + line(170, 370, eL[0], eL[1], SLEEVE, 40) + line(470, 370, eR[0], eR[1], INK, 46) + line(470, 370, eR[0], eR[1], SLEEVE, 40);
   // البنت من قدام
   var gs = '<g transform="translate(0 ' + f(jy * 0.4) + ')">';
   gs += R(274, 760, 36, 140, SKINB, 2.4, 14) + R(330, 760, 36, 140, SKINB, 2.4, 14) + E(288, 904, 30, 12, "#c8433f", 2.2) + E(352, 904, 30, 12, "#c8433f", 2.2);
@@ -715,16 +718,16 @@ function sideSec(t, p, n) {
   s += line(q[0] + 30, q[1], 260, q[1] + 6, INK, 30) + line(q[0] + 30, q[1], 260, q[1] + 6, SLEEVE, 24) + fist(q[0] + 10, q[1], 1.1);
   return s;
 }
-shot(14, camMove([320, 600, 1.0], [320, 590, 1.06]), function (u, d, t) {
-  var s = paper();
+shot(14, camMove([320, 620, 1.0], [320, 615, 1.04]), function (u, d, t) {
+  var s = "";
   s += frontHug(t, { k: u / 1.2, xray: ease((u - 1.0) / 0.6) });
-  s += tag("المسكة من قدام", 150, 150, (u - 0.1) / 0.4, INK, 24);
+  s += tag("المسكة من قدام", 320, 1010, (u - 0.1) / 0.4, INK, 26);
   var k1 = ease((u - 1.5) / 0.7), k2 = ease((u - 2.3) / 0.7);
   s += op(k1, line(320, 542, 150, 470, BLUE, 2.4) + circle(320, 542, 6, BLUE, false, 0)) + tag("تحت الضلوع", 130, 460, (u - 1.6) / 0.4, BLUE, 24);
   s += op(k2, line(320, 700, 150, 800, OLIVE, 2.4) + circle(320, 700, 6, OLIVE, false, 0)) + tag("فوق السُرة", 130, 810, (u - 2.4) / 0.4, OLIVE, 24);
   var zk = ease((u - 3.0) / 0.5);
   s += op(zk, '<path d="M470 548 L490 548 L490 700 L470 700" stroke="' + ORANGE + '" stroke-width="4" fill="none"/>' + T("هنا", 530, 634, 30, ORANGE, 900)) + op(zk, ring(FISTX, FISTY, 58, t, zk));
-  return s;
+  return paper() + G(28, 150, 0.91, s);
 });
 // 15: امسك قبضتك بإيدك التانية… واسحب لجوه ولفوق ٥ مرات
 shot(15, camMove([320, 560, 1.0], [320, 560, 1.03]), function (u, d, t) {
