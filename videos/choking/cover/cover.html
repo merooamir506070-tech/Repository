@@ -1,0 +1,36 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- استايل ١ «ورق كريمي»: ورق كريمي بمربعات خفيفة، رسمة الفيديو في النص، العنوان فوق (سطر غامق + سطر في بوكس برتقالي مايل)، وكبسولة تحت. -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#ede4cf}
+svg{position:absolute;inset:0}
+.t{position:absolute;left:0;right:0;top:46px;text-align:center}
+.l1{font:900 34px/1.25 "Noto Sans Arabic";color:#2a2622}
+.l2{display:inline-block;margin-top:8px;padding:0 16px 6px;background:#c4532c;color:#fff;font:900 36px/1.35 "Noto Sans Arabic";transform:rotate(-2deg);border:2.5px solid #2a2622;box-shadow:4px 4px 0 #2a2622}
+.sub{position:absolute;left:0;right:0;bottom:46px;text-align:center}.sub span{display:inline-block;background:#f8f2e4;color:#2a2622;border:2px solid #2a2622;border-radius:30px;padding:2px 18px 6px;font:800 20px "Noto Sans Arabic";box-shadow:3px 3px 0 #2a2622}
+</style></head><body><div class="c" id="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+</defs><g id="g"></g></svg>
+<div class="t"><div class="l1">إزاي تنقذ طفلك</div><div class="l2">من الشرقة؟</div></div>
+<div class="sub"><span>٥ ضربات و٥ ضغطات!</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:23},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 1.3, w = "";
+// الأم ورا البنت بتعمل الضغطات، والعنبة طايرة من بقها
+w += '<rect x="-300" y="-400" width="1300" height="1800" fill="url(#grid)"/>';
+w += '<circle cx="330" cy="640" r="300" fill="url(#glowW)"/>';
+w += R(-100, 900, 900, 300, FLOOR, 0, 0) + '<rect x="-100" y="900" width="900" height="300" fill="url(#hatch)" opacity=".5"/>' + line(-100, 900, 800, 900, INK, 2.6);
+var gx = 360, gs = 1.05, lean = -8, bel = gpt(gx, 900, gs, true, lean, -40, -178);
+w += mom(250, 900, 0.95, t, { hand: [(bel[0] - 250 - 30) / 0.95, (bel[1] - 900) / 0.95] });
+w += girl(gx, 900, gs, t, { flip: 1, lean: lean, cough: 1 });
+w += line(bel[0] - 70, bel[1] + 6, bel[0] - 6, bel[1] - 8, INK, 26) + line(bel[0] - 70, bel[1] + 6, bel[0] - 6, bel[1] - 8, SLEEVE, 20) + fist(bel[0] - 6, bel[1] - 8, 1);
+w += arrow(bel[0] + 80, bel[1], bel[0] + 18, bel[1], ORANGE, 6) + arrow(bel[0] + 46, bel[1] + 70, bel[0] + 46, bel[1] - 20, ORANGE, 6);
+w += '<path d="M440 560 Q480 470 510 420" stroke="' + ORANGE + '" stroke-width="4" fill="none" stroke-dasharray="8 8"/>' + grape(515, 400, 26, 30) + sparkle(515, 400, 1.2, 1, 6, 60);
+w += pbub(110, 520, 1, card(-70, -70, 140, 140) + T("١٢٣", 0, 0, 40, ORANGE, 900) + T("إسعاف", 0, 40, 22, INK, 800));
+document.getElementById("g").innerHTML = '<g transform="translate(-22 8) scale(0.62)">' + w + '</g>';
+</script></body></html>
