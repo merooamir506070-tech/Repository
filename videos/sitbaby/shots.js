@@ -173,32 +173,67 @@ function airway(k, t) {   // مجرى الهوا: أنبوبة بتتطبق في
   return s;
 }
 
+
+// ══ الأم الجديدة (مشاهد ٠–٢): قاعدة على ركبها من الجنب، وشها لليمين، شعر طويل مفرود، بلوزة وردي بكم طويل وبنطلون بيج واسع ══
+var HAIRS = "#2b1d16", HAIRS2 = "#4a3226", BLOUSE = "#cf7f86", BLOUSED = "#ad6068", TROUS = "#cbb38c", TROUSD = "#ab9370";
+function mama(x, y, s, t, o) {
+  o = o || {}; var g = "", b = Math.sin(t * 2.2) * 1.5, sw = Math.sin(t * 1.6) * 3;
+  var leg = function (P, col, w) { var d = poly(P); return '<path d="' + d + '" stroke="' + INK + '" stroke-width="' + (w + 6) + '" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="' + d + '" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'; };
+  // الرجلين: قاعدة على كعوبها، الركبة قدام على الأرض
+  g += leg([[-6, -66], [92, -30], [-30, -16]], TROUSD, 40) + E(-44, -12, 20, 10, SKINB, 2);
+  g += leg([[0, -60], [100, -26], [-20, -14]], TROUS, 40) + E(-34, -10, 20, 10, SKINB, 2) + line(30, -50, 90, -30, INK, 1.4, ' opacity=".4"');
+  var by = b, body = "";
+  // الشعر اللي ورا (طويل ومفرود لحد نص الضهر)
+  body += '<path d="M14 -418 C-30 -426 -52 -396 -54 -350 C-56 ' + f(-300) + ' ' + f(-58 + sw) + ' -250 ' + f(-52 + sw) + ' -208 L' + f(-14 + sw * 0.6) + ' -214 C-16 -260 -14 -310 -6 -350 Z" fill="' + HAIRS + '" stroke="' + INK + '" stroke-width="2"/>';
+  for (var i = 0; i < 4; i++) body += '<path d="M' + f(-44 + i * 9) + ' -360 C' + f(-48 + i * 9) + ' -300 ' + f(-46 + i * 9 + sw) + ' -260 ' + f(-44 + i * 9 + sw) + ' -222" stroke="' + HAIRS2 + '" stroke-width="1.6" fill="none"/>';
+  // الدراع اللي ورا (على الرجل)
+  body += leg([[-4, -296], [-10, -220], [40, -180]], BLOUSED, 22) + circle(46, -178, 10, SKINB, false, 1.8);
+  // البلوزة
+  body += shape("M-30 -300 Q0 -322 32 -300 L42 -140 Q2 -126 -42 -136 Z", BLOUSE, true, 2.4) + '<path d="M-40 -164 Q0 -154 41 -166" stroke="' + INK + '" stroke-width="2" fill="none"/>';
+  body += '<path d="M-6 -304 L4 -280 L14 -304" stroke="' + INK + '" stroke-width="1.8" fill="none"/>';
+  // الرقبة والراس
+  body += R(-7, -340, 16, 30, SKINB, 2) + circle(6, -378, 36, SKINB, false, 2.4) + '<path d="M40 -382 q10 9 0 17" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2.2"/>';
+  // الشعر من فوق: فرق على الجنب وخصلة نازلة قدام الودن
+  body += '<path d="M-32 -372 C-40 -420 20 -432 44 -394 C30 -404 12 -406 0 -398 C-8 -380 -10 -360 -12 -300 L-24 -300 C-28 -330 -30 -352 -32 -372 Z" fill="' + HAIRS + '" stroke="' + INK + '" stroke-width="1.8"/>';
+  body += '<path d="M-4 -396 C-10 -370 -12 -340 -14 -306" stroke="' + HAIRS2 + '" stroke-width="1.6" fill="none"/>';
+  body += circle(-4, -352, 3.5, "#f4efe0", false, 1.2);   // حلق لولي صغير
+  body += circle(24, -384, 4, INK, false, 0) + line(24, -388, 34, -392, INK, 2) + line(14, -398, 32, -400, HAIRS, 2.6);
+  if (o.smile) body += '<path d="M22 -360 q8 7 15 -1" stroke="#b8434f" stroke-width="3" fill="none" stroke-linecap="round"/>' + circle(18, -366, 7, "#f0a58e", false, 0).replace("<circle", '<circle opacity=".7"');
+  else body += line(24, -358, 35, -359, "#b8434f", 3);
+  // الدراع اللي قدام: من الكتف لـo.hand
+  var H = o.hand || [70, -200], sx = 8, sy = -294, hx = H[0], hy = H[1] + by - 60, L1 = 82, dx = hx - sx, dy = hy - sy, dd = Math.max(1, Math.hypot(dx, dy)), mx = (sx + hx) / 2, my = (sy + hy) / 2, off = Math.sqrt(Math.max(0, L1 * L1 - dd * dd / 4)), ex = mx - dy / dd * off, ey = my + dx / dd * off;
+  if (ey < my) { ex = mx + dy / dd * off; ey = my - dx / dd * off; }
+  body += leg([[sx, sy], [ex, ey], [hx, hy]], BLOUSE, 22) + circle(hx, hy, 11, SKINB, false, 2);
+  g += '<g transform="translate(0 ' + f(by + 60) + ')">' + body + '</g>';
+  return '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + f(s) + ')">' + g + '</g>';
+}
+
 // ══════════════ المشاهد ══════════════
-var BX = 230, BY = FL + 20, BS = 1.45;   // مكان البيبي على السجادة
-function pillowsAround(k) { var s = ""; var P = [[-90, -60, 120, 70, -70, PILLB], [170, -40, 150, 64, 8, PILLA], [-20, 10, 200, 54, 0, PILLA]]; P.forEach(function (q, i) { var kk = pop(k * 3 - i); if (kk > 0) s += G(BX + q[0], BY + q[1], kk, pillow(0, 0, q[2], q[3], q[4], q[5])); }); return s; }
+var BX = 230, BY = FL + 20, BS = 1.45, SB = 0.95, MX = 500, MS = 1.2;   // SB وMS: مقاس البيبي والأم في مشاهد ٠–٢   // مكان البيبي على السجادة
+function pillowsAround(k, sc) { sc = sc || 1; var s = ""; var P = [[-90, -60, 120, 70, -70, PILLB], [170, -40, 150, 64, 8, PILLA], [-20, 10, 200, 54, 0, PILLA]]; P.forEach(function (q, i) { var kk = pop(k * 3 - i); if (kk > 0) s += G(BX + q[0] * sc, BY + q[1] * sc, kk * sc, pillow(0, 0, q[2], q[3], q[4], q[5])); }); return s; }
 // 0: بيبي قاعد مسنود بالمخدات وبيتمايل، والأم جنبه
 shot(0, camMove([320, 560, 1.0], [300, 600, 1.12]), function (u, d, t) {
-  var w = 0.35 + 0.25 * Math.sin(t * 2.4), s = room(t) + pillowsAround(1);
-  s += baby(BX, BY, BS, lerpPose(SIT, SLUMP, w), t, { worry: 1 });
-  s += flip(500, mom(500, FL + 30, 0.95, t, { kneel: 1, hand: [60, -330] }));
+  var w = 0.35 + 0.25 * Math.sin(t * 2.4), s = room(t) + pillowsAround(1, SB / BS);
+  s += baby(BX, BY, SB, lerpPose(SIT, SLUMP, w), t, { worry: 1 });
+  s += flip(MX, mama(MX, FL + 20, MS, t, { hand: [150, -200] }));
   s += tag("قبل ميعاده؟", 320, 270, (u - 0.8) / 0.4, ORANGE, 34);
   return s;
 });
 // 1: المخدات بتتحط من كل ناحية، والكل بيقول ما شاء الله
 shot(1, camMove([300, 600, 1.12], [320, 560, 1.0]), function (u, d, t) {
-  var s = room(t) + pillowsAround(ease((u - 0.2) / 1.6));
-  s += baby(BX, BY, BS, lerpPose(SIT, SLUMP, 0.12 + 0.08 * Math.sin(t * 2)), t, { smile: 1 });
-  s += flip(500, mom(500, FL + 30, 0.95, t, { kneel: 1, smile: 1, hand: [70 + 20 * Math.sin(t * 6), -340] }));
-  s += bubble("ما شاء الله!", 460, 260, (u - 3.4) / 0.4, 32, -40) + bubble("بيقعد!", 170, 340, (u - 4.2) / 0.4, 30, 40);
-  for (var i = 0; i < 3; i++) { var q = (t * 0.6 + i / 3) % 1; s += op(ease((u - 3.6) / 0.4) * (1 - q), heart(380 + i * 40, 420 - q * 120, 0.6, "#e0424b")); }
+  var s = room(t) + pillowsAround(ease((u - 0.2) / 1.6), SB / BS);
+  s += baby(BX, BY, SB, lerpPose(SIT, SLUMP, 0.12 + 0.08 * Math.sin(t * 2)), t, { smile: 1 });
+  s += flip(MX, mama(MX, FL + 20, MS, t, { smile: 1, hand: [150 + 14 * Math.sin(t * 5), -200] }));
+  s += bubble("ما شاء الله!", 330, 300, (u - 3.4) / 0.4, 32, -40) + bubble("بيقعد!", 170, 450, (u - 4.2) / 0.4, 30, 40);
+  for (var i = 0; i < 3; i++) { var q = (t * 0.6 + i / 3) % 1; s += op(ease((u - 3.6) / 0.4) * (1 - q), heart(260 + i * 50, 560 - q * 120, 0.6, "#e0424b")); }
   return s;
 });
 // 2: بيميل ويتكوّر لقدام، وعلامة استفهام
-shot(2, camMove([280, 640, 1.2], [300, 640, 1.35]), function (u, d, t) {
-  var k = 0.2 + 0.8 * ease((u - 0.6) / 1.6) * (0.75 + 0.25 * Math.sin(t * 2)), s = room(t) + pillowsAround(1);
-  s += baby(BX, BY, BS, lerpPose(SIT, SLUMP, k), t, { worry: 1 });
-  s += arrow(220, 470, 360, 520, ORANGE, 5, ease((u - 0.8) / 0.6));
-  s += qMark(470, 420, (u - 2.4) / 0.4, t, 0.8) + tag("بيضره؟", 300, 340, (u - 3.2) / 0.4, ORANGE, 30);
+shot(2, camMove([330, 600, 1.0], [325, 610, 1.07]), function (u, d, t) {
+  var k = 0.2 + 0.8 * ease((u - 0.6) / 1.6) * (0.75 + 0.25 * Math.sin(t * 2)), s = room(t) + pillowsAround(1, SB / BS);
+  s += baby(BX, BY, SB, lerpPose(SIT, SLUMP, k), t, { worry: 1 }) + flip(MX + 25, mama(MX + 25, FL + 20, MS, t, { hand: [70, -180] }));
+  s += arrow(220, 580, 320, 620, ORANGE, 5, ease((u - 0.8) / 0.6));
+  s += qMark(330, 520, (u - 2.4) / 0.4, t, 0.8) + tag("بيضره؟", 200, 470, (u - 3.2) / 0.4, ORANGE, 30);
   return s;
 });
 // 3: (رسمة الأشعة المشتركة) البيبي المولود متكوّر، والضهر كله حرف C
