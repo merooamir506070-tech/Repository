@@ -72,11 +72,11 @@ O["N6"] = news("#232227", "#2f2e34", "#f4efe0", "#ff5d8f", "#f4efe0")
 # N7: استايل ٤ بفكرة الصورة المرجع (خلفية غامقة، إضاءة دافية في النص، دايرة تكبير برتقالي، تاجات ملونة، بيل أبيض تحت) من غير نسخ
 O["N7"] = page('''.c{background:radial-gradient(ellipse 70% 45% at 50% 52%,#3a3226 0%,#1d1c20 62%,#121216 100%)}
 .hd{position:absolute;top:16px;left:18px;right:18px;border-top:3px solid #f4efe0;border-bottom:1px solid rgba(244,239,224,.5);padding:3px 0 5px;text-align:center;font:800 13px "Noto Sans Arabic";color:#f4efe0;opacity:.9}
-.t{top:58px}.l1{font:900 36px/1.15 "Noto Sans Arabic";color:#fff;text-shadow:0 3px 0 #000}.l1 b{color:#ffc83a}.l2{margin-top:4px;font:800 17px/1.3 "Noto Sans Arabic";color:#ff9a3c}
+.t{top:26px;left:16px;right:16px;padding:12px 6px 14px;border:2.5px solid #f4efe0;border-radius:14px;background:rgba(20,20,24,.75);box-shadow:5px 5px 0 #ff9a3c}.l1{font:900 36px/1.15 "Noto Sans Arabic";color:#fff;text-shadow:0 3px 0 #000}.l1 b{color:#ffc83a}.l2{margin-top:4px;font:800 17px/1.3 "Noto Sans Arabic";color:#ff9a3c}
 .bt{bottom:70px;font:900 26px/1.2 "Noto Sans Arabic";color:#fff;text-shadow:0 3px 0 #000}.bt b{color:#ffc83a}
 .p{bottom:22px}.p span{display:inline-block;background:#f4efe0;color:#1d1c20;border-radius:12px;padding:2px 18px 7px;font:800 16px "Noto Sans Arabic";box-shadow:0 4px 0 #000}
 .tg{position:absolute;padding:1px 9px 5px;border-radius:7px;font:800 13px "Noto Sans Arabic";color:#fff;border:1.5px solid #111}''',
- '<div class="hd">علوم البيت · خبر عاجل</div>',
+ '',
  'var M=pullScene();return \'<circle cx="190" cy="360" r="170" fill="url(#glowO)" opacity=".45"/>\'+SC(108,215,0.58,epil(0,0,1,-10,t,{}))+\'<path d="M150 230 L190 300" stroke="#ff9a3c" stroke-width="3" stroke-dasharray="5 4"/>\'+\'<circle cx="250" cy="395" r="96" fill="#f4efe0"/>\'+clipCirc(250,395,92,SC(250,395,0.44,\'<g transform="translate(-290 -670)">\'+M+\'</g>\'))+\'<circle cx="250" cy="395" r="96" fill="none" stroke="#ff9a3c" stroke-width="7"/><circle cx="250" cy="395" r="103" fill="none" stroke="#000" stroke-width="2" opacity=".6"/>\';',
  '<div class="abs t"><div class="l1">مكنة <b>إزالة الشعر</b></div><div class="l2">بتشد الشعرة من جذرها… مش بتقصها!</div></div>'
  '<div class="tg" style="top:478px;left:212px;background:#e8603c">البصيلة</div><div class="tg" style="top:282px;left:248px;background:#3d7fd0">ملقاط</div><div class="tg" style="top:452px;left:30px;background:#5a9a4a">٤٠ ملقاط</div>'
