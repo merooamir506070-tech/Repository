@@ -618,47 +618,121 @@ shot(21, camMove([320, 560, 1.0], [320, 540, 1.05]), function (u, d, t) {
   s += tag("قيصري", 205, 250, (u - 1.2) / 0.4, ORANGE, 26);
   return s;
 });
-// 22: سويسرا سنة ١٥٠٠
-function sepiaBg() { return '<rect x="-600" y="-600" width="1840" height="2000" fill="#e2cfa6"/><rect x="-600" y="-600" width="1840" height="2000" fill="url(#grid)" opacity=".5"/>'; }
-function swissFlag(x, y, s, t) { var w = Math.sin(t * 3) * 6; return G(x, y, s, line(-60, -60, -60, 200, INK, 5) + '<path d="M-60 -60 Q0 ' + f(-70 + w) + ' 60 -60 L60 60 Q0 ' + f(50 + w) + ' -60 60 Z" fill="#d23b2e" stroke="' + INK + '" stroke-width="2.6"/>' + R(-8, -36, 16, 72, "#fff", 0) + R(-36, -8, 72, 16, "#fff", 0)); }
-shot(22, camMove([320, 560, 1.0], [320, 540, 1.08]), function (u, d, t) {
-  var s = sepiaBg();
-  s += shape("M-100 800 L120 460 L240 640 L380 380 L560 700 L760 800 Z", "#b9a98a", true, 2.6) + shape("M90 507 L120 460 L150 506 L130 495 L110 510 Z M350 425 L380 380 L412 430 L392 420 L370 432 Z", "#fff", false, 2);
-  s += line(-100, 800, 760, 800, INK, 3) + swissFlag(470, 360, 0.9, t);
-  s += pbub(230, 300, (u - 0.6) / 0.4, card(-120, -50, 240, 100, "#f4ead0") + T("سنة ١٥٠٠", 0, 16, 40, INK, 900));
-  s += tag("سويسرا", 470, 230, (u - 0.2) / 0.4, ORANGE, 26);
-  return s;
-});
-// 23: مكانش دكتور: راجل بيخصي الخنازير
-function pig(x, y, s, t) { var b = Math.sin(t * 4 + x) * 2; return G(x, y + b, s, E(0, 0, 70, 46, "#f0b3b0", 2.4) + E(66, -10, 20, 18, "#f0b3b0", 2.2) + E(82, -8, 8, 10, "#e3908c", 2) + '<circle cx="80" cy="-12" r="1.6" fill="' + INK + '"/><circle cx="84" cy="-4" r="1.6" fill="' + INK + '"/>' + circle(60, -18, 3, INK, false, 0) + '<path d="M50 -28 l10 -18 l6 16" fill="#f0b3b0" stroke="' + INK + '" stroke-width="2"/>' + line(-40, 40, -40, 70, INK, 7) + line(30, 40, 30, 70, INK, 7) + '<path d="M-70 -6 q-16 -6 -10 -18" stroke="' + INK + '" stroke-width="2.4" fill="none"/>'); }
-function farmer(x, y, s, t) {
-  var b = Math.sin(t * 2) * 2, g = shape("M-40 -280 L-46 -40 L46 -40 L40 -280 Q0 -300 -40 -280 Z", "#7a5a3a", true, 2.4) + R(-44, -40, 40, 40, "#4a3a2a", 2) + R(4, -40, 40, 40, "#4a3a2a", 2);
-  g += circle(0, -330, 42, SKINB, false, 2.4) + '<path d="M-38 -320 Q0 -250 38 -320 Q30 -290 0 -284 Q-30 -290 -38 -320 Z" fill="#8a6a4a" stroke="' + INK + '" stroke-width="2"/>';
-  g += E(0, -366, 66, 12, "#5a4a3a", 2.4) + shape("M-34 -366 Q-30 -410 0 -410 Q30 -410 34 -366 Z", "#5a4a3a", false, 2.4);
-  g += circle(-14, -336, 3, INK, false, 0) + circle(14, -336, 3, INK, false, 0) + '<path d="M-20 -350 l12 4 M20 -350 l-12 4" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>';
-  g += '<path d="M36 -250 L90 -190" stroke="' + INK + '" stroke-width="22" stroke-linecap="round"/><path d="M36 -250 L90 -190" stroke="#7a5a3a" stroke-width="17" stroke-linecap="round"/>' + circle(94, -186, 11, SKINB, false, 2) + G(94, -190, 0.6, scalpel(0, 0, 1, 0).replace("#9aa0a6", WOOD), -40);
-  return G(x, y + b, s, g);
-}
-shot(23, camMove([320, 560, 1.0], [320, 580, 1.08]), function (u, d, t) {
-  var s = sepiaBg() + line(-200, 840, 900, 840, INK, 3);
-  for (var i = 0; i < 6; i++) s += R(330 + i * 50, 700, 12, 140, WOOD, 2, 2); s += R(320, 720, 320, 14, WOOD, 2, 2) + R(320, 790, 320, 14, WOOD, 2, 2);
-  s += pig(430, 800, 0.8, t) + pig(560, 770, 0.6, t);
-  s += farmer(180, 840, 1.1, t);
-  s += op(ease((u - 0.6) / 0.3), G(190, 230, 1, circle(0, 0, 50, "#f8f2e4", false, 3) + G(0, 0, 0.45, '<path d="M-60 0 h120 M0 -60 v120" stroke="#d23b2e" stroke-width="28"/>')) + crossMark(190, 230, 0.5, 1));
-  s += tag("مش دكتور!", 460, 300, (u - 1.0) / 0.4, ORANGE, 28) + tag("لمراته", 470, 420, (u - 2.6) / 0.4, OLIVE, 24);
-  return s;
-});
-// 24: مراته عاشت وولدت طبيعي، ومنهم توأم
-function swaddle(x, y, s, t, ph) { var b = Math.sin(t * 2 + ph) * 2; return G(x, y + b, s, E(0, 30, 44, 60, "#f4efe0", 2.4) + '<path d="M-40 10 Q0 40 40 10" stroke="#c9bfa6" stroke-width="2" fill="none"/>' + circle(0, -30, 32, BABY, false, 2.4) + '<path d="M-14 -32 q5 4 10 0 M6 -32 q5 4 10 0" stroke="' + INK + '" stroke-width="2" fill="none"/>' + '<path d="M-6 -16 q6 4 12 0" stroke="' + INK + '" stroke-width="2" fill="none"/>'); }
-shot(24, camMove([320, 560, 1.05], [320, 540, 1.12]), function (u, d, t) {
-  var s = sepiaBg() + '<ellipse cx="320" cy="540" rx="300" ry="360" fill="url(#glowW)" opacity=".8"/>';
-  var w = shape("M200 900 C200 700 240 600 320 590 C400 600 440 700 440 900 Z", "#8a6a9a", true, 2.6);
-  w += R(306, 540, 28, 50, SKINB, 2, 6) + circle(320, 490, 56, SKINB, false, 2.6) + '<path d="M262 480 C262 420 378 420 378 480 C370 450 340 440 320 440 C300 440 270 450 262 480 Z" fill="#f4efe0" stroke="' + INK + '" stroke-width="2.4"/><path d="M262 480 C250 540 270 600 290 610 M378 480 C390 540 370 600 350 610" stroke="#f4efe0" stroke-width="14" fill="none"/>';
-  w += '<path d="M300 480 q8 5 14 0 M328 480 q8 5 14 0" stroke="' + INK + '" stroke-width="2.4" fill="none"/><path d="M304 510 q16 12 32 0" stroke="' + INK + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
-  s += w + swaddle(255, 720, 0.95, t, 0) + swaddle(385, 720, 0.95, t, 1.5) + '<path d="M220 760 Q320 820 420 760" stroke="' + INK + '" stroke-width="26" stroke-linecap="round" fill="none"/><path d="M220 760 Q320 820 420 760" stroke="#8a6a9a" stroke-width="20" stroke-linecap="round" fill="none"/>';
-  s += heart(160, 420, 1.2 * pop((u - 0.6) / 0.4), ORANGE) + heart(490, 380, 0.9 * pop((u - 0.9) / 0.4), ORANGE) + sparkle(320, 560, t, ease((u - 1.4) / 0.5), 6, 260);
-  s += tag("توأم", 320, 250, (u - 1.8) / 0.4, ORANGE, 30);
-  return s;
-});
 function star(x, y, r, col, rot) { var P = []; for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; P.push([Math.cos(a) * rr, Math.sin(a) * rr]); } return G(x, y, 1, shape(poly(P) + " Z", col || "#f2c14e", false, 2.2), rot || 0); }
 function sparkle(x, y, t, k, n, rad) { var s = ""; n = n || 5; for (var i = 0; i < n; i++) { var a = i / n * 6.283 + t * 0.6, p = 0.6 + 0.4 * Math.sin(t * 4 + i * 1.7); s += op(k * p, star(x + Math.cos(a) * (rad || 90), y + Math.sin(a) * (rad || 90) * 0.8, 10 + 6 * p, "#f2c14e")); } return s; }
+
+// ══════════════ مشهد المتابعة (من فيديو «الست بتزعل»: pageCard) ══════════════
+var SHIRT = "#4f7aa0", PANTS = "#3d4a5c", HAIRC = "#2f2a26", SKINB = "#f2c7a6", SKINS = "#dca383", KIDSH0 = "#4f9a6a", KIDSH = KIDSH0, SHORTS = "#c9a26a", SNEAK = "#e07a2e", BRO = "#5a9bd5", KIDPA = "#5c7590",
+    WALL = "#e9dcc2", FLOOR = "#cdb48e", SOFA = "#8fa77a", BRAIN = "#f0c3c3", BRAIND = "#d99a9a", AMY = "#e0643a", PFC = "#b9cf8e", PATH = "#7fb0d0",
+    CORT = "#e8902e", CALM = "#7aa35a", LION = "#d9a043", MANE = "#a8642a", MRI = "#e8ecef", MRIB = "#5a9bd5";
+function zizo(x, y, s, t, o) {
+  o = o || {}; s = s || 1; var b = Math.sin(t * 2.2) * 1.5, lean = o.lean || 0, g = "";
+  var legs = function (a, col) { return '<path d="M-6 -250 L' + f(-8 + a * 30) + ' -10" stroke="' + INK + '" stroke-width="31" stroke-linecap="round"/><path d="M-6 -250 L' + f(-8 + a * 30) + ' -10" stroke="' + col + '" stroke-width="25" stroke-linecap="round"/>' + E(-8 + a * 30 + 10, -6, 28, 11, "#1e1e22", 2); };
+  var leg2 = function (P, col) { var d = poly(P); return '<path d="' + d + '" stroke="' + INK + '" stroke-width="31" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="' + d + '" stroke="' + col + '" stroke-width="25" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'; };
+  var dy0 = 0;
+  if (o.kneel) {   // ركبة على الأرض ورجل قدام
+    dy0 = 120;
+    g += leg2([[-6, -130], [-40, -16], [-130, -14]], "#33404f") + E(-140, -10, 24, 10, "#1e1e22", 2);
+    g += leg2([[-6, -130], [80, -128], [80, -14]], PANTS) + E(92, -6, 28, 11, "#1e1e22", 2);
+  } else g += legs(0, "#33404f") + legs(0, PANTS);
+  var H = o.hand || [70, -300], hx = H[0], hy = H[1] + b - dy0, sx = 6, sy = -425 + b, L1 = 120, dx = hx - sx, dy = hy - sy, dd = Math.max(1, Math.hypot(dx, dy)), mx = (sx + hx) / 2, my = (sy + hy) / 2, off = Math.sqrt(Math.max(0, L1 * L1 - dd * dd / 4)), ex = mx - dy / dd * off * -1, ey = my + dx / dd * off;
+  if (ey < my) { ex = mx + dy / dd * off * -1; ey = my - dx / dd * off; }
+  var body = "";
+  body += '<path d="M-6 -425 L-16 -265" stroke="' + INK + '" stroke-width="25" stroke-linecap="round"/><path d="M-6 -425 L-16 -265" stroke="#41678a" stroke-width="19" stroke-linecap="round"/>' + circle(-16, -258, 10, SKINB, false, 1.8);
+  body += shape("M-34 -258 L-38 -430 Q-2 -462 36 -432 L32 -258 Z", SHIRT, true, 2.4) + R(-35, -268, 68, 12, "#1e1e22", 1.4, 2) + line(16, -440, 12, -276, INK, 1.4, ' opacity=".5"');
+  body += R(-9, -474, 18, 26, SKINB, 2) + circle(4, -508, 40, SKINB, false, 2.4) + '<path d="M42 -512 q12 10 0 18" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2.2"/>';
+  body += '<path d="M-36 -500 C-44 -548 6 -566 40 -538 C46 -530 44 -522 40 -524 C22 -536 2 -534 -8 -522 C-14 -512 -22 -496 -36 -500 Z" fill="' + HAIRC + '" stroke="' + INK + '" stroke-width="1.8"/>';
+  body += circle(-12, -506, 8, SKINB, false, 1.6) + circle(24, -514, 4, INK, false, 0);
+  if (o.shout) { var m = 0.75 + 0.25 * Math.abs(Math.sin(t * 9)); body += line(12, -532, 32, -522, INK, 3.4) + E(30, -484, 7, 11 * m, "#5a2a22", 1.8) + '<path d="M2 -470 q14 6 30 -2" stroke="' + SKINS + '" stroke-width="2" fill="none"/>'; }
+  else if (o.smile) body += line(16, -528, 30, -528, INK, 3) + '<path d="M22 -490 q8 6 14 -2" stroke="' + INK + '" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+  else body += line(16, -526, 30, -524, INK, 3) + line(24, -486, 34, -487, INK, 2.4);
+  body += '<path d="M' + f(sx) + ' ' + f(sy) + ' L' + f(ex) + ' ' + f(ey) + ' L' + f(hx) + ' ' + f(hy) + '" stroke="' + INK + '" stroke-width="25" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M' + f(sx) + ' ' + f(sy) + ' L' + f(ex) + ' ' + f(ey) + ' L' + f(hx) + ' ' + f(hy) + '" stroke="' + SHIRT + '" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+  body += circle(hx, hy, 11, SKINB, false, 2);
+  g += '<g transform="translate(0 ' + dy0 + ') rotate(' + f(lean) + ' 0 -250)">' + body + '</g>';
+  return '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + f(s) + ')">' + g + '</g>';
+}
+
+// ══ «الأم»: شخصية بنت جديدة من الجنب (وشها لليمين) ══ نفس اختيارات زيزو: o.shout، o.kneel، o.smile، o.hand
+var DRESSM = "#d6a12f", DRESSD = "#b5832a", SLEEVE = "#4f7aa0", SLEEVED = "#3e6385", HAIRM = "#3a2418", LIPS = "#c4535a";
+function mom(x, y, s, t, o) {
+  o = o || {}; s = s || 1; var b = Math.sin(t * 2.2) * 1.5, g = "", sway = Math.sin(t * 1.8) * 3;
+  var leg2 = function (P, col) { var d = poly(P); return '<path d="' + d + '" stroke="' + INK + '" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="' + d + '" stroke="' + col + '" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'; };
+  var shoe = function (x0) { return shape("M" + f(x0 - 16) + " -2 C" + f(x0 - 16) + " -16 " + f(x0 + 22) + " -18 " + f(x0 + 30) + " -4 L" + f(x0 + 30) + " 2 L" + f(x0 - 16) + " 2 Z", "#b8433f", false, 2); };
+  var dy0 = 0;
+  if (o.kneel) {
+    dy0 = 120;
+    g += leg2([[-6, -110], [-40, -16], [-120, -12]], "#e0b493") + shoe(-130);
+    g += leg2([[-6, -110], [70, -110], [70, -12]], SKINB) + shoe(70);
+  } else g += leg2([[-12, -200], [-14, -12]], "#e0b493") + shoe(-14) + leg2([[2, -200], [6, -12]], SKINB) + shoe(6);
+  var H = o.hand || [70, -300], hx = H[0], hy = H[1] + b - dy0, sx = 6, sy = -420 + b, L1 = 116, dx = hx - sx, dy = hy - sy, dd = Math.max(1, Math.hypot(dx, dy)), mx = (sx + hx) / 2, my = (sy + hy) / 2, off = Math.sqrt(Math.max(0, L1 * L1 - dd * dd / 4)), ex = mx + dy / dd * off, ey = my + dx / dd * off;
+  if (ey < my) { ex = mx - dy / dd * off; ey = my - dx / dd * off; }
+  var body = "";
+  // الشعر اللي ورا (ديل حصان طويل)
+  body += circle(-44, -536, 26, HAIRM, false, 1.8) + '<path d="M-60 -546 q14 -12 30 -4 M-62 -530 q16 -8 34 0" stroke="#5a3a28" stroke-width="2" fill="none"/>';
+  // الدراع اللي ورا
+  body += '<path d="M-6 -420 L-14 -268" stroke="' + INK + '" stroke-width="22" stroke-linecap="round"/><path d="M-6 -420 L-14 -268" stroke="' + SLEEVED + '" stroke-width="16" stroke-linecap="round"/>' + circle(-14, -262, 9, SKINB, false, 1.8);
+  // الفستان
+  body += shape("M-30 -428 Q2 -456 32 -430 L40 -300 L62 -110 Q4 -96 -58 -110 L-36 -300 Z", DRESSM, true, 2.4) + '<path d="M-36 -300 Q2 -290 40 -300" stroke="' + INK + '" stroke-width="2.4" fill="none"/>' + line(8, -290, 14, -114, INK, 1.4, ' opacity=".45"');
+  // الرقبة والراس
+  body += R(-8, -470, 16, 26, SKINB, 2) + circle(4, -506, 38, SKINB, false, 2.4) + '<path d="M40 -510 q11 9 0 17" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2.2"/>';
+  // الشعر من فوق وقدام
+  body += '<path d="M-34 -496 C-44 -556 20 -568 44 -526 C34 -532 18 -536 6 -530 C0 -518 -8 -510 -16 -504 C-20 -490 -26 -478 -34 -496 Z" fill="' + HAIRM + '" stroke="' + INK + '" stroke-width="1.8"/>' + "";
+  body += circle(-10, -500, 7, SKINB, false, 1.6) + circle(-10, -488, 4, ORANGE, false, 1.2);   // الودن والحلق
+  body += circle(24, -512, 4, INK, false, 0) + line(24, -516, 34, -520, INK, 2) + line(26, -518, 32, -524, INK, 1.6);   // العين والرموش
+  if (o.shout) { var m = 0.75 + 0.25 * Math.abs(Math.sin(t * 9)); body += line(12, -530, 32, -522, INK, 3.2) + E(30, -484, 7, 11 * m, "#5a2a22", 1.8, ' style="stroke:' + LIPS + '"') + '<path d="M2 -470 q14 6 30 -2" stroke="' + SKINS + '" stroke-width="2" fill="none"/>'; }
+  else if (o.smile) body += line(16, -528, 30, -528, INK, 2.6) + '<path d="M22 -490 q8 6 14 -2" stroke="' + LIPS + '" stroke-width="3" fill="none" stroke-linecap="round"/>' + circle(14, -494, 7, "#f0a58e", false, 0);
+  else body += line(16, -526, 30, -524, INK, 2.6) + line(24, -486, 34, -487, LIPS, 3);
+  // الدراع اللي قدام
+  body += '<path d="M' + f(sx) + ' ' + f(sy) + ' L' + f(ex) + ' ' + f(ey) + ' L' + f(hx) + ' ' + f(hy) + '" stroke="' + INK + '" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M' + f(sx) + ' ' + f(sy) + ' L' + f(ex) + ' ' + f(ey) + ' L' + f(hx) + ' ' + f(hy) + '" stroke="' + SLEEVE + '" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' + circle(hx, hy, 10, SKINB, false, 2);
+  g += '<g transform="translate(0 ' + dy0 + ')">' + body + '</g>';
+  return '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + f(s) + ')">' + g + '</g>';
+}
+
+// ══ الطفل من الجنب (وشه للشمال) ══ o.scared، o.ears: إيده على ودنه، o.cry، o.smile، o.shake: بيترعش، o.closed: مغمض
+function flip(x, inner) { return '<g transform="translate(' + f(2 * x) + ' 0) scale(-1 1)">' + inner + '</g>'; }
+function door(x, y, s, open, t, mark) {
+  var o = clamp(open), g = R(-70, -200, 140, 200, "#fbf3dc", 2.6, 4);
+  if (o > 0) g += '<rect x="-70" y="-200" width="140" height="200" fill="url(#glowW)" opacity="' + f(o) + '"/>' + op(o, '<path d="M-70 0 L-160 60 L160 60 L70 0 Z" fill="#f6e6a8" opacity=".55"/>');
+  var w = 140 * (1 - 0.82 * o);
+  g += R(-76, -206, 152, 6, "#8a6a3e", 2, 2) + '<g transform="translate(-70 0)">' + R(0, -200, w, 200, "#b98a54", 2.6, 4) + R(w * 0.12, -180, w * 0.76, 70, "none", 1.8, 3, ' stroke="#8a6a3e"') + R(w * 0.12, -96, w * 0.76, 70, "none", 1.8, 3, ' stroke="#8a6a3e"') + circle(w * 0.84, -100, 6, "#d9a43a", false, 1.6) + '</g>';
+  if (mark && o < 0.1) g += T(mark, 0, -230, 40, ORANGE, 900);
+  return G(x, y, s, g);
+}
+// كارت الصفحة (شكل صفحة المستخدم): followed = بعد الدوسة
+var FBB = "#1877f2";
+function pageCard(t, followed, k) {
+  if (k <= 0) return ""; var g = "", RC = "M-80 0 A80 80 0 1 0 80 0 A80 80 0 1 0 -80 0 Z";
+  g += R(46, 156, 560, 780, INK, 0, 26) + R(40, 150, 560, 780, "#ffffff", 3, 26);
+  g += clipD("M40 176 Q40 150 66 150 L574 150 Q600 150 600 176 L600 330 L40 330 Z", R(40, 150, 560, 180, "#eadbd0", 0) + heart(210, 250, 3.2 + 0.08 * Math.sin(t * 4), "#c8323a") + heart(360, 230, 2.6, "#f8f2e4") + T("شكراً", 120, 310, 34, "#c9a23a", 900));
+  // الصورة: زيزو والست قصاد بعض
+  var av = '<circle r="80" fill="#c9b79a"/>' + zizo(-34, 236, 0.46, t, { smile: 1, hand: [30, -270] }) + flip(34, mom(34, 240, 0.46, t, { smile: 1, hand: [30, -270] }));
+  g += G(470, 330, 1, '<circle r="90" fill="#fff" stroke="' + GREY + '" stroke-width="8"/>' + clipD(RC, av) + '<circle r="80" fill="none" stroke="' + INK + '" stroke-width="2"/>' + circle(62, 62, 17, "#2fa84f", false, 3));
+  g += T("محبة - m7ba", 250, 470, 40, INK, 900) + T("منشئ محتوى ريلز", 270, 515, 24, GREY, 700);
+  g += T("المتابعون ٢٫٧ مليون", 320, 570, 24, INK, 800);
+  // الزراير
+  g += R(330, 620, 240, 70, followed ? "#e4e6eb" : FBB, 2.4, 16) + T(followed ? "متابَع" : "متابعة", 450, 666, 30, followed ? INK : "#fff", 900);
+  g += R(70, 620, 240, 70, "#e4e6eb", 2.4, 16) + T("مراسلة", 190, 666, 30, INK, 800);
+  // التبويبات
+  g += R(470, 730, 100, 54, "#dbe7fb", 0, 27) + T("الكل", 520, 767, 26, FBB, 800) + T("الصور", 400, 767, 26, GREY, 700) + T("ريلز", 290, 767, 26, GREY, 700);
+  g += line(70, 820, 570, 820, "#e4e6eb", 3) + R(70, 850, 300, 18, "#e4e6eb", 0, 9) + R(70, 885, 420, 18, "#e4e6eb", 0, 9);
+  return G(320, 540, k, G(-320, -540, 1, g));
+}
+// 22: «ولو عايز تعرف أكتر عن الحمل والولادة، فده كان أول باب بس»
+shot(22, camMove([320, 600, 1.0], [320, 590, 1.05]), function (u, d, t) {
+  var s = paper() + line(-200, 760, 900, 760, INK, 3);
+  s += door(110, 760, 0.85, ease((u - 0.6) / 0.8), t);
+  for (var i = 1; i < 4; i++) s += door(110 + i * 140, 760, 0.85, 0, t, "؟");
+  s += tag("أول باب", 130, 460, (u - 1.2) / 0.4, OLIVE, 28);
+  s += sparkle(110, 660, t, ease((u - 1.0) / 0.5), 5, 80);
+  s += tag("لسه فيه أكتر", 420, 880, (u - 2.0) / 0.4, ORANGE, 26);
+  return s;
+});
+// 23: «تابعني…»: صفحة بشكل صفحة المستخدم، والإيد بتدوس «متابعة»
+shot(23, camMove([320, 540, 1.0], [320, 530, 1.06]), function (u, d, t) {
+  var pr = u > 1.2, s = paper() + pageCard(t, pr, pop((u - 0.1) / 0.4));
+  var hp = ease((u - 0.4) / 0.8) - ease((u - 1.5) / 0.6), hx = lerp(600, 470, hp), hy = lerp(900, 670, hp) + (u > 1.1 && u < 1.3 ? 8 : 0);
+  if (hp > 0.01) s += G(hx, hy, 1.1, shape("M0 0 L-8 -60 C-10 -76 8 -78 10 -62 L14 -20 L18 -30 C22 -44 38 -40 36 -26 L40 -30 C46 -42 60 -36 58 -22 L62 -24 C68 -34 82 -28 80 -14 L74 40 C70 60 54 70 34 70 L12 70 C0 60 -6 40 0 0 Z", SKINB, false, 2.4), -20);
+  if (pr) s += sparkle(450, 655, t, ease((u - 1.2) / 0.4), 6, 170);
+  s += tag("أسرار أكتر", 320, 1000, (u - 2.0) / 0.4, ORANGE, 28);
+  return s;
+});
