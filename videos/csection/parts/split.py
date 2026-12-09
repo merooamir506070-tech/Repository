@@ -3,7 +3,7 @@ import sys, os, json
 D = os.path.dirname(os.path.abspath(__file__)) + "/.."
 sys.path.insert(0, os.path.abspath(D + "/../../.claude/skills/eh-elhekaya-animation/engine"))
 import video as V
-lines = V.lines_of(D); SIZES = [5, 5, 5, 5, 2, 2]; SR = V.SR
+lines = V.lines_of(D); SIZES = [5, 5, 5, 5, 2, 1]; SR = V.SR
 os.makedirs(D + "/build", exist_ok=True)
 T, frames, t, li = [], b"\x00\x00" * int(0.3 * SR), 0.3, 0
 # حدود مظبوطة بالإيد (بداية السكتة بالثانية) للأجزاء اللي التقسيم التلقائي غلط فيها
