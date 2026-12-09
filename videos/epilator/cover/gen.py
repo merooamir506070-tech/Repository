@@ -53,6 +53,22 @@ O["D2"] = page('''.c{background:#ede4cf}.c:before{content:"";position:absolute;i
  '<div class="ht"></div><div class="hd">خبر عاجل · علوم البيت</div>',
  'return \'<rect x="45" y="221" width="280" height="330" fill="#2a2622"/><rect x="40" y="215" width="280" height="330" fill="#f4efe0" stroke="#2a2622" stroke-width="3"/><rect x="40" y="215" width="280" height="330" fill="url(#hatch)"/>\'+SC(180,300,0.62,epil(0,0,1,0,t,{}))+\'<circle cx="180" cy="300" r="56" fill="none" stroke="#c4532c" stroke-width="5"/>\';',
  f'<div class="abs t"><div class="l1">{L1}</div><div class="l2">{L2}</div></div><div class="abs p">الإجابة: ٤٠ ملقاط بيلفوا… وحاجة فرعونية</div>')
+# ألوان بديلة لاستايل ٤ (نفس التقسيم): bg، grid، ink، accent، card، accText
+def news(bg, grid, ink, acc, card, acct="#fff"):
+    return page(f'''.c{{background:{bg}}}.c:before{{content:"";position:absolute;inset:0;background-image:linear-gradient({grid} 1px,transparent 1px),linear-gradient(90deg,{grid} 1px,transparent 1px);background-size:20px 20px;opacity:.8}}
+.ht{{position:absolute;inset:0;background-image:radial-gradient({ink} 1.1px,transparent 1.5px);background-size:7px 7px;opacity:.07}}
+.hd{{position:absolute;top:14px;left:14px;right:14px;border-top:4px solid {ink};border-bottom:1.5px solid {ink};padding:4px 0;text-align:center;font:900 15px "Noto Sans Arabic";color:{ink}}}
+.t{{top:62px}}.l1{{font:900 40px/1.1 "Noto Sans Arabic";color:{ink}}}.l2{{display:inline-block;margin-top:6px;background:{acc};color:{acct};padding:0 12px 6px;font:900 30px/1.3 "Noto Sans Arabic";border:2px solid {ink};box-shadow:4px 4px 0 {ink}}}
+.p{{bottom:22px;font:700 15px "Noto Sans Arabic";color:{ink};border-top:1.5px solid {ink};margin:0 14px;padding-top:6px}}''',
+     '<div class="ht"></div><div class="hd">خبر عاجل · علوم البيت</div>',
+     f'return \'<rect x="45" y="221" width="280" height="330" fill="{ink}"/><rect x="40" y="215" width="280" height="330" fill="{card}" stroke="{ink}" stroke-width="3"/><rect x="40" y="215" width="280" height="330" fill="url(#hatch)"/>\'+SC(180,300,0.62,epil(0,0,1,0,t,{{}}))+\'<circle cx="180" cy="300" r="56" fill="none" stroke="{acc}" stroke-width="5"/>\';',
+     f'<div class="abs t"><div class="l1">{L1}</div><div class="l2">{L2}</div></div><div class="abs p">الإجابة: ٤٠ ملقاط بيلفوا… وحاجة فرعونية</div>')
+O["N1"] = news("#1f2a44", "#2b3a5c", "#f4ead2", "#ffd23a", "#f4efe0", "#1f2a44")
+O["N2"] = news("#dcefe6", "#c3e0d3", "#1f4d45", "#e8604c", "#f7fbf8")
+O["N3"] = news("#f6dce4", "#ecc6d2", "#3a2330", "#c2346a", "#fff6f8")
+O["N4"] = news("#d8e7f4", "#c1d6ea", "#1d3557", "#f08a24", "#f6fafd")
+O["N5"] = news("#e6e3c4", "#d6d2ab", "#3b3a1e", "#b8483e", "#f7f5e6")
+O["N6"] = news("#232227", "#2f2e34", "#f4efe0", "#ff5d8f", "#f4efe0")
 # E: نيون
 O["E"] = page('''.c{background:radial-gradient(circle at 50% 55%,#2a1030,#0b0710 70%)}
 .t{top:50px}.l1{font:900 30px/1.3 "Noto Sans Arabic";color:#fff;text-shadow:0 0 6px #5ff0ff,0 0 16px #5ff0ff}.l2{font:900 31px/1.25 "Noto Sans Arabic";color:#ffd6e8;text-shadow:0 0 6px #ff3d9a,0 0 18px #ff3d9a,0 0 30px #ff3d9a}
