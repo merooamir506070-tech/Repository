@@ -429,11 +429,11 @@ function mushaf(x, y, s, t, k, sura) { sura = sura || "سُورَةُ التَّ
     g += '<g transform="scale(' + d + ' 1)">';
     g += '<path d="M16 -46 C60 -78 140 -80 196 -58 L196 118 C140 96 60 96 16 124 Z" fill="none" stroke="' + MGOLD + '" stroke-width="4"/>';
     g += '<path d="M26 -36 C64 -64 136 -66 186 -48 L186 108 C136 88 64 88 26 112 Z" fill="none" stroke="' + MGREEN + '" stroke-width="1.6"/>';
-    g += '<path d="M46 -30 C80 -48 130 -50 168 -40 L168 -14 C130 -24 80 -22 46 -4 Z" fill="' + MGREEN + '" stroke="' + MGOLD + '" stroke-width="2"/>';   // خانة اسم السورة
-    for (var i = 0; i < 5; i++) g += '<path d="M40 ' + f(10 + i * 20) + ' C80 ' + f(-4 + i * 18) + ' 130 ' + f(-6 + i * 18) + ' 174 ' + f(2 + i * 18) + '" stroke="' + GREY + '" stroke-width="2.4" fill="none" opacity=".55"/>';
+    g += '<path d="M28 -46 C72 -70 142 -72 192 -56 L192 -4 C142 -20 72 -18 28 8 Z" fill="' + MGREEN + '" stroke="' + MGOLD + '" stroke-width="3"/>';   // خانة اسم السورة
+    for (var i = 0; i < 4; i++) g += '<path d="M40 ' + f(30 + i * 20) + ' C80 ' + f(-4 + i * 18) + ' 130 ' + f(-6 + i * 18) + ' 174 ' + f(2 + i * 18) + '" stroke="' + GREY + '" stroke-width="2.4" fill="none" opacity=".55"/>';
     g += '</g>';
   });
-  g += QT(sura, 107, -13, 20, "#fff3cf") + QT(sura, -107, -13, 20, "#fff3cf");
+  g += QT(sura, 110, -14, 31, "#fff3cf") + QT(sura, -110, -14, 31, "#fff3cf");
   g += line(0, -58, 0, 146, INK, 2.4);
   return G(x, y, s, g);
 }
