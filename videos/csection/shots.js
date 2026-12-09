@@ -289,11 +289,13 @@ function momLying(t, o) {
   return s;
 }
 function orTable() { return R(60, TY, 450, 18, STEEL, 2.4, 4) + '<rect x="60" y="' + TY + '" width="450" height="18" fill="url(#hatch)"/>' + R(265, TY + 18, 40, 150, "#8e9298", 2.2) + R(195, TY + 168, 180, 16, "#7b7f85", 2.2, 4); }
+// كمامة الدكتور على بقه ومناخيره (تحت النضارة)
+var MASKD = '<path d="M-28 -48 L-30 -40 M30 -48 L30 -40" stroke="#9fb8bb" stroke-width="2"/>' + '<path d="M-26 -44 Q1 -50 28 -44 L25 -24 Q1 -12 -23 -24 Z" fill="#cfe3e6" stroke="' + INK + '" stroke-width="2.2" stroke-linejoin="round"/>' + '<path d="M-22 -38 Q1 -42 24 -38 M-21 -31 Q1 -34 23 -31" stroke="#9fb8bb" stroke-width="1.6" fill="none"/>';
 function orRoom(t, o) {
   o = o || {}; var s = paper() + '<rect x="-600" y="' + (TY + 184) + '" width="1840" height="600" fill="#ddd2ba"/>' + line(-600, TY + 184, 1240, TY + 184, INK, 2.4) + orLamp(t);
   s += monitor(90, 400, 1, t, { hr: 88 });
   if (o.sign !== false) { var on = Math.sin(t * 4) > 0; s += R(470, 250, 150, 56, on ? "#d23b2e" : "#8a2a22", 2.4, 8) + T("عمليات", 545, 288, 28, on ? "#fff" : "#e8b0a8", 900) + (on ? '<ellipse cx="545" cy="278" rx="110" ry="50" fill="url(#glowO)" opacity=".5"/>' : ""); }
-  if (o.doc !== false) s += fikri(250, 470, 1.05, t, { col: SCRUB, hand: o.hand == null ? 0.6 : o.hand, hx: 60, hy: 100 }) + R(222, 400, 56, 22, "#cfe3e6", 2, 6);
+  if (o.doc !== false) s += fikri(250, 470, 1.05, t, { col: SCRUB, hand: o.hand == null ? 0.6 : o.hand, hx: 60, hy: 100, extra: MASKD });
   s += orTable() + momLying(t, o);
   return s;
 }
