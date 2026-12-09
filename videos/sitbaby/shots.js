@@ -180,8 +180,15 @@ function mama(x, y, s, t, o) {
   o = o || {}; var g = "", b = Math.sin(t * 2.2) * 1.5, sw = Math.sin(t * 1.6) * 3;
   var leg = function (P, col, w) { var d = poly(P); return '<path d="' + d + '" stroke="' + INK + '" stroke-width="' + (w + 6) + '" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="' + d + '" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'; };
   // الرجلين: قاعدة على كعوبها، الركبة قدام على الأرض
+  var up = 0;
+  if (o.stand) {   // واقفة: رجلين مفرودين ببنطلون واسع، والجسم كله بيطلع لفوق
+    up = 200;
+    g += shape("M-30 -284 L-38 -12 L-6 -12 L0 -200 Z", TROUSD, true, 2.4) + E(-20, -8, 22, 9, SKINB, 2);
+    g += shape("M-14 -284 L32 -284 L36 -12 L0 -12 Z", TROUS, true, 2.4) + E(22, -8, 24, 9, SKINB, 2) + line(16, -270, 18, -30, INK, 1.4, ' opacity=".4"');
+  } else {
   g += leg([[-6, -66], [92, -30], [-30, -16]], TROUSD, 40) + E(-44, -12, 20, 10, SKINB, 2);
   g += leg([[0, -60], [100, -26], [-20, -14]], TROUS, 40) + E(-34, -10, 20, 10, SKINB, 2) + line(30, -50, 90, -30, INK, 1.4, ' opacity=".4"');
+  }
   var by = b, body = "";
   // الشعر اللي ورا (طويل ومفرود لحد نص الضهر)
   body += '<path d="M14 -418 C-30 -426 -52 -396 -54 -350 C-56 ' + f(-300) + ' ' + f(-58 + sw) + ' -250 ' + f(-52 + sw) + ' -208 L' + f(-14 + sw * 0.6) + ' -214 C-16 -260 -14 -310 -6 -350 Z" fill="' + HAIRS + '" stroke="' + INK + '" stroke-width="2"/>';
@@ -201,10 +208,10 @@ function mama(x, y, s, t, o) {
   if (o.smile) body += '<path d="M22 -360 q8 7 15 -1" stroke="#b8434f" stroke-width="3" fill="none" stroke-linecap="round"/>' + circle(18, -366, 7, "#f0a58e", false, 0).replace("<circle", '<circle opacity=".7"');
   else body += line(24, -358, 35, -359, "#b8434f", 3);
   // الدراع اللي قدام: من الكتف لـo.hand
-  var H = o.hand || [70, -200], sx = 8, sy = -294, hx = H[0], hy = H[1] + by - 60, L1 = 82, dx = hx - sx, dy = hy - sy, dd = Math.max(1, Math.hypot(dx, dy)), mx = (sx + hx) / 2, my = (sy + hy) / 2, off = Math.sqrt(Math.max(0, L1 * L1 - dd * dd / 4)), ex = mx - dy / dd * off, ey = my + dx / dd * off;
+  var H = o.hand || [70, -200], sx = 8, sy = -294, hx = H[0], hy = H[1] + by - 60 + up, L1 = 82, dx = hx - sx, dy = hy - sy, dd = Math.max(1, Math.hypot(dx, dy)), mx = (sx + hx) / 2, my = (sy + hy) / 2, off = Math.sqrt(Math.max(0, L1 * L1 - dd * dd / 4)), ex = mx - dy / dd * off, ey = my + dx / dd * off;
   if (ey < my) { ex = mx + dy / dd * off; ey = my - dx / dd * off; }
   body += leg([[sx, sy], [ex, ey], [hx, hy]], BLOUSE, 22) + circle(hx, hy, 11, SKINB, false, 2);
-  g += '<g transform="translate(0 ' + f(by + 60) + ')">' + body + '</g>';
+  g += '<g transform="translate(0 ' + f(by + 60 - up) + ')">' + body + '</g>';
   return '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + f(s) + ')">' + g + '</g>';
 }
 
@@ -280,7 +287,7 @@ shot(6, camMove([320, 560, 1.0], [320, 560, 1.06]), function (u, d, t) {
 // 7: الراس ربع طول البيبي، وتُمن طول الأم
 shot(7, camMove([320, 600, 1.0], [320, 600, 1.05]), function (u, d, t) {
   var s = paper() + line(40, 900, 600, 900, INK, 3), bs = 546 / 326;
-  s += baby(200, 900, bs, STAND, t, { smile: 1 }) + flip(440, mom(440, 900, 1.0, t, {}));
+  s += baby(200, 900, bs, STAND, t, { smile: 1 }) + flip(440, mama(440, 900, 546 / 554, t, { stand: 1, hand: [26, -280] }));
   var kb = ease((u - 0.6) / 0.6), km = ease((u - 2.8) / 0.6);
   for (var i = 0; i < 4; i++) s += op(kb, R(82, 354 + i * 136.5, 20, 136.5, i == 0 ? ORANGE : "#f8f2e4", 2));
   for (var j = 0; j < 8; j++) s += op(km, R(560, 354 + j * 68.25, 20, 68.25, j == 0 ? BLUE : "#f8f2e4", 2));
@@ -380,10 +387,10 @@ shot(17, camMove([320, 600, 1.0], [320, 600, 1.04]), function (u, d, t) {
 // 18: بيقعد لوحده، والأم بتصقف: حوالي ست شهور
 shot(18, camMove([320, 600, 1.15], [320, 580, 1.0]), function (u, d, t) {
   var s = room(t);
-  s += baby(BX, BY, BS, TRIPOD, t, { smile: 1 });
+  s += baby(BX, BY, SB, TRIPOD, t, { smile: 1 });
   var cl = Math.abs(Math.sin(t * 6));
-  s += flip(500, mom(500, FL + 30, 0.95, t, { kneel: 1, smile: 1, hand: [60 + 30 * cl, -350] }));
-  s += sparkle(BX + 60, BY - 200, t, ease((u - 0.6) / 0.4), 6, 150);
+  s += flip(MX, mama(MX, FL + 20, MS, t, { smile: 1, hand: [60 + 26 * cl, -250] }));
+  s += sparkle(BX + 40, BY - 130, t, ease((u - 0.6) / 0.4), 6, 120);
   s += tag("لوحده", 200, 330, (u - 0.6) / 0.4, OLIVE, 30) + nb("≈ ٦ شهور", 400, 300, (u - 2.4) / 0.4, 30);
   return s;
 });
