@@ -1,0 +1,47 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;font-family:"Noto Sans Arabic"}
+svg{position:absolute;inset:0}
+.x{position:absolute;left:0;right:0;text-align:center}
+.box{display:inline-block}
+</style></head><body><div class="c" id="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<pattern id="gridB" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0 H0 V24" stroke="#3b5f86" stroke-width="1" fill="none"/></pattern>
+<pattern id="dotsY" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.8" fill="#2a2622" opacity=".12"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowR" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3b2a" stop-opacity=".9"/><stop offset="1" stop-color="#ff3b2a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+<linearGradient id="cone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff6d8" stop-opacity=".75"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1220"/><stop offset="1" stop-color="#2a2f45"/></linearGradient>
+</defs></svg>
+<div id="ov"></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:22},(_,i)=>({start:i*5,end:i*5+4}))};</script>
+<script src="../style/helpers.js"></script>
+<script src="../style/panel.js"></script>
+<script src="../shots.js"></script>
+<script>
+// غلاف استايل ٣ (ليل): الست تحت ضوء الليزر، وشمس عليها علامة ممنوع في الركن
+var svg=document.getElementById('s'), ov=document.getElementById('ov'), t=1.3;
+function W(x,y,sc,inner){return '<g transform="translate('+x+' '+y+') scale('+sc+')">'+inner+'</g>';}
+var art='<rect width="360" height="640" fill="url(#sky)"/>';
+for(var i=0;i<40;i++) art+='<circle cx="'+(hash(i)*360).toFixed(1)+'" cy="'+(hash(i+70)*330).toFixed(1)+'" r="'+(0.6+hash(i+9)*1.3).toFixed(1)+'" fill="#fff" opacity="'+(0.3+hash(i+3)*0.6).toFixed(2)+'"/>';
+art+='<rect y="560" width="360" height="80" fill="#22252d"/><path d="M0 560 H360" stroke="#000" stroke-width="3"/>';
+// ضوء على الست من فوق
+art+='<path d="M150 230 L60 560 L250 560 Z" fill="url(#cone)" opacity=".35"/>';
+art+='<ellipse cx="150" cy="562" rx="110" ry="14" fill="url(#glowW)" opacity=".5"/>';
+var ws=0.6, wx=120, wy=560;
+art+=W(wx,wy,ws,mama(0,0,1,t,{stand:1,smile:1,hand:[96,-360]}));
+// قطعة الليزر وشعاعها على الدراع
+var hx=wx+70*ws, hy=wy-372*ws;
+art+='<ellipse cx="'+hx+'" cy="'+hy+'" rx="60" ry="40" fill="url(#glowR)"/>';
+art+=W(hx,hy-26,1,'<rect x="-6" y="0" width="12" height="24" fill="#ff3b2a" opacity=".6"/><rect x="-1.6" y="0" width="3.2" height="24" fill="#fff" opacity=".9"/>');
+art+=W(hx,hy-26,0.24,handpiece(0,0,1,0,1,t));
+// الركن: شمس عليها علامة ممنوع، بتوهج برتقالي
+art+=W(292,500,1,'<circle r="70" fill="url(#glowO)"/>'+sunS(0,0,26,t)+'<circle r="44" fill="none" stroke="#ff3b2a" stroke-width="7"/><path d="M-31 -31 L31 31" stroke="#ff3b2a" stroke-width="7" stroke-linecap="round"/>');
+svg.innerHTML+=art;
+ov.innerHTML='<div class="x" style="top:44px;font:900 38px/1.3 Noto Sans Arabic;color:#fff;text-shadow:0 3px 0 #000">بعد جلسة الليزر<br><span style="color:#ff8a3a">تعملي إيه؟</span></div>'
+ +'<div class="x" style="top:190px;font:700 18px Noto Sans Arabic;color:#c9cbd6">عشان النتيجة تبقى أحسن…</div>';
+</script></body></html>
