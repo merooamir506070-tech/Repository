@@ -416,7 +416,7 @@ function pageCard(t, followed, k) {
 }
 // مصحف مفتوح على رحلة خشب: غلاف أخضر، إطار دهبي، وخانة اسم السورة
 var MGREEN = "#2f6b4f", MGOLD = "#c9a24a";
-function QT(text, x, y, sz, col, op_) { return '<text x="' + f(x) + '" y="' + f(y) + '" text-anchor="middle" opacity="' + (op_ == null ? 1 : f(op_)) + '" style="font:' + sz + 'px \'Amiri Quran\', serif;fill:' + (col || INK) + ';direction:rtl">' + text + '</text>'; }
+function QT(text, x, y, sz, col, op_) { return '<text x="' + f(x) + '" y="' + f(y) + '" text-anchor="middle" opacity="' + (op_ == null ? 1 : f(op_)) + '" style="font:' + sz + 'px Hafs, serif;fill:' + (col || INK) + ';direction:rtl">' + text + '</text>'; }
 function mushaf(x, y, s, t, k, sura) { sura = sura || "سُورَةُ التَّوۡبَةِ";
   var g = '<circle cx="0" cy="-20" r="' + f(280 + Math.sin(t * 2) * 10) + '" fill="url(#glowW)" opacity="' + f(0.9 * k) + '"/>';
   // الرحلة (حامل المصحف) على شكل X
@@ -618,7 +618,7 @@ shot(2, camMove([320, 560, 1.0], [320, 560, 1.04]), function (u, d, t) {
 // 3: سورة التوبة: منها أربعة حرم
 shot(3, camMove([320, 600, 1.0], [320, 560, 1.06]), function (u, d, t) {
   var s = paper() + mushaf(320, 790, 1.15, t, ease((u - 0.1) / 0.8));
-  s += verseCard(100, ["إِنَّ عِدَّةَ ٱلشُّهُورِ عِندَ ٱللَّهِ ٱثۡنَا عَشَرَ شَهۡرًا", "فِي كِتَٰبِ ٱللَّهِ يَوۡمَ خَلَقَ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضَ", "مِنۡهَآ أَرۡبَعَةٌ حُرُمٌ"], 37, (u - 0.3) / 0.5, [INK, INK, MGREEN]);
+  s += verseCard(100, ["﴿ إِنَّ عِدَّةَ ٱلشُّهُورِ عِندَ ٱللَّهِ ٱثۡنَا عَشَرَ شَهۡرࣰا", "فِي كِتَٰبِ ٱللَّهِ يَوۡمَ خَلَقَ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضَ", "مِنۡهَآ أَرۡبَعَةٌ حُرُمࣱۚ ﴾"], 37, (u - 0.3) / 0.5, [INK, INK, MGREEN]);
   s += tag("سورة التوبة ٣٦", 320, 560, (u - 1.4) / 0.4, MGREEN, 26);
   return s;
 });
@@ -664,7 +664,7 @@ shot(8, camMove([320, 560, 1.06], [300, 560, 1.0]), function (u, d, t) {
 // 9: فلا تظلموا فيهن أنفسكم
 shot(9, camMove([320, 600, 1.0], [320, 560, 1.06]), function (u, d, t) {
   var s = paper() + mushaf(320, 790, 1.15, t, 1);
-  s += verseCard(200, ["فَلَا تَظۡلِمُواْ فِيهِنَّ أَنفُسَكُمۡ"], 56, (u - 1.1) / 0.6, [MGREEN]);
+  s += verseCard(200, ["﴿ فَلَا تَظۡلِمُواْ فِيهِنَّ أَنفُسَكُمۡۚ ﴾"], 56, (u - 1.1) / 0.6, [MGREEN]);
   s += tag("عن الأشهر الحُرُم", 320, 130, (u - 0.2) / 0.4, INK, 26);
   return s;
 });

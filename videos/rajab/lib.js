@@ -416,7 +416,7 @@ function pageCard(t, followed, k) {
 }
 // مصحف مفتوح على رحلة خشب: غلاف أخضر، إطار دهبي، وخانة اسم السورة
 var MGREEN = "#2f6b4f", MGOLD = "#c9a24a";
-function QT(text, x, y, sz, col, op_) { return '<text x="' + f(x) + '" y="' + f(y) + '" text-anchor="middle" opacity="' + (op_ == null ? 1 : f(op_)) + '" style="font:' + sz + 'px \'Amiri Quran\', serif;fill:' + (col || INK) + ';direction:rtl">' + text + '</text>'; }
+function QT(text, x, y, sz, col, op_) { return '<text x="' + f(x) + '" y="' + f(y) + '" text-anchor="middle" opacity="' + (op_ == null ? 1 : f(op_)) + '" style="font:' + sz + 'px Hafs, serif;fill:' + (col || INK) + ';direction:rtl">' + text + '</text>'; }
 function mushaf(x, y, s, t, k, sura) { sura = sura || "سُورَةُ التَّوۡبَةِ";
   var g = '<circle cx="0" cy="-20" r="' + f(280 + Math.sin(t * 2) * 10) + '" fill="url(#glowW)" opacity="' + f(0.9 * k) + '"/>';
   // الرحلة (حامل المصحف) على شكل X
