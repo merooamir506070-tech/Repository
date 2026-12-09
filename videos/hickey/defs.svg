@@ -1,0 +1,10 @@
+<linearGradient id="hkBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f4f86"/><stop offset="1" stop-color="#123a66"/></linearGradient>
+<pattern id="hkGrid" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M46 0 H0 V46" stroke="#4f86c4" stroke-width="1.2" fill="none" opacity=".55"/></pattern>
+<linearGradient id="hkSkin" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#b9785a"/><stop offset=".45" stop-color="#d99a78"/><stop offset=".8" stop-color="#e8b293"/><stop offset="1" stop-color="#d49a7b"/></linearGradient>
+<linearGradient id="hkJaw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4430" stop-opacity=".55"/><stop offset="1" stop-color="#7a4430" stop-opacity="0"/></linearGradient>
+<radialGradient id="hkBruise" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8e1f35" stop-opacity=".95"/><stop offset=".55" stop-color="#b8364a" stop-opacity=".75"/><stop offset="1" stop-color="#c9485a" stop-opacity="0"/></radialGradient>
+<radialGradient id="hkPull" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c25a52"/><stop offset="1" stop-color="#e3a487"/></radialGradient>
+<linearGradient id="hkMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f3"/><stop offset=".45" stop-color="#b7bec5"/><stop offset="1" stop-color="#7d868f"/></linearGradient>
+<linearGradient id="hkRubber" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55595f"/><stop offset=".5" stop-color="#34373c"/><stop offset="1" stop-color="#1d1f23"/></linearGradient>
+<linearGradient id="hkShirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8fd6"/><stop offset="1" stop-color="#2a6aa8"/></linearGradient>
+<pattern id="hkRib" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0 V8" stroke="#1f5a92" stroke-width="2" opacity=".5"/></pattern>

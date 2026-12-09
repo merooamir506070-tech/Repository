@@ -35,61 +35,83 @@ function shakeLines(x, y, t, k, r) { if (k <= 0) return ""; var s = ""; for (var
 // انفجار «بلوب»
 function burst(x, y, p) { if (p <= 0 || p >= 1) return ""; var s = ""; for (var i = 0; i < 8; i++) { var a = i / 8 * 6.283; s += op(1 - p, line(x + Math.cos(a) * (20 + 50 * p), y + Math.sin(a) * (20 + 50 * p), x + Math.cos(a) * (40 + 80 * p), y + Math.sin(a) * (40 + 80 * p), ORANGE, 5)); } return s; }
 
-// 0: خرطوم المكنسة لازق في رقبة الراجل وبيشد، وهو بيحاول يشيله بإيديه… يتخلع ويسيب علامة حمرا
-var POP0 = 0.6;   // لحظة الخلع (نسبة من طول السطر)
+// 0: لقطة قريبة جدًا (زي المرجع): جنب الرقبة مالي الكادر، بوز خرطوم المكنسة لازق وبيشفط، وإيده بتشده… يتخلع ويسيب علامة
+var POP0 = 0.6, PX = 330, PY = 560;
+function neckBg() {
+  var s = R(-200, -200, 1040, 1445, "url(#hkBg)", 0, 0) + '<rect x="-200" y="-200" width="1040" height="1445" fill="url(#hkGrid)"/>';
+  // الجلد: الوش من فوق والرقبة لحد الياقة
+  var SK = "M-200 -200 L470 -200 C520 60 600 200 590 268 C580 300 548 312 520 318 C548 460 572 660 612 870 L-200 870 Z";
+  s += '<path d="' + SK + '" fill="url(#hkSkin)" stroke="' + INK + '" stroke-width="2.6"/>';
+  // ضل تحت الفك وخط الفك
+  s += clipD(SK, '<path d="M60 250 C220 280 400 300 520 318 L540 420 C400 390 200 360 40 330 Z" fill="url(#hkJaw)" filter="url(#soft)"/>' +
+    '<path d="M150 260 C260 400 400 620 520 870" stroke="#b47456" stroke-width="40" fill="none" opacity=".25" filter="url(#soft)"/>' +
+    '<path d="M190 250 C300 400 430 620 560 870" stroke="#f3c6aa" stroke-width="14" fill="none" opacity=".35" filter="url(#soft2)"/>');
+  s += '<path d="M60 250 C220 280 400 300 520 318" stroke="#8a5038" stroke-width="3" fill="none" opacity=".6"/>';
+  // تفاحة آدم وخط الزور
+  s += '<path d="M548 470 C566 500 568 540 556 566" stroke="#8a5038" stroke-width="3" fill="none" opacity=".55"/>';
+  // الودن والشعر
+  s += E(110, 160, 46, 70, "#d58f6e", 2.4) + '<path d="M98 112 C138 120 146 190 112 214 C96 196 106 160 92 140" stroke="#8a5038" stroke-width="4" fill="none"/>';
+  s += shape("M-200 -200 L180 -200 C170 -60 120 60 40 90 C0 104 -60 110 -200 120 Z", "#2f2a26", false, 2.4) + '<path d="M120 -150 C110 -60 70 30 10 70" stroke="#4a423c" stroke-width="3" fill="none"/>';
+  // مسام وشعر دقن خفيف
+  for (var i = 0; i < 70; i++) { var x = 40 + hash(i) * 520, y = 300 + hash(i + 50) * 540; if (x > 520 + (y - 318) * 0.32) continue; s += '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(1 + hash(i + 9) * 1.4) + '" fill="#9a5c44" opacity=".35"/>'; }
+  for (var j = 0; j < 40; j++) { var x2 = 260 + hash(j + 200) * 300, y2 = 40 + hash(j + 300) * 250; if (x2 > 470 + y2 * 0.4) continue; s += line(x2, y2, x2 + 3, y2 + 5, "#5a4030", 1.6, ' opacity=".45"'); }
+  // ياقة التيشيرت
+  s += shape("M-200 880 C100 830 420 836 640 870 L840 1245 L-200 1245 Z", "url(#hkShirt)", false, 2.6) + '<path d="M-200 880 C100 830 420 836 640 870 L644 910 C420 878 100 872 -200 920 Z" fill="#2f78bf" stroke="' + INK + '" stroke-width="2.2"/><path d="M-200 880 C100 830 420 836 640 870 L644 910 C420 878 100 872 -200 920 Z" fill="url(#hkRib)"/>';
+  return s;
+}
+// البوز والعصاية والإيد: A = بُق البوز، ang اتجاه العصاية (لليمين)
+function wandHand(A, ang, t, grip) {
+  var dx = Math.cos(ang), dy = Math.sin(ang), deg = ang * 180 / Math.PI, s = "";
+  // الدراع جاي من تحت يمين
+  var Hd = [A[0] + dx * 230, A[1] + dy * 230];
+  s += '<path d="M' + f(Hd[0] + 10) + ' ' + f(Hd[1] + 30) + ' C' + f(Hd[0] + 40) + ' ' + f(Hd[1] + 160) + ' ' + f(Hd[0] + 80) + ' ' + f(Hd[1] + 300) + ' ' + f(Hd[0] + 140) + ' ' + f(Hd[1] + 600) + '" stroke="' + INK + '" stroke-width="96" fill="none" stroke-linecap="round"/><path d="M' + f(Hd[0] + 10) + ' ' + f(Hd[1] + 30) + ' C' + f(Hd[0] + 40) + ' ' + f(Hd[1] + 160) + ' ' + f(Hd[0] + 80) + ' ' + f(Hd[1] + 300) + ' ' + f(Hd[0] + 140) + ' ' + f(Hd[1] + 600) + '" stroke="#d99a78" stroke-width="90" fill="none" stroke-linecap="round"/>';
+  s += '<path d="M' + f(Hd[0] + 50) + ' ' + f(Hd[1] + 240) + ' C' + f(Hd[0] + 80) + ' ' + f(Hd[1] + 380) + ' ' + f(Hd[0] + 110) + ' ' + f(Hd[1] + 500) + ' ' + f(Hd[0] + 150) + ' ' + f(Hd[1] + 700) + '" stroke="' + INK + '" stroke-width="128" fill="none"/><path d="M' + f(Hd[0] + 50) + ' ' + f(Hd[1] + 240) + ' C' + f(Hd[0] + 80) + ' ' + f(Hd[1] + 380) + ' ' + f(Hd[0] + 110) + ' ' + f(Hd[1] + 500) + ' ' + f(Hd[0] + 150) + ' ' + f(Hd[1] + 700) + '" stroke="url(#hkShirt)" stroke-width="122" fill="none"/>';
+  // العصاية المعدن
+  var g = R(90, -22, 700, 44, "url(#hkMetal)", 2.6, 22) + line(110, -12, 780, -12, "#fff", 3, ' opacity=".7"');
+  // البوز الكاوتش
+  g += shape("M-6 -46 C-10 -20 -10 20 -6 46 L60 34 C80 30 96 26 110 24 L110 -24 C96 -26 80 -30 60 -34 Z", "url(#hkRubber)", false, 2.6) + '<path d="M8 -36 L60 -26" stroke="#7a7f86" stroke-width="3" opacity=".7"/>' + E(-4, 0, 9, 46, "#151619", 2.4);
+  s += G(A[0], A[1], 1, g, deg);
+  // القبضة ملفوفة على العصاية
+  var fist = shape("M-40 -46 C-10 -64 40 -62 62 -40 L66 40 C40 64 -10 62 -40 48 Z", "#e2a584", false, 2.6);
+  for (var i = 0; i < 4; i++) fist += '<path d="M' + (-28 + i * 24) + ' -50 C' + (-34 + i * 24) + ' -10 ' + (-34 + i * 24) + ' 20 ' + (-26 + i * 24) + ' 50" stroke="#9a5c44" stroke-width="2.6" fill="none"/>';
+  fist += shape("M-44 -20 C-70 -30 -78 -2 -60 10 C-50 16 -40 14 -34 8 Z", "#e2a584", false, 2.4) + '<path d="M-56 -12 q6 2 8 8" stroke="#9a5c44" stroke-width="2" fill="none"/>';
+  s += G(Hd[0], Hd[1], 1, fist, deg + (grip ? Math.sin(t * 16) * 2 : 0));
+  return s;
+}
 shot(0, function (u, d) {
-  var k = ease((u - d * POP0 - 0.15) / 1.0), sh = (u > d * POP0 && u < d * POP0 + 0.3) ? Math.sin(u * 70) * 6 : 0;
-  return [lerp(320, 300, k) + sh, lerp(470, 470, k) + sh * 0.5, lerp(2.1, 2.5, k) + 0.04 * (u / d)];
+  var k = ease((u - d * POP0 - 0.2) / 0.9);
+  return [lerp(330, PX + 20, k), lerp(522, PY - 30, k), lerp(1.0, 1.45, k) + 0.03 * (u / d)];
 }, function (u, d, t) {
-  var up = u / d, popU = d * POP0, after = u > popU, pa = clamp((u - popU) / 0.7);
-  var s = room(t) + sunWin(t) + bed(20, 900, 0.9);
-  // زيزو: قبل الخلع مايل لقدام ومشدود ناحية المكنسة ورجليه مزروعة، بعده بيترنح لورا
-  var tug = Math.sin(t * 9), X = 250, Y = 900, S = 1.0;
-  var lean = after ? lerp(10, -6, ease(pa / 0.4)) + 6 * ease((pa - 0.4) / 0.6) + 2 * Math.sin(t * 6) * (1 - pa) : 9 + 3 * tug;
-  X += after ? -14 * Math.sin(Math.PI * clamp(pa)) : 4 * tug;
-  // نقطة الرقبة
-  var N = zw(X, Y, S, lean, 14, -458), M = zw(X, Y, S, lean, 6, -449);
-  // اتجاه العصاية: لليمين ولتحت شوية
-  var ang = (-4 + 4 * Math.sin(t * 11)) * Math.PI / 180, WL = 170;
-  var off = after ? ease(pa) * 120 : 0, dropA = after ? ease(pa) * 0.35 : 0;
-  var A = [N[0] + off, N[1] + off * 0.15], dir = [Math.cos(ang + dropA), Math.sin(ang + dropA)], B = [A[0] + dir[0] * WL, A[1] + dir[1] * WL];
-  var VX = 610, VY = 905, IN = [VX - 102 * 0.95, VY - 65 * 0.95];
-  var sag = after ? 60 : 10 + 6 * Math.sin(t * 13);
-  var HP = [B, [B[0] + dir[0] * 50 + 4 * Math.sin(t * 14), B[1] + dir[1] * 50 + 22 + sag * 0.4], [lerp(B[0], IN[0], 0.6) + 10, lerp(B[1], IN[1], 0.45) + sag], [IN[0] - 40, IN[1] - 30], IN];
-  // الإيد القريبة (من زيزو) والإيد البعيدة (مرسومة بإيدينا)
-  var g1 = [A[0] + dir[0] * 55, A[1] + dir[1] * 55], g2 = [A[0] + dir[0] * 105, A[1] + dir[1] * 105];
-  var hand1 = after ? [lerp(g1[0], X + 40, ease(pa)), lerp(g1[1], Y - 270, ease(pa))] : g1;   // بعد الخلع إيده بتروح على رقبته
-  var hand2 = after ? [lerp(g2[0], X - 14, ease(pa)), lerp(g2[1], Y - 268, ease(pa))] : g2;
-  var sh2 = zw(X, Y, S, lean, -6, -425), el2 = [(sh2[0] + hand2[0]) / 2 + lerp(6, 10, pa), (sh2[1] + hand2[1]) / 2 + lerp(46, 0, pa)];
-  s += '<path d="M' + f(sh2[0]) + ' ' + f(sh2[1]) + ' L' + f(el2[0]) + ' ' + f(el2[1]) + ' L' + f(hand2[0]) + ' ' + f(hand2[1]) + '" stroke="' + INK + '" stroke-width="25" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M' + f(sh2[0]) + ' ' + f(sh2[1]) + ' L' + f(el2[0]) + ' ' + f(el2[1]) + ' L' + f(hand2[0]) + ' ' + f(hand2[1]) + '" stroke="#41678a" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
-  var h1 = wz(X, Y, S, lean, hand1[0], hand1[1]);
-  // جلد الرقبة مشدود جوه البوز
-  var pull = after ? 0 : 1;
-  s += zizo(X, Y, S, t, { lean: lean, shout: true, hand: h1 });
-  if (pull) { var pu = 10 + 3 * Math.sin(t * 20); s += shape("M" + f(N[0] - 6) + " " + f(N[1] - 12) + " Q" + f(N[0] + pu) + " " + f(N[1] - 8) + " " + f(N[0] + pu + 6) + " " + f(N[1]) + " Q" + f(N[0] + pu) + " " + f(N[1] + 8) + " " + f(N[0] - 6) + " " + f(N[1] + 12) + " Z", SKINB, false, 2); }
-  // العلامة بعد الخلع
-  s += hickey(M[0], M[1], 0.75, t, (u - popU - 0.05) / 0.5, lean);
-  // الخرطوم والمكنسة
-  s += vacuum(VX, VY, 0.95, t, true) + hoseS(HP, 20);
-  s += flow(HP.slice().concat([]), t, 6, "#dfe6ea", 0.9, 3.5, 1, GREY);
-  // العصاية والبوز
-  s += '<path d="M' + f(A[0]) + ' ' + f(A[1]) + ' L' + f(B[0]) + ' ' + f(B[1]) + '" stroke="' + INK + '" stroke-width="20" stroke-linecap="round"/><path d="M' + f(A[0]) + ' ' + f(A[1]) + ' L' + f(B[0]) + ' ' + f(B[1]) + '" stroke="' + WAND + '" stroke-width="14" stroke-linecap="round"/><path d="M' + f(A[0] + dir[0] * 20) + ' ' + f(A[1] + dir[1] * 20 - 4) + ' L' + f(B[0] - dir[0] * 10) + ' ' + f(B[1] - dir[1] * 10 - 4) + '" stroke="#fff" stroke-width="3" opacity=".6"/>';
-  s += G(A[0], A[1], 1, shape("M0 -15 L22 -11 L22 11 L0 15 Z", "#3b3f46", false, 2.2), (ang + dropA) * 180 / Math.PI);
-  // الإيدين قابضين على العصاية
-  s += circle(hand1[0], hand1[1], 13, SKINB, false, 2.2) + (after ? "" : line(hand1[0] - 6, hand1[1] - 4, hand1[0] + 6, hand1[1] - 4, SKINS, 2));
-  s += (pa > 0.5 ? "" : circle(hand2[0], hand2[1], 13, SKINB, false, 2.2)) + (after ? "" : line(hand2[0] - 6, hand2[1] - 4, hand2[0] + 6, hand2[1] - 4, SKINS, 2));
-  // شد وعرق وخطوط حركة
+  var popU = d * POP0, after = u > popU, pa = clamp((u - popU) / 0.6);
+  var s = neckBg();
+  var ang = (8 + 2 * Math.sin(t * 9)) * Math.PI / 180, tug = after ? 0 : 6 * Math.sin(t * 15) + 4;
+  // الجلد المسحوب جوه البوز + تجاعيد حواليه
   if (!after) {
-    s += shakeLines(N[0] + 4, N[1], t, ease(u / 0.5), 34);
-    for (var i = 0; i < 3; i++) { var p = wrap(t * 1.3 + i / 3, 0, 1), hd = zw(X, Y, S, lean, -10 + i * 14, -556); s += op(1 - p, dropS(hd[0] - 30 * p + i * 18 - 18, hd[1] - 10 + 40 * p * p - 30 * Math.sin(p * 3), 0.28, "#bfe0ef")); }
-    s += tag("شفففط", N[0] + 120, N[1] + 95, (u - 0.4) / 0.4, ORANGE, 26);
+    var pz = 1 + 0.06 * Math.sin(t * 15);
+    s += '<ellipse cx="' + f(PX + 6) + '" cy="' + f(PY) + '" rx="' + f(70 * pz) + '" ry="' + f(86 * pz) + '" fill="url(#hkBruise)" opacity="' + f(0.25 + 0.25 * clamp(u / 2)) + '"/>';
+    for (var i = 0; i < 9; i++) { var a = -1.4 + i * 0.35, r0 = 60, r1 = 92 + 8 * Math.sin(t * 15 + i); s += '<path d="M' + f(PX + Math.cos(a + 3.14) * r1) + ' ' + f(PY + Math.sin(a + 3.14) * r1) + ' Q' + f(PX + Math.cos(a + 3.2) * (r0 + 12)) + ' ' + f(PY + Math.sin(a + 3.2) * (r0 + 12)) + ' ' + f(PX + Math.cos(a + 3.14) * r0) + ' ' + f(PY + Math.sin(a + 3.14) * r0) + '" stroke="#9a5c44" stroke-width="2.2" fill="none" opacity=".55"/>'; }
+    // حلقات الشفط
+    for (var q = 0; q < 3; q++) { var p = wrap(t * 1.6 + q / 3, 0, 1); s += '<ellipse cx="' + f(PX) + '" cy="' + f(PY) + '" rx="' + f(120 - 60 * p) + '" ry="' + f(150 - 75 * p) + '" fill="none" stroke="#fff" stroke-width="3" opacity="' + f(0.5 * p) + '"/>'; }
+    s += '<ellipse cx="' + f(PX + 10 + tug * 0.6) + '" cy="' + f(PY) + '" rx="' + f(22 + tug * 0.8) + '" ry="46" fill="url(#hkPull)" stroke="' + INK + '" stroke-width="2"/>';
   }
-  s += burst(N[0] + 10, N[1], (u - popU) / 0.5) + (u < popU + 1.1 ? tag("بلوب!", N[0] + 105, N[1] - 75, (u - popU) / 0.3, ORANGE, 30) : "");
-  // فلاش الخلع
+  // العلامة بعد الخلع
+  if (after) {
+    var bk = pop((u - popU - 0.05) / 0.5), pb = 1 + 0.04 * Math.sin(t * 6);
+    if (bk > 0) {
+      s += G(PX + 8, PY, bk * pb, '<ellipse cx="0" cy="0" rx="62" ry="80" fill="url(#hkBruise)"/>');
+      for (var m = 0; m < 26; m++) { var aa = hash(m + 400) * 6.283, rr = 12 + hash(m + 500) * 40; s += circle(PX + 8 + Math.cos(aa) * rr * 0.8 * bk, PY + Math.sin(aa) * rr * bk, 0.9 + hash(m) * 1.1, "#7a1428", false, 0).replace("/>", ' opacity=".7"/>'); }
+    }
+  }
+  // البوز والإيد: قبل الخلع بيترعشوا مع الشد، بعده بيطيروا لليمين
+  var off = after ? ease(pa) * 260 : tug, A = [PX + 6 + Math.cos(ang) * off, PY + Math.sin(ang) * off - (after ? 40 * Math.sin(Math.PI * pa) : 0)];
+  s += wandHand(A, ang + (after ? 0.25 * ease(pa) : 0), t, !after);
+  if (!after) {
+    s += shakeLines(PX + 140, PY - 10, t, ease(u / 0.5), 90);
+    s += tag("شفففط", 470, 400, (u - 0.4) / 0.4, ORANGE, 28);
+  }
+  s += burst(PX + 6, PY, (u - popU) / 0.5) + (u < popU + 1.1 ? tag("بلوب!", PX + 170, PY - 150, (u - popU) / 0.3, ORANGE, 32) : "");
   s += op(u > popU && u < popU + 0.12 ? 0.5 : 0, R(-400, -300, 1440, 1600, "#fffbe8", 0, 0));
-  // علامة استفهام على «تعمل إيه؟»
-  if (u > d - 1.4) s += qMark(N[0] + 95, N[1] - 95, (u - (d - 1.4)) / 0.4, t) + ring(M[0], M[1], 30, t, ease((u - (d - 1.6)) / 0.6));
+  if (u > d - 1.4) s += ring(PX + 8, PY, 100, t, ease((u - (d - 1.6)) / 0.6)) + qMark(PX + 160, PY - 140, (u - (d - 1.4)) / 0.4, t);
   return s;
 });
-
 shot(1, camPush(320, 500, 1, 1.05), function (u, d, t) { return paper(); });
