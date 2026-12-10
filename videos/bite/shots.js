@@ -74,7 +74,7 @@ function man(x, y, s, t, o) {
   var pain = o.pain || 0;
   hdS += pain > 0.5 ? '<path d="M24 -404 l8 4 l-8 4" stroke="' + INK + '" stroke-width="2.4" fill="none"/>' : circle(28, -402, 3.4, INK, false, 0);
   hdS += '<path d="M20 ' + f(-414 + pain * 4) + ' L36 ' + f(-416 - pain * 2) + '" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>';
-  hdS += pain > 0.5 ? E(32, -374, 6, 5, "#7a2b2b", 1.6) : '<path d="M26 -376 Q32 -372 37 -376" stroke="' + INK + '" stroke-width="2" fill="none"/>';
+  hdS += pain > 0.5 ? E(32, -372, 7, 9, "#7a2b2b", 1.6) : '<path d="M26 -376 Q32 -372 37 -376" stroke="' + INK + '" stroke-width="2" fill="none"/>';
   d += G(0, 0, 1, hdS, hd);
   // الدراع اللي قدام
   var fr = o.hand || [24 + Math.sin(w + Math.PI) * 20, -200];
@@ -267,15 +267,26 @@ function flask(x, y, s, col, t) { var d = '<path d="M-14 -70 L-14 -30 L-50 40 C-
 
 // ═══════════════════ المشاهد ═══════════════════
 // 0: الشاب ماشي بيتكلم في الموبايل، والكلب بيعض إيده
-shot(0, camMove([300, 700, 1.0], [330, 740, 1.2]), function (u, d, t) {
-  var bk = clamp((u - 1.0) / 0.5), s = street(t);
-  var mx = lerp(150, 230, clamp(u / 1.0));
-  s += man(mx, FL, 1.0, t, { walk: bk < 1, hand2: [-14, -380], phone: 0, pain: bk, hand: bk > 0 ? [70, -150] : null });
-  s += R(mx - 22, FL - 420, 16, 32, "#2f3a44", 1.6, 3);
-  s += dog(lerp(560, mx + 210, clamp(u / 1.0)), FL, 1.0, t, { walk: u < 1, angry: 1, bite: bk });
-  if (bk > 0) s += G(mx + 80, FL - 170, pop(bk), '<path d="M0 -50 L-14 -6 L6 -6 L-8 40 L24 -14 L4 -14 L18 -50 Z" fill="#f3c63c" stroke="' + INK + '" stroke-width="2.4"/>');
-  s += stopwatch(470, 360, 0.75, clamp((u - 1.6) / 1.4), "", t);
-  return s + tag("أول دقيقة؟", 470, 230, (u - 1.8) / 0.4, ORANGE, 30);
+shot(0, camMove([300, 700, 1.0], [300, 740, 1.15]), function (u, d, t) {
+  var bk = clamp((u - 0.9) / 0.3), s = street(t);
+  var mx = lerp(150, 220, clamp(u / 0.9));
+  // قبل العضة: ماشي بيتكلم في الموبايل. بعدها: إيديه لفوق ووشه بيتوجع، والموبايل بيقع
+  var sh = bk > 0 ? Math.sin(t * 40) * 3 * bk : 0;
+  s += man(mx + sh, FL, 1.0, t, bk > 0 ? { pain: 1, hand: [30, -160 + Math.sin(t * 9) * 6], hand2: [-80, -430 + Math.cos(t * 9) * 10] } : { walk: 1, hand2: [-14, -380] });
+  if (bk <= 0) s += R(mx - 22, FL - 420, 16, 32, "#2f3a44", 1.6, 3);
+  else { var fk = clamp((u - 0.9) / 0.6); s += G(mx - 40 - fk * 60, lerp(FL - 420, FL - 14, fk * fk), 1, R(-8, -16, 16, 32, "#2f3a44", 1.6, 3), fk * 260); }
+  // الكلب: بييجي جري وبعدين بيعض رجله ومش سايبها (بيهز راسه)
+  var dx = bk > 0 ? mx + 158 + Math.sin(t * 22) * 4 : lerp(560, mx + 200, clamp(u / 0.9));
+  s += dog(dx, FL, 1.0, t, { walk: bk <= 0, angry: 1, bite: bk > 0 ? 0.25 : 0.6 });
+  if (bk > 0) {
+    var bx = mx + 10, by = FL - 112;
+    for (var i = 0; i < 8; i++) { var a = i / 8 * 6.283 + t * 2, r1 = 34 + Math.sin(t * 12 + i) * 4; s += op(bk, line(bx + Math.cos(a) * r1, by + Math.sin(a) * r1, bx + Math.cos(a) * (r1 + 22), by + Math.sin(a) * (r1 + 22), RED, 4)); }
+    s += G(bx - 60, by - 70, pop(bk), '<path d="M0 -40 L-12 -4 L6 -4 L-6 34 L20 -10 L2 -10 L14 -40 Z" fill="#f3c63c" stroke="' + INK + '" stroke-width="2.4"/>');
+    for (var j = 0; j < 3; j++) { var p = (t * 1.4 + j / 3) % 1; s += op(1 - p, dropS(mx + 60 + j * 14, FL - 440 + j * 18 + p * 50, 0.3, WATER)); }
+    s += bubble("آآآه!", mx + 140, FL - 520, (u - 1.0) / 0.3, 34);
+  }
+  s += stopwatch(500, 330, 0.62, clamp((u - 1.8) / 1.4), "", t);
+  return s + tag("أول دقيقة؟", 500, 210, (u - 2.0) / 0.4, ORANGE, 28);
 });
 // 1: بن وبصلة جنب الجرح: بيفيدوا ولا بيضروا؟
 shot(1, camMove([320, 560, 1.0], [320, 580, 1.08]), function (u, d, t) {
