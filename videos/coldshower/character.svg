@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1350" viewBox="0 0 1080 1350">
+<defs>
+<g id="head" stroke="#2b2118" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="288" y="455" width="40" height="50" fill="#e3b58e"/>
+  <path d="M248,400 Q248,330 312,330 Q372,330 376,388 L388,410 L376,416 Q380,450 360,468 Q330,482 296,472 Q250,455 248,400 Z" fill="#e3b58e"/>
+  <path d="M244,398 Q236,318 312,318 Q378,318 380,372 Q372,356 350,352 Q318,348 300,360 Q284,372 284,398 Q276,414 262,422 Q248,416 244,398 Z" fill="#3b3a38"/>
+  <path d="M262,350 Q280,336 300,334 M320,330 Q345,330 362,342 M252,380 Q256,362 270,352" stroke="#b8b4ac" stroke-width="3" fill="none"/>
+  <ellipse cx="292" cy="408" rx="11" ry="15" fill="#d9a47c"/>
+  <circle cx="352" cy="393" r="5" fill="#2b2118"/>
+  <path d="M338,376 L366,372" stroke-width="7"/>
+  <path d="M338,436 Q360,426 384,438 Q364,450 338,442 Z" fill="#3b3a38"/>
+  <path d="M348,456 L366,455" fill="none"/>
+  <path d="M300,462 Q330,476 360,466" stroke="#8a7a6a" stroke-width="2" stroke-dasharray="2 6" fill="none"/>
+</g>
+</defs>
+<rect width="1080" height="1350" fill="#f4ecd8"/>
+<g stroke="#2b2118" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<!-- dressed -->
+<ellipse cx="310" cy="1140" rx="120" ry="14" fill="#2b2118" opacity=".12" stroke="none"/>
+<rect x="250" y="770" width="55" height="340" fill="#5c6066"/>
+<rect x="300" y="770" width="60" height="340" fill="#6b6f75"/>
+<path d="M240,1105 L310,1105 Q322,1128 305,1135 L240,1135 Z" fill="#3d2a1e"/>
+<path d="M295,1105 L378,1105 Q398,1128 378,1136 L295,1136 Z" fill="#4a3426"/>
+<path d="M228,505 Q300,482 372,505 L388,782 L222,782 Z" fill="#8c2f39"/>
+<rect x="222" y="760" width="166" height="24" fill="#6e2029"/>
+<path d="M262,770 L262,782 M290,770 L290,782 M318,770 L318,782 M346,770 L346,782" stroke-width="2"/>
+<path d="M302,512 Q348,505 352,545 L347,712 L305,712 Z" fill="#7a2731"/>
+<rect x="303" y="706" width="46" height="20" fill="#6e2029"/>
+<ellipse cx="327" cy="750" rx="21" ry="25" fill="#e3b58e"/>
+<path d="M245,560 L255,620 M255,640 L262,700" stroke="#5e1a22" stroke-width="2" fill="none"/>
+</g>
+<use xlink:href="#head"/>
+<path d="M276,500 Q308,518 340,500" stroke="#5e1a22" stroke-width="6" fill="none"/>
+<!-- towel -->
+<g transform="translate(470,0)" stroke="#2b2118" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="310" cy="1140" rx="120" ry="14" fill="#2b2118" opacity=".12" stroke="none"/>
+<rect x="258" y="980" width="46" height="130" fill="#d9a47c"/>
+<rect x="304" y="980" width="50" height="130" fill="#e3b58e"/>
+<path d="M245,1105 L312,1105 Q322,1128 306,1135 L245,1135 Z" fill="#3f8f8a"/>
+<path d="M298,1105 L376,1105 Q394,1128 376,1136 L298,1136 Z" fill="#4aa39d"/>
+<path d="M232,505 Q300,484 368,505 L378,760 L228,760 Z" fill="#e3b58e"/>
+<path d="M300,560 Q320,575 345,562 M300,600 Q330,610 350,598" stroke="#8a6a50" stroke-width="2" fill="none"/>
+<path d="M215,745 L392,745 L404,1000 L206,1000 Z" fill="#fbfaf6"/>
+<rect x="210" y="775" width="188" height="14" fill="#3f8f8a" stroke="none"/>
+<rect x="208" y="960" width="194" height="14" fill="#3f8f8a" stroke="none"/>
+<path d="M360,748 L372,860 L392,850" fill="none" stroke-width="3"/>
+<path d="M304,515 Q348,508 352,548 L348,700 Q346,735 325,740 Q304,735 305,700 Z" fill="#d9a47c"/>
+<path d="M190,560 Q178,580 190,600 M175,540 Q160,580 175,620 M420,560 Q432,580 420,600 M435,540 Q450,580 435,620" stroke="#6fa8dc" stroke-width="4" fill="none"/>
+<path d="M250,300 q-8,14 0,18 q8,-4 0,-18Z M370,300 q-8,14 0,18 q8,-4 0,-18Z M240,520 q-7,12 0,16 q7,-4 0,-16Z M362,560 q-7,12 0,16 q7,-4 0,-16Z" fill="#6fa8dc" stroke="#3a78b0" stroke-width="2"/>
+</g>
+<use xlink:href="#head" transform="translate(470,0)"/>
+<g font-family="DejaVu Sans" font-size="44" fill="#2b2118" text-anchor="middle">
+<text x="310" y="1220">بلبسه</text>
+<text x="780" y="1220">بالفوطة في الحمام</text>
+<text x="540" y="140" font-size="58">راجل جديد بدل زيزو</text>
+</g>
+</svg>
