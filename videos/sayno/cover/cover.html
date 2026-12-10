@@ -1,0 +1,35 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- استايل ١ «ورق كريمي»: ورق كريمي بمربعات خفيفة، رسمة الفيديو في النص، العنوان فوق (سطر غامق + سطر في بوكس برتقالي مايل)، وكبسولة تحت. -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#ede4cf}
+svg{position:absolute;inset:0}
+.t{position:absolute;left:0;right:0;top:46px;text-align:center}
+.l1{font:900 34px/1.25 "Noto Sans Arabic";color:#2a2622}
+.l2{display:inline-block;margin-top:8px;padding:0 16px 6px;background:#c4532c;color:#fff;font:900 36px/1.35 "Noto Sans Arabic";transform:rotate(-2deg);border:2.5px solid #2a2622;box-shadow:4px 4px 0 #2a2622}
+.sub{position:absolute;left:0;right:0;bottom:46px;text-align:center}.sub span{display:inline-block;background:#f8f2e4;color:#2a2622;border:2px solid #2a2622;border-radius:30px;padding:2px 18px 6px;font:800 20px "Noto Sans Arabic";box-shadow:3px 3px 0 #2a2622}
+</style></head><body><div class="c" id="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+</defs><g id="g"></g></svg>
+<div class="t"><div class="l1">ليه ابنك بيقولك</div><div class="l2">«لا» على كل حاجة؟</div></div>
+<div class="sub"><span>مش عِناد زي ما إنت فاكر!</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:23},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 1.32, w = "";
+// الأم ماسكة الجزمة، والطفل بيهز راسه وبيقول «لا!» في فقاعة كبيرة
+w += '<rect x="-300" y="-400" width="1300" height="1800" fill="url(#grid)"/>';
+w += '<circle cx="470" cy="600" r="330" fill="url(#glowO)" opacity=".35"/>';
+w += R(-100, 900, 900, 300, FLOOR, 0, 0) + '<rect x="-100" y="900" width="900" height="300" fill="url(#hatch)" opacity=".5"/>' + line(-100, 900, 800, 900, INK, 2.6);
+w += mama(MX, FY, MS, t, { stand: 1, smile: 1, hand: [96, -250] }) + shoeInHand(t);
+w += kid(KX, FY, KS, t, { no: 1 }) + shakeLines(t, 1);
+var mx = KX - 32 * KS, my = FY - 273 * KS;
+w += '<path d="M345 440 L' + (mx - 8) + ' ' + (my - 4) + ' L395 432 Z" fill="#fbf8ee" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>';
+w += G(370, 360, 1.05, R(-120, -80, 240, 160, "#fbf8ee", 3, 24) + T("لا!", 0, 42, 120, ORANGE, 900), -6);
+
+document.getElementById("g").innerHTML = '<g transform="translate(14 70) scale(0.52)">' + w + '</g>';
+</script></body></html>
