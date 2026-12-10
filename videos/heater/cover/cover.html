@@ -1,0 +1,36 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- استايل ١ «ورق كريمي»: ورق كريمي بمربعات خفيفة، رسمة الفيديو في النص، العنوان فوق (سطر غامق + سطر في بوكس برتقالي مايل)، وكبسولة تحت. -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#ede4cf}
+svg{position:absolute;inset:0}
+.t{position:absolute;left:0;right:0;top:46px;text-align:center}
+.l1{font:900 34px/1.25 "Noto Sans Arabic";color:#2a2622}
+.l2{display:inline-block;margin-top:8px;padding:0 16px 6px;background:#c4532c;color:#fff;font:900 36px/1.35 "Noto Sans Arabic";transform:rotate(-2deg);border:2.5px solid #2a2622;box-shadow:4px 4px 0 #2a2622}
+.sub{position:absolute;left:0;right:0;bottom:46px;text-align:center}.sub span{display:inline-block;background:#f8f2e4;color:#2a2622;border:2px solid #2a2622;border-radius:30px;padding:2px 18px 6px;font:800 20px "Noto Sans Arabic";box-shadow:3px 3px 0 #2a2622}
+</style></head><body><div class="c" id="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+</defs><g id="g"></g></svg>
+<div class="t"><div class="l1">أوعى تستحمى</div><div class="l2">والسخان شعال!</div></div>
+<div class="sub"><span>الكهربا ممكن توصلك من الدش!</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:25},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 1.37, w = "";
+// ورق كريمي، وفي النص كارت بإطار فيه الحمام: السخان شعال، والكهربا ماشية في الماسورة للدش ولراس الراجل لحد الأرض المبلولة
+w += bath(t);
+w += '<circle cx="350" cy="182" r="90" fill="url(#glowO)" opacity=".7"/>';
+w += bathMan(t, { wet: 1, xray: 1, shake: 0.5 });
+w += current(BODY_P, t, 1, 16);
+for (var i = 0; i < 5; i++) w += bolt(200, 900, 200 + (i - 2) * 70, 945 + hash(i) * 20, t + i, 1, ELEC, 4);
+w += bolt(150, 520, 60, 470, t + 5, 1, ELEC, 4);
+var bg = '<rect width="360" height="640" fill="url(#grid)"/><circle cx="180" cy="370" r="200" fill="url(#glowO)" opacity=".25"/>';
+var card = '<rect x="40" y="186" width="288" height="356" rx="14" fill="#2a2622"/><clipPath id="cc"><rect x="34" y="180" width="288" height="356" rx="14"/></clipPath>'
+  + '<g clip-path="url(#cc)"><g transform="translate(34 126) scale(0.45)">' + w + '</g></g><rect x="34" y="180" width="288" height="356" rx="14" fill="none" stroke="#2a2622" stroke-width="2.6"/>';
+var badge = G(300, 470, 0.62, circle(0, 0, 70, "#fbf8ee", false, 4) + '<path d="M-38 34 L0 -40 L38 34 Z" fill="#f2c14e" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>' + T("!", 0, 26, 50, INK, 900), -8);
+document.getElementById("g").innerHTML = bg + card + badge;
+</script></body></html>
