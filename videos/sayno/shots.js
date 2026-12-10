@@ -450,6 +450,9 @@ function brakePedal(x, y, s, k, t) { return G(x, y, s, R(-10, -70, 20, 80, GREY,
 function walkKid(x, y, s, t, o) { o = o || {}; var b = Math.abs(Math.sin(t * 6)) * 6; return kid(x, y - b, s, t, o); }
 
 // ══════════════ المشاهد ══════════════
+// الجزمة في إيد الأم (الإيد عند (96, -250) في رسمتها) وخطوط هزة الراس حوالين راس الطفل
+function shoeInHand(t) { var hx = MX + 96 * MS, hy = FY + (-250 + 2 * Math.sin(t * 2.2) * 1.5) * MS; return shoeS(hx + 6, hy + 24, 0.8, BLU, -6) + circle(hx, hy, 11 * MS, SKINB, false, 2) + line(hx - 6, hy + 6, hx + 8, hy + 6, INK, 1.6); }
+function shakeLines(t, k) { var s = ""; for (var i = -1; i <= 1; i += 2) s += op(k * (0.5 + 0.5 * Math.abs(Math.sin(t * 9))), '<path d="M' + f(KX + i * 70) + ' ' + f(FY - 340 * KS) + ' q' + f(i * 16) + ' 26 0 52" stroke="' + INK + '" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M' + f(KX + i * 88) + ' ' + f(FY - 334 * KS) + ' q' + f(i * 12) + ' 20 0 40" stroke="' + INK + '" stroke-width="3" fill="none" stroke-linecap="round"/>'); return s; }
 // 0: الأم ماسكة الجزمة وبتطلب، والطفل بيهز راسه «لا»
 shot(0, camMove([320, 600, 1.0], [340, 590, 1.1]), function (u, d, t) {
   var s = room(t);
@@ -465,10 +468,10 @@ shot(0, camMove([320, 600, 1.0], [340, 590, 1.1]), function (u, d, t) {
 // 1: بيعاندك؟ ولا فيه حاجة جوه دماغه؟
 shot(1, camMove([360, 600, 1.05], [400, 560, 1.25]), function (u, d, t) {
   var s = room(t);
-  s += mama(MX, FY, MS, t, { stand: 1, hand: [96, -250] }) + kid(KX, FY, KS, t, { no: 0.5 });
+  s += mama(MX, FY, MS, t, { stand: 1, hand: [96, -250] }) + shoeInHand(t) + kid(KX, FY, KS, t, { no: 0.8 }) + shakeLines(t, 0.8);
   s += tag("بيعاند؟", 330, 360, (u - 0.3) / 0.4, ORANGE, 28) + crossMark(330, 360, 0.6, (u - 1.6) / 0.3);
-  s += pbub(KX - 10, 520, (u - 1.9) / 0.4, circle(0, 0, 44, "#fbf8ee", false, 2.4) + gearS(-10, 0, 22, t, 1.2, OLIVE, 8) + gearS(18, 14, 14, t, -1.8, ORANGE, 6));
-  s += qMark(540, 430, (u - 2.4) / 0.4, t);
+  s += pbub(KX - 30, 440, (u - 1.9) / 0.4, circle(0, 0, 44, "#fbf8ee", false, 2.4) + gearS(-10, 0, 22, t, 1.2, OLIVE, 8) + gearS(18, 14, 14, t, -1.8, ORANGE, 6));
+  s += qMark(KX + 70, 360, (u - 2.4) / 0.4, t);
   return s;
 });
 // 2: من سنة ونص لتلات سنين: خط زمن والطفل ماشي عليه
