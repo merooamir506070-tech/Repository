@@ -334,8 +334,8 @@ shot(2, camMove([320, 520, 1.0], [320, 560, 1.12]), function (u, d, t) {
 shot(3, camMove([320, 520, 1.0], [320, 520, 1.06]), function (u, d, t) {
   var m = counter(u, 0.2, 2.2, 0, 15);
   var s = sinkHand(t, { scratch: u > 1.9 ? 1 : 0 });
-  s += stopwatch(470, 230, 0.8, m / 60, ar(m) + " دقيقة", t);
-  return s + tag("حتى لو خربوش", 190, 230, (u - 2.0) / 0.4, ORANGE, 28);
+  s += stopwatch(150, 250, 0.7, m / 60, ar(m) + " دقيقة", t);
+  return s + tag("حتى لو خربوش", 470, 150, (u - 2.0) / 0.4, ORANGE, 28);
 });
 // 4: زووم جوه الجرح: الصابون بيكسر غلاف الفيروس
 shot(4, camMove([320, 520, 1.0], [320, 520, 1.04]), function (u, d, t) {
@@ -419,12 +419,12 @@ shot(13, camMove([380, 440, 1.2], [370, 430, 1.25]), function (u, d, t) {
   return s + check(330, 170, (u - 3.0) / 0.4) + tag("بدري", 200, 300, (u - 1.8) / 0.4, OLIVE, 30);
 });
 // 14: مستشفى حميات في نفس اليوم، ببلاش
-shot(14, camMove([320, 600, 1.0], [320, 620, 1.1]), function (u, d, t) {
+shot(14, camMove([330, 590, 0.95], [330, 600, 0.98]), function (u, d, t) {
   var s = paper() + '<rect x="-600" y="' + FL + '" width="1840" height="600" fill="#d9ccb0"/><path d="M-600 ' + FL + ' H1240" stroke="' + INK + '" stroke-width="3"/>';
-  s += hospital(380, FL, t);
-  var mx = lerp(60, 280, clamp(u / 4));
-  s += man(mx, FL, 0.8, t, { walk: u < 4, band: 1, hand: [60, -230], pain: 0 });
-  s += stopwatch(110, 300, 0.55, 0.2 + t * 0.02 % 1, "", t) + tag("نفس اليوم", 110, 440, (u - 2.6) / 0.4, ORANGE, 24);
+  s += G(345, FL, 1.15, hospital(0, 0, t));
+  var mx = lerp(-20, 300, clamp(u / 4.5));
+  s += man(mx, FL, 0.5, t, { walk: u < 4.5, pain: 0 });
+  s += stopwatch(90, 250, 0.5, 0.2 + t * 0.02 % 1, "", t) + tag("نفس اليوم", 110, 370, (u - 2.6) / 0.4, ORANGE, 24);
   return s + tag("غالباً ببلاش", 500, 860, (u - 5.2) / 0.4, OLIVE, 26);
 });
 // 15: أسطورة ٢١ حقنة في البطن
