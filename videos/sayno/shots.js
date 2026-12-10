@@ -492,12 +492,15 @@ shot(3, camMove([320, 620, 1.05], [320, 600, 1.0]), function (u, d, t) {
   s += tag("شخص لوحده", KX, 330, (u - 1.0) / 0.4, OLIVE, 28);
   return s;
 });
-// 4: كلمة واحدة بس: «لا» بتكبر
+// 4: كلمة واحدة بس: الطفل بيقول «لا» وهو بيهز راسه، والكلمة طالعة من بقه وبتكبر
 shot(4, camMove([340, 600, 1.05], [360, 580, 1.15]), function (u, d, t) {
-  var s = room(t) + mama(MX, FY, MS, t, { stand: 1, hand: [96, -250] }) + kid(KX, FY, KS, t, { no: ease((u - 1.6) / 0.3) });
-  var k = pop((u - 1.8) / 0.5);
-  if (k > 0) s += G(330, 430, k * (1 + 0.05 * Math.sin(t * 7)), card(-120, -80, 240, 160, "#fbf8ee") + T("لا", 0, 40, 120, ORANGE, 900), -6);
-  s += tag("كلمة واحدة", 330, 600, (u - 0.6) / 0.4, INK, 24);
+  var no = ease((u - 1.9) / 0.3), s = room(t) + mama(MX, FY, MS, t, { stand: 1, hand: [96, -250] }) + shoeInHand(t) + kid(KX, FY, KS, t, { no: no }) + shakeLines(t, no);
+  var mx = KX - 32 * KS, my = FY - 273 * KS, k = ease((u - 2.0) / 0.45), bx = lerp(mx - 10, 380, k), by = lerp(my, 420, k);
+  if (k > 0) {   // ديل الفقاعة راجع لبق الطفل
+    s += '<path d="M' + f(bx + 40 * k) + ' ' + f(by + 60 * k) + ' L' + f(mx - 6) + ' ' + f(my) + ' L' + f(bx + 80 * k) + ' ' + f(by + 50 * k) + ' Z" fill="#fbf8ee" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>';
+    s += G(bx, by, 0.85 * k * (1 + 0.05 * Math.sin(t * 8)), R(-120, -80, 240, 160, "#fbf8ee", 2.6, 24) + T("لا!", 0, 42, 120, ORANGE, 900), -6 * k);
+  }
+  s += tag("كلمة واحدة", 320, 230, (u - 0.6) / 0.4, INK, 26);
   return s;
 });
 // 5: إريك إريكسون ولافتة «الاستقلالية»
