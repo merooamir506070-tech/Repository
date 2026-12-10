@@ -289,7 +289,7 @@ function vacCard(x, y, k, rows, stampK) { k = pop(k); if (k <= 0) return ""; var
 
 // ── أرضية الإطار القديم (سيبيا) ──────────────────────────
 function sepiaBg(t) { var s = '<rect x="-600" y="-600" width="1840" height="2200" fill="' + SEPIA + '"/><rect x="-600" y="-600" width="1840" height="2200" fill="url(#hatch)" opacity=".5"/>'; s += R(30, 140, 580, 860, "none", 6, 4) + R(44, 154, 552, 832, "none", 2, 2); return s; }
-function boy(x, y, s, t, o) { o = o || {}; var d = members("M-10 -100 L-14 -6 M10 -100 L14 -6", 16, "#6b5a44") + shape("M-26 -190 L26 -190 L30 -96 L-30 -96 Z", "#c9b48a", true, 2.2) + circle(0, -222, 28, "#e8c9a6", false, 2.2) + '<path d="M-28 -230 C-24 -260 24 -262 28 -230 C16 -240 -16 -240 -28 -230 Z" fill="#5a4630" stroke="' + INK + '" stroke-width="1.8"/>' + circle(10, -224, 3, INK, false, 0) + members("M20 -180 L40 -130", 12, "#c9b48a") + circle(40, -128, 9, "#e8c9a6", false, 1.6) + (o.band ? R(28, -140, 26, 18, "#fbfaf2", 1.6, 4) : "") + members("M-20 -180 L-34 -120", 12, "#c9b48a"); return G(x, y + Math.sin(t * 2) * 1.5, s, d); }
+function boy(x, y, s, t, o) { o = o || {}; var d = members("M-10 -100 L-14 -6 M10 -100 L14 -6", 16, "#6b5a44") + shape("M-26 -190 L26 -190 L30 -96 L-30 -96 Z", "#c9b48a", true, 2.2) + circle(0, -222, 28, "#e8c9a6", false, 2.2) + '<path d="M-28 -230 C-24 -260 24 -262 28 -230 C16 -240 -16 -240 -28 -230 Z" fill="#5a4630" stroke="' + INK + '" stroke-width="1.8"/>' + (o.pain ? '<path d="M4 -230 l8 4 l-8 4" stroke="' + INK + '" stroke-width="2.4" fill="none"/>' + E(16, -208, 5, 7, "#7a2b2b", 1.4) + members("M20 -180 L44 -236", 12, "#c9b48a") + circle(46, -240, 9, "#e8c9a6", false, 1.6) + members("M-20 -180 L-40 -236", 12, "#c9b48a") + circle(-42, -240, 9, "#e8c9a6", false, 1.6) : circle(10, -224, 3, INK, false, 0) + members("M20 -180 L40 -130", 12, "#c9b48a") + circle(40, -128, 9, "#e8c9a6", false, 1.6) + (o.band ? R(28, -140, 26, 18, "#fbfaf2", 1.6, 4) : "") + members("M-20 -180 L-34 -120", 12, "#c9b48a")); return G(x, y + Math.sin(t * 2) * 1.5, s, d); }
 function scientist(x, y, s, t) { var d = members("M-12 -170 L-14 -6 M12 -170 L14 -6", 22, "#3b3530") + shape("M-40 -320 L40 -320 L46 -150 L-46 -150 Z", "#f4efe0", true, 2.4) + R(-8, -340, 16, 24, "#e8c9a6", 2) + circle(0, -372, 34, "#e8c9a6", false, 2.4) + '<path d="M-30 -360 C-30 -330 30 -330 30 -360 C30 -330 20 -300 0 -296 C-20 -300 -30 -330 -30 -360 Z" fill="#8a8070" stroke="' + INK + '" stroke-width="1.8"/>' + '<path d="M-34 -380 C-30 -410 30 -412 34 -380" fill="none" stroke="#8a8070" stroke-width="8"/>' + circle(-12, -378, 3, INK, false, 0) + circle(12, -378, 3, INK, false, 0) + members("M30 -300 L70 -240 L110 -250", 16, "#f4efe0"); return G(x, y + Math.sin(t * 2) * 1.2, s, d); }
 function doorman(x, y, s, t) { var d = members("M-12 -170 L-14 -6 M12 -170 L14 -6", 22, "#3b3530") + shape("M-40 -320 L40 -320 L44 -160 L-44 -160 Z", "#4a4a5e", true, 2.4) + R(-44, -170, 88, 12, "#2a2622", 1.6, 2); for (var i = 0; i < 4; i++) d += circle(0, -300 + i * 34, 4, "#d4a537", false, 1); d += R(-8, -340, 16, 24, "#e8c9a6", 2) + circle(0, -372, 32, "#e8c9a6", false, 2.4) + '<path d="M-14 -352 C-6 -346 6 -346 14 -352" stroke="#5a4630" stroke-width="6" fill="none" stroke-linecap="round"/>' + R(-36, -416, 72, 26, "#4a4a5e", 2.2, 4) + R(-44, -396, 88, 8, "#2a2622", 1.6, 2) + circle(-12, -376, 3, INK, false, 0) + circle(12, -376, 3, INK, false, 0) + members("M-36 -300 L-44 -200", 14, "#4a4a5e") + members("M36 -300 L50 -230 L20 -200", 14, "#4a4a5e"); return G(x, y + Math.sin(t * 2) * 1.2, s, d); }
 function flask(x, y, s, col, t) { var d = '<path d="M-14 -70 L-14 -30 L-50 40 C-56 52 -48 60 -36 60 L36 60 C48 60 56 52 50 40 L14 -30 L14 -70 Z" fill="#eef2f4" stroke="' + INK + '" stroke-width="2.4"/><path d="M-40 30 L40 30 L50 40 C56 52 48 60 36 60 L-36 60 C-48 60 -56 52 -50 40 Z" fill="' + col + '" opacity=".8"/>'; for (var i = 0; i < 3; i++) { var p = (t * 0.7 + i / 3) % 1; d += circle(-8 + i * 8, 40 - p * 90, 4, "#fff", false, 1); } return G(x, y, s, d); }
@@ -486,11 +486,19 @@ shot(21, camMove([320, 600, 1.0], [320, 600, 1.06]), function (u, d, t) {
   return s + check(470, 330, (u - 3.0) / 0.4) + tag("سليم", 470, 460, (u - 3.2) / 0.4, OLIVE, 30);
 });
 // 22: سنة ١٨٨٥: جوزيف مايستر، ٩ سنين، عضه كلب مسعور
-shot(22, camMove([320, 560, 1.0], [320, 580, 1.1]), function (u, d, t) {
+shot(22, camMove([320, 600, 1.0], [300, 640, 1.12]), function (u, d, t) {
   var s = sepiaBg(t) + '<rect x="44" y="840" width="552" height="146" fill="#cdb488"/>';
-  s += boy(250, 860, 1.6, t, { band: u > 3.2 });
-  s += G(470, 860, 1.1, '<g filter="url(#soft2)" opacity=".75">' + dog(0, 0, 1, t, { angry: 1, bite: clamp((u - 3.0) / 0.4) }) + '</g>');
-  s += nb("١٨٨٥", 320, 230, u / 0.3, 34) + tag("٩ سنين", 160, 340, (u - 1.8) / 0.4, SEPD, 26);
+  var bk = clamp((u - 3.6) / 0.3), sh = bk > 0 ? Math.sin(t * 22) * 4 : 0;
+  s += boy(230, 860, 1.6, t, { pain: bk > 0 });
+  // الكلب جاي من اليمين وبعدين بيعض رجل الطفل وماسك فيها
+  var dx = bk > 0 ? 410 + sh : lerp(620, 430, clamp((u - 1.4) / 2.2));
+  s += op(0.9, dog(dx, 860, 1.1, t, { walk: bk <= 0, angry: 1, bite: bk > 0 ? 0.25 : 0.5 }));
+  if (bk > 0) {
+    var bx = 250, by = 742;
+    for (var i = 0; i < 8; i++) { var a = i / 8 * 6.283 + t * 2, r1 = 30 + Math.sin(t * 12 + i) * 4; s += op(bk, line(bx + Math.cos(a) * r1, by + Math.sin(a) * r1, bx + Math.cos(a) * (r1 + 20), by + Math.sin(a) * (r1 + 20), BLOOD, 4)); }
+    s += bubble("آآه!", 140, 400, (u - 3.8) / 0.3, 30);
+  }
+  s += nb("١٨٨٥", 320, 230, u / 0.3, 34) + tag("٩ سنين", 480, 340, (u - 1.8) / 0.4, SEPD, 26);
   return s;
 });
 // 23: باستير بيجرب لقاح جديد: ١٣ حقنة
