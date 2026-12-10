@@ -1,0 +1,42 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- غلاف استايل ٢ «قبل / بعد»: فوق كريمي (الغلط: بن وبصلة على العضة)، وتحت كحلي (الصح: مية جارية وصابون)، وبوكس برتقالي في النص بالسؤال. -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#24304a}
+svg{position:absolute;inset:0}
+.lt{position:absolute;top:22px;right:20px;font:900 26px "Noto Sans Arabic";color:#2a2622}
+.lb{position:absolute;bottom:22px;left:20px;font:900 26px "Noto Sans Arabic";color:#fff}
+.q{position:absolute;left:0;right:0;top:296px;text-align:center}.q span{display:inline-block;background:#c4532c;color:#fff;font:900 21px/1.4 "Noto Sans Arabic";padding:2px 16px 6px;border-radius:6px;border:3px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+</style></head><body><div class="c">
+<svg viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+<clipPath id="top"><rect width="360" height="320"/></clipPath>
+</defs><g id="g"></g></svg>
+<div class="lt">بن وبصل؟ ✗</div><div class="lb">مية وصابون ✓</div>
+<div class="q"><span>عضّة كلب أو قطة… تعمل إيه؟</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:25},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 1.3, topS = "", bot = "";
+// فوق: ورق كريمي، الكلب عض الإيد، وبن وبصلة نازلين على الجرح، وعلامة ✗
+topS += '<rect width="360" height="320" fill="#f6e7c8"/><rect width="360" height="320" fill="url(#hatch)" opacity=".5"/>';
+topS += handC(215, 230, 0.55, t, { red: 0.6 });
+topS += jar(120, 120, 0.62, 30) + onion(225, 125, 0.7, t);
+for (var i = 0; i < 8; i++) topS += circle(150 + hash(i) * 60, 160 + hash(i + 3) * 50, 3, COFFEE, false, 0);
+for (var j = 0; j < 5; j++) topS += microbe(150 + hash(j + 9) * 90, 228 + hash(j + 2) * 26, 0.6, t, "#8fb04a");
+topS += crossMark(300, 140, 0.9, 1);
+topS += dog(78, 318, 0.42, t, { angry: 1 });
+// تحت: كحلي بنجوم، الحنفية مفتوحة على الإيد، وصابون وفقاقيع، وعلامة ✓
+bot += '<rect y="320" width="360" height="320" fill="#24304a"/>';
+for (var i = 0; i < 26; i++) bot += '<circle cx="' + f(hash(i) * 360) + '" cy="' + f(340 + hash(i + 7) * 120) + '" r="' + f(0.8 + hash(i + 3) * 1.4) + '" fill="#efe6cf" opacity="' + f(0.3 + hash(i + 5) * 0.6) + '"/>';
+bot += R(140, 385, 22, 60, "#c3c6ca", 2.2, 4) + '<path d="M151 393 C151 368 205 368 210 393 L210 410" stroke="' + INK + '" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M151 393 C151 368 205 368 210 393 L210 410" stroke="#c3c6ca" stroke-width="11" fill="none" stroke-linecap="round"/>';
+for (var k = 0; k < 4; k++) bot += '<path d="M' + (205 + k * 3.4) + ' 416 L' + (205 + k * 3.4) + ' 500" stroke="' + WATER + '" stroke-width="3.4" opacity=".9" stroke-dasharray="16 6" stroke-dashoffset="' + (k * 7) + '"/>';
+bot += handC(205, 500, 0.55, t, { wet: 1 });
+for (var b = 0; b < 9; b++) bot += circle(130 + hash(b + 20) * 140, 470 + hash(b + 30) * 50, 4 + hash(b) * 6, SOAP, false, 1.2);
+bot += G(300, 560, 0.6, E(0, 0, 54, 20, "#f3d9e6", 2.4) + R(-46, -34, 92, 34, "#f6e3ee", 2.4, 14) + T("صابون", 0, -10, 18, INK, 800));
+bot += check(300, 420, 1).replace(/scale\(([\d.]+)\)/, function (m, z) { return "scale(" + f(z * 0.6) + ")"; });
+document.getElementById("g").innerHTML = bot + '<g clip-path="url(#top)">' + topS + '</g>' + line(0, 320, 360, 320, "#fff", 3);
+</script></body></html>
