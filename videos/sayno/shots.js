@@ -479,7 +479,7 @@ shot(2, camMove([320, 600, 1.0], [320, 600, 1.06]), function (u, d, t) {
   var s = paper(), p = ease((u - 0.4) / 2.6), x0 = 90, x1 = 550;
   s += R(x0, 760, x1 - x0, 16, "#ece2cc", 2.4, 8) + R(x0, 760, (x1 - x0) * p, 16, ORANGE, 2.4, 8);
   [[x0, "سنة ونص"], [x1, "٣ سنين"]].forEach(function (q, i) { s += circle(q[0], 768, 16, i ? ORANGE : "#fbf8ee", false, 2.6) + T(q[1], q[0], 830, 30, INK, 900); });
-  s += walkKid(lerp(x0, x1, p) + 10, 750, 0.95, t, { smile: 1 });
+  var kx = lerp(x0 + 20, x1 - 40, p); s += flip(kx, walkKid(kx, 750, lerp(0.5, 1.0, p), t, { smile: 1 }));   // بيكبر وهو ماشي من سنة ونص لتلات سنين
   s += lamp(320, 300, t, u > 2.4, 2.2) + sparkle(320, 300, t, ease((u - 2.4) / 0.4), 6, 130);
   return s;
 });
