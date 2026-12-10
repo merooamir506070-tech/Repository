@@ -582,11 +582,23 @@ shot(14, camMove([330, 600, 1.12], [330, 620, 1.04]), function (u, d, t) {
   s += tag("إنت قررت", MX + 10, 300, (u - 0.2) / 0.4, BLUE, 24) + tag("هو اختار", KX, 300, (u - 1.4) / 0.4, OLIVE, 24);
   return s;
 });
-// 15: الحل التاني: نبّهه قبلها، بعد خمس دقايق
-shot(15, camMove([320, 600, 1.0], [320, 590, 1.06]), function (u, d, t) {
-  var s = room(t) + tv(470, 620, 1, t, true) + kid(500, FY, 0.75, t, { smile: 1 }) + mama(MX, FY, MS, t, { stand: 1, smile: 1, hand: [80, -260] });
+// الطفل قاعد على الأرض من الجنب (وشه للشمال): نفس رسمة kid من الوسط لفوق، ورجليه متنية قدامه
+function kidSit(x, fy, s, t, o) {
+  var ky = fy + 100 * s, top = kid(x, ky, s, t, o), cut = fy + 4 * s;
+  var g = clipD("M-2000 -2000 H3000 V" + f(cut) + " H-2000 Z", top);
+  var leg = function (dx, col) { return tube([[dx - 14, -112], [dx - 62, -156], [dx - 96, -108]], 15, col) + shape("M" + f(dx - 128) + " -98 C" + f(dx - 128) + " -114 " + f(dx - 92) + " -118 " + f(dx - 84) + " -104 L" + f(dx - 84) + " -98 Z", SNEAK, false, 2); };
+  return G(x, ky, s, leg(10, SKINS)) + g + G(x, ky, s, leg(0, SKINB) + R(-30, -116, 46, 20, SHORTS, 2.2, 6));
+}
+// 15: الحل التاني: قاعدين في الصالة والطفل بيتفرج على التلفزيون، والأم بتنبّهه قبلها
+shot(15, camMove([320, 620, 1.0], [320, 600, 1.08]), function (u, d, t) {
+  var s = room(t) + E(330, 930, 300, 40, "#d7bf98", 2.4);
+  s += R(20, 760, 200, 140, "#b98a54", 2.6, 6) + R(36, 780, 168, 40, "#a3784a", 2, 4) + tv(120, 680, 0.85, t, true);   // ترابيزة التلفزيون
+  var fl = 0.5 + 0.2 * Math.sin(t * 7);
+  s += '<path d="M200 640 L360 600 L360 900 L200 760 Z" fill="url(#cone)" opacity="' + f(fl) + '"/>';
+  s += kidSit(330, FY, 1.0, t, { smile: 1 });
+  s += flip(500, mama(500, FY, 1.0, t, { smile: 1, hand: [112 + 3 * Math.sin(t * 3), -150] }));
   s += callout("٢", 90, 300, (u - 0.2) / 0.3);
-  s += pbub(330, 420, (u - 1.0) / 0.4, hourglass(0, 0, 0.9, wrap(t * 0.15, 0, 1), t)) + nb("٥ دقايق", 330, 300, (u - 1.6) / 0.4, 26);
+  s += pbub(470, 420, (u - 1.0) / 0.4, hourglass(0, 0, 0.9, wrap(t * 0.15, 0, 1), t)) + nb("٥ دقايق", 470, 290, (u - 1.6) / 0.4, 26);
   return s;
 });
 // 16: الحل التالت: «امشي جنبي» بدل «متجريش»
