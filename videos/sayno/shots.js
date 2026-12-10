@@ -128,7 +128,8 @@ function kid(x, y, s, t, o) {
   else if (!o.no) bd += line(-36, -276, -24, -276, INK, 2.2);
   if (o.cry) { var p = wrap(t * 1.3, 0, 1); bd += op(1 - p, dropS(-26, -290 + p * 40, 0.22, "#bfe0ef")); }
   if (o.no) bd += E(-30, -273, 6, 5 + 2 * Math.abs(Math.sin(t * 9)), "#8a3b3b", 1.6) + line(-18, -326, -34, -318, INK, 2.8);
-  if (hr) bd = bd.slice(0, hd0) + '<g transform="rotate(' + f(hr) + ' 0 -262)">' + bd.slice(hd0) + '</g>';
+  // هزة «لا»: الراس بتلف يمين وشمال (الوش بيروح ويرجع والراس بتضيق شوية وهي بتلف)
+  if (hr) { var sw = Math.sin(t * 9) * o.no, kx = 1 - 0.22 * Math.abs(sw); bd = bd.slice(0, hd0) + '<g transform="translate(' + f(sw * 12) + ' -300) scale(' + f(kx) + ' 1) translate(0 300)">' + bd.slice(hd0) + '</g>'; }
   // الدراع اللي قدام
   var hand = o.hand ? o.hand : o.ears ? [10, -300] : (o.hug ? [-50, -200] : [-6, -156]);
   bd += '<path d="M-4 -236 Q' + f(o.ears ? -26 : -8) + ' ' + f(o.ears ? -250 : -200) + ' ' + f(hand[0]) + ' ' + f(hand[1]) + '" stroke="' + INK + '" stroke-width="19" stroke-linecap="round" fill="none"/><path d="M-4 -236 Q' + f(o.ears ? -26 : -8) + ' ' + f(o.ears ? -250 : -200) + ' ' + f(hand[0]) + ' ' + f(hand[1]) + '" stroke="' + (main ? SKINB : KIDSH) + '" stroke-width="14" stroke-linecap="round" fill="none"/>' + (main ? '<path d="M-4 -236 L-6 -206" stroke="' + INK + '" stroke-width="21" stroke-linecap="round"/><path d="M-4 -236 L-6 -206" stroke="' + KIDSH + '" stroke-width="15" stroke-linecap="round"/>' : "") + circle(hand[0], hand[1], 11, SKINB, false, 1.8);
@@ -452,8 +453,12 @@ function walkKid(x, y, s, t, o) { o = o || {}; var b = Math.abs(Math.sin(t * 6))
 // 0: الأم ماسكة الجزمة وبتطلب، والطفل بيهز راسه «لا»
 shot(0, camMove([320, 600, 1.0], [340, 590, 1.1]), function (u, d, t) {
   var s = room(t);
-  s += mama(MX, FY, MS, t, { stand: 1, smile: 1, hand: [96, -250] }) + shoeS(MX + 112 * MS, FY - 320 * MS + Math.sin(t * 3) * 4, 0.8, BLU);
-  s += kid(KX, FY, KS, t, { no: ease((u - 0.6) / 0.3) });
+  // الإيد عند (96, -250) في رسمة الأم: الجزمة متعلقة من رقبتها في الإيد، والصوابع فوقها
+  var hx = MX + 96 * MS, hy = FY + (-250 + 2 * Math.sin(t * 2.2) * 1.5) * MS;
+  s += mama(MX, FY, MS, t, { stand: 1, smile: 1, hand: [96, -250] }) + shoeS(hx + 6, hy + 24, 0.8, BLU, -6) + circle(hx, hy, 11 * MS, SKINB, false, 2) + line(hx - 6, hy + 6, hx + 8, hy + 6, INK, 1.6);
+  var no = ease((u - 0.6) / 0.3);
+  s += kid(KX, FY, KS, t, { no: no });
+  for (var i = -1; i <= 1; i += 2) s += op(no * (0.5 + 0.5 * Math.abs(Math.sin(t * 9))), '<path d="M' + f(KX + i * 70) + ' ' + f(FY - 340 * KS) + ' q' + f(i * 16) + ' 26 0 52" stroke="' + INK + '" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M' + f(KX + i * 88) + ' ' + f(FY - 334 * KS) + ' q' + f(i * 12) + ' 20 0 40" stroke="' + INK + '" stroke-width="3" fill="none" stroke-linecap="round"/>');
   s += laBubble(KX + 20, 420, (u - 1.4) / 0.35, t, 1, [-30, 84]);
   return s;
 });
