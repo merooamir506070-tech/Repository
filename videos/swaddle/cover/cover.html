@@ -1,0 +1,40 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- غلاف استايل ٣ «الليل»: سما كحلي بنجوم، البيبي ملفوف ونايم على ضهره في السرير، وأباجورة قمر منوّرة في الركن. -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:linear-gradient(#0e1220,#2a2f45)}
+svg{position:absolute;inset:0}
+.t{position:absolute;top:34px;left:10px;right:10px;text-align:center;font:900 38px/1.25 "Noto Sans Arabic";color:#fff;text-shadow:3px 3px 0 #000}
+.t b{color:#ff8a3a;font-weight:900}
+.s{position:absolute;top:150px;left:0;right:0;text-align:center;font:700 18px "Noto Sans Arabic";color:#c9ccd6}
+</style></head><body><div class="c">
+<svg viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+</defs><g id="g"></g></svg>
+<div class="t">إزاي تلفّي البيبي<br><b>صح؟</b></div>
+<div class="s">من غير ما تأذي وسطه…</div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:21},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 1.3, s = "";
+// نجوم
+for (var i = 0; i < 46; i++) { var x = hash(i) * 360, y = hash(i + 50) * 330, r = 0.6 + hash(i + 99) * 1.6; s += '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" fill="#fff" opacity="' + f(0.3 + hash(i + 7) * 0.7) + '"/>'; }
+// الأرضية
+s += '<rect x="0" y="508" width="360" height="132" fill="#22252d"/><path d="M0 508 H360" stroke="#000" stroke-width="2"/>';
+// ضي القمر على البيبي
+s += '<ellipse cx="185" cy="380" rx="190" ry="140" fill="url(#glowW)" opacity=".35"/>';
+var cr = crib(t).replace(paper(), "").replace(R(-600, 880, 1840, 700, "#e6d6b6", 0) + line(-600, 880, 1240, 880, INK, 3), "");
+var sc = 0.5625;
+s += '<g transform="translate(0 16) scale(' + sc + ')">' + cr + bundleSide(320, MY - 42, 1.0, t, { rot: -90 }) + zzz(420, MY - 120, 2.1, 1, "#ffffff") + '</g>';
+s += '<g transform="translate(0 16) scale(' + sc + ')"><rect x="30" y="370" width="580" height="520" fill="#0e1220" opacity=".28"/></g>';
+// ضي ناعم على البيبي فوق الضلمة
+s += '<g transform="translate(0 16) scale(' + sc + ')">' + bundleSide(320, MY - 42, 1.0, t, { rot: -90 }) + '</g>';
+// أباجورة قمر منوّرة في الركن
+s += '<circle cx="302" cy="575" r="70" fill="url(#glowO)" opacity=".75"/><path d="M318 545 A32 32 0 1 0 318 605 A24 24 0 1 1 318 545 Z" fill="#ffc46b" stroke="#000" stroke-width="2"/><rect x="282" y="608" width="34" height="10" rx="3" fill="#8a6a45" stroke="#000" stroke-width="2"/>';
+// علامة صح خضرا صغيرة
+s += '<g transform="translate(58 580)"><circle r="24" fill="' + OLIVE + '" stroke="#fff" stroke-width="3"/><path d="M-11 1 L-3 9 L12 -8" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>';
+document.getElementById("g").innerHTML = s;
+</script></body></html>
