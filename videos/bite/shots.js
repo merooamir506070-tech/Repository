@@ -157,6 +157,35 @@ function handC(x, y, s, t, o) {
   return G(x, y, s, d);
 }
 
+// ── الرجل من قريب (من الجنب: البنطلون متني لحد الركبة، والسمانة، والقدم عريانة وصوابعها لفوق) ──
+function legC(x, y, s, t, o) {
+  o = o || {}; var d = "";
+  // السمانة والساق
+  var calf = "M-190 -44 C-120 -48 -20 -44 70 -34 C84 -32 92 -30 98 -28 L98 30 C80 34 60 40 30 50 C-40 76 -120 84 -190 60 Z";
+  d += shape(calf, SKIN, false, 2.6) + '<path d="M-150 66 C-90 74 -30 66 20 52" stroke="#c98a6e" stroke-width="2" fill="none" opacity=".7"/>';
+  d += '<path d="M-180 -36 C-100 -40 0 -36 80 -28" stroke="#fff" stroke-width="5" fill="none" opacity=".35" stroke-linecap="round"/>';
+  // القدم: الكعب تحت، والصوابع لفوق
+  var foot = "M86 -30 C104 -46 118 -92 128 -134 C132 -150 172 -152 178 -132 C184 -96 178 -20 160 30 C150 52 112 56 86 34 Z";
+  d += shape(foot, SKIN, false, 2.6);
+  for (var i = 0; i < 5; i++) d += E(132 + i * 10, -140 + Math.abs(i - 1) * 3, 7 - i * 0.6, 9 - i * 0.6, SKIN, 1.8);
+  d += '<path d="M110 -6 a9 9 0 1 0 0.1 0" stroke="#c98a6e" stroke-width="2" fill="none"/>' + '<path d="M150 -110 C156 -70 156 -20 146 20" stroke="#c98a6e" stroke-width="1.6" fill="none" opacity=".6"/>';
+  // البنطلون متني لحد الركبة
+  d += '<path d="M-360 -66 L-176 -62 L-170 78 L-360 84 Z" fill="' + PANTB + '" stroke="' + INK + '" stroke-width="2.6"/><rect x="-360" y="-66" width="186" height="150" fill="url(#hatch)" opacity=".5"/>';
+  d += R(-204, -70, 40, 154, PANTBD, 2.4, 6) + line(-196, -60, -196, 76, INK, 1.2) + line(-176, -60, -176, 76, INK, 1.2);
+  // الجرح: علامات سنان في السمانة (فك فوق وفك تحت)
+  var wk = o.wound == null ? 1 : o.wound, cx = 0, cy = 14;
+  if (wk > 0) {
+    var wd = "", dp = o.deep || 0;
+    if (o.scratch) wd = '<path d="M' + (cx - 50) + ' ' + (cy - 14) + ' L' + (cx + 40) + ' ' + (cy - 26) + ' M' + (cx - 46) + ' ' + cy + ' L' + (cx + 44) + ' ' + (cy - 12) + ' M' + (cx - 40) + ' ' + (cy + 14) + ' L' + (cx + 48) + ' ' + (cy + 2) + '" stroke="' + BLOOD + '" stroke-width="3.4" stroke-linecap="round"/>';
+    else for (var k = 0; k < 6; k++) { var a = Math.PI + k / 5 * Math.PI; wd += E(cx + Math.cos(a) * 44, cy - 6 + Math.sin(a) * 16, 5 + dp * 3, 4 + dp * 2, BLOOD, 1.2) + E(cx + Math.cos(a) * 40, cy + 10 - Math.sin(a) * 14, 5 + dp * 3, 4 + dp * 2, BLOOD, 1.2); }
+    d += op(wk, wd);
+    if (o.red) d += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + f(70 + o.red * 30) + '" ry="' + f(40 + o.red * 14) + '" fill="' + RED + '" opacity="' + f(o.red * 0.35) + '"/>';
+  }
+  if (o.beta) d += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + f(80 * o.beta) + '" ry="' + f(42 * o.beta) + '" fill="' + BETA + '" opacity=".55"/>';
+  if (o.wet) { for (var j = 0; j < 7; j++) { var p = (t * 0.9 + j / 7) % 1; d += dropS(-120 + j * 40, 70 + p * 120, 0.32, WATER); } }
+  return G(x, y, s, d);
+}
+
 // ── الحوض والحنفية (رسمة مشتركة للسطور ٢–٦) ──────────────
 var SX = 320, SY = 560;   // مكان الإيد
 function sink(t, o) {
@@ -173,7 +202,7 @@ function sink(t, o) {
   for (var b = 0; b < 5; b++) { var p = (t * 0.6 + b / 5) % 1; s += circle(150 + Math.sin(b * 2 + t) * 30, 700 - p * 80, 6 + b, SOAP, false, 1.2); }
   return s;
 }
-function sinkHand(t, o) { return sink(t, o) + handC(SX, SY, 0.95, t, Object.assign({ wet: (o && o.water) == null ? 1 : o.water }, o || {})); }
+function sinkHand(t, o) { return sink(t, o) + legC(SX, SY, 0.95, t, Object.assign({ wet: (o && o.water) == null ? 1 : o.water }, o || {})); }
 
 // ── الفيروس (شكل الرصاصة) ─────────────────────────────────
 function virus(x, y, s, rot, t, o) {
@@ -290,7 +319,7 @@ shot(0, camMove([300, 700, 1.0], [300, 740, 1.15]), function (u, d, t) {
 });
 // 1: بن وبصلة جنب الجرح: بيفيدوا ولا بيضروا؟
 shot(1, camMove([320, 560, 1.0], [320, 580, 1.08]), function (u, d, t) {
-  var s = paper() + handC(320, 760, 0.9, t, {});
+  var s = paper() + legC(320, 760, 0.9, t, {});
   s += jar(170, 380, 1.1, Math.sin(t * 2) * 4) + onion(470, 390, 1.2, t);
   s += tag("بيفيدوا؟", 170, 210, (u - 1.6) / 0.4, OLIVE, 30) + tag("ولا بيضروا؟", 470, 210, (u - 2.4) / 0.4, ORANGE, 30);
   return s + qMark(320, 300, (u - 0.6) / 0.4, t, 0.7);
@@ -299,7 +328,7 @@ shot(1, camMove([320, 560, 1.0], [320, 580, 1.08]), function (u, d, t) {
 shot(2, camMove([320, 520, 1.0], [320, 560, 1.12]), function (u, d, t) {
   var w = clamp((u - 0.4) / 0.6);
   var s = sinkHand(t, { water: w });
-  return s + label(330, 420, 480, 380, "مية جارية", BLUE, ease((u - 1.4) / 0.5), 24) + label(150, 720, 120, 620, "صابون", OLIVE, ease((u - 2.3) / 0.5), 24);
+  return s + label(330, 440, 250, 330, "مية جارية", BLUE, ease((u - 1.4) / 0.5), 24) + label(150, 720, 120, 620, "صابون", OLIVE, ease((u - 2.3) / 0.5), 24);
 });
 // 3: ربع ساعة، حتى لو خربوش
 shot(3, camMove([320, 520, 1.0], [320, 520, 1.06]), function (u, d, t) {
@@ -315,13 +344,13 @@ shot(4, camMove([320, 520, 1.0], [320, 520, 1.04]), function (u, d, t) {
   var inner = woundSec(t);
   [[-10, -40], [10, -90], [-14, 10]].forEach(function (p, i) { inner += virus(p[0] + out * (60 + i * 30) * (i % 2 ? 1 : -1), p[1] - out * 140, 0.9, 90, t, { broken: br }); });
   for (var b = 0; b < 8; b++) { var a = b / 8 * 6.283 + t * 0.6, r = lerp(150, 60, clamp((u - 0.8) / 1.0)); inner += circle(Math.cos(a) * r, -50 + Math.sin(a) * r, 14, SOAP, false, 1.4); }
-  s += line(SX - 30, SY, 420, 820, INK, 1.4) + inset(430, 300, 190, inner, (u - 0.2) / 0.4);
+  s += line(SX - 20, SY + 10, 420, 490, INK, 1.4) + inset(430, 300, 190, inner, (u - 0.2) / 0.4);
   return s + label(430, 260, 140, 130, "الغلاف الدهني", ORANGE, ease((u - 1.0) / 0.5), 22);
 });
 // 5: بيتادين، والجرح يفضل مفتوح
 shot(5, camMove([320, 560, 1.0], [320, 580, 1.1]), function (u, d, t) {
   var pk = clamp((u - 0.3) / 1.2);
-  var s = paper() + handC(320, 700, 1.0, t, { beta: pk });
+  var s = paper() + legC(320, 700, 1.0, t, { beta: pk });
   s += bottle(lerp(500, 360, ease(u / 0.6)), 420, 1.0, BETA, "بيتادين", lerp(0, -120, ease((u - 0.3) / 0.5)));
   if (pk > 0 && pk < 1) for (var i = 0; i < 3; i++) { var p = (t * 2 + i / 3) % 1; s += dropS(300, 520 + p * 140, 0.35, BETA); }
   var bd = clamp((u - 2.4) / 0.5);
@@ -330,7 +359,7 @@ shot(5, camMove([320, 560, 1.0], [320, 580, 1.1]), function (u, d, t) {
 });
 // 6: بن وبصل وتراب = ميكروبات أكتر ← ممنوع
 shot(6, camMove([320, 560, 1.0], [320, 560, 1.08]), function (u, d, t) {
-  var s = paper() + handC(320, 720, 1.0, t, { red: clamp((u - 2.0) / 2) });
+  var s = paper() + legC(320, 720, 1.0, t, { red: clamp((u - 2.0) / 2) });
   var k = ease((u - 0.2) / 1.2);
   s += G(lerp(140, 230, k), lerp(330, 600, k), 0.7, jar(0, 0, 1, 40)) + onion(lerp(320, 300, k), lerp(300, 600, k), 0.8, t) + G(lerp(500, 380, k), lerp(330, 620, k), 1, E(0, 0, 50, 24, SOIL, 2.4));
   var n = Math.round(clamp((u - 1.4) / 2.4) * 14);
@@ -416,7 +445,7 @@ shot(16, camMove([320, 520, 1.0], [320, 520, 1.06]), function (u, d, t) {
 });
 // 17: عضة عميقة: مصل جاهز حوالين الجرح
 shot(17, camMove([320, 600, 1.0], [320, 620, 1.12]), function (u, d, t) {
-  var s = paper() + handC(320, 700, 1.1, t, { deep: 1 });
+  var s = paper() + legC(320, 700, 1.1, t, { deep: 1 });
   var rk = clamp((u - 1.8) / 1.6);
   for (var i = 0; i < 3; i++) s += '<ellipse cx="290" cy="700" rx="' + f(40 + rk * 60 + i * 26) + '" ry="' + f(30 + rk * 40 + i * 18) + '" fill="none" stroke="' + SHIELD + '" stroke-width="4" opacity="' + f(rk * (1 - i * 0.25)) + '" stroke-dasharray="10 8"/>';
   s += syringe(lerp(520, 420, ease((u - 1.2) / 0.6)), 560, 1.0, 140, 1 - rk, SHIELD);
