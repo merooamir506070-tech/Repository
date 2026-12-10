@@ -102,7 +102,8 @@ function kid(x, y, s, t, o) {
   var main = !o.shirt;
   if (main) {   // الطفل الأساسي: شورت وشراب أبيض وكوتشي برتقالي
     var lg2 = function (a, col) { return '<path d="M0 -110 L' + f(a) + ' -16" stroke="' + INK + '" stroke-width="21" stroke-linecap="round"/><path d="M0 -110 L' + f(a) + ' -16" stroke="' + col + '" stroke-width="15" stroke-linecap="round"/>' + '<path d="M' + f(a * 0.82) + ' -34 L' + f(a) + ' -14" stroke="' + INK + '" stroke-width="20" stroke-linecap="round"/><path d="M' + f(a * 0.82) + ' -34 L' + f(a) + ' -14" stroke="#fff" stroke-width="14" stroke-linecap="round"/>' + shape("M" + f(a - 30) + " -2 C" + f(a - 30) + " -18 " + f(a + 6) + " -22 " + f(a + 14) + " -8 L" + f(a + 14) + " 0 Z", SNEAK, false, 2) + R(a - 32, -3, 48, 6, "#fff", 1.6, 2); };
-    g += lg2(8, SKINS) + lg2(-6, SKINB);
+    var ws = o.walk != null ? Math.sin(o.walk) * 34 : 0;   // مشي: الرجلين بيتمرجحوا قدام وورا
+    g += lg2(8 + ws, SKINS) + lg2(-6 - ws, SKINB);
     g += shape("M-30 -96 L-32 -146 L32 -146 L30 -96 L4 -96 L0 -112 L-4 -96 Z", SHORTS, true, 2.2);
   } else {
     g += lg(8, "#4c6480") + lg(-6, KIDPA);
@@ -354,8 +355,9 @@ function mama(x, y, s, t, o) {
   var up = 0;
   if (o.stand) {   // واقفة: رجلين مفرودين ببنطلون واسع، والجسم كله بيطلع لفوق
     up = 200;
-    g += shape("M-30 -284 L-38 -12 L-6 -12 L0 -200 Z", TROUSD, true, 2.4) + E(-20, -8, 22, 9, SKINB, 2);
-    g += shape("M-14 -284 L32 -284 L36 -12 L0 -12 Z", TROUS, true, 2.4) + E(22, -8, 24, 9, SKINB, 2) + line(16, -270, 18, -30, INK, 1.4, ' opacity=".4"');
+    var w = o.walk != null ? Math.sin(o.walk) * 44 : 0, lf = function (q) { return o.walk != null ? Math.max(0, Math.sin(o.walk * q)) * 10 : 0; };   // مشي: رجل قدام ورجل ورا، والرجل اللي بتتنقل بتترفع
+    g += shape("M-30 -284 L" + f(-38 - w) + " " + f(-12 - lf(-1)) + " L" + f(-6 - w) + " " + f(-12 - lf(-1)) + " L0 -200 Z", TROUSD, true, 2.4) + E(-20 - w, -8 - lf(-1), 22, 9, SKINB, 2);
+    g += shape("M-14 -284 L32 -284 L" + f(36 + w) + " " + f(-12 - lf(1)) + " L" + f(w) + " " + f(-12 - lf(1)) + " Z", TROUS, true, 2.4) + E(22 + w, -8 - lf(1), 24, 9, SKINB, 2) + line(16, -270, 18 + w * 0.8, -30, INK, 1.4, ' opacity=".4"');
   } else {
   g += leg([[-6, -66], [92, -30], [-30, -16]], TROUSD, 40) + E(-44, -12, 20, 10, SKINB, 2);
   g += leg([[0, -60], [100, -26], [-20, -14]], TROUS, 40) + E(-34, -10, 20, 10, SKINB, 2) + line(30, -50, 90, -30, INK, 1.4, ' opacity=".4"');
@@ -606,7 +608,7 @@ shot(16, camMove([320, 600, 1.0], [320, 600, 1.04]), function (u, d, t) {
   var s = paper() + R(-400, 900, 1440, 300, "#cfc8bb", 0) + line(-400, 900, 1040, 900, INK, 3);
   for (var i = 0; i < 6; i++) s += R(wrap(-t * 120 + i * 200, -200, 1000) - 200, 960, 90, 10, "#fbf8ee", 0, 2);
   var b = Math.abs(Math.sin(t * 5)) * 4;
-  s += G(0, -b, 1, mama(220, FY, MS, t, { stand: 1, smile: 1, hand: [110, -170] })) + G(0, -b, 1, flip(380, kid(380, FY, 0.75, t, { smile: 1, hand: [-60, -170] })));
+  s += G(0, -b, 1, mama(220, FY, MS, t, { stand: 1, smile: 1, hand: [110, -170], walk: t * 5 })) + G(0, -b, 1, flip(380, kid(380, FY, 0.75, t, { smile: 1, hand: [-60, -170], walk: t * 5 + 3.14 })));
   s += callout("٣", 90, 300, (u - 0.2) / 0.3);
   var w = ease((u - 2.6) / 0.4);
   s += op(1 - w, tag("متجريش", 320, 400, (u - 1.2) / 0.4, ORANGE, 30)) + crossMark(320, 400, 0.6, (u - 2.2) / 0.3).replace(/<g/, '<g opacity="' + f(1 - w) + '"');
