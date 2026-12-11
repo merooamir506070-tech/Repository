@@ -79,12 +79,22 @@ function bundle(x, y, s, t, o) { o = o || {}; var g = shape("M-70 10 C-80 -40 -2
   g += o.awake ? circle(72, -54, 3.6, INK, false, 0) : '<path d="M66 -54 q6 5 12 0" stroke="' + INK + '" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
   g += circle(74, -38, 6, BLUSH, false, 0) + (o.cry ? E(84, -32, 5, 6 + 2 * Math.sin(t * 9), "#6a2a22", 1.4) : '<path d="M80 -34 q4 3 8 0" stroke="' + INK + '" stroke-width="2" fill="none"/>');
   return G(x, y, s, g, Math.sin(t * 1.6) * 2); }
-// البيبي نايم على ضهره ومتغطي بملاية (راسه شمال)
-function babyLie(x, y, s, t, o) { o = o || {}; var br = 1 + 0.03 * Math.sin(t * 3); var g = G(40, 0, 1, shape("M-80 -40 C-40 -52 120 -56 150 -36 C166 -24 166 0 150 6 L-80 6 Z", o.sheet || SHEETB, true, 2.4), 0) + '<path d="M-60 -44 C0 -50 80 -50 140 -40" stroke="#fff" stroke-width="3" fill="none" opacity=".5" transform="scale(1 ' + f(br) + ')"/>';
-  g += circle(-80, -30, 34, SKINB, false, 2.4) + '<path d="M-112 -40 C-108 -66 -70 -72 -54 -52 C-74 -60 -92 -56 -112 -40 Z" fill="' + HAIRB + '" stroke="' + INK + '" stroke-width="1.4"/>';
-  g += o.awake ? circle(-74, -42, 3.6, INK, false, 0) : '<path d="M-80 -42 q6 4 12 0" stroke="' + INK + '" stroke-width="2.4" fill="none"/>';
-  g += circle(-62, -30, 5, BLUSH, false, 0) + '<path d="M-66 -18 q4 3 8 0" stroke="' + INK + '" stroke-width="2" fill="none"/>';
-  if (o.mask) g += E(-62, -24, 18, 14, "#cfe6ee", 2, ' opacity=".9"') + '<path d="M-46 -24 C-20 -10 -30 30 -60 40" stroke="#9fb8c4" stroke-width="7" fill="none"/>';
+// البيبي نايم على ضهره (راسه شمال، رجليه يمين)، وبطانية مغطياه لحد صدره، ودراع صغير فوق البطانية. الأصل = نص السطح اللي نايم عليه
+function babyLie(x, y, s, t, o) { o = o || {}; var br = Math.sin(t * 3) * 1.5, g = "", bl = o.sheet || SHEETB;
+  // مخدة صغيرة تحت الراس
+  g += E(-92, -10, 52, 12, "#f8f2e4", 2.2);
+  // الجسم (أوفرول) تحت البطانية
+  g += shape("M-66 -2 C-70 -44 -40 " + f(-58 - br) + " -10 " + f(-56 - br) + " L20 -52 L20 -2 Z", ONES, true, 2.2);
+  // البطانية: من الصدر للرجلين، وفيها بروز الركب
+  g += shape("M-30 -2 C-34 " + f(-50 - br) + " -10 " + f(-58 - br) + " 20 -56 C50 -54 60 -74 86 -72 C112 -70 120 -48 118 -24 C118 -12 116 -2 112 -2 Z", bl, true, 2.4) + '<path d="M-20 ' + f(-52 - br) + ' C10 -58 40 -50 60 -66" stroke="#fff" stroke-width="2.4" fill="none" opacity=".55"/>' + line(-30, -2, -26, -44, INK, 1.6, ' opacity=".5"');
+  // الراس
+  g += circle(-92, -40, 34, SKINB, false, 2.4) + '<path d="M-124 -48 C-122 -76 -86 -84 -68 -64 C-86 -72 -104 -68 -124 -48 Z" fill="' + HAIRB + '" stroke="' + INK + '" stroke-width="1.4"/>' + circle(-96, -22, 7, SKINB, false, 1.6);
+  g += o.awake ? circle(-80, -48, 3.6, INK, false, 0) : '<path d="M-86 -48 q6 4 12 0" stroke="' + INK + '" stroke-width="2.4" fill="none"/>';
+  g += circle(-70, -36, 5, BLUSH, false, 0) + '<path d="M-74 -26 q4 3 8 0" stroke="' + INK + '" stroke-width="2" fill="none"/>' + circle(-60, -42, 3, SKINB, false, 1.4);
+  // دراع فوق البطانية بيتحرك شوية
+  var hx = -14 + 6 * Math.sin(t * 2.4), hy = -74 + 4 * Math.cos(t * 2.4);
+  g += '<path d="M-48 -44 Q-36 -70 ' + f(hx) + ' ' + f(hy) + '" stroke="' + INK + '" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M-48 -44 Q-36 -70 ' + f(hx) + ' ' + f(hy) + '" stroke="' + ONES + '" stroke-width="10" fill="none" stroke-linecap="round"/>' + circle(hx, hy, 8, SKINB, false, 1.8);
+  if (o.mask) g += E(-68, -30, 18, 14, "#cfe6ee", 2, ' opacity=".9"');
   return G(x, y, s, g); }
 // ولد أكبر نايم (منظر جنب، متغطي)
 function boyLie(x, y, s, t) { var g = shape("M-60 -50 C0 -62 200 -64 250 -44 C270 -30 268 0 250 6 L-60 6 Z", SHEETB, true, 2.4);
@@ -205,8 +215,8 @@ shot(4, camMove([320, 540, 1.0], [320, 560, 1.06]), function (u, d, t) {
 // 5: العيادة: الست رقم ١ قلقانة، وفكري بيكشف على البيبي المتغطي
 var TBY = 640;
 function examRoom(t, u, o) { o = o || {}; var s = clinic(t, 860) + crossSign(320, 150, t) + fikri(400, 460, 1, t, { hand: o.hand == null ? 0.6 : o.hand, hx: -40, hy: 150 });
-  s += R(150, TBY, 400, 30, "#f8f2e4", 2.6, 8) + R(170, TBY + 30, 20, 190, "#9aa0a6", 2) + R(510, TBY + 30, 20, 190, "#9aa0a6", 2) + babyLie(300, TBY, 1.15, t, { awake: o.awake });
-  s += mom(90, 860, 1.0, t, { hand: [60, -320] });
+  s += R(150, TBY, 400, 30, "#f8f2e4", 2.6, 8) + R(170, TBY + 30, 20, 190, "#9aa0a6", 2) + R(510, TBY + 30, 20, 190, "#9aa0a6", 2) + babyLie(360, TBY, 1.3, t, { awake: o.awake });
+  s += mom(90, 860, 1.0, t, { hand: [44, -380] });
   if (o.worry) s += op(o.worry, '<path d="M78 ' + f(860 - 540) + ' q8 -10 16 0" stroke="' + INK + '" stroke-width="3" fill="none"/>') + op(o.worry, T("؟", 150, 290, 50, ORANGE, 900));
   return s; }
 shot(5, camMove([320, 560, 1.0], [320, 560, 1.05]), function (u, d, t) {
@@ -291,7 +301,7 @@ shot(17, camMove([320, 540, 1.0], [320, 540, 1.06]), function (u, d, t) {
 });
 // 18: في البيت: الست رقم ١ بتحط فازلين وشاش
 shot(18, camMove([320, 560, 1.0], [330, 560, 1.05]), function (u, d, t) {
-  var s = clinic(t, 900) + changeTable(330, 680) + babyLie(380, 680, 1.1, t, { sheet: "#f4e4b8", awake: 1 }) + mom(120, 900, 1.05, t, { hand: [150, -250], smile: 1 });
+  var s = clinic(t, 900) + changeTable(410, 680) + babyLie(420, 680, 1.3, t, { sheet: "#f4e4b8", awake: 1 }) + mom(150, 900, 1.05, t, { hand: [190, -300], smile: 1 });
   s += pbub(470, 260, (u - 0.3) / 0.4, tubeV(0, 0, 1.1, -10)) + pbub(220, 230, (u - 0.9) / 0.4, gauze(0, 0, 0.9)) + pbub(470, 440, (u - 1.6) / 0.4, diaper(0, 0, 1.0) + crossMark(0, 0, 0.6, (u - 2.0) / 0.4));
   return s;
 });
@@ -302,7 +312,7 @@ shot(19, camMove([340, 540, 1.1], [330, 540, 1.05]), function (u, d, t) {
 });
 // 20: علامات الخطر: نزيف، ورم، مفيش بيبي ← للدكتور فورًا
 shot(20, camMove([320, 560, 1.0], [320, 560, 1.04]), function (u, d, t) {
-  var s = clinic(t, 900) + changeTable(400, 700) + babyLie(450, 700, 1.0, t, { sheet: "#f4e4b8", awake: 1 }) + mom(150, 900, 1.05, t, { hand: [130, -260] });
+  var s = clinic(t, 900) + changeTable(400, 700) + babyLie(410, 700, 1.3, t, { sheet: "#f4e4b8", awake: 1 }) + mom(150, 900, 1.05, t, { hand: [44, -380] });
   s += '<path d="M140 ' + f(900 - 560) + ' q10 -12 20 0" stroke="' + INK + '" stroke-width="3" fill="none"/>';
   s += alertIcon(140, 150, (u - 0.3) / 0.4, t, 0) + alertIcon(320, 150, (u - 1.4) / 0.4, t, 1) + alertIcon(500, 150, (u - 2.4) / 0.4, t, 2);
   if (u > 3.6) s += pbub(470, 420, (u - 3.6) / 0.4, ambulance(0, 0, 1.0, t));
