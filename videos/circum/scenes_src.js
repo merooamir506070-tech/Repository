@@ -112,6 +112,56 @@ function egyKneel(x, y, s) { var g = shape("M-20 -170 L16 -170 L22 -70 L-24 -70 
 function glyphs(x, y, t) { var s = "", D = ["M-16 0 C-8 -14 8 -14 16 0 C8 14 -8 14 -16 0 Z M-4 0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0", "M0 -6 a10 12 0 1 1 0.1 0 M0 6 L0 26 M-14 10 L14 10", "M-16 14 L0 -16 L16 14 Z", "M-18 10 C-10 -12 10 -12 18 10 Z M-18 16 L18 16"]; for (var c = 0; c < 3; c++) { s += line(x + c * 70 - 35, y - 10, x + c * 70 - 35, y + 300, CARVE, 2, ' opacity=".6"'); for (var r = 0; r < 4; r++) s += '<path transform="translate(' + f(x + c * 70) + ' ' + f(y + 30 + r * 70) + ')" d="' + D[(c + r) % 4] + '" fill="none" stroke="' + CARVE + '" stroke-width="3.4" stroke-linecap="round"/>'; } return s; }
 function tombWall(t) { var s = R(-600, -600, 1840, 2200, SAND, 0) + '<rect x="-600" y="-600" width="1840" height="2200" fill="url(#hatch)" opacity=".7"/>'; for (var i = 0; i < 8; i++) s += line(-600, 80 + i * 130, 1240, 80 + i * 130, SANDD, 2, ' opacity=".5"'); var fl = 0.7 + 0.3 * Math.sin(t * 9) * Math.sin(t * 3.3); return s + '<circle cx="320" cy="560" r="' + f(520 * fl) + '" fill="url(#glowO)" opacity=".28"/>'; }
 
+
+// ── نقش فرعوني بأسلوب الدولة القديمة: حجر جيري، نقش بارز بألوان باهتة، شخصيات بالقانون المصري (الوش جنب، والكتاف من قدام)
+var LIME = "#e6d8b8", LIMED = "#c9b58c", RELIEF = "#7a5a34", EGSK = "#b0602f", EGSKD = "#8c4522", WIG = "#2a2420", LINEN = "#f3ecd9", COLB = "#4f8a8b", COLG = "#7fa36a";
+function rp(d, fill, sw) { return '<path d="' + d + '" fill="' + fill + '" stroke="' + RELIEF + '" stroke-width="' + (sw || 2.6) + '" stroke-linejoin="round"/>'; }
+function limb(x1, y1, x2, y2, w) { var d = "M" + f(x1) + " " + f(y1) + " L" + f(x2) + " " + f(y2); return '<path d="' + d + '" stroke="' + RELIEF + '" stroke-width="' + f(w + 5) + '" stroke-linecap="round"/><path d="' + d + '" stroke="' + EGSK + '" stroke-width="' + f(w) + '" stroke-linecap="round"/>'; }
+// شخصية وشها لليمين، رجليها عند y = 0. o.kneel قاعد على ركبه، o.arms [[إيد قدام], [إيد ورا]]، o.young شعر قصير، o.bald راس محلوقة
+function egyFig(x, y, s, o) {
+  o = o || {}; var g = "", dy = o.kneel ? 110 : 0;
+  if (o.kneel) {
+    g += rp("M-30 -30 L40 -30 L44 0 L-40 0 Z", LINEN) + limb(30, -40, 74, -22, 22) + limb(74, -22, 70, -2, 18) + rp("M-46 -4 L-10 -4 L-10 0 L-50 0 Z", EGSK, 2);
+  } else {
+    g += limb(-6, -170, -34, -12, 22) + limb(10, -170, 38, -12, 22) + rp("M-52 -10 L-20 -10 L-18 0 L-56 0 Z", EGSK, 2) + rp("M24 -10 L64 -8 L66 0 L22 0 Z", EGSK, 2);
+  }
+  var ky = -200 + dy;
+  g += rp("M-26 " + f(ky) + " L26 " + f(ky) + " L36 " + f(ky + 80) + " L-30 " + f(ky + 80) + " Z", LINEN) + '<path d="M6 ' + f(ky + 4) + ' L30 ' + f(ky + 78) + '" stroke="' + RELIEF + '" stroke-width="1.6" opacity=".6"/>' + R(-27, ky - 6, 54, 10, LINEN, 2.2);
+  g += rp("M-22 " + f(ky - 2) + " L22 " + f(ky - 2) + " L44 " + f(ky - 92) + " L-44 " + f(ky - 92) + " Z", EGSK);
+  // الطوق العريض
+  g += '<path d="M-40 ' + f(ky - 88) + ' Q0 ' + f(ky - 50) + ' 40 ' + f(ky - 88) + '" stroke="' + COLB + '" stroke-width="7" fill="none"/><path d="M-36 ' + f(ky - 80) + ' Q0 ' + f(ky - 44) + ' 36 ' + f(ky - 80) + '" stroke="' + COLG + '" stroke-width="5" fill="none"/>';
+  // الدراعات
+  var A = o.arms || [[50, -230], [40, -220]];
+  g += limb(36, ky - 84, A[0][0], A[0][1] + dy, 15) + limb(-36, ky - 84, A[1][0], A[1][1] + dy, 15);
+  // الرقبة والراس (بروفايل)
+  var hy = ky - 120;
+  g += rp("M-8 " + f(ky - 92) + " L10 " + f(ky - 92) + " L10 " + f(hy + 12) + " L-8 " + f(hy + 12) + " Z", EGSK, 2);
+  g += rp("M-20 " + f(hy - 14) + " C-20 " + f(hy - 40) + " 16 " + f(hy - 42) + " 22 " + f(hy - 18) + " L32 " + f(hy - 2) + " L24 " + f(hy + 2) + " L24 " + f(hy + 10) + " C18 " + f(hy + 20) + " 2 " + f(hy + 22) + " -8 " + f(hy + 14) + " C-20 " + f(hy + 8) + " -22 " + f(hy - 2) + " -20 " + f(hy - 14) + " Z", EGSK);
+  if (!o.bald) g += rp(o.young ? "M-22 " + f(hy - 10) + " C-24 " + f(hy - 44) + " 18 " + f(hy - 48) + " 22 " + f(hy - 22) + " L4 " + f(hy - 24) + " L2 " + f(hy + 4) + " L-22 " + f(hy + 4) + " Z" : "M-30 " + f(hy + 18) + " C-34 " + f(hy - 48) + " 20 " + f(hy - 50) + " 22 " + f(hy - 20) + " L6 " + f(hy - 20) + " L4 " + f(hy + 18) + " Z", WIG, 2);
+  g += '<path d="M8 ' + f(hy - 12) + ' Q14 ' + f(hy - 18) + ' 20 ' + f(hy - 12) + ' Q14 ' + f(hy - 8) + ' 8 ' + f(hy - 12) + ' Z" fill="#fff" stroke="' + WIG + '" stroke-width="2"/>' + circle(15, hy - 12, 2.4, WIG, false, 0) + line(20, hy - 12, 27, hy - 10, WIG, 2) + line(8, hy - 20, 22, hy - 21, WIG, 2.2);
+  return G(x, y, s, '<g transform="translate(3 4)" opacity=".28">' + g.replace(/fill="[^"]+"/g, 'fill="' + RELIEF + '"') + '</g>' + g);
+}
+// عمود هيروغليفي: رموز مرسومة (بومة، ورقة بوص، مية، رغيف، دراع، عين، عنخ)
+var GLY = [
+  "M-12 14 C-16 -4 -12 -16 0 -16 C12 -16 16 -4 12 14 Z M-6 -8 a3 3 0 1 0 0.1 0 M6 -8 a3 3 0 1 0 0.1 0 M-4 14 L-8 20 M4 14 L8 20",
+  "M-2 18 C-8 0 -6 -12 4 -20 C6 -10 4 4 -2 18 Z",
+  "M-18 -4 L-12 4 L-6 -4 L0 4 L6 -4 L12 4 L18 -4",
+  "M-16 8 C-16 -10 16 -10 16 8 Z",
+  "M-20 6 L8 6 L8 -6 L18 -6 L18 2 L12 2 L12 10 L-20 10 Z",
+  "M-16 0 C-8 -10 8 -10 16 0 C8 8 -8 8 -16 0 Z M-4 0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 M-2 6 L-6 18",
+  "M0 -8 a7 9 0 1 1 0.1 0 M0 10 L0 22 M-10 10 L10 10"];
+function glyphCol(x, y, seed) { var s = line(x - 30, y - 10, x - 30, y + 330, RELIEF, 2, ' opacity=".55"') + line(x + 30, y - 10, x + 30, y + 330, RELIEF, 2, ' opacity=".55"'); for (var r = 0; r < 6; r++) { var k = (seed * 3 + r * 2) % GLY.length; s += '<path transform="translate(' + f(x) + ' ' + f(y + 20 + r * 52) + ') scale(1.15)" d="' + GLY[k] + '" fill="' + ((r + seed) % 3 == 0 ? COLB : "none") + '" fill-opacity=".55" stroke="' + RELIEF + '" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>'; } return s; }
+function reliefWall(t) {
+  var s = R(-600, -600, 1840, 2200, LIME, 0) + '<rect x="-600" y="-600" width="1840" height="2200" fill="url(#hatch)" opacity=".45"/>';
+  for (var i = 0; i < 5; i++) s += line(-600, 40 + i * 230, 1240, 40 + i * 230, LIMED, 2, ' opacity=".6"') + line(80 + (i % 2) * 260, 40 + i * 230, 80 + (i % 2) * 260, 270 + i * 230, LIMED, 2, ' opacity=".5"');
+  // إفريز فوق وخط الأرض
+  for (var j = 0; j < 16; j++) s += R(20 + j * 38, 100, 30, 44, [COLB, "#c8623f", COLG][j % 3], 2, 3, ' opacity=".7"');
+  s += R(20, 150, 600, 6, RELIEF, 0) + R(20, 806, 600, 10, RELIEF, 0) + R(20, 816, 600, 18, "#c8623f", 0, 0, ' opacity=".5"');
+  // شقوق وتآكل في الحجر
+  s += '<path d="M560 160 L540 240 L556 300 L530 380" stroke="' + LIMED + '" stroke-width="2.4" fill="none"/><path d="M40 600 L70 640 L60 700" stroke="' + LIMED + '" stroke-width="2.4" fill="none"/>';
+  var fl = 0.7 + 0.3 * Math.sin(t * 9) * Math.sin(t * 3.3);
+  return s + '<circle cx="320" cy="520" r="' + f(560 * fl) + '" fill="url(#glowO)" opacity=".22"/>';
+}
 // ══════════════ المشاهد ══════════════
 // واجهة عيادة كبيرة: مبنى بشبابيك، لافتة كبيرة بصليب أخضر بينوّر، تندة، وباب إزاز عالي
 function clinicFront(t) {
@@ -264,8 +314,15 @@ shot(21, camMove([320, 540, 1.1], [320, 540, 1.0]), function (u, d, t) {
 });
 // 22: مقبرة عنخ ما حور في سقارة: نقش لكاهن بيعمل طهارة لشاب
 shot(22, camMove([320, 560, 1.1], [320, 540, 1.0]), function (u, d, t) {
-  var s = tombWall(t) + glyphs(70, 120, t) + R(240, 200, 380, 620, "none", 4, 8, ' stroke="' + CARVE + '"') + egyStand(500, 780, 1.4) + egyKneel(340, 780, 1.4);
-  s += tag("سقارة", 160, 880, (u - 0.6) / 0.4, CARVE, 34) + nb("+" + ar(4000) + " سنة", 430, 950, (u - 2.0) / 0.4, 24);
+  var s = reliefWall(t);
+  // سطر هيروغليفي فوق كل شخصية
+  s += glyphCol(150, 170, 0) + glyphCol(215, 170, 1) + glyphCol(470, 170, 2) + glyphCol(535, 170, 3);
+  // المساعد ورا الشاب ماسك دراعاته، والشاب واقف، والكاهن قاعد قدامه
+  s += egyFig(150, 800, 1.0, { arms: [[70, -255], [62, -240]], wig: 1 });
+  s += egyFig(235, 800, 1.0, { arms: [[-45, -250], [-36, -238]], young: 1 });
+  s += flip(380, egyFig(380, 800, 1.0, { kneel: 1, arms: [[118, -285], [104, -268]], wig: 1, bald: 1 }));
+  s += op(0.35 + 0.25 * Math.sin(t * 3), '<circle cx="330" cy="560" r="230" fill="url(#glowO)" opacity=".35"/>');
+  s += tag("سقارة", 160, 940, (u - 0.6) / 0.4, CARVE, 34) + nb("+" + ar(4000) + " سنة", 450, 950, (u - 2.0) / 0.4, 24);
   return s;
 });
 // 23: «ولو وصلت لحد هنا متنساش تدوس لايك وتابعنا»: كارت الصفحة، واللايك، والدوسة على «متابعة»
