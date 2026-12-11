@@ -394,19 +394,22 @@ shot(3, camMove([420, 780, 1.6], [420, 760, 1.9]), function (u, d, t) {
   s += op(hv, arrow(hx, hy + 30, hx, hy + 30 + 50 * ease((u - 1.0) / 0.5), ORANGE, 6, 1));
   return s + tag("راسه تقيلة", 430, 600, (u - 1.4) / 0.4, ORANGE, 24);
 });
-// 4: ربع طوله، والكبير تُمن
-shot(4, camMove([320, 640, 1.2], [320, 650, 1.28]), function (u, d, t) {
-  var s = paper() + line(-200, 940, 840, 940, INK, 3), U = 72, k = ease(u / 0.8);
-  // البيبي: ٤ وحدات
-  var bx = 190, bt = 940 - 4 * U, b = Math.sin(t * 2) * 2;
-  s += '<circle cx="' + bx + '" cy="' + f(bt + U / 2) + '" r="' + f(U * 0.9) + '" fill="url(#glowO)" opacity="' + f(0.7 * clamp((u - 1.0) / 0.4)) + '"/>';
-  s += circle(bx, bt + U / 2 + b, U / 2, SKINB, false, 2.4) + shape("M" + (bx - 34) + " " + (bt + U + 4) + " L" + (bx + 34) + " " + (bt + U + 4) + " L" + (bx + 40) + " " + (bt + 2.6 * U) + " L" + (bx - 40) + " " + (bt + 2.6 * U) + " Z", ONES, true, 2.4) + tube([[bx - 20, bt + 2.6 * U], [bx - 22, 936]], 24, SKINB) + tube([[bx + 20, bt + 2.6 * U], [bx + 22, 936]], 24, SKINB);
-  // الكبير: ٨ وحدات
-  var ax = 450, at = 940 - 8 * U;
-  s += op(k, circle(ax, at + U / 2 + b, U / 2, SKIN, false, 2.4) + shape("M" + (ax - 50) + " " + (at + U + 8) + " L" + (ax + 50) + " " + (at + U + 8) + " L" + (ax + 46) + " " + (at + 4.4 * U) + " L" + (ax - 46) + " " + (at + 4.4 * U) + " Z", BLOUSE, true, 2.4) + tube([[ax - 24, at + 4.4 * U], [ax - 26, 936]], 34, TROUS) + tube([[ax + 24, at + 4.4 * U], [ax + 26, 936]], 34, TROUS));
-  // مساطر الوحدات
-  [[bx - 80, bt, 4, (u - 0.6)], [ax + 80, at, 8, (u - 2.4)]].forEach(function (q) { for (var i = 0; i < q[2]; i++) { var kk = clamp((q[3] - i * 0.12) / 0.3); s += op(kk, R(q[0] - 12, q[1] + i * U + 3, 24, U - 6, i == 0 ? ORANGE : BONE, 2, 4)); } });
-  return s + nb("١ / ٤", bx, bt - 60, (u - 1.2) / 0.4, 26) + nb("١ / ٨", ax, at - 50, (u - 3.2) / 0.4, 26);
+// 4: ربع طوله، والكبير تُمن (بالشخصيات: البيبي والأم استايل ٢)
+shot(4, camMove([310, 640, 1.15], [310, 650, 1.22]), function (u, d, t) {
+  var s = paper() + R(-300, 940, 1240, 400, "#e6d6b6", 0) + line(-300, 940, 940, 940, INK, 3);
+  // البيبي (من قدام): من 656 لـ940، يعني ٤ وحدات كل وحدة ٧١
+  var bs = 0.6, by = 940 - 262 * bs, bTop = by - 184 * bs, bU = (940 - bTop) / 4, bx = 180;
+  s += '<circle cx="' + bx + '" cy="' + f(by - 128 * bs) + '" r="' + f(70 * (1 + 0.06 * Math.sin(t * 5))) + '" fill="url(#glowO)" opacity="' + f(0.8 * clamp((u - 1.0) / 0.4)) + '"/>';
+  s += babyTop(bx, by, bs, t, { eyes: "open", armR: 0.6, armL: 0.6, kick: 1 });
+  // الأم واقفة: من 275 لـ940، يعني ٨ وحدات
+  var ms = 1.2, mx = 420, mTop = 940 - 554 * ms, mU = (940 - mTop) / 8;
+  s += op(ease(u / 0.6), mama(mx, 940, ms, t, { stand: 1, smile: 1, hand: [60, -230] }));
+  s += op(clamp((u - 2.6) / 0.4), '<circle cx="' + f(mx + 6 * ms) + '" cy="' + f(940 - 518 * ms) + '" r="' + f(56 * (1 + 0.06 * Math.sin(t * 5))) + '" fill="url(#glowO)" opacity=".7"/>');
+  // مساطر الوحدات: أول بلوك (الراس) برتقالي
+  [[bx - 105, bTop, bU, 4, u - 0.6], [mx + 115, mTop, mU, 8, u - 2.4]].forEach(function (q) { for (var i = 0; i < q[3]; i++) { var kk = clamp((q[4] - i * 0.12) / 0.3); s += op(kk, R(q[0] - 12, q[1] + i * q[2] + 3, 24, q[2] - 6, i == 0 ? ORANGE : BONE, 2, 4)); } });
+  s += op(clamp((u - 1.0) / 0.4), line(bx - 90, bTop + bU, bx + 60, bTop + bU, ORANGE, 3, ' stroke-dasharray="8 6"'));
+  s += op(clamp((u - 2.8) / 0.4), line(mx - 50, mTop + mU, mx + 100, mTop + mU, ORANGE, 3, ' stroke-dasharray="8 6"'));
+  return s + nb("١ / ٤", bx, bTop - 60, (u - 1.2) / 0.4, 26) + nb("١ / ٨", mx - 40, mTop - 50, (u - 3.2) / 0.4, 26);
 });
 // 5: رقبته ضعيفة، ووشه نزل في المية
 shot(5, camMove([420, 790, 1.6], [400, 810, 1.85]), function (u, d, t) {
