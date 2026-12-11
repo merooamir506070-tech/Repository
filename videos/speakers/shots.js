@@ -291,11 +291,43 @@ function speedScene(t, u) {
 function spkHaram(t, k) {   // سماعات على أعمدة الرواق حوالين الصحن
   var s = ""; [-60, 40, 140, 540, 640, 740].forEach(function (x, i) { var dir = x < 320 ? 60 : 120; s += spk(x, 500, 0.9, dir, 0, t) + arcs(x, 510, dir, 30, t + i * 0.4, 3, BLUE, 150, k, 0.8, 3.4); }); return s;
 }
-// 0: ليه في الحرم بتسمع صوت الإمام صافي من غير صدى؟
-shot(0, camMove([330, 600, 0.95], [260, 700, 1.15]), function (u, d, t) {
-  return haram(t, { z: { bare: true, walk: true, ihram: true }, zx: 140 }) + spkHaram(t, clamp((u - 0.3) / 0.5)) +
-    bubble("الله أكبر", 300, 260, (u - 0.6) / 0.4, BLUE, 32) + label(150, 630, 330, 960, "صافي", BLUE, ease((u - 2.0) / 0.6)) +
-    tag("صدى؟", 400, 820, (u - 3.0) / 0.4, ORANGE, 40) + crossMark(400, 820, 0.75, (u - 3.6) / 0.4);
+// ══ تصوير جوي للحرم من فوق: الكعبة في النص (AX, AY) والمصلين صفوف دواير حواليها ══
+var AX = 320, AY = 620;
+function aerial(t, o) {
+  o = o || {}; var s = '<rect x="-800" y="-800" width="2400" height="2800" fill="#d9cdb4"/><rect x="-800" y="-800" width="2400" height="2800" fill="url(#hatch)"/>';
+  // أسطح المباني اللي حوالين الحرم
+  for (var bi = 0; bi < 46; bi++) { var ba = bi / 46 * 6.283, br = 640 + hash(bi) * 260, bx = AX + Math.cos(ba) * br, by = AY + Math.sin(ba) * br * 1.05, bw = 80 + hash(bi + 3) * 90; s += G(bx, by, 1, R(-bw / 2, -bw / 2, bw, bw * (0.7 + hash(bi + 6) * 0.5), hash(bi + 9) > 0.5 ? "#ece3d0" : "#e2d6bd", 2, 3) + R(-bw / 4, -bw / 4, bw / 3, bw / 4, "#cfc3a8", 1.4, 2), ba * 57.3); }
+  // الرواق: حلقة مسقوفة فيها قباب صغيرة
+  s += '<circle cx="' + AX + '" cy="' + AY + '" r="600" fill="#efe6d2" stroke="' + INK + '" stroke-width="3"/><circle cx="' + AX + '" cy="' + AY + '" r="600" fill="url(#hatch)"/>';
+  for (var di = 0; di < 40; di++) { var da = di / 40 * 6.283; s += circle(AX + Math.cos(da) * 540, AY + Math.sin(da) * 540, 18, "#e6dcc6", true, 1.6) + circle(AX + Math.cos(da) * 540, AY + Math.sin(da) * 540, 4, GOLD, false, 1); }
+  // الصحن الرخام الأبيض
+  s += '<circle cx="' + AX + '" cy="' + AY + '" r="490" fill="' + MARBLE + '" stroke="' + INK + '" stroke-width="3"/>';
+  for (var ri = 1; ri < 8; ri++) s += '<circle cx="' + AX + '" cy="' + AY + '" r="' + (ri * 62) + '" fill="none" stroke="' + MARBLED + '" stroke-width="2"/>';
+  // المصلين: صف دايري ورا صف، كل واحد وشه للكعبة، والركوع بيمشي موجة من الكعبة لبره
+  var ppl = "";
+  for (var r = 104, ring = 0; r < 474; r += 21, ring++) {
+    var n = Math.floor(2 * Math.PI * r / 17), off = ring * 0.37;
+    for (var k = 0; k < n; k++) {
+      var a = off + k / n * 6.283, x = AX + Math.cos(a) * r, y = AY + Math.sin(a) * r, ph = 0.5 + 0.5 * Math.sin(t * 1.6 - r * 0.018), L0 = 5.5 + ph * 5.5;
+      ppl += '<g transform="translate(' + f(x) + ' ' + f(y) + ') rotate(' + f(a * 57.3) + ')"><ellipse cx="' + f(L0 * 0.4) + '" rx="' + f(L0) + '" ry="6" fill="#fffdf6" stroke="#6f6658" stroke-width="1.2"/><circle cx="' + f(-L0 * 0.55 + 2) + '" r="3.6" fill="#5a4636"/></g>';
+    }
+  }
+  s += ppl;
+  // حِجر إسماعيل: جدار نص دايرة لازق في الكعبة
+  s += '<path d="M' + (AX - 40) + ' ' + (AY - 40) + ' A44 48 0 0 1 ' + (AX + 40) + ' ' + (AY - 40) + '" stroke="' + INK + '" stroke-width="9" fill="#f2ede2"/><path d="M' + (AX - 40) + ' ' + (AY - 40) + ' A44 48 0 0 1 ' + (AX + 40) + ' ' + (AY - 40) + '" stroke="#e9e2d2" stroke-width="5" fill="none"/>';
+  s += R(AX - 46, AY - 40, 92, 80, KAABA, 2.6, 2) + R(AX - 38, AY - 32, 76, 64, "none", 0, 0, ' stroke="' + GOLD + '" stroke-width="5"') + R(AX - 30, AY - 24, 60, 48, "#2e2c31", 1.4, 1);
+  s += circle(AX + 10, AY + 96, 8, GOLD, false, 2);
+  // مآذن
+  [[-430, -470], [430, -470], [-470, 420], [470, 420], [0, -640], [0, 640]].forEach(function (m) { s += circle(AX + m[0], AY + m[1], 30, STONE, true, 2.4) + circle(AX + m[0], AY + m[1], 16, "#e6dcc6", false, 2) + circle(AX + m[0], AY + m[1], 7, GOLD, false, 1.6); });
+  // سماعات على حافة الرواق وشها للصحن
+  if (o.spk > 0) for (var si = 0; si < 16; si++) { var sa = si / 16 * 6.283 + 0.2, sx = AX + Math.cos(sa) * 500, sy = AY + Math.sin(sa) * 500, dir = sa * 57.3 + 180; s += G(sx, sy, pop(clamp(o.spk * 16 - si)), spk(0, 0, 0.8, dir, 0, t)) + arcs(sx, sy, dir, 28, t + si * 0.3, 3, BLUE, 110, o.spk, 0.9, 3.4); }
+  return s;
+}
+// 0: ليه في الحرم، وسط ملايين المصلين، بتسمع صوت الإمام صافي؟ (تصوير جوي)
+shot(0, camMove([320, 600, 0.62], [320, 640, 1.15]), function (u, d, t) {
+  return '<g transform="rotate(' + f(u * 2.2) + ' ' + AX + ' ' + AY + ')">' + aerial(t, { spk: clamp((u - 0.9) / 1.0) }) + '</g>' +
+    bubble("الله أكبر", AX, AY - 150, (u - 0.5) / 0.4, BLUE, 32) + tag("ملايين المصلين", AX, AY + 250, (u - 0.9) / 0.4, OLIVE, 28) +
+    tag("صافي", AX - 150, AY - 300, (u - 2.0) / 0.4, BLUE, 30) + tag("صدى؟", AX + 140, AY - 300, (u - 3.0) / 0.4, ORANGE, 30) + crossMark(AX + 140, AY - 300, 0.7, (u - 3.6) / 0.4);
 });
 // 1: والمكان واسع ورخام وأعمدة وقباب
 shot(1, camMove([320, 640, 1.05], [320, 560, 0.95]), function (u, d, t) {
