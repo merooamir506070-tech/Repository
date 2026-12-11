@@ -405,19 +405,26 @@ shot(6, camMove([300, 520, 1.0], [300, 500, 1.12]), function (u, d, t) {
   s += label(SX - 60, SY - 60, 120, 260, "هوا", BLUE, ease((u - 0.6) / 0.6), 28) + label(SX + 60, SY + 140, 520, 860, "لبن", GREY, ease((u - 1.0) / 0.6), 28);
   return s;
 });
-// 7: البيبي حاسس إنه شبع وبيسيب الببرونة
-shot(7, camMove([320, 560, 1.0], [320, 560, 1.06]), function (u, d, t) {
-  var k = ease((u - 0.3) / 1.2), m = ease((u - 1.4) / 0.8), s = paper();
-  s += G(200, 560, 2.6, babyHead({ smile: k > 0.6 }, t)) + bottle(lerp(400, 520, m), 560 - 40 * m, 0.9, t, 0.6, { rot: lerp(-100, -60, m) });
-  s += gauge(560, 380, k * 0.95, "شبعان") + tag("بدري!", 330, 860, (u - 1.8) / 0.4, ORANGE, 32);
+// 7: البيبي كامل: حاسس إنه شبع، فبيبعد الببرونة ويسيبها، والمؤشر بيتملى
+var FEED_OFF = Object.assign({}, FEED, { hd: [-96, -150], elF: [-34, -78], haF: [6, -96], elB: [-24, -86], haB: [18, -104] });
+shot(7, camMove([320, 600, 1.0], [320, 590, 1.05]), function (u, d, t) {
+  var k = ease((u - 0.3) / 1.2), m = ease((u - 1.3) / 0.8), bx = 330, by = 820, bs = 1.8;
+  var s = paper() + E(320, 860, 290, 40, RUG, 2.4) + pillow(300, 820, 440, 90, -8, PILLA);
+  var P = lerpPose(FEED, FEED_OFF, m);
+  var mx = bx - 48 * bs, my = by - 147 * bs;
+  s += bottle(lerp(mx + 177, 470, m), lerp(my - 133, 850, m), 0.99 * lerp(1, 0.7, m), t, 0.55, { rot: lerp(-127, -84, m), inv: 1 });
+  s += baby(bx, by, bs, P, t, { sleep: m < 0.5, smile: m >= 0.5 });
+  if (m < 0.5) s += circle(bx + P.haF[0] * bs, by + P.haF[1] * bs, 10 * bs, SKINB, false, 2) + circle(bx + P.haB[0] * bs, by + P.haB[1] * bs, 9 * bs, SKINB, false, 1.8);
+  s += hourBar(80, 190, 480, k * 0.95, OLIVE, "شبعان", "") + tag("بدري!", 450, 330, (u - 1.8) / 0.4, ORANGE, 34);
   return s;
 });
-// 8: الساعة بتلف، والبيبي بيصحى جعان
-shot(8, camMove([320, 560, 1.0], [320, 580, 1.1]), function (u, d, t) {
-  var s = paper() + clockC(320, 340, 90, (u * 0.8) % 1, t, ORANGE);
-  var c = u > 0.9;
-  s += G(320, 680, 2.4, babyHead({ cry: c, sleep: !c }, t)) + (c ? cry(420, 600, 1, t) : zzz(420, 600, t, 1));
-  s += tag("جعان تاني", 320, 900, (u - 1.0) / 0.4, ORANGE, 30);
+// 8: الساعة بتلف، والبيبي كامل في سريره بيصحى يعيّط ويرفس
+shot(8, camMove([320, 580, 1.0], [320, 600, 1.06]), function (u, d, t) {
+  var c = u > 0.9, s = paper() + clockC(320, 300, 90, (u * 0.8) % 1, t, ORANGE);
+  var w = c ? 0.5 + 0.5 * Math.sin(t * 7) : 0;
+  s += crib(320, 960, 1.4, t) + baby(400, 872, 1.3, lerpPose(BACK, CURL, w), t, { cry: c, sleep: !c });
+  s += c ? cry(220, 760, 1, t) : zzz(250, 740, t, 1);
+  s += tag("جعان تاني", 320, 500, (u - 1.0) / 0.4, ORANGE, 32);
   return s;
 });
 // 9: انتفاخ: البيبي بيتلوّى وبيشد رجليه
