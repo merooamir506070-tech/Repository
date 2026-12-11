@@ -562,22 +562,78 @@ shot(21, camMove([450, 800, 1.5], [450, 820, 1.7]), function (u, d, t) {
   s += tub(t, { level: lv, inWater: op(1 - dr, sp) }) + '<path d="M560 ' + f(INB - pl * 120) + ' C 600 ' + f(INB - pl * 160) + ' 620 760 ' + TX1 + ' 712" stroke="#9aa0a6" stroke-width="3" fill="none" stroke-dasharray="4 3"/>' + R(548, INB - 8 - pl * 120, 24, 10, "#3e4248", 2, 3);
   return s + tag("فضّي", 450, 650, (u - 1.0) / 0.4, ORANGE, 26) + op(clamp((u - 1.0) / 0.4), arrow(450, 690, 450, 760 + 20 * Math.sin(t * 4), ORANGE, 5, 1));
 });
+// ══ فرانك بيا: نفس راجل فيديو الدش الساقع (من الجنب، باصص يمين)، بتيشيرت منقذ أحمر وبنطلون كحلي ══
+var SKINM = "#e3b58e", SKIND = "#d9a47c", HAIRG = "#3b3a38", LGC = "#d8483f", LGD = "#b0352e", LGS = "#c23f37", GTR = "#3d4a5c", GTRD = "#323d4c", SHOEB = "#4a3426", TEAL = "#3f8f8a", COFFEE = "#5a3a22";
+// o: towel (بالفوطة)، gasp (بيشهق)، smile، shiver (بيترعش)، pale (جلده باهت)، wet (نقط مية)
+function guyHead(o) {
+  var sk = o.pale ? "#ead2bd" : SKINM, s = "";
+  s += R(288, 455, 40, 50, sk, 4);
+  s += '<path d="M248,400 Q248,330 312,330 Q372,330 376,388 L388,410 L376,416 Q380,450 360,468 Q330,482 296,472 Q250,455 248,400 Z" fill="' + sk + '" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>';
+  s += '<path d="M244,398 Q236,318 312,318 Q378,318 380,372 Q372,356 350,352 Q318,348 300,360 Q284,372 284,398 Q276,414 262,422 Q248,416 244,398 Z" fill="' + HAIRG + '" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>';
+  s += '<path d="M262,350 Q280,336 300,334 M320,330 Q345,330 362,342 M252,380 Q256,362 270,352" stroke="#b8b4ac" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  s += E(292, 408, 11, 15, o.pale ? "#e0c2a8" : SKIND, 4);
+  if (o.gasp) { s += circle(352, 393, 9, "#fff", false, 3) + circle(354, 393, 4, INK, false, 0) + '<path d="M336 368 L366 360" stroke="' + INK + '" stroke-width="7" stroke-linecap="round"/>'; }
+  else s += circle(352, 393, 5, INK, false, 0) + '<path d="M338,376 L366,372" stroke="' + INK + '" stroke-width="7" stroke-linecap="round"/>';
+  s += '<path d="M338,436 Q360,426 384,438 Q364,450 338,442 Z" fill="' + HAIRG + '" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>';
+  if (o.gasp) s += E(360, 462, 11, 14, "#7a2b2b", 3);
+  else if (o.smile) s += '<path d="M344 452 Q358 466 370 450" stroke="' + INK + '" stroke-width="4" fill="none" stroke-linecap="round"/>';
+  else if (o.chatter) s += '<path d="M344 456 l5 -5 l5 5 l5 -5 l5 5" stroke="' + INK + '" stroke-width="3" fill="none"/>';
+  else s += '<path d="M348,456 L366,455" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>';
+  s += '<path d="M300,462 Q330,476 360,466" stroke="#8a7a6a" stroke-width="2" stroke-dasharray="2 6" fill="none"/>';
+  return s;
+}
+function guy(x, y, sc, t, o) {
+  o = o || {}; var sh = o.shiver ? Math.sin(t * 46) * 3 * o.shiver : 0, b = Math.sin(t * 2) * 2, s = "";
+  var sk = o.pale ? "#ead2bd" : SKINM, skd = o.pale ? "#e0c2a8" : SKIND;
+  if (o.towel) {
+    s += R(258, 980, 46, 130, skd, 4) + R(304, 980, 50, 130, sk, 4);
+    s += '<path d="M245,1105 L312,1105 Q322,1128 306,1135 L245,1135 Z" fill="' + TEAL + '" stroke="' + INK + '" stroke-width="4"/><path d="M298,1105 L376,1105 Q394,1128 376,1136 L298,1136 Z" fill="#4aa39d" stroke="' + INK + '" stroke-width="4"/>';
+    s += '<path d="M232,505 Q300,484 368,505 L378,760 L228,760 Z" fill="' + sk + '" stroke="' + INK + '" stroke-width="4"/>';
+    s += '<path d="M300,560 Q320,575 345,562 M300,600 Q330,610 350,598" stroke="#8a6a50" stroke-width="2" fill="none"/>';
+    if (o.bumps) for (var i = 0; i < 26; i++) s += circle(244 + hash(i) * 120, 520 + hash(i + 5) * 220, 3, skd, false, 1);
+    s += '<path d="M215,745 L392,745 L404,1000 L206,1000 Z" fill="#fbfaf6" stroke="' + INK + '" stroke-width="4"/>';
+    s += '<rect x="210" y="775" width="188" height="14" fill="' + TEAL + '"/><rect x="208" y="960" width="194" height="14" fill="' + TEAL + '"/>';
+    s += '<path d="M360,748 L372,860 L392,850" fill="none" stroke="' + INK + '" stroke-width="3"/>';
+    s += '<path d="M304,515 Q348,508 352,548 L348,700 Q346,735 325,740 Q304,735 305,700 Z" fill="' + skd + '" stroke="' + INK + '" stroke-width="4"/>';
+  } else {
+    s += R(250, 770, 55, 340, GTRD, 4) + R(300, 770, 60, 340, GTR, 4);
+    s += '<path d="M240,1105 L310,1105 Q322,1128 305,1135 L240,1135 Z" fill="#3d2a1e" stroke="' + INK + '" stroke-width="4"/><path d="M295,1105 L378,1105 Q398,1128 378,1136 L295,1136 Z" fill="' + SHOEB + '" stroke="' + INK + '" stroke-width="4"/>';
+    s += '<path d="M228,505 Q300,482 372,505 L388,782 L222,782 Z" fill="' + LGC + '" stroke="' + INK + '" stroke-width="4"/>';
+    s += R(222, 760, 166, 24, LGD, 4);
+    if (o.cup) s += '<path d="M302,512 Q348,505 352,545 L372,640 L340,660 L320,560 Z" fill="' + LGS + '" stroke="' + INK + '" stroke-width="4"/>' + G(392, 610, 1.6, R(-20, -26, 40, 46, "#f4efe0", 2.4, 4) + '<path d="M20 -16 q16 0 16 14 q0 14 -16 14" fill="none" stroke="' + INK + '" stroke-width="2.4"/>' + R(-16, -22, 32, 8, COFFEE, 0));
+    else s += '<path d="M302,512 Q348,505 352,545 L347,712 L305,712 Z" fill="' + LGS + '" stroke="' + INK + '" stroke-width="4"/>' + R(303, 706, 46, 20, LGD, 4) + E(327, 750, 21, 25, sk, 4);
+  }
+  s += guyHead(o);
+  if (!o.towel) s += '<path d="M276,500 Q308,518 340,500" stroke="#5e1a22" stroke-width="6" fill="none"/>';
+  if (o.wet) for (var j = 0; j < 5; j++) { var p = (t * 0.8 + j / 5) % 1; s += op(1 - p, dropS(250 + j * 30, 420 + j * 60 + p * 90, 0.35, WATER)); }
+  return '<g transform="translate(' + f(x + sh) + ' ' + f(y) + ') scale(' + f(sc * 0.52) + ') translate(-310 ' + f(-1135 + b) + ')">' + s + '</g>';
+}
+function swimmer(x, y, t) { var b = Math.sin(t * 2.4) * 6; return circle(x, y + b, 20, SKIN, false, 2.4) + '<path d="M' + (x - 18) + ' ' + f(y - 6 + b) + ' C' + (x - 14) + ' ' + f(y - 26 + b) + ' ' + (x + 16) + ' ' + f(y - 26 + b) + ' ' + (x + 18) + ' ' + f(y - 6 + b) + '" fill="' + HAIRG + '" stroke="' + INK + '" stroke-width="1.8"/>' + '<path d="' + waterSurf(x - 50, x + 50, y + 8, t, 3) + '" stroke="' + WATERD + '" stroke-width="3" fill="none"/>'; }
 // 22: فرانك بيا صوّر حالات غرق على الشط
 shot(22, camMove([330, 680, 1.15], [340, 680, 1.22]), function (u, d, t) {
-  var s = paper() + sunS(520, 260, 40, t) + R(-200, 820, 1100, 400, "#ead7a8", 0) + R(-200, 820, 1100, 400, "url(#hatch)", 0) + sea(t, 700);
+  var s = beach(t);
   s += R(110, 580, 140, 14, "#b98a5a", 2.4, 3) + line(120, 594, 90, 900, "#a37845", 8) + line(240, 594, 270, 900, "#a37845", 8) + line(110, 700, 260, 700, "#a37845", 5) + R(140, 540, 80, 40, "#d8483f", 2.2, 3);
-  s += figure(180, 580, 1.0, t, "#d8483f");
-  s += movieCam(420, 760, 0.9, t) + figure(500, 900, 1.3, t, "#6b8fb3");
-  return s + tag("فرانك بيا", 320, 330, (u - 0.8) / 0.4, BLUE, 30) + nb("السبعينات", 320, 430, (u - 1.6) / 0.4, 22);
+  s += swimmer(470, 735, t) + swimmer(590, 760, t + 1.3);
+  s += guy(160, 594, 0.62, t, { smile: 1 }) + movieCam(250, 532, 0.55, t);
+  s += kid(340, 1000, 0.75, t, { flip: 1, smile: 1, hand: [-40, -180] }) + G(390, 990, 0.8, shape("M-22 -40 L22 -40 L16 0 L-16 0 Z", "#f2c14e", false, 2.2) + '<path d="M-20 -40 Q0 -70 20 -40" stroke="' + INK + '" stroke-width="2.2" fill="none"/>');
+  return s + tag("فرانك بيا", 430, 300, (u - 0.8) / 0.4, BLUE, 30) + nb("السبعينات", 430, 400, (u - 1.6) / 0.4, 22);
 });
-// 23: بيغرق في صمت
-shot(23, camMove([320, 620, 1.15], [320, 630, 1.25]), function (u, d, t) {
-  var s = paper() + R(70, 380, 500, 440, "#2f3640", 2.6, 6);
-  for (var i = 0; i < 9; i++) s += R(84 + i * 54, 392, 24, 18, PAPER, 0, 3) + R(84 + i * 54, 790, 24, 18, PAPER, 0, 3);
-  var id = "fm" + (++CLIPN), bob = Math.sin(t * 2.2) * 6;
-  s += '<clipPath id="' + id + '"><rect x="100" y="420" width="440" height="360"/></clipPath><g clip-path="url(#' + id + ')"><rect x="100" y="420" width="440" height="360" fill="#e9eef0"/>';
-  s += circle(320, 600 + bob, 50, SKIN, false, 2.4) + '<path d="M276 572 C290 540 350 540 366 574" fill="' + HAIRS + '" stroke="' + INK + '" stroke-width="2"/>' + E(302, 596 + bob, 5, 6, INK, 0) + E(338, 596 + bob, 5, 6, INK, 0) + '<path d="M300 578 l10 4 M340 578 l-10 4" stroke="' + INK + '" stroke-width="2.4"/>';
-  s += '<path d="' + waterSurf(90, 560, 630, t, 4) + ' L560 800 L90 800 Z" fill="' + WATER + '" opacity=".75" stroke="' + WATERD + '" stroke-width="3"/>' + '</g>';
-  s += speaker(320, 300, 1.3, true, (u - 0.6) / 0.4);
-  return s + tag("في صمت", 320, 880, (u - 2.6) / 0.4, ORANGE, 34);
+// 23: بيغرق في صمت: في البحر، الراس على سطح المية والبوق عند المية، والدراعات تحت المية بتضغط على الجنب (مفيش تلويح)
+function beach(t) { return paper() + sunS(520, 260, 40, t) + R(-400, 820, 1500, 600, "#ead7a8", 0) + R(-400, 820, 1500, 600, "url(#hatch)", 0) + sea(t, 700); }
+function drowner(x, y, t) {
+  var b = Math.sin(t * 2.2) * 7, p = Math.sin(t * 3) * 10, g = "";
+  g += tube([[-14, 120], [-18, 220]], 26, GTR) + tube([[14, 120], [20, 220]], 26, GTR);
+  [-1, 1].forEach(function (sd) { g += tube([[sd * 30, 44], [sd * 80, 70 + p * 0.4], [sd * 120, 60 + p]], 20, SKINM) + circle(sd * 122, 60 + p, 10, SKINM, false, 2); });
+  g += shape("M-34 34 Q0 22 34 34 L38 130 L-38 130 Z", LGC, true, 2.4) + R(-9, 6, 18, 30, SKINM, 2);
+  g += G(0, -20, 1, circle(0, 0, 30, SKINM, false, 2.4) + '<path d="M-30 -4 C-30 -40 30 -40 30 -4 C20 -22 -20 -22 -30 -4 Z" fill="' + HAIRG + '" stroke="' + INK + '" stroke-width="1.8"/>' + '<path d="M-14 -2 q6 4 12 0 M4 -2 q6 4 12 0" stroke="' + INK + '" stroke-width="2.4" fill="none"/>' + E(2, 18, 7, 5, "#7a3a30", 1.6), -18);
+  return G(x, y + b, 1, g);
+}
+shot(23, camMove([400, 700, 1.12], [420, 710, 1.25]), function (u, d, t) {
+  var x = 420, y = 700, b = Math.sin(t * 2.2) * 7, s = paper() + sunS(560, 220, 40, t) + R(-400, 690, 1500, 800, "#a9d6ea", 0) + sea(t, 690) + R(-400, 860, 1500, 700, WATER, 0, 0);
+  s += swimmer(230, 740, t + 0.7) + drowner(x, y, t);
+  var id = "dw" + (++CLIPN);
+  s += '<path d="' + waterSurf(-200, 900, y - 6 + b * 0.3, t, 4) + ' L900 1300 L-200 1300 Z" fill="' + WATER + '" opacity=".55"/>' + '<path d="' + waterSurf(-200, 900, y - 6 + b * 0.3, t, 4) + '" stroke="' + WATERD + '" stroke-width="3" fill="none"/>';
+  s += label(x - 100, y + 66, 260, 1010, "الدراعات تحت المية", BLUE, ease((u - 1.4) / 0.5), 20);
+  s += speaker(560, 560, 1.2, true, (u - 0.6) / 0.4);
+  return s + tag("في صمت", 400, 460, (u - 2.6) / 0.4, ORANGE, 34);
 });
