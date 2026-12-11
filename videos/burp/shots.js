@@ -326,7 +326,8 @@ function bottle(x, y, s, t, level, o) {
   g += R(-48, -166, 96, 34, "#8fb3c9", 2.4, 6);
   g += '<clipPath id="' + id + '"><rect x="-50" y="-132" width="100" height="290" rx="22"/></clipPath>';
   g += R(-50, -132, 100, 290, "#f6f3ea", 2.6, 22);
-  g += '<g clip-path="url(#' + id + ')"><rect x="-60" y="' + f(top + Math.sin(t * 3) * 3) + '" width="120" height="400" fill="' + MILK + '"/><rect x="-60" y="' + f(top) + '" width="120" height="400" fill="url(#hatch)" opacity=".4"/>';
+  if (o.inv) { var bot = lerp(-132, 150, clamp(level)); g += '<g clip-path="url(#' + id + ')"><rect x="-60" y="-140" width="120" height="' + f(bot + 140 + Math.sin(t * 3) * 3) + '" fill="' + MILK + '"/><rect x="-60" y="-140" width="120" height="' + f(bot + 140) + '" fill="url(#hatch)" opacity=".4"/>'; top = -140; }
+  else g += '<g clip-path="url(#' + id + ')"><rect x="-60" y="' + f(top + Math.sin(t * 3) * 3) + '" width="120" height="400" fill="' + MILK + '"/><rect x="-60" y="' + f(top) + '" width="120" height="400" fill="url(#hatch)" opacity=".4"/>';
   for (var i = 0; i < (o.bub || 0); i++) { var p = (t * 0.4 + hash(i)) % 1, by = lerp(150, top + 10, p); if (by > top) g += circle(-30 + hash(i + 5) * 60 + Math.sin(t * 3 + i) * 4, by, 4 + hash(i + 2) * 5, "#cfe3ee", false, 1.2); }
   g += '</g><rect x="-50" y="-132" width="100" height="290" rx="22" fill="none" stroke="' + INK + '" stroke-width="2.6"/>';
   if (o.marks) for (var j = 0; j < 8; j++) { var my = 140 - j * 32; g += line(26, my, 46, my, INK, 2); }
@@ -358,14 +359,21 @@ shot(1, camMove([320, 600, 1.0], [320, 600, 1.1]), function (u, d, t) {
   s += op(k, line(330, 550, 330, 690, INK, 2, ' stroke-dasharray="6 6"')) + qMark(520, 280, (u - 1.4) / 0.4, t, 0.7);
   return s;
 });
-// 2: البيبي بيرضع: لبن وفقاعات هوا داخلين بوقه
-shot(2, camMove([320, 560, 1.0], [330, 560, 1.12]), function (u, d, t) {
-  var s = paper(), hs = 3.2;
-  s += G(220, 560, hs, babyHead({ sleep: 0 }, t));
-  s += bottle(470, 560, 1.0, t, 0.65, { rot: -100, bub: 10 });
-  var mx = 220 + 36 * hs, my = 560 + 22 * hs;
-  for (var i = 0; i < 8; i++) { var p = (t * 0.9 + i / 8) % 1, air = i % 2 == 1 && u > 1.6; s += circle(lerp(mx + 50, mx - 30, p), my + Math.sin(i * 2 + t * 4) * 6, air ? 10 : 7, air ? "#cfe3ee" : MILK, false, 1.4); }
-  s += label(mx + 30, my - 6, 470, 820, "لبن", GREY, ease((u - 0.5) / 0.6), 26) + label(mx + 10, my + 8, 330, 880, "هوا", BLUE, ease((u - 2.0) / 0.6), 26);
+// 2: البيبي كامل بيرضع من الببرونة، ودايرة تكبير على بوقه: لبن وفقاعات هوا داخلين
+var FEED = { hip: [0, -34], s1: [-26, -60], s2: [-50, -88], nk: [-70, -114], hd: [-86, -157], sh: [-62, -104], elF: [-30, -110], haF: [-17, -167], elB: [-20, -120], haB: [0, -183], knF: [50, -70], ftF: [90, -40], knB: [44, -62], ftB: [84, -34] };
+shot(2, camMove([320, 600, 1.0], [320, 580, 1.06]), function (u, d, t) {
+  var bx = 330, by = 820, bs = 1.8, s = paper() + E(320, 860, 290, 40, RUG, 2.4) + pillow(300, 820, 440, 90, -8, PILLA);
+  var P = FEED, sw = Math.sin(t * 4) * 1.5; P = Object.assign({}, FEED, { hd: [FEED.hd[0] + sw * 0.3, FEED.hd[1] + sw] });
+  s += baby(bx, by, bs, P, t, { sleep: 1 });
+  var mx = bx - 48 * bs, my = by - 147 * bs + sw * bs;
+  s += bottle(mx + 177, my - 133, 0.99, t, 0.65, { rot: -127, bub: 8, inv: 1 });
+  s += circle(bx + P.haF[0] * bs, by + P.haF[1] * bs, 10 * bs, SKINB, false, 2) + circle(bx + P.haB[0] * bs, by + P.haB[1] * bs, 9 * bs, SKINB, false, 1.8);
+  // دايرة التكبير على البوق
+  var inn = G(-70, 0, 2.2, babyHead({ sleep: 1 }, t)) + bottle(150, -20, 0.8, t, 0.65, { rot: -100 });
+  var ix = -70 + 36 * 2.2, iy = 22 * 2.2;
+  for (var i = 0; i < 8; i++) { var p = (t * 0.9 + i / 8) % 1, air = i % 2 == 1 && u > 1.6; inn += circle(lerp(ix + 50, ix - 30, p), iy + Math.sin(i * 2 + t * 4) * 5, air ? 9 : 6, air ? "#cfe3ee" : MILK, false, 1.3); }
+  s += op(ease((u - 0.3) / 0.4), line(mx, my, 200, 360, INK, 2, ' stroke-dasharray="6 6"')) + inset(200, 290, 140, inn, (u - 0.3) / 0.4);
+  s += label(mx + 10, my, 470, 650, "لبن", GREY, ease((u - 0.8) / 0.6), 26) + tag("+ هوا", 470, 300, (u - 2.0) / 0.4, BLUE, 30);
   return s;
 });
 // 3: تلات أسباب: الببرونة، العياط، اللبن السريع
