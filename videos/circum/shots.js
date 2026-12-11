@@ -311,6 +311,36 @@ function reliefWall(t) {
   var fl = 0.7 + 0.3 * Math.sin(t * 9) * Math.sin(t * 3.3);
   return s + '<circle cx="320" cy="520" r="' + f(560 * fl) + '" fill="url(#glowO)" opacity=".22"/>';
 }
+
+// ── بردية حقيقية الشكل: ألياف بالطول والعرض، حروف مقطّعة، لفّتين على الجناب، كتابة هيراطيقي بالحبر الأسود وأول كلمة بالأحمر، ورسمة عين حورس
+var PAPY = "#e4cf98", PAPYD = "#c9ad6e", PINK = "#2b2219", PRED = "#a8382a";
+function papyrus(x, y, s, k, t) {
+  k = ease(k); if (k <= 0) return ""; var W = 470, H = 330, w = W * k, g = "";
+  // الحافة المقطّعة
+  var P = [], n = 26, i; for (i = 0; i <= n; i++) P.push([-w / 2 + w * i / n, -H / 2 + (hash(i) - 0.5) * 8]); for (i = 0; i <= 18; i++) P.push([w / 2 + (hash(i + 40) - 0.5) * 6, -H / 2 + H * i / 18]); for (i = n; i >= 0; i--) P.push([-w / 2 + w * i / n, H / 2 + (hash(i + 70) - 0.5) * 10]); for (i = 18; i >= 0; i--) P.push([-w / 2 + (hash(i + 99) - 0.5) * 6, -H / 2 + H * i / 18]);
+  var D = poly(P) + " Z", in_ = "";
+  in_ += '<rect x="-300" y="-200" width="600" height="400" fill="' + PAPY + '"/>';
+  for (i = 0; i < 40; i++) in_ += line(-300, -170 + i * 8.6, 300, -170 + i * 8.6 + (hash(i) - 0.5) * 3, PAPYD, 1 + hash(i + 3) * 1.4, ' opacity="' + f(0.35 + hash(i + 5) * 0.35) + '"');
+  for (i = 0; i < 30; i++) in_ += line(-250 + i * 17, -170, -250 + i * 17 + (hash(i + 8) - 0.5) * 4, 170, PAPYD, 1, ' opacity=".25"');
+  // فواصل الأوراق المتلزقة
+  in_ += line(-80, -170, -80, 170, "#b89a5c", 2.2, ' opacity=".55"') + line(90, -170, 90, 170, "#b89a5c", 2.2, ' opacity=".55"');
+  // بقع وتآكل
+  in_ += E(150, 110, 30, 16, "#b8975a", 0, ' opacity=".35"') + E(-170, -120, 20, 12, "#b8975a", 0, ' opacity=".3"');
+  // رسمة عين حورس شمال
+  in_ += G(-160, -40, 1.1, '<path d="M-50 0 C-30 -26 30 -26 50 0 C30 18 -30 18 -50 0 Z" fill="none" stroke="' + PINK + '" stroke-width="4"/>' + circle(0, -2, 11, PINK, false, 0) + '<path d="M-50 -16 C-20 -40 30 -38 56 -22" stroke="' + PINK + '" stroke-width="5" fill="none"/><path d="M50 0 L80 0" stroke="' + PINK + '" stroke-width="4"/><path d="M-4 14 L-12 48 M-12 48 C-18 60 -34 60 -36 50" stroke="' + PINK + '" stroke-width="4" fill="none"/><path d="M14 14 C26 34 44 40 56 36 L52 52" stroke="' + PINK + '" stroke-width="4" fill="none"/>');
+  in_ += R(-218, 60, 116, 4, PRED, 0) + R(-218, 70, 116, 2, PINK, 0);
+  // سطور الكتابة (هيراطيقي): خطوط مقطّعة بحبر، أول كلمة في كل فقرة بالأحمر
+  for (var r = 0; r < 9; r++) { var yy = -130 + r * 32, xx = -80 + 10; var j = 0; while (xx < 200 && j < 14) { var lw = 10 + hash(r * 13 + j) * 22, col = (r % 4 == 0 && j < 2) ? PRED : PINK, h2 = hash(r * 7 + j * 3);
+      in_ += '<path d="M' + f(xx) + ' ' + f(yy) + ' q' + f(lw * 0.3) + ' ' + f(-8 - h2 * 6) + ' ' + f(lw * 0.6) + ' 0 t' + f(lw * 0.4) + ' ' + f(h2 * 6 - 2) + '" stroke="' + col + '" stroke-width="' + f(3 + h2 * 1.4) + '" fill="none" stroke-linecap="round"/>';
+      if (h2 > 0.7) in_ += circle(xx + lw + 4, yy - 2, 2.4, col, false, 0);
+      xx += lw + 8; j++; } }
+  g += '<g transform="translate(4 8)" opacity=".3"><path d="' + D + '" fill="#000"/></g>';
+  g += clipD(D, G(-W / 2 + w / 2 - w / 2 + (w - W) / 2 + W / 2 - w / 2, 0, 1, "") + G(0, 0, 1, '<g transform="translate(' + f((w - W) / 2 * 0) + ' 0)">' + in_ + '</g>')) + '<path d="' + D + '" fill="none" stroke="#9b7d45" stroke-width="2"/>';
+  // اللفّتين على الجناب
+  var roll = function (rx) { var r0 = R(rx - 18, -H / 2 - 12, 36, H + 24, PAPYD, 2.4, 18) + '<rect x="' + f(rx - 18) + '" y="' + f(-H / 2 - 12) + '" width="36" height="' + f(H + 24) + '" rx="18" fill="url(#hatch)"/>'; for (var q = 0; q < 3; q++) r0 += E(rx, -H / 2 - 4, 16 - q * 5, 6 - q * 1.6, q ? PAPY : PAPYD, 1.4); return r0; };
+  g += roll(-w / 2 - 10) + roll(w / 2 + 10);
+  return G(x, y, s, g);
+}
 // ══════════════ المشاهد ══════════════
 // واجهة عيادة كبيرة: مبنى بشبابيك، لافتة كبيرة بصليب أخضر بينوّر، تندة، وباب إزاز عالي
 function clinicFront(t) {
@@ -459,7 +489,7 @@ shot(20, camMove([320, 560, 1.0], [320, 560, 1.04]), function (u, d, t) {
 });
 // 21: أقدم العمليات: لفّة بردي بتتفرد وعلامة استفهام
 shot(21, camMove([320, 540, 1.1], [320, 540, 1.0]), function (u, d, t) {
-  return tombWall(t) + scroll(320, 540, 1.2, (u - 0.2) / 1.2, t) + qMark(320, 540, (u - 1.2) / 0.4, t, 1.1);
+  return tombWall(t) + papyrus(320, 560, 1.1, (u - 0.2) / 1.4, t) + qMark(320, 230, (u - 1.4) / 0.4, t, 1.0);
 });
 // 22: مقبرة عنخ ما حور في سقارة: نقش لكاهن بيعمل طهارة لشاب
 shot(22, camMove([320, 560, 1.1], [320, 540, 1.0]), function (u, d, t) {
