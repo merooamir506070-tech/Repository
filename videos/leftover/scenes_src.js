@@ -109,7 +109,7 @@ function dizzy(x, y, t, k) { var s = ""; for (var i = 0; i < 3; i++) { var a = t
 // 0: الأكل على الرخامة بالليل وزيزو بيطفي النور ويمشي
 shot(0, camMove([320, 560, 1.0], [300, 560, 1.12]), function (u, d, t) {
   var s = kitchen(t, { clock: 23 + u * 0.08 }), k = ease((u - 1.4) / 1.6);
-  s += zizo(lerp(ZX + 40, -140, k), FLY, 0.8, t, { hand: [60, -300] });
+  s += mom(lerp(ZX + 40, -140, k), FLY, 0.8, t, { hand: [60, -300] });
   s += tag("طول الليل", 320, 330, (u - 1.0) / 0.4, BLUE, 26) + tag("أوعى!", 300, 440, (u - 2.6) / 0.4, RED, 40);
   return s;
 });
@@ -168,7 +168,7 @@ function fmt(n) { return ar(String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "٬")); }
 // 8: الصبح: أسخّنه والبكتيريا تموت
 shot(8, camMove([300, 560, 1.0], [240, 540, 1.1]), function (u, d, t) {
   var k = ease((u - 0.2) / 1.2), s = kitchen(t, { day: 1, clock: 8, potX: lerp(300, 100, k), pot: { fire: ease((u - 1.4) / 0.4), steam: 0.6 } });
-  s += zizo(ZX + 160, FLY, 0.8, t, { hand: [-60, -320], smile: 1 });
+  s += mom(ZX + 160, FLY, 0.8, t, { hand: [-60, -320], smile: 1 });
   s += tag("أسخّنه", 380, 340, (u - 1.6) / 0.4, ORANGE, 30);
   return s;
 });
@@ -230,7 +230,7 @@ shot(15, camMove([320, 560, 1.0], [320, 540, 1.1]), function (u, d, t) {
 // 16: الريحة والطعم ممكن يبقوا طبيعيين
 shot(16, camMove([300, 560, 1.0], [320, 560, 1.12]), function (u, d, t) {
   var s = kitchen(t, { day: 1, clock: 8, noPot: 1 }) + plate(380, CTOP - 4, 0.9, t, { steam: 0.5 });
-  s += zizo(ZX + 30, FLY, 0.8, t, { hand: [70, -330], smile: 1, lean: 8 });
+  s += mom(ZX + 30, FLY, 0.8, t, { hand: [70, -330], smile: 1, lean: 8 });
   for (var i = 0; i < 3; i++) { var q = wrap(t * 0.6 + i / 3, 0, 1); s += op(1 - q, '<path d="M' + f(360 - q * 120) + ' ' + f(560 - q * 60) + ' q10 -14 20 0 q10 14 20 0" stroke="' + OLIVE + '" stroke-width="4" fill="none"/>'); }
   s += check(400, 300, (u - 1.0) / 0.4) + tag("طبيعي؟!", 400, 420, (u - 2.2) / 0.4, RED, 28) + toxin(380, 540, 0.5, t, ease((u - 2.4) / 0.4));
   return s;
@@ -238,7 +238,7 @@ shot(16, camMove([300, 560, 1.0], [320, 560, 1.12]), function (u, d, t) {
 // 17: ترجيع ومغص وإسهال بعد ساعة بس
 shot(17, camMove([300, 560, 1.0], [260, 560, 1.15]), function (u, d, t) {
   var s = kitchen(t, { day: 1, clock: 9, noPot: 1 }) + plate(380, CTOP - 4, 0.9, t);
-  s += zizo(ZX + 30 + Math.sin(t * 20) * 2, FLY, 0.8, t, { hand: [24, -340], lean: 10 }) + dizzy(ZX + 34, 450, t, ease((u - 0.4) / 0.4));
+  s += mom(ZX + 30 + Math.sin(t * 20) * 2, FLY, 0.8, t, { hand: [24, -340], lean: 10 }) + dizzy(ZX + 34, 450, t, ease((u - 0.4) / 0.4));
   s += wordChip("ترجيع", 420, 260, (u - 0.6) / 0.4, "#f8e0d8") + wordChip("مغص", 420, 340, (u - 1.0) / 0.4, "#f8e0d8") + wordChip("إسهال", 420, 420, (u - 1.4) / 0.4, "#f8e0d8");
   s += numBox("ساعة واحدة", 320, 1000, (u - 3.0) / 0.4, 26);
   return s;
@@ -248,7 +248,7 @@ shot(18, camMove([360, 560, 1.0], [400, 560, 1.06]), function (u, d, t) {
   var dr = ease((u - 0.6) / 0.6) - ease((u - 3.2) / 0.5), mv = ease((u - 1.4) / 1.4);
   var s = kitchen(t, { clock: 19 + 2 * ease(u / 3), door: dr, noPot: 1 });
   s += pot(lerp(300, 555, mv), lerp(CTOP, 700, mv), lerp(0.85, 0.55, mv), t, { steam: 0.3 * (1 - mv) });
-  s += zizo(ZX + 60 + 120 * mv, FLY, 0.8, t, { hand: [120, -330] });
+  s += mom(ZX + 60 + 120 * mv, FLY, 0.8, t, { hand: [120, -330] });
   s += numBox("ساعتين بالكتير", 320, 120, (u - 1.0) / 0.4, 28);
   return s;
 });
