@@ -507,12 +507,51 @@ shot(19, camMove([300, 680, 1.25], [60, 660, 1.1]), function (u, d, t) {
   s += mama(x, FLOOR, MS, t, { stand: 1, smile: 1, armP: [[8, -434], [40, -350], [80, -372]], inHand: op(w, bund) });
   return s + tag("خده معاك", x + 40, 330, (u - 1.4) / 0.4, OLIVE, 28) + check(x + 150, 430, (u - 1.8) / 0.3);
 });
+// ══ الأخ الكبير: نفس ولد فيديو المقارنة (تيشيرت أزرق) ══
+var KIDSH0 = "#4f9a6a", BRO = "#5a9bd5", KIDPA = "#5c7590", HAIRC = "#2f2a26", SNEAK = "#e07a2e", SHORTS = "#c9a26a";
+function kid(x, y, s, t, o) {
+  o = o || {}; var KIDSH = o.shirt || KIDSH0, g = "", sh = (o.shake || 0) * Math.sin(t * 38) * 2.2, br = Math.sin(t * 2.4) * 1.2;
+  var lg = function (a, col) { return '<path d="M0 -130 L' + f(a) + ' -10" stroke="' + INK + '" stroke-width="25" stroke-linecap="round"/><path d="M0 -130 L' + f(a) + ' -10" stroke="' + col + '" stroke-width="19" stroke-linecap="round"/>' + E(a - 10, -6, 22, 9, "#c84a3a", 2); };
+  var main = !o.shirt;
+  if (main) {   // الطفل الأساسي: شورت وشراب أبيض وكوتشي برتقالي
+    var lg2 = function (a, col) { return '<path d="M0 -110 L' + f(a) + ' -16" stroke="' + INK + '" stroke-width="21" stroke-linecap="round"/><path d="M0 -110 L' + f(a) + ' -16" stroke="' + col + '" stroke-width="15" stroke-linecap="round"/>' + '<path d="M' + f(a * 0.82) + ' -34 L' + f(a) + ' -14" stroke="' + INK + '" stroke-width="20" stroke-linecap="round"/><path d="M' + f(a * 0.82) + ' -34 L' + f(a) + ' -14" stroke="#fff" stroke-width="14" stroke-linecap="round"/>' + shape("M" + f(a - 30) + " -2 C" + f(a - 30) + " -18 " + f(a + 6) + " -22 " + f(a + 14) + " -8 L" + f(a + 14) + " 0 Z", SNEAK, false, 2) + R(a - 32, -3, 48, 6, "#fff", 1.6, 2); };
+    g += lg2(8, SKINS) + lg2(-6, SKINB);
+    g += shape("M-30 -96 L-32 -146 L32 -146 L30 -96 L4 -96 L0 -112 L-4 -96 Z", SHORTS, true, 2.2);
+  } else {
+    g += lg(8, "#4c6480") + lg(-6, KIDPA);
+    g += shape("M-26 -120 L-30 -142 L30 -142 L26 -120 Z", KIDPA, false, 2.2);
+  }
+  var bd = "";
+  // دراع ورا
+  bd += '<path d="M4 -236 L10 -160" stroke="' + INK + '" stroke-width="19" stroke-linecap="round"/><path d="M4 -236 L10 -160" stroke="' + (main ? SKINS : "#c88f2c") + '" stroke-width="14" stroke-linecap="round"/>' + (main ? '<path d="M4 -236 L6 -208" stroke="' + INK + '" stroke-width="21" stroke-linecap="round"/><path d="M4 -236 L6 -208" stroke="#3f7f57" stroke-width="15" stroke-linecap="round"/>' : "") + circle(10, -154, 8, SKINB, false, 1.6);
+  bd += shape("M-30 -140 L-32 -236 Q0 -258 32 -236 L30 -140 Z", KIDSH, !main, 2.4);
+  if (main) bd += clipD("M-30 -140 L-32 -236 Q0 -258 32 -236 L30 -140 Z", line(-40, -218, 40, -218, "#f4efe0", 7) + line(-40, -192, 40, -192, "#f4efe0", 7) + line(-40, -166, 40, -166, "#f4efe0", 7)) + shape("M-30 -140 L-32 -236 Q0 -258 32 -236 L30 -140 Z", "none", false, 2.4);
+  bd += R(-8, -262, 16, 16, SKINB, 2) + circle(0, -300, 46, SKINB, false, 2.4);
+  if (main) { var cu = ""; for (var ci = 0; ci < 9; ci++) { var ca = -2.55 + ci * 0.36; cu += circle(Math.cos(ca) * 40, -300 + Math.sin(ca) * 40, 15, "#4a2c1c", false, 1.8); } bd += cu + circle(26, -316, 16, "#4a2c1c", false, 1.8) + circle(36, -290, 13, "#4a2c1c", false, 1.8); }
+  else bd += '<path d="M44 -304 C52 -350 0 -366 -34 -340 C-44 -332 -46 -322 -40 -322 C-20 -334 0 -334 12 -320 C20 -312 30 -298 44 -304 Z" fill="' + HAIRC + '" stroke="' + INK + '" stroke-width="1.8"/>';
+  bd += circle(14, -300, 9, SKINB, false, 1.6) + '<path d="M-45 -296 q-10 6 0 12" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2"/>';
+  if (o.closed || o.ears) bd += '<path d="M-30 -306 q-7 5 -14 0" stroke="' + INK + '" stroke-width="2.8" fill="none" stroke-linecap="round"/>';
+  else if (o.scared) bd += circle(-24, -306, 6.5, "#fff", false, 1.8) + circle(-27, -306, 3.2, INK, false, 0);
+  else bd += circle(-26, -306, 4, INK, false, 0);
+  bd += o.scared || o.ears ? line(-18, -324, -34, -318, INK, 2.6) : line(-18, -322, -34, -322, INK, 2.4);
+  bd += circle(-12, -284, 8, "#f0a58e", false, 0);
+  if (o.smile) bd += '<path d="M-36 -276 q8 8 16 0" stroke="' + INK + '" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+  else if (o.scared || o.cry) bd += E(-30, -272, 5, 6.5, "#8a3b3b", 1.6);
+  else bd += line(-36, -276, -24, -276, INK, 2.2);
+  if (o.cry) { var p = wrap(t * 1.3, 0, 1); bd += op(1 - p, dropS(-26, -290 + p * 40, 0.22, "#bfe0ef")); }
+  // الدراع اللي قدام
+  var hand = o.hand ? o.hand : o.ears ? [10, -300] : (o.hug ? [-50, -200] : [-6, -156]);
+  bd += '<path d="M-4 -236 Q' + f(o.ears ? -26 : -8) + ' ' + f(o.ears ? -250 : -200) + ' ' + f(hand[0]) + ' ' + f(hand[1]) + '" stroke="' + INK + '" stroke-width="19" stroke-linecap="round" fill="none"/><path d="M-4 -236 Q' + f(o.ears ? -26 : -8) + ' ' + f(o.ears ? -250 : -200) + ' ' + f(hand[0]) + ' ' + f(hand[1]) + '" stroke="' + (main ? SKINB : KIDSH) + '" stroke-width="14" stroke-linecap="round" fill="none"/>' + (main ? '<path d="M-4 -236 L-6 -206" stroke="' + INK + '" stroke-width="21" stroke-linecap="round"/><path d="M-4 -236 L-6 -206" stroke="' + KIDSH + '" stroke-width="15" stroke-linecap="round"/>' : "") + circle(hand[0], hand[1], 11, SKINB, false, 1.8);
+  g += '<g transform="translate(0 ' + f(br) + ')">' + bd + '</g>';
+  return '<g transform="translate(' + f(x + sh) + ' ' + f(y) + ') scale(' + f(o.flip ? -s : s) + ' ' + f(s) + ')">' + g + '</g>';
+}
+function tablet(x, y, s, t) { return G(x, y, s, R(-34, -24, 68, 48, "#2f3640", 2.4, 6) + R(-28, -18, 56, 36, "#9fd8f0", 0, 3) + circle(-10 + 10 * Math.sin(t * 3), -2, 6, ORANGE, false, 1.4) + R(6, 4, 14, 6, OLIVE, 0, 2)); }
 // 20: الكرسي مش حماية، والأخ الكبير مش مراقب
 shot(20, camMove([330, 720, 1.25], [330, 730, 1.32]), function (u, d, t) {
   var s = bathroom(t, { noPhone: 1 }) + tub(t, { inner: baby(t, { smile: 1 }), front: seat(BX0 + 10, INB, 0.75) });
-  s += figure(160, FLOOR, 1.6, t, "#6b8fb3");
-  s += crossMark(BX0 + 10, 760, 1.0, (u - 1.0) / 0.3) + tag("مش حماية", 470, 640, (u - 1.1) / 0.4, ORANGE, 24);
-  return s + crossMark(160, 760, 1.0, (u - 2.4) / 0.3) + tag("مش مراقب", 170, 600, (u - 2.5) / 0.4, ORANGE, 24);
+  s += kid(150, FLOOR, 1.0, t, { shirt: BRO, smile: 1, flip: 1, hand: [-58, -214] }) + tablet(212, FLOOR - 220, 0.9, t);
+  s += crossMark(BX0 + 60, 850, 0.8, (u - 1.0) / 0.3) + tag("مش حماية", 470, 640, (u - 1.1) / 0.4, ORANGE, 24);
+  return s + crossMark(150, 720, 1.0, (u - 2.4) / 0.3) + tag("مش مراقب", 215, 500, (u - 2.5) / 0.4, ORANGE, 24);
 });
 // 21: فضّي البانيو على طول
 shot(21, camMove([450, 800, 1.5], [450, 820, 1.7]), function (u, d, t) {
