@@ -172,26 +172,41 @@ var MILK = "#fbfaf2", MUSCLE = "#e2a596", CAV = "#f7e6dc", LINING = "#c0605a", P
 
 // ══ الحيوان المنوي: راس بيضاوي وديل متموج، ang = اتجاه الحركة (راديان) ══
 function sperm(x, y, ang, t, seed, s) {
-  s = s || 1; var d = "M0 0", w = t * 14 + seed * 2.1;
-  for (var i = 1; i <= 8; i++) d += " L" + f(-i * 5) + " " + f(Math.sin(w - i * 0.9) * (1 + i * 0.45));
+  s = s || 1; var P = [[0, 0]], w = t * 14 + seed * 2.1;
+  for (var i = 1; i <= 8; i++) P.push([-i * 5, Math.sin(w - i * 0.9) * (1 + i * 0.45)]);
+  var d = smooth(P);
   return '<g transform="translate(' + f(x) + ' ' + f(y) + ') rotate(' + f(ang * 57.2958) + ') scale(' + f(s) + ')"><path d="' + d + '" stroke="' + INK + '" stroke-width="2.2" fill="none" stroke-linecap="round"/>' + E(6, 0, 8, 5.4, MILK, 1.8) + '</g>';
 }
-// ══ قطاع الحوض من قدام ══
-var UT = "M190 330 C185 250 455 250 450 330 C455 440 395 560 372 620 L370 740 Q370 770 345 772 L295 772 Q270 770 270 740 L268 620 C245 560 185 440 190 330 Z";
-var CAVD = "M238 335 Q320 318 402 335 Q372 470 331 590 L329 772 L311 772 L309 590 Q268 470 238 335 Z";
-var PELV = "M40 240 Q40 120 160 120 L480 120 Q600 120 600 240 L600 690 Q600 900 430 945 L210 945 Q40 900 40 690 Z";
+// ══ قطاع الحوض من قدام (رسم ناعم من غير زوايا) ══
+var UT = "M320 252 C392 250 450 282 452 338 C455 410 420 500 380 568 C366 592 362 612 364 640 C366 690 372 730 362 762 C354 782 338 790 320 790 C302 790 286 782 278 762 C268 730 274 690 276 640 C278 612 274 592 260 568 C220 500 185 410 188 338 C190 282 248 254 320 252 Z";
+var ENDO = "M244 332 C268 318 300 328 320 334 C340 328 372 318 396 332 C406 340 402 356 394 374 C376 420 354 484 338 558 C334 578 332 600 332 620 C332 690 332 740 330 790 L310 790 C308 740 308 690 308 620 C308 600 306 578 302 558 C286 484 264 420 246 374 C238 356 234 340 244 332 Z";
+var CAVD = "M256 342 C276 332 302 338 320 343 C338 338 364 332 384 342 C390 350 386 362 380 376 C364 420 346 480 333 552 C330 572 328 596 328 620 C328 690 328 740 327 790 L313 790 C312 740 312 690 312 620 C312 596 310 572 307 552 C294 480 276 420 260 376 C254 362 250 350 256 342 Z";
+var VAG = "M266 730 C248 764 254 840 264 910 C268 950 270 975 272 992 Q320 1004 368 992 C370 975 372 950 376 910 C386 840 392 764 374 730 C358 708 282 708 266 730 Z";
+var VAGL = "M286 762 C276 804 280 872 290 932 C292 962 294 980 294 992 Q320 1000 346 992 C346 980 348 962 350 932 C360 872 364 804 354 762 C344 744 296 744 286 762 Z";
+var PELV = "M40 250 C40 170 90 120 170 120 L470 120 C550 120 600 170 600 250 L600 690 C600 830 520 930 420 945 L220 945 C120 930 40 830 40 690 Z";
 function X(m, x) { return m > 0 ? 640 - x : x; }
-function tubeP(m) { return [[X(m, 300), 400], [X(m, 250), 345], [X(m, 205), 318], [X(m, 170), 296], [X(m, 135), 280], [X(m, 100), 279]]; }
+// خط نص الأنبوبة (من الرحم للطرف) وعرضها
+var TC = [[204, 306], [174, 288], [144, 276], [116, 274], [92, 284]], TW = [7, 8, 10, 15, 20];
+function tubeP(m) { return [[X(m, 300), 410], [X(m, 262), 352], [X(m, 230), 322]].concat(TC.map(function (q) { return [X(m, q[0]), q[1]]; })); }
 function tubeSide(m, t) {
-  var p = 'M' + X(m, 205) + ' 318 C' + X(m, 150) + ' 285 ' + X(m, 110) + ' 268 ' + X(m, 72) + ' 296';
-  var s = '<path d="' + p + '" stroke="' + INK + '" stroke-width="19" fill="none" stroke-linecap="round"/><path d="' + p + '" stroke="' + MUSCLE + '" stroke-width="14" fill="none" stroke-linecap="round"/><path d="' + p + '" stroke="' + CAV + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
-  for (var i = 0; i < 5; i++) { var a = (-40 + i * 25 + Math.sin(t * 2 + i) * 6) * Math.PI / 180, q = 'M' + X(m, 74) + ' 298 L' + f(X(m, 74 - Math.cos(a) * 26)) + ' ' + f(298 + Math.sin(a) * 26); s += '<path d="' + q + '" stroke="' + INK + '" stroke-width="7" stroke-linecap="round"/><path d="' + q + '" stroke="' + MUSCLE + '" stroke-width="3.6" stroke-linecap="round"/>'; }
-  s += E(X(m, 110), 362, 38, 24, "#ecc7b4", 2.4) + '<ellipse cx="' + X(m, 110) + '" cy="362" rx="38" ry="24" fill="url(#hatch)"/>' + circle(X(m, 100), 356, 6, BONE, false, 1.4) + circle(X(m, 122), 368, 4, BONE, false, 1.2);
-  return s + line(X(m, 148), 362, X(m, 205), 345, INK, 3);
+  var C = TC.map(function (q) { return [X(m, q[0]), q[1]]; }), A = [], B = [], s = "";
+  for (var i = 0; i < C.length; i++) { var p0 = C[Math.max(0, i - 1)], p1 = C[Math.min(C.length - 1, i + 1)], dx = p1[0] - p0[0], dy = p1[1] - p0[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L; A.push([C[i][0] + nx * TW[i], C[i][1] + ny * TW[i]]); B.unshift([C[i][0] - nx * TW[i], C[i][1] - ny * TW[i]]); }
+  var e = C[C.length - 1];
+  // الأهداب: أصابع ناعمة حوالين فتحة الأنبوبة
+  for (var j = 0; j < 7; j++) { var a = (40 + j * 26 + Math.sin(t * 1.6 + j) * 5) * Math.PI / 180, ax = Math.cos(a) * (m > 0 ? 1 : -1), ay = Math.sin(a), cx = e[0] + ax * 22, cy = e[1] + ay * 22; s += '<ellipse cx="' + f(cx) + '" cy="' + f(cy) + '" rx="15" ry="6.5" transform="rotate(' + f(Math.atan2(ay, ax) * 57.3) + ' ' + f(cx) + ' ' + f(cy) + ')" fill="' + MUSCLE + '" stroke="' + INK + '" stroke-width="1.8"/>'; }
+  s += circle(e[0], e[1], 20, MUSCLE, false, 2.4) + '<path d="' + smooth(A) + ' ' + smooth(B).replace("M", "L") + ' Z" fill="' + MUSCLE + '" stroke="' + INK + '" stroke-width="2.4" stroke-linejoin="round"/>' + '<circle cx="' + f(e[0]) + '" cy="' + f(e[1]) + '" r="17.6" fill="' + MUSCLE + '"/>';
+  s += '<path d="' + smooth(C) + '" stroke="' + CAV + '" stroke-width="5" fill="none" stroke-linecap="round"/>' + E(e[0], e[1] + 2, 6, 8, "#e6918a", 1.2);
+  // المبيض والرباط بتاعه
+  var ox = X(m, 112), oy = 372;
+  s += '<path d="M' + X(m, 150) + ' 378 C' + X(m, 176) + ' 392 ' + X(m, 200) + ' 390 ' + X(m, 216) + ' 372" stroke="' + INK + '" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M' + X(m, 150) + ' 378 C' + X(m, 176) + ' 392 ' + X(m, 200) + ' 390 ' + X(m, 216) + ' 372" stroke="#ecc7b4" stroke-width="3.6" fill="none" stroke-linecap="round"/>';
+  s += E(ox, oy, 40, 26, "#ecc7b4", 2.4) + '<ellipse cx="' + ox + '" cy="' + oy + '" rx="40" ry="26" fill="url(#hatch)" opacity=".5"/>' + circle(X(m, 100), 364, 7, BONE, false, 1.4) + circle(X(m, 124), 378, 5, BONE, false, 1.2) + circle(X(m, 128), 360, 3.5, BONE, false, 1);
+  return s;
 }
+// ألياف العضلة: خطوط ناعمة جوه جدار الرحم
+function fibers() { var d = ["M214 330 C220 420 262 500 292 560", "M426 330 C420 420 378 500 348 560", "M262 274 C300 262 340 262 378 274", "M232 300 C226 380 270 470 300 540", "M408 300 C414 380 370 470 340 540", "M286 600 C288 680 290 730 296 770", "M354 600 C352 680 350 730 344 770"]; return d.map(function (q) { return '<path d="' + q + '" stroke="#c98478" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55"/>'; }).join(""); }
 // مسار السباحة: من تحت المهبل → عنق الرحم → جوه الرحم → الأنبوبة (m = -1 شمال، 1 يمين)
-function pathP(m) { return [[320, 960], [322, 880], [320, 790], [320, 700], [320, 600], [318, 510], [X(m, 296), 420]].concat(tubeP(m).slice(1)); }
-function widthAt(y) { return y > 772 ? 36 : y > 590 ? 4 : y > 330 ? 30 : 3; }
+function pathP(m) { return [[320, 960], [322, 880], [320, 800], [320, 700], [320, 610], [318, 520]].concat(tubeP(m)); }
+function widthAt(y) { return y > 790 ? 24 : y > 590 ? 3 : y > 345 ? 26 : 3; }
 // سرب: prog(i) = مكان الحيوان المنوي من 0 لـ1 على المسار
 function swarm(t, n, prog, o) {
   o = o || {}; var s = "";
@@ -211,21 +226,22 @@ function womb(t, o) {
   o = o || {}; var s = "";
   s += op(o.bg == null ? 1 : o.bg, '<path d="' + PELV + '" fill="' + TISSUE + '" stroke="' + PERI + '" stroke-width="10"/><path d="' + PELV + '" fill="none" stroke="' + INK + '" stroke-width="2"/><path d="' + PELV + '" fill="url(#hatch)" opacity=".3"/>');
   var c = (o.contract || 0) * (0.5 + 0.5 * Math.sin(t * 5)), sc = 1 - 0.045 * c;
-  s += shape("M286 770 L262 985 L378 985 L354 770 Z", "#efcdbf", false, 2.4) + shape("M302 772 L292 985 L348 985 L338 772 Z", "#f7e3d8", false, 0);
-  var g = tubeSide(-1, t) + tubeSide(1, t) + shape(UT, MUSCLE, true, 3) + '<path d="' + CAVD + '" fill="' + CAV + '" stroke="' + LINING + '" stroke-width="12" stroke-linejoin="round" opacity=".9"/><path d="' + CAVD + '" fill="none" stroke="' + INK + '" stroke-width="2"/>';
+  s += shape(VAG, "#efcdbf", true, 2.4) + '<path d="' + VAGL + '" fill="#f7e3d8" stroke="#d9a796" stroke-width="2"/>';
+  for (var r = 0; r < 6; r++) { var ry = 820 + r * 28; s += '<path d="M' + f(292 + r * 0.6) + ' ' + ry + ' q10 -6 20 0 M' + f(328 - r * 0.6) + ' ' + ry + ' q10 -6 20 0" stroke="#d9a796" stroke-width="2" fill="none" stroke-linecap="round"/>'; }
+  var g = tubeSide(-1, t) + tubeSide(1, t) + shape(UT, MUSCLE, false, 3) + '<path d="' + UT + '" fill="url(#hatch)" opacity=".35"/>' + fibers() + '<path d="' + ENDO + '" fill="#e6918a" stroke="' + INK + '" stroke-width="1.6" opacity=".95"/><path d="' + CAVD + '" fill="' + CAV + '" stroke="' + LINING + '" stroke-width="2"/>';
   if (o.contract) for (var k = 0; k < 2; k++) { var q = wrap(t * 0.9 + k / 2, 0, 1); g += op(o.contract * Math.sin(q * Math.PI), arrow(k ? 380 : 260, 560 - q * 120, k ? 350 : 290, 500 - q * 140, ORANGE, 5, 1)); }
   s += '<g transform="translate(320 500) scale(' + f(sc) + ' ' + f(1 - 0.02 * c) + ') translate(-320 -500)">' + g + '</g>';
   if (o.mucus) {   // إفرازات رفيعة بتمط: خطوط متموجة جوه القناة
     var mk = clamp(o.mucus), ms = "";
-    for (var i = 0; i < 5; i++) { var xx = 304 + i * 8, d = "M" + f(xx) + " 600"; for (var y = 615; y <= 800; y += 15) d += " L" + f(xx + Math.sin(y * 0.06 + t * 2 + i) * 2.5) + " " + y; ms += '<path d="' + d + '" stroke="' + (o.channels ? BLUE : "#9cc7d8") + '" stroke-width="' + (o.channels ? 2.4 : 1.8) + '" fill="none" opacity=".85"/>'; }
-    s += op(mk, '<path d="M300 590 L340 590 L346 800 L294 800 Z" fill="' + MUCUS + '" opacity=".75"/>' + ms);
+    for (var i = 0; i < 4; i++) { var xx = 313 + i * 5, d = "M" + f(xx) + " 600"; for (var y = 615; y <= 800; y += 15) d += " L" + f(xx + Math.sin(y * 0.06 + t * 2 + i) * 2.5) + " " + y; ms += '<path d="' + d + '" stroke="' + (o.channels ? BLUE : "#9cc7d8") + '" stroke-width="' + (o.channels ? 2.4 : 1.8) + '" fill="none" opacity=".85"/>'; }
+    s += op(mk, '<rect x="309" y="592" width="22" height="206" rx="11" fill="' + MUCUS + '" opacity=".8"/>' + ms);
   }
   if (o.gel) {   // السائل المنوي: كتلة بتحمي، وبعدين بتسيح وتنزل
     var lq = clamp(o.liq || 0), gr = 1 - 0.55 * lq;
-    s += op(o.gel, '<ellipse cx="320" cy="' + f(830 + lq * 40) + '" rx="' + f(30 * gr + 4) + '" ry="' + f(44 * gr + 4) + '" fill="' + GEL + '" stroke="' + INK + '" stroke-width="2" opacity=".92"/><ellipse cx="310" cy="' + f(815 + lq * 40) + '" rx="8" ry="14" fill="#fff" opacity=".7"/>');
+    s += op(o.gel, '<ellipse cx="320" cy="' + f(830 + lq * 40) + '" rx="' + f(22 * gr + 4) + '" ry="' + f(40 * gr + 4) + '" fill="' + GEL + '" stroke="' + INK + '" stroke-width="2" opacity=".92"/><ellipse cx="310" cy="' + f(815 + lq * 40) + '" rx="8" ry="14" fill="#fff" opacity=".7"/>');
     if (lq > 0) for (var j = 0; j < 4; j++) { var p = wrap(t * 0.6 + j / 4, 0, 1); s += op(lq * Math.sin(p * Math.PI), dropS(312 + (j % 2) * 16, 870 + p * 110, 0.32, GEL)); }
   }
-  if (o.egg) { var ex = 150, ey = 290, eg = clamp(o.egg); s += op(eg, '<circle cx="' + ex + '" cy="' + ey + '" r="' + f(34 + Math.sin(t * 3) * 3) + '" fill="url(#glowW)"/>' + circle(ex, ey, 19, "#f3d39a", false, 2) + circle(ex, ey, 13, EGGC, false, 1.6) + circle(ex + 2, ey - 1, 4.5, "#d9a85a", false, 1)); }
+  if (o.egg) { var ex = 140, ey = 276, eg = clamp(o.egg); s += op(eg, '<circle cx="' + ex + '" cy="' + ey + '" r="' + f(34 + Math.sin(t * 3) * 3) + '" fill="url(#glowW)"/>' + circle(ex, ey, 19, "#f3d39a", false, 2) + circle(ex, ey, 13, EGGC, false, 1.6) + circle(ex + 2, ey - 1, 4.5, "#d9a85a", false, 1)); }
   return s;
 }
 // تدوير الرسمة كلها حوالين (320, 522)
@@ -320,13 +336,13 @@ shot(3, camMove([320, 700, 1.0], [320, 700, 1.1]), function (u, d, t) {
 // 4: في دقايق أسرعهم يوصل قناة فالوب
 shot(4, camMove([320, 600, 0.95], [280, 480, 1.05]), function (u, d, t) {
   var g = ease(u / (d * 0.9)), s = paper() + womb(t) + swarm(t, 36, function (i) { return 0.15 + g * (i < 2 ? 0.85 : 0.25 + hash(i + 7) * 0.45); });
-  s += label(150, 288, 150, 190, "قناة فالوب", OLIVE, ease((u - 1.8) / 0.6), 26);
+  s += label(150, 276, 150, 190, "قناة فالوب", OLIVE, ease((u - 1.8) / 0.6), 26);
   s += pbub(470, 210, (u - 1.0) / 0.4, card(-90, -46, 180, 92) + T("دقايق", 0, 14, 36, ORANGE, 900)) + G(470, 290, 0.7, clockS(0, 0, 1, t * 6));
   return s;
 });
 // 5: السباق بيخلص قبل ما تقومي
 shot(5, camMove([280, 480, 1.05], [320, 540, 0.95]), function (u, d, t) {
-  var s = paper() + womb(t) + swarm(t, 30, function (i) { return i < 2 ? 1 : 0.4 + hash(i + 7) * 0.45; }) + flagF(96, 290, 0.9, t);
+  var s = paper() + womb(t) + swarm(t, 30, function (i) { return i < 2 ? 1 : 0.4 + hash(i + 7) * 0.45; }) + flagF(86, 276, 0.9, t);
   var inner = G(-320, -650, 1, bedroom(t) + lady(330, 0.85, t, { hand: HAND }));
   s += inset(470, 820, 130, G(0, 0, 0.42, inner), (u - 1.0) / 0.4) + tag("لسه نايمة!", 470, 690, (u - 2.0) / 0.4, ORANGE, 26);
   return s;
@@ -424,7 +440,7 @@ shot(19, camMove([320, 540, 1.0], [320, 540, 1.04]), function (u, d, t) {
 shot(20, camMove([320, 420, 1.0], [170, 330, 1.6]), function (u, d, t) {
   var s = paper() + womb(t, { egg: ease((u - 0.2) / 0.4) });
   var h = 24 - Math.floor(clamp((u - 0.8) / 2) * 24);
-  s += nb(ar(h) + " ساعة", 220, 200, (u - 0.6) / 0.4, 16) + label(150, 290, 70, 420, "البويضة", ORANGE, ease((u - 0.4) / 0.5), 18);
+  s += nb(ar(h) + " ساعة", 220, 200, (u - 0.6) / 0.4, 16) + label(140, 276, 80, 440, "البويضة", ORANGE, ease((u - 0.4) / 0.5), 18);
   return s;
 });
 // 21: الحيوان المنوي بيستخبى في الثنايا ويستنى لحد ٥ أيام
