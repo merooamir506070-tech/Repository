@@ -500,12 +500,13 @@ shot(18, camMove([290, 700, 1.3], [300, 700, 1.2]), function (u, d, t) {
   return s + tag("بُعد دراع", 330, 470, (u - 0.7) / 0.4, OLIVE, 26) + check(470, 560, (u - 1.1) / 0.3);
 });
 // 19: لو لازم تقوم، لفّه في الفوطة وخده معاك
-shot(19, camMove([300, 680, 1.25], [60, 660, 1.1]), function (u, d, t) {
-  var w = ease((u - 0.2) / 1.0), x = lerp(200, -200, ease((u - 1.2) / 1.0));
-  var s = bathroom(t, { ring: u < 1.0 }) + tub(t, { level: 820, calm: true });
-  var bund = G(40, -372, 0.62, bundleSide(0, 0, 1, t, { col: TOWEL, col2: TOWELD, rot: -60 }));
-  s += mama(x, FLOOR, MS, t, { stand: 1, smile: 1, armP: [[8, -434], [40, -350], [80, -372]], inHand: op(w, bund) });
-  return s + tag("خده معاك", x + 40, 330, (u - 1.4) / 0.4, OLIVE, 28) + check(x + 150, 430, (u - 1.8) / 0.3);
+shot(19, camMove([300, 680, 1.25], [170, 660, 1.15]), function (u, d, t) {
+  var x = lerp(200, 20, ease((u - 1.2) / 1.2));
+  var s = bathroom(t, { ring: u < 1.0, noPhone: u > 1.2 }) + tub(t, { level: 820, calm: true });
+  // البيبي ملفوف في الفوطة على صدرها: راسه على اليمين وفوق شوية، ودراعها اللي قدام شايله من تحت
+  var bund = G(40, -372, 0.62, bundleSide(0, 0, 1, t, { col: TOWEL, col2: TOWELD, rot: -75 }), -12);
+  s += mama(x, FLOOR, MS, t, { stand: 1, smile: 1, under: bund, armP: [[8, -434], [20, -330], [100, -348]] });
+  return s + tag("خده معاك", x + 90, 250, (u - 1.4) / 0.4, OLIVE, 28) + check(x + 230, 380, (u - 1.8) / 0.3);
 });
 // ══ الأخ الكبير: نفس ولد فيديو المقارنة (تيشيرت أزرق) ══
 var KIDSH0 = "#4f9a6a", BRO = "#5a9bd5", KIDPA = "#5c7590", HAIRC = "#2f2a26", SNEAK = "#e07a2e", SHORTS = "#c9a26a";
