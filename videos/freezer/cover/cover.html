@@ -1,0 +1,36 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- غلاف استايل ٢ «قبل / بعد»: فوق كريمي (في الفريزر ✗: الإيد داخلة بالموبايل السخن في الفريزر)، وتحت كحلي (قدام المروحة ✓: الموبايل على الترابيزة في الضل والمروحة شغالة)، وبوكس برتقالي في النص. -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#24304a}
+svg{position:absolute;inset:0}
+.lt{position:absolute;top:16px;right:14px;background:#f6e7c8;padding:0 12px 4px;border-radius:8px;border:2px solid #2a2622;font:900 24px/1.35 "Noto Sans Arabic";color:#2a2622}
+.lb{position:absolute;bottom:16px;left:14px;background:#24304a;padding:0 12px 4px;border-radius:8px;border:2px solid #fff;font:900 24px/1.35 "Noto Sans Arabic";color:#fff}
+.q{position:absolute;left:0;right:0;top:296px;text-align:center}.q span{display:inline-block;background:#c4532c;color:#fff;font:900 21px/1.4 "Noto Sans Arabic";padding:2px 16px 6px;border-radius:6px;border:3px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+</style></head><body><div class="c">
+<svg viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4e6e2"/><stop offset=".5" stop-color="#d3d6d1"/><stop offset="1" stop-color="#c7cbc5"/></linearGradient>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+<clipPath id="topc"><rect width="360" height="320"/></clipPath>
+</defs><g id="g"></g></svg>
+<div class="lt">في الفريزر</div><div class="lb">قدام المروحة</div>
+<div class="q"><span>أوعى تحط موبايلك في الفريزر!</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:22},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 1.3, topS = "", bot = "";
+// فوق: المطبخ، الفريزر مفتوح والإيد داخلة بالموبايل السخن، وعلامة ✗
+topS += '<rect width="360" height="320" fill="#f6e7c8"/>';
+topS += G(-10, -88, 0.78, kitchen(t, { open: 1, mist: 0.8 }) + handPhone(400, 300, 1.15, t, { hot: 1, pct: 46 }) + heatWaves(380, 280, 140, t, 1, 3));
+topS += '<rect width="360" height="320" fill="url(#hatch)" opacity=".35"/>';
+topS += crossMark(150, 175, 0.75, 1);
+// تحت: الأوضة، الموبايل على الترابيزة في الضل والمروحة شغالة، وعلامة ✓
+bot += G(70, 165, 0.46, room2(t, { fanOn: 1, fanX: 0 }) + G(220, 652, 0.42, '<g transform="rotate(-90)">' + phoneFace(0, 0, 1, t, { scr: "#0b0b0d" }) + '</g>'));
+bot += '<rect y="320" width="360" height="320" fill="#24304a" opacity=".62"/>';
+for (var j = 0; j < 14; j++) bot += '<circle cx="' + f(hash(j) * 360) + '" cy="' + f(340 + hash(j + 7) * 70) + '" r="' + f(0.8 + hash(j + 3) * 1.4) + '" fill="#efe6cf" opacity="' + f(0.3 + hash(j + 5) * 0.6) + '"/>';
+bot += check(300, 440, 1).replace(/scale\(([\d.]+)\)/, function (m, z) { return "scale(" + f(z * 0.6) + ")"; });
+document.getElementById("g").innerHTML = '<g>' + bot + '</g><g clip-path="url(#topc)">' + topS + '</g>' + line(0, 320, 360, 320, "#fff", 3);
+</script></body></html>
