@@ -169,21 +169,29 @@ var SHIRT = "#4f7aa0", PANTS = "#3d4a5c", HAIRC = "#2f2a26", SKINB = "#f2c7a6", 
     WALL = "#e9dcc2", FLOOR = "#cdb48e", SOFA = "#8fa77a", BRAIN = "#f0c3c3", BRAIND = "#d99a9a", AMY = "#e0643a", PFC = "#b9cf8e", PATH = "#7fb0d0",
     CORT = "#e8902e", CALM = "#7aa35a", LION = "#d9a043", MANE = "#a8642a", MRI = "#e8ecef", MRIB = "#5a9bd5";
 function zizo(x, y, s, t, o) {
-  o = o || {}; s = s || 1; var b = Math.sin(t * 2.2) * 1.5, lean = o.lean || 0, g = "";
-  var legs = function (a, col) { return '<path d="M-6 -250 L' + f(-8 + a * 30) + ' -10" stroke="' + INK + '" stroke-width="31" stroke-linecap="round"/><path d="M-6 -250 L' + f(-8 + a * 30) + ' -10" stroke="' + col + '" stroke-width="25" stroke-linecap="round"/>' + E(-8 + a * 30 + 10, -6, 28, 11, "#1e1e22", 2); };
+  o = o || {}; s = s || 1; var b = Math.sin(t * 2.2) * 1.5, lean = o.lean || 0, g = "", fat = clamp(o.fat || 0), LW = 31;
+  var legs = function (a, col, ox) { ox = ox || 0; return '<path d="M' + f(-6 + ox) + ' -250 L' + f(-8 + a * 30 + ox) + ' -10" stroke="' + INK + '" stroke-width="' + LW + '" stroke-linecap="round"/><path d="M' + f(-6 + ox) + ' -250 L' + f(-8 + a * 30 + ox) + ' -10" stroke="' + col + '" stroke-width="' + (LW - 6) + '" stroke-linecap="round"/>' + E(-8 + a * 30 + 10 + ox, -6, 28 + fat * 6, 11, "#1e1e22", 2); };
   var leg2 = function (P, col) { var d = poly(P); return '<path d="' + d + '" stroke="' + INK + '" stroke-width="31" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="' + d + '" stroke="' + col + '" stroke-width="25" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'; };
   var dy0 = 0;
   if (o.kneel) {   // ركبة على الأرض ورجل قدام
     dy0 = 120;
     g += leg2([[-6, -130], [-40, -16], [-130, -14]], "#33404f") + E(-140, -10, 24, 10, "#1e1e22", 2);
     g += leg2([[-6, -130], [80, -128], [80, -14]], PANTS) + E(92, -6, 28, 11, "#1e1e22", 2);
+  } else if (fat > 0) {   // رجلين تخان منفصلين، ووسط عريض
+    LW = 31 + fat * 46;
+    g += legs(0, "#33404f", -22 * fat) + legs(0, PANTS, 26 * fat);
+    g += shape("M" + f(-36 - 26 * fat) + " -262 L" + f(36 + 34 * fat) + " -262 L" + f(30 + 40 * fat) + " -190 Q4 -170 " + f(-34 - 34 * fat) + " -190 Z", PANTS, false, 2.4) + line(2, -230, 4, -175, INK, 1.4, ' opacity=".5"');
   } else g += legs(0, "#33404f") + legs(0, PANTS);
   var H = o.hand || [70, -300], hx = H[0], hy = H[1] + b - dy0, sx = 6, sy = -425 + b, L1 = 120, dx = hx - sx, dy = hy - sy, dd = Math.max(1, Math.hypot(dx, dy)), mx = (sx + hx) / 2, my = (sy + hy) / 2, off = Math.sqrt(Math.max(0, L1 * L1 - dd * dd / 4)), ex = mx - dy / dd * off * -1, ey = my + dx / dd * off;
   if (ey < my) { ex = mx + dy / dd * off * -1; ey = my - dx / dd * off; }
   var body = "";
   body += '<path d="M-6 -425 L-16 -265" stroke="' + INK + '" stroke-width="25" stroke-linecap="round"/><path d="M-6 -425 L-16 -265" stroke="#41678a" stroke-width="19" stroke-linecap="round"/>' + circle(-16, -258, 10, SKINB, false, 1.8);
   body += shape("M-34 -258 L-38 -430 Q-2 -462 36 -432 L32 -258 Z", SHIRT, true, 2.4) + R(-35, -268, 68, 12, "#1e1e22", 1.4, 2) + line(16, -440, 12, -276, INK, 1.4, ' opacity=".5"');
-  body += R(-9, -474, 18, 26, SKINB, 2) + circle(4, -508, 40, SKINB, false, 2.4) + '<path d="M42 -512 q12 10 0 18" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2.2"/>';
+  if (fat > 0) {   // كرش قدام وورا شوية، وجنب عريض
+    var bx = 34 + 78 * fat, bk = -38 - 26 * fat;
+    body += shape('M30 -430 C' + f(bx) + ' -420 ' + f(bx + 14) + ' -320 ' + f(bx - 6) + ' -290 C' + f(bx - 20) + ' -262 60 -252 30 -252 L-34 -252 C' + f(bk - 10) + ' -270 ' + f(bk - 12) + ' -340 ' + f(bk) + ' -400 Q-30 -440 30 -430 Z', SHIRT, true, 2.4) + R(-34, -266, 66 + 30 * fat, 12, "#1e1e22", 1.4, 2) + '<path d="M' + f(bx - 30) + ' -360 q12 20 0 44" stroke="' + INK + '" stroke-width="1.6" fill="none" opacity=".5"/>';
+  }
+  body += R(-9 - fat * 5, -474, 18 + fat * 10, 26, SKINB, 2) + circle(4, -508, 40 + fat * 6, SKINB, false, 2.4) + (fat > 0 ? '<path d="M-4 -470 q18 ' + f(10 + 8 * fat) + ' 40 -2" stroke="' + SKINS + '" stroke-width="2.4" fill="none"/>' + E(20, -494, 8 * fat, 6 * fat, "#f0a58e", 0) : "") + '<path d="M42 -512 q12 10 0 18" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2.2"/>';
   body += '<path d="M-36 -500 C-44 -548 6 -566 40 -538 C46 -530 44 -522 40 -524 C22 -536 2 -534 -8 -522 C-14 -512 -22 -496 -36 -500 Z" fill="' + HAIRC + '" stroke="' + INK + '" stroke-width="1.8"/>';
   body += circle(-12, -506, 8, SKINB, false, 1.6) + circle(24, -514, 4, INK, false, 0);
   if (o.shout) { var m = 0.75 + 0.25 * Math.abs(Math.sin(t * 9)); body += line(12, -532, 32, -522, INK, 3.4) + E(30, -484, 7, 11 * m, "#5a2a22", 1.8) + '<path d="M2 -470 q14 6 30 -2" stroke="' + SKINS + '" stroke-width="2" fill="none"/>'; }
@@ -608,7 +616,7 @@ function stairs(t, u, k2, cross) {
 }
 shot(22, camMove([320, 640, 1.0], [330, 620, 1.05]), function (u, d, t) {
   var s = stairs(t, u, ease((u - 2.0) / 0.5));
-  s += zizo(190, 760, 0.45, t, { hand: [60, -320] });
+  s += zizo(190, 760, 0.56, t, { hand: [100, -330], fat: 1 });
   s += op(ease((u - 2.6) / 0.4), '<path d="M300 700 C340 560 400 520 440 520" stroke="' + ORANGE + '" stroke-width="5" fill="none" stroke-dasharray="12 8"/>' + arrow(430, 520, 446, 520, ORANGE, 5, 1));
   return s + tag("تقيل جدًا", 190, 380, (u - 0.6) / 0.4, ORANGE, 26);
 });
@@ -617,7 +625,7 @@ shot(23, camMove([330, 620, 1.05], [320, 600, 1.0]), function (u, d, t) {
   var s = stairs(t, u, 1) + crossMark(450, 740, 2.2, (u - 2.8) / 0.4);
   var w = counter(u, 0.4, 2.4, 160, 105);
   s += R(110, 715, 160, 45, "#f8f2e4", 2.4, 10) + T(ar(w) + " كجم", 190, 748, 24, INK, 900);
-  s += zizo(190, 715, 0.42, t, { smile: u > 1.2, hand: [70, -260] });
+  s += zizo(190, 715, 0.52, t, { smile: u > 1.2, hand: [96, -300], fat: 1 - 0.2 * ease((u - 0.4) / 2.0) });
   return s + tag("خسّوا كفاية", 190, 330, (u - 1.2) / 0.4, OLIVE, 26) + tag("ماحصلتش!", 450, 500, (u - 3.2) / 0.4, ORANGE, 26);
 });
 // 24: «ولو وصلت لحد هنا متنساش تدوس لايك وتابعنا»: لايك الأول، وبعدين الإيد بتدوس «متابعة»

@@ -345,7 +345,7 @@ function stairs(t, u, k2, cross) {
 }
 shot(22, camMove([320, 640, 1.0], [330, 620, 1.05]), function (u, d, t) {
   var s = stairs(t, u, ease((u - 2.0) / 0.5));
-  s += zizo(190, 760, 0.45, t, { hand: [60, -320] });
+  s += zizo(190, 760, 0.56, t, { hand: [100, -330], fat: 1 });
   s += op(ease((u - 2.6) / 0.4), '<path d="M300 700 C340 560 400 520 440 520" stroke="' + ORANGE + '" stroke-width="5" fill="none" stroke-dasharray="12 8"/>' + arrow(430, 520, 446, 520, ORANGE, 5, 1));
   return s + tag("تقيل جدًا", 190, 380, (u - 0.6) / 0.4, ORANGE, 26);
 });
@@ -354,7 +354,7 @@ shot(23, camMove([330, 620, 1.05], [320, 600, 1.0]), function (u, d, t) {
   var s = stairs(t, u, 1) + crossMark(450, 740, 2.2, (u - 2.8) / 0.4);
   var w = counter(u, 0.4, 2.4, 160, 105);
   s += R(110, 715, 160, 45, "#f8f2e4", 2.4, 10) + T(ar(w) + " كجم", 190, 748, 24, INK, 900);
-  s += zizo(190, 715, 0.42, t, { smile: u > 1.2, hand: [70, -260] });
+  s += zizo(190, 715, 0.52, t, { smile: u > 1.2, hand: [96, -300], fat: 1 - 0.2 * ease((u - 0.4) / 2.0) });
   return s + tag("خسّوا كفاية", 190, 330, (u - 1.2) / 0.4, OLIVE, 26) + tag("ماحصلتش!", 450, 500, (u - 3.2) / 0.4, ORANGE, 26);
 });
 // 24: «ولو وصلت لحد هنا متنساش تدوس لايك وتابعنا»: لايك الأول، وبعدين الإيد بتدوس «متابعة»
