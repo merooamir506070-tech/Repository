@@ -1,3 +1,4 @@
 videos/*/build/
 videos/*/ref/
 videos/sleeve/build/
+__pycache__/
