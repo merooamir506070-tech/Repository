@@ -457,10 +457,18 @@ function palm(x, y, s, t, wob) {
 function warn(x, y, k) { return pbub(x, y, k, shape("M0 -50 L48 36 L-48 36 Z", "#f2c94a", false, 3) + T("!", 0, 26, 52, INK, 900)); }
 function thermo(x, y, lv) { return R(x - 14, y - 120, 28, 150, "#f8f2e4", 2.4, 14) + R(x - 7, y + 20 - 120 * lv, 14, 120 * lv, HEAT, 0, 7) + circle(x, y + 36, 20, HEAT, false, 2.4); }
 // شخص من زمان (سيبيا)
-function oldDoc(x, y, s, t) {
-  var g = shape("M-46 120 Q-48 20 -30 0 Q0 -12 30 0 Q48 20 46 120 Z", "#efe6d0", true, 2.4) + shape("M-40 120 L-36 300 L-6 300 L0 140 L6 300 L36 300 L40 120 Z", "#6b5a44", false, 2.4);
+function oldDoc(x, y, s, t, raise) {
+  raise = clamp(raise || 0); var g = "";
+  var arm = function (P, hand) { var d = poly(P); return '<path d="' + d + '" stroke="' + INK + '" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="' + d + '" stroke="#efe6d0" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' + hand; };
+  // الإيد الشمال نازلة جنبه
+  g += arm([[-34, 12], [-52, 66], [-50, 118]], circle(-50, 124, 9, "#e2c3a0", false, 2));
+  // الإيد اليمين: بتترفع لفوق وصباعها ناحية اللمبة
+  var ex = lerp(52, 66, raise), ey = lerp(66, 40, raise), hx = lerp(50, 60, raise), hy = lerp(118, -30, raise);
+  var fing = raise > 0.3 ? '<path d="M' + f(hx) + ' ' + f(hy - 6) + ' L' + f(hx - 2) + ' ' + f(hy - 26) + '" stroke="' + INK + '" stroke-width="8" stroke-linecap="round"/><path d="M' + f(hx) + ' ' + f(hy - 6) + ' L' + f(hx - 2) + ' ' + f(hy - 26) + '" stroke="#e2c3a0" stroke-width="5" stroke-linecap="round"/>' : "";
+  var right = arm([[34, 12], [ex, ey], [hx, hy]], fing + circle(hx, hy, 10, "#e2c3a0", false, 2));
+  g += shape("M-46 120 Q-48 20 -30 0 Q0 -12 30 0 Q48 20 46 120 Z", "#efe6d0", true, 2.4) + shape("M-40 120 L-36 300 L-6 300 L0 140 L6 300 L36 300 L40 120 Z", "#6b5a44", false, 2.4);
   g += R(-8, -24, 16, 26, "#e2c3a0", 2, 4) + E(0, -52, 30, 34, "#e2c3a0", 2.4) + '<path d="M-30 -60 Q-26 -92 0 -92 Q26 -92 30 -60 Q14 -76 -30 -60 Z" fill="#8a7a66" stroke="' + INK + '" stroke-width="1.8"/>' + circle(10, -52, 3, INK, false, 0) + line(4, -34, 16, -34, INK, 2.2);
-  g += line(-24, 2, 0, 34, INK, 1.6) + line(24, 2, 0, 34, INK, 1.6);
+  g += line(-24, 2, 0, 34, INK, 1.6) + line(24, 2, 0, 34, INK, 1.6) + right;
   return G(x, y + Math.sin(t * 2) * 1.5, s, g);
 }
 function bulb(x, y, k, t) { return pbub(x, y, k, '<circle r="' + f(70 + 6 * Math.sin(t * 4)) + '" fill="url(#glowO)" opacity=".8"/>' + circle(0, 0, 40, "#f6e08a", false, 3) + R(-16, 36, 32, 26, "#9aa0a6", 2.4, 4) + '<path d="M-12 10 L-6 -8 L0 10 L6 -8 L12 10" stroke="' + INK + '" stroke-width="2.4" fill="none"/>'); }
@@ -604,7 +612,7 @@ shot(19, camMove([320, 560, 1.0], [320, 560, 1.08]), function (u, d, t) {
 });
 // 20: هومر سترايكر: ليه يلف؟ خليه يتهز
 shot(20, camMove([320, 560, 1.0], [320, 540, 1.08]), function (u, d, t) {
-  var s = '<rect x="-600" y="-600" width="1840" height="2000" fill="' + SEPIA + '"/>' + paper().replace(/fill="#ede4cf"/, 'fill="' + SEPIA + '"') + oldDoc(170, 560, 1.4, t) + bulb(170, 360, (u - 1.6) / 0.4, t);
+  var s = '<rect x="-600" y="-600" width="1840" height="2000" fill="' + SEPIA + '"/>' + paper().replace(/fill="#ede4cf"/, 'fill="' + SEPIA + '"') + oldDoc(170, 560, 1.4, t, ease((u - 1.4) / 0.6)) + bulb(170, 360, (u - 1.6) / 0.4, t);
   var k1 = ease((u - 2.4) / 0.5), k2 = ease((u - 3.8) / 0.5);
   s += op(k1, '<path d="M420 360 A70 70 0 1 1 419 360" stroke="' + GREY + '" stroke-width="5" fill="none"/>' + arrow(430, 362, 410, 360, GREY, 5, 1)) + crossMark(440, 430, 1.4, (u - 3.0) / 0.4);
   s += op(k2, '<path d="M360 700 L400 660 L440 700 L480 660 L520 700" stroke="' + ORANGE + '" stroke-width="6" fill="none"/>' + G(440, 620, 1, bladeD(40, osc(t, 10), 20)));
