@@ -447,13 +447,26 @@ var ZX = 250, ZY = 900, ZS = 0.95;   // مكان زيزو الواقف
 function mouthAt(x, y, s) { return [x + 30 * s, y - 484 * s]; }
 function noseAt(x, y, s) { return [x + 44 * s, y - 503 * s]; }
 
-// 0: الصبح: زيزو صحي بيتاوب وإيده على بُقه، وريحة طالعة من بُقه
-shot(0, camMove([330, 580, 1.0], [320, 500, 1.15]), function (u, d, t) {
-  var x = 250, y = zStandY(790, ZS2), yawn = u > 0.6 && u < 2.8, k = ease((u - 0.5) / 0.4) - ease((u - 2.8) / 0.4);
-  var P = poseHand(lerp(96, 55, k), lerp(100, -70, k), lerp(0, -10, k));   var m = zMouth(x, y, ZS2, P), s = bedroom(t, { day: 1 }) + person(x, y, ZS2, P, { mouth: yawn ? 1 : 0, eyes: yawn ? 0 : 1 });
-  s += stinkLines(m[0] + 30, m[1], t, ease((u - 0.9) / 0.6), 3, 130);
+// 0: الصبح: زيزو نايم على السرير، بيصحى ويقعد ويقف، وينفخ في كفه ويشم ريحة بُقه
+shot(0, camMove([300, 600, 1.05], [300, 520, 1.2]), function (u, d, t) {
+  var k1 = ease((u - 0.5) / 0.6), k2 = ease((u - 1.2) / 0.7), k3 = ease((u - 2.0) / 0.4);
+  var SIT2 = lerpPose(POSE.SIT, POSE.SIT, 0); SIT2.tr = -86; SIT2.th1 = 10; SIT2.th2 = 6; SIT2.sh1 = 80; SIT2.sh2 = 84; SIT2.ua1 = 100; SIT2.fa1 = 70; SIT2.ua2 = 90; SIT2.fa2 = 70;
+  var P = k2 > 0 ? lerpPose(SIT2, POSE.STAND, k2) : lerpPose(POSE.LIE, SIT2, k1);
+  var sc = lerp(2.3, ZS2, k2), x = lerp(k1 > 0 ? 300 : 330, 250, k2), y = lerp(lerp(612, 600, k1), zStandY(790, ZS2), k2);
+  var m = zMouth(x, y, sc, P), nz = zNose(x, y, sc, P);
+  if (k3 > 0) P = ik(x, y, sc, P, [lerp(jw(x, y, sc, P, "W1")[0], m[0] + 30, k3), lerp(jw(x, y, sc, P, "W1")[1], m[1] + 30, k3)]);
+  var b = Math.sin(t * 1.6) * 2.5, s = bedroom(t, { day: 1 }) + person(x, y, sc, P, { eyes: u < 0.7 ? 0 : 1, mouth: (u > 2.2 && u < 2.7) ? 1 : 0 });
+  // البطانية بتتشال لما يقوم
+  s += op(1 - ease((u - 0.5) / 0.5), shape("M300 640 C300 596 360 " + f(588 - b) + " 420 " + f(592 - b) + " C480 " + f(588 - b) + " 530 590 560 560 C578 548 594 566 592 600 L592 650 L300 650 Z", BLANK, true, 2.4));
+  if (u < 0.7) { var zz = wrap(t * 0.5, 0, 1); s += op(1 - zz, T("z", 150 - zz * 30, 560 - zz * 70, 22 + zz * 16, BLUE, 900)); }
+  if (k3 > 0) {
+    s += op(k3, palmR(m[0] + 26, m[1] + 6, sc * 0.9, -20));
+    var k4 = ease((u - 2.4) / 0.5);
+    s += op(k4, '<path d="M' + f(m[0] + 8) + ' ' + f(m[1]) + ' C' + f(m[0] + 120) + ' ' + f(m[1] + 10) + ' ' + f(nz[0] + 110) + ' ' + f(nz[1] - 110) + ' ' + f(nz[0] + 4) + ' ' + f(nz[1]) + '" stroke="' + STINK + '" stroke-width="5" fill="none" stroke-dasharray="10 8" stroke-dashoffset="' + f(-t * 40) + '"/>');
+    s += stinkLines(m[0] + 60, m[1] - 30, t, k4, 3, 90);
+  }
   s += tag("الصبح", 470, 230, (u - 0.2) / 0.5, ORANGE, 30);
-  s += pbub(470, 620, (u - 2.0) / 0.5, card(-110, -70, 220, 140) + brushS(-30, -10, 0.7, -20) + moon(60, -10, 22) + T("غسلتها بالليل!", 0, 52, 20, OLIVE, 900));
+  s += pbub(470, 640, (u - 3.0) / 0.4, card(-110, -70, 220, 140) + brushS(-30, -10, 0.7, -20) + moon(60, -10, 22) + T("غسلتها بالليل!", 0, 52, 20, OLIVE, 900));
   return s;
 });
 // 1: فلاش باك: ماسك الفرشة صح وبيغسل سنانه بالليل… والريحة جاية منين؟
