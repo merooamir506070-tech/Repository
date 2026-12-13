@@ -363,14 +363,14 @@ function scanArch0(t, o) {
 function trayX(i, t) { return 2040 + wrap(t * 40 + i * 58, 0, 290); }
 function sorter(t, o) { return chutes(t) + G(0, 290, 1, sorter0(t, o)); }
 function chutes(t) { var g = ""; [P_DXB, P_CAI].forEach(function (c) { var A = c[0], B = c[1]; g += '<path d="M' + f(A[0] - 30) + ' ' + f(A[1]) + ' L' + f(B[0] - 30) + ' ' + f(B[1]) + ' L' + f(B[0] + 40) + ' ' + f(B[1]) + ' L' + f(A[0] + 40) + ' ' + f(A[1]) + ' Z" fill="' + STEEL + '" stroke="' + INK + '" stroke-width="2.4"/>'; }); return g + R(2000, 950, 90, 10, STEELD, 2) + R(2185, 950, 90, 10, STEELD, 2); }
-function sorter0(t, o) {
-  var g = belt([[1830, 562], [1990, 562]], t) + legs(1840, 1990, 562, 120, FL - 290);
+function sorter0(t, o, yb) {
+  yb = yb || FL - 290; var g = belt([[1830, 562], [1990, 562]], t) + legs(1840, 1990, 562, 120, yb);
   // اللافتات
   g += R(1950, 470, 90, 40, "#232a33", 2, 6) + T("DXB", 1995, 498, 22, "#f2c14e", 900) + R(2140, 470, 90, 40, o.caiHi ? ORANGE : "#232a33", 2, 6) + T("CAI", 2185, 498, 22, o.caiHi ? "#fff" : "#f2c14e", 900);
   // الدراع
   var a = o.arm || 0; g += circle(1950, 535, 8, STEELD, false, 2) + G(1950, 535, 1, R(0, -6, 80, 12, "#e0b23a", 2.2, 5) + R(70, -22, 12, 44, "#e0b23a", 2.2, 4), 60 * a - 0);
   // الصواني
-  g += R(2030, 572, 310, 14, "#4a4642", 2.4, 7) + legs(2040, 2330, 586, 140, FL - 290);
+  g += R(2030, 572, 310, 14, "#4a4642", 2.4, 7) + legs(2040, 2330, 586, 140, yb);
   for (var i = 0; i < 5; i++) { var x = trayX(i, t); g += G(x, 562, 1, '<path d="M-26 0 L26 0 L22 8 L-22 8 Z" fill="#7a8a96" stroke="' + INK + '" stroke-width="2"/>' + line(0, 8, 0, 12, INK, 3), 0); }
   return g;
 }
@@ -455,6 +455,19 @@ function zoomAt(cx, cy, z, inner) { return '<g transform="translate(320 522) sca
 function window2(y0, h, cx, cy, z, inner) { return clipD("M20 " + y0 + " H620 V" + (y0 + h) + " H20 Z", '<g transform="translate(320 ' + f(y0 + h / 2) + ') scale(' + f(z) + ') translate(' + f(-cx) + ' ' + f(-cy) + ')">' + inner + '</g>') + R(20, y0, 600, h, "none", 3, 14); }
 function smallPlane(x, y, s, rot) { return G(x, y, s, shape("M-40 0 C-40 -8 30 -10 44 -4 C50 -2 50 2 44 4 C30 10 -40 8 -40 0 Z", "#f4f5f6", false, 2.2) + shape("M0 -2 L-18 -34 L-6 -34 L18 -2 Z", "#d9dde0", false, 2) + shape("M0 2 L-18 30 L-6 30 L18 2 Z", "#d9dde0", false, 2) + shape("M-36 -2 L-46 -18 L-38 -18 L-26 -3 Z", "#d9dde0", false, 1.8), rot || 0); }
 
+// ══ النسخة القديمة لمشهد ١ و٦ (السيور العالية ومدينة السيور) — المستخدم طلب يرجّعهم ══
+var P_UP_OLD = [[600, 852], [790, 562]], P_MAIN_OLD = [[790, 562], [1960, 562]], P_REJ_OLD = [[1330, 566], [1470, 852], [1640, 852]];
+function oldWorld(t, o) {
+  o = o || {}; var g = checkin(t, o.chk || {});
+  g += bhsBg(634, 2560) + city(t) + legs(1100, 1560, 400, 230, 470) + wallAt(600, t);
+  g += belt(P_UP_OLD, t) + belt(P_MAIN_OLD, t) + legs(800, 1960, 562, 160);
+  g += flowBags(P_MAIN_OLD, t, 9, 0.045, 0.72, 1, function (p) { var x = lerp(790, 1960, p); return x > 1060 && x < 1320; });
+  g += belt(P_REJ_OLD, t, 12) + legs(1470, 1640, 852, 90) + R(1560, 860, 140, 18, "#8a6a4a", 2.2, 3) + line(1580, 878, 1580, FL, INK, 3) + line(1680, 878, 1680, FL, INK, 3) + G(1320, 560, 1, R(-6, -46, 12, 50, ORANGE, 2, 4), 0);
+  g += xray0(t, o) + line(1095, 580, 1095, FL, STEELD, 5) + line(1285, 580, 1285, FL, STEELD, 5) + scanArch0(t, o) + sorter0(t, o, FL);
+  if (o.hero) g += bagS(o.hero[0], o.hero[1], 0.72, HERO, { rot: o.hero[2] || 0, tag: 1, glow: o.glow || 0 });
+  g += o.wallFront ? wallFront(634, o.wallFront) : "";
+  return g;
+}
 // ══ المشاهد ═════════════════════════════════════════════════════════
 var REACH = poseHand(-10, 30, 0);
 // 0: الهوك: فوق بتسلّم الشنطة، تحت لاقيتها على السير في بلد تانية
@@ -471,25 +484,12 @@ shot(0, camMove([320, 522, 1.0], [320, 522, 1.03]), function (u, d, t) {
   s += qMark(540, 620, (u - 4.9) / 0.4, t);
   return s;
 });
-// 1: آلاف الشنط، والحمرا بتعرف طريقها إزاي؟
-// منظر من فوق لشبكة السيور (كلها على الأرض)
-var MAPP = [
-  [[40, 120], [540, 120]], [[540, 120], [540, 300], [100, 300], [100, 480], [540, 480]], [[40, 200], [300, 200], [300, 420], [460, 420], [460, 560]],
-  [[160, 40], [160, 260], [420, 260], [420, 380], [560, 380]], [[40, 540], [380, 540], [380, 340], [240, 340], [240, 160]], [[500, 40], [500, 200], [380, 200]]
-];
-function topMap(t, k, hi) {
-  k = pop(k); if (k <= 0) return ""; var g = card(-300, -300, 600, 600, "#cfd3cd") + R(-290, -290, 580, 580, "url(#grid)", 0, 10);
-  var Ps = MAPP.map(function (P) { return P.map(function (q) { return [q[0] - 300, q[1] - 300]; }); });
-  Ps.forEach(function (P) { var d = poly(P); g += '<path d="' + d + '" stroke="' + INK + '" stroke-width="16" fill="none" stroke-linejoin="round"/><path d="' + d + '" stroke="' + BELT + '" stroke-width="11" fill="none" stroke-linejoin="round"/><path d="' + d + '" stroke="' + BELTL + '" stroke-width="2.5" fill="none" stroke-dasharray="5 9" stroke-dashoffset="' + f(-t * 40) + '"/>'; });
-  Ps.forEach(function (P, j) { for (var i = 0; i < 9; i++) { var q = along(P, wrap(t * 0.05 + i / 9 + j * 0.07, 0, 1)); g += R(q[0] - 7, q[1] - 6, 14, 12, BAGC[(i + j) % 8], 1.4, 3); } });
-  var hq = along(Ps[1], wrap(t * 0.05, 0, 1)); g += R(hq[0] - 9, hq[1] - 8, 18, 16, HERO, 2, 3);
-  if (hi) g += ring(hq[0], hq[1], 26, t, hi) + qMark(hq[0] + 50, hq[1] - 70, hi * 2 - 1, t);
-  return G(320, 600, k, g);
-}
-// 1: آلاف الشنط، والحمرا بتعرف طريقها إزاي؟
-shot(1, camMove([320, 540, 1.0], [320, 540, 1.06]), function (u, d, t) {
-  var s = paper() + topMap(t, (u - 0.05) / 0.4, ease((u - 0.8) / 0.8));
-  s += nb("آلاف الشنط", 320, 220, (u - 0.4) / 0.4, 30);
+// 1: آلاف الشنط، والحمرا بتعرف طريقها إزاي؟ (النسخة القديمة)
+shot(1, camMove([1000, 470, 0.7], [1080, 470, 0.78]), function (u, d, t) {
+  var hp = 0.05 + u * 0.035, h = H(P_MAIN_OLD, hp);
+  var s = oldWorld(t, { hero: h, glow: 1, chk: {} });
+  s += ring(h[0], h[1] - 30, 70, t, ease((u - 0.6) / 0.8)) + qMark(h[0] + 60, h[1] - 190, (u - 1.6) / 0.4, t);
+  s += nb("آلاف الشنط", 760, 200, (u - 0.4) / 0.4, 30);
   return s;
 });
 // 2: الميزان والتاج
@@ -533,10 +533,12 @@ shot(5, camMove([420, 760, 1.2], [470, 760, 1.25]), function (u, d, t) {
   var s = world(t, { chk: { hero: hx < 640 ? [hx, 845, 0] : null, tag: 1, kg: "23.4 kg" }, wallFront: 1 });
   return s;
 });
-// 6: ورا الحيطة: سيور طويلة على الأرض، وبعدين منظر من فوق للشبكة
-shot(6, function (u, d) { return u < 3.3 ? [lerp(700, 1250, ease(u / 3.3)), lerp(760, 720, ease(u / 3.3)), lerp(1.15, 0.55, ease(u / 3.3))] : [320, 540, 1 + (u - 3.3) * 0.02]; }, function (u, d, t) {
-  if (u < 3.3) return world(t, { chk: { kg: "0.0 kg" }, wallFront: 1 - ease((u - 0.3) / 1.0), hero: H(P_MAIN, 0.06 + ease(u / 3.3) * 0.1), glow: 1 });
-  return paper() + topMap(t, (u - 3.3) / 0.4, 0) + numBox("عشرات الكيلومترات", 320, 200, (u - 3.6) / 0.4, 30);
+// 6: ورا الحيطة: مدينة سيور (النسخة القديمة)
+shot(6, camMove([720, 640, 1.1], [1000, 480, 0.62]), function (u, d, t) {
+  var hp = ease(u / d), h = hp < 0.5 ? H(P_UP_OLD, hp * 2) : H(P_MAIN_OLD, (hp - 0.5) * 0.25);
+  var s = oldWorld(t, { chk: { kg: "0.0 kg" }, wallFront: 1 - ease((u - 0.3) / 1.0), hero: h, glow: 1 });
+  s += numBox("عشرات الكيلومترات", 1000, 160, (u - 3.6) / 0.4, 30);
+  return s;
 });
 // 7: جهاز الأشعة
 shot(7, camMove([1170, 790, 1.25], [1190, 780, 1.4]), function (u, d, t) {
