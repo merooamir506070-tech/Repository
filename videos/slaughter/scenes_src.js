@@ -30,15 +30,23 @@ function sheepS(x, y, s, t, o) {
   g += leg(-95, 0, LEGC) + leg(70, 2, LEGC);
   // الرقبة والراس
   var hd = '<path d="M-30 30 C-40 -10 -10 -40 20 -40 L40 20 Z" fill="' + WOOL + '" stroke="' + INK + '" stroke-width="2.2"/>';
-  hd += G(14, -60, 1, '<ellipse cx="-4" cy="0" rx="28" ry="9" fill="' + FACED + '" stroke="' + INK + '" stroke-width="2"/>', -30 + Math.sin(t * 3) * 6);
-  hd += '<path d="M0 -40 C30 -64 72 -58 94 -32 C110 -14 114 8 102 22 C90 32 70 30 50 22 C30 14 4 8 -6 -12 Z" fill="' + FACE + '" stroke="' + INK + '" stroke-width="2.4"/>';
-  hd += '<path d="M2 -36 C30 -56 64 -52 84 -32" fill="none" stroke="url(#hatch)" stroke-width="14" opacity=".6"/>';
-  hd += woolBlob(22, -48, 22, 12, 8, 9, WOOL);
-  hd += circle(103, 10, 3.2, INK, false, 0) + '<path d="M88 22 q8 4 14 -2" stroke="' + INK + '" stroke-width="2" fill="none"/>';
-  hd += o.eye === 0 ? '<path d="M52 -22 q8 5 15 0" stroke="' + INK + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>' : (circle(59, -22, 6, "#fff", false, 1.6) + circle(61, -22, 3.4, INK, false, 0));
+  hd += G(-4, -2, 0.62, sheepHead(t, { eye: o.eye }));
   g += G(118, -176 + br, 1, hd, o.head || 0);
   var inner = '<g transform="translate(' + f(x + sh) + ' ' + f(y) + ') scale(' + f(s * (o.flip ? -1 : 1)) + ' ' + f(s) + ')">' + g + '</g>';
   return o.dim ? op(1 - o.dim * 0.5, inner) : inner;
+}
+// ── راس خروف من الجنب (الوش ناحية +x): بوز طويل، جبهة مايلة، ودن مدلدلة لورا، وخصلة صوف فوق. inner = حاجات جوه الراس (المخ) ──
+function sheepHead(t, o, inner) {
+  o = o || {}; var sk = o.skin || FACE, g = "";
+  g += G(-30, -46, 1, '<path d="M0 0 C-20 -6 -44 -2 -54 10 C-46 18 -20 16 0 8 Z" fill="' + FACED + '" stroke="' + INK + '" stroke-width="2.2"/><path d="M-6 4 C-20 2 -36 6 -44 10" stroke="#c9a98a" stroke-width="3" fill="none"/>', 8 + Math.sin(t * 3) * 6);
+  g += '<path d="M-52 10 C-60 -30 -40 -62 -6 -66 C24 -70 50 -62 72 -50 C104 -34 138 -14 160 4 C172 14 174 28 164 36 C154 44 140 42 128 46 C112 52 96 54 80 52 C50 50 20 56 -10 56 C-36 56 -50 40 -52 10 Z" fill="' + sk + '" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>';
+  if (!inner) g += '<path d="M40 -56 C80 -40 120 -20 150 0" fill="none" stroke="url(#hatch)" stroke-width="16" opacity=".7"/>';
+  g += '<path d="M40 32 C70 42 100 42 124 34" stroke="' + INK + '" stroke-width="1.6" fill="none" opacity=".45"/>';
+  g += inner || "";
+  g += woolBlob(-14, -62, 26, 9, 8, 10, WOOL);
+  g += o.eye === 0 ? '<path d="M44 -32 q9 6 18 0" stroke="' + INK + '" stroke-width="2.8" fill="none" stroke-linecap="round"/>' : (E(53, -31, 10, 7.5, "#fff", 1.8) + circle(56, -31, 4.6, INK, false, 0) + circle(57.5, -32.5, 1.4, "#fff", false, 0) + '<path d="M40 -40 q13 -6 26 0" stroke="' + INK + '" stroke-width="2" fill="none"/>');
+  g += '<path d="M158 10 q6 2 6 9" stroke="' + INK + '" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M166 32 C158 36 148 36 140 34" stroke="' + INK + '" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+  return g;
 }
 // ── سكينة: الحد لتحت، السن ناحية +x. shine: لمعة ماشية على النصل ──
 function knifeS(x, y, s, rot, t, shine) {
@@ -107,7 +115,7 @@ function nOff(p, d) { var c = nPt(p), tn = nTan(p); return [c[0] + tn[1] * d, c[
 function nLine(p0, p1, d, n) { var P = []; n = n || 16; for (var i = 0; i <= n; i++) P.push(nOff(lerp(p0, p1, i / n), d)); return P; }
 function hW(lx, ly) { var a = HR * Math.PI / 180; lx *= HS; ly *= HS; return [HX + lx * Math.cos(a) - ly * Math.sin(a), HY + lx * Math.sin(a) + ly * Math.cos(a)]; }
 function strokeP(P, w, col, ex) { var d = smooth(P); return '<path d="' + d + '" stroke="' + INK + '" stroke-width="' + f(w + 3.4) + '" fill="none" stroke-linecap="round"/><path d="' + d + '" stroke="' + col + '" stroke-width="' + f(w) + '" fill="none" stroke-linecap="round"' + (ex || "") + '/>'; }
-var BRAIN = [10, -26], HEART = [225, 790];
+var BRAIN = [6, -22], HEART = [225, 790];
 function carotidUp() { return [nOff(PC, 30)].concat(nLine(PC, 0, 30, 6).slice(1)).concat([hW(-30, 22), hW(-6, 2), hW(BRAIN[0] + 8, BRAIN[1] + 10)]); }
 function carotidDown() { return [HEART, [262, 730]].concat(nLine(0.95, PC, 30, 10)); }
 // o: cut (0..1)، cutHint، flow (سرعة الدم)، brain (1 منوّر، 0 باهت)، beat، nerve، kick، rope، dark، hi {tr, es, ca, ju, sp}، shake، eye
@@ -123,19 +131,14 @@ function neckX(t, o) {
   g += '<path d="' + smooth(nLine(0.05, 0.95, -100, 14)) + '" stroke="' + INK + '" stroke-width="2.6" fill="none"/><path d="' + smooth(nLine(0.12, 0.9, 96, 14)) + '" stroke="' + INK + '" stroke-width="2.6" fill="none"/>';
   g += woolBlob(130, 810, 230, 160, 26, 30, WOOL);
   // الراس
-  var hd = '<path d="M-56 -6 C-58 -62 -6 -90 46 -84 C100 -78 142 -42 162 0 C170 18 162 36 140 40 C110 46 72 52 30 60 C-4 64 -50 52 -56 -6 Z" fill="' + SKINX + '" stroke="' + INK + '" stroke-width="2.6"/>';
-  hd += G(-46, -60, 1, '<ellipse cx="-6" cy="0" rx="32" ry="10" fill="' + FACED + '" stroke="' + INK + '" stroke-width="2"/>', -40 + Math.sin(t * 3) * 5);
-  // الجمجمة والمخ
-  hd += '<path d="M-44 -8 C-46 -54 -4 -74 40 -70 C70 -66 84 -50 86 -30 L40 -6 C20 6 -20 14 -44 -8 Z" fill="#efe9da" stroke="' + INK + '" stroke-width="1.6" opacity=".9"/>';
+  var inner = '<path d="M-40 6 C-46 -40 -10 -58 28 -54 C44 -50 52 -38 46 -22 C30 0 -10 14 -40 6 Z" fill="#efe6d4" stroke="' + INK + '" stroke-width="1.4" opacity=".85"/><path d="M46 -34 C90 -22 130 -8 150 2" stroke="' + GREY + '" stroke-width="1.6" fill="none" opacity=".6"/>';
   var bc = o.brain == null ? 1 : o.brain, bcol = bc > 0.5 ? "#e7a3a3" : "#bdb2aa";
-  if (bc > 0.05) hd += '<ellipse cx="' + BRAIN[0] + '" cy="' + BRAIN[1] + '" rx="' + f(62 + 6 * Math.sin(t * 3)) + '" ry="46" fill="url(#glowO)" opacity="' + f(0.55 * bc) + '"/>';
-  hd += '<ellipse cx="' + BRAIN[0] + '" cy="' + BRAIN[1] + '" rx="40" ry="28" fill="' + (bc > 0.02 ? "#e7a3a3" : "#bdb2aa") + '" stroke="' + INK + '" stroke-width="2.2"/>';
-  hd += op(1 - bc, '<ellipse cx="' + BRAIN[0] + '" cy="' + BRAIN[1] + '" rx="40" ry="28" fill="#bdb2aa" stroke="' + INK + '" stroke-width="2.2"/>');
-  hd += '<path d="M-18 -30 q10 -12 20 0 q10 12 20 0 q8 -10 16 0 M-14 -14 q10 -8 20 0 q10 8 22 -2" stroke="' + INK + '" stroke-width="1.6" fill="none" opacity=".6"/>';
-  hd += '<path d="M-16 0 C-24 14 -34 22 -46 26" stroke="' + CORD + '" stroke-width="8" fill="none"/>';
-  // العين والمناخير
-  hd += o.eye === 0 ? '<path d="M72 -38 q9 6 18 0" stroke="' + INK + '" stroke-width="2.8" fill="none" stroke-linecap="round"/>' : (circle(80, -38, 8, "#fff", false, 1.8) + circle(83, -38, 4.4, INK, false, 0));
-  hd += circle(150, 12, 3.6, INK, false, 0) + '<path d="M128 34 q10 4 18 -4" stroke="' + INK + '" stroke-width="2" fill="none"/>';
+  if (bc > 0.05) inner += '<ellipse cx="' + BRAIN[0] + '" cy="' + BRAIN[1] + '" rx="' + f(62 + 6 * Math.sin(t * 3)) + '" ry="46" fill="url(#glowO)" opacity="' + f(0.55 * bc) + '"/>';
+  inner += '<ellipse cx="' + BRAIN[0] + '" cy="' + BRAIN[1] + '" rx="35" ry="25" fill="' + (bc > 0.02 ? "#e7a3a3" : "#bdb2aa") + '" stroke="' + INK + '" stroke-width="2.2"/>';
+  inner += op(1 - bc, '<ellipse cx="' + BRAIN[0] + '" cy="' + BRAIN[1] + '" rx="35" ry="25" fill="#bdb2aa" stroke="' + INK + '" stroke-width="2.2"/>');
+  inner += '<path d="M-18 -30 q10 -12 20 0 q10 12 20 0 q8 -10 16 0 M-14 -14 q10 -8 20 0 q10 8 22 -2" stroke="' + INK + '" stroke-width="1.6" fill="none" opacity=".6"/>';
+  inner += '<path d="M-16 0 C-24 14 -34 22 -46 26" stroke="' + CORD + '" stroke-width="8" fill="none"/>';
+  var hd = sheepHead(t, { eye: o.eye, skin: SKINX }, inner);
   // الفقرات والحبل الشوكي
   var vert = "";
   for (var i = 0; i < 12; i++) { var p = 0.02 + i * 0.09, c = nOff(p, -58), tn = nTan(p), a = Math.atan2(tn[1], tn[0]) * 180 / Math.PI; vert += G(c[0], c[1], 1, R(-15, -15, 30, 30, BONE, 2, 6), a); }
