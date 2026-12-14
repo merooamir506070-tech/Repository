@@ -88,7 +88,7 @@ function door(x, y, k) { return R(x, y - 300, 140, 300, "#5a4632", 2.6, 2) + sha
 function momBed(x, y, s, t, o) {
   o = o || {}; var turn = o.turn || 0, g = "";
   g += R(-300, -40, 600, 60, BEDW, 2.6, 6) + R(-310, -140, 26, 180, BEDW, 2.6, 4) + R(-284, -70, 568, 34, "#f4efe0", 2.2, 10) + pillow(-220, -96, 140, 50, 0, "#f4efe0");
-  g += G(150, -100, 1, '<g transform="rotate(' + f(-90 + turn * 4) + ')">' + mama3(0, 0, 0.7, t, { sleep: 1 }) + '</g>');
+  g += G(150, -100, 1, '<g transform="rotate(' + f(-90 + turn * 4) + ')">' + mama(0, 0, 0.7, t, { stand: 1, sleep: 1, hand: [40, -250] }) + '</g>');
   g += shape("M-160 -130 C-60 " + f(-170 + turn * 6) + " 160 -160 290 -110 L290 -50 L-170 -50 Z", BLANK, true, 2.6) + '<path d="M-120 -110 C-20 -140 140 -130 260 -100" stroke="' + BLANKD + '" stroke-width="2.4" fill="none"/>';
   if (o.belly) g += o.belly;
   return G(x, y, s, g);
@@ -99,7 +99,7 @@ var SX = 290, SY = 600;
 // 0: الساعة ٣ الفجر، البيبي بيعيّط في السرير، والأم واقفة تعبانة
 shot(0, camMove([320, 620, 1.12], [320, 610, 1.0]), function (u, d, t) {
   var s = nightRoom(t, { frac: 0.25 }) + cribBaby(225, FL2, 1.0, t, { cry: 1 }) + cry(140, FL2 - 120, 1, t);
-  s += mama3(500, FL2, 1.25, t, { worry: 1 }) + tag("٣ الفجر", 120, 400, (u - 0.4) / 0.4, BLUE, 28) + shade(1);
+  s += mama(500, FL2, 1.25, t, { stand: 1, worry: 1, hand: [40, -250] }) + tag("٣ الفجر", 120, 400, (u - 0.4) / 0.4, BLUE, 28) + shade(1);
   return s;
 });
 // 1: بيعاند ولا فيه حاجة جوّاه؟
@@ -173,7 +173,7 @@ shot(9, camMove([320, 560, 1.0], [320, 560, 1.05]), function (u, d, t) {
 // 10: وهو في بطنك، حركتك طول النهار بتهزّه وتنيّمه
 shot(10, camMove([320, 600, 1.0], [360, 560, 1.12]), function (u, d, t) {
   var walk = Math.sin(t * 4) * 6;
-  var s = nightRoom(t, { day: 1, clock: false }) + G(0, walk * 0.3, 1, mama3(300, FL2, 1.45, t, {}));
+  var s = nightRoom(t, { day: 1, clock: false }) + G(0, walk * 0.3, 1, mama(300, FL2, 1.45, t, { stand: 1, smile: 1, hand: [40, -250] }));
   s += op(ease((u - 0.3) / 0.4), line(330, 560, 470, 520, INK, 2, ' stroke-dasharray="6 6"')) + inset(470, 470, 120, womb(0, 0, 100, t, { rock: 1 }) + zzz(40, -50, t, 1, BLUE), (u - 0.3) / 0.4);
   s += tag("النهار", 140, 240, (u - 0.8) / 0.4, ORANGE, 30) + arrows(t, 180, 900, 420, 900, 3, OLIVE, 10);
   return s;
@@ -235,7 +235,7 @@ shot(16, camMove([320, 560, 1.0], [320, 600, 1.03]), function (u, d, t) {
   } else {
     var v = u - sw, gone = ease(v / 0.8);
     s = nightRoom(t, { frac: 0.3 }) + cribBaby(300, FL2, 1.3, t, { cry: v > 0.9, sleep: v <= 0.9 }) + cry(190, FL2 - 140, ease((v - 0.9) / 0.3), t);
-    s += op(1 - gone, '<path d="M180 760 C200 700 420 700 440 760" stroke="' + CARD3 + '" stroke-width="30" fill="none" stroke-linecap="round" opacity=".8"/>') + op(gone, '<path d="M180 760 C200 700 420 700 440 760" stroke="' + INK + '" stroke-width="3" fill="none" stroke-dasharray="8 8"/>') + tag("فين الحضن؟", 320, 470, (v - 0.6) / 0.4, ORANGE, 28) + shade(1);
+    s += op(1 - gone, '<path d="M180 760 C200 700 420 700 440 760" stroke="' + BLOUSE + '" stroke-width="30" fill="none" stroke-linecap="round" opacity=".8"/>') + op(gone, '<path d="M180 760 C200 700 420 700 440 760" stroke="' + INK + '" stroke-width="3" fill="none" stroke-dasharray="8 8"/>') + tag("فين الحضن؟", 320, 470, (v - 0.6) / 0.4, ORANGE, 28) + shade(1);
   }
   return s;
 });
@@ -263,7 +263,7 @@ shot(19, camMove([320, 600, 1.0], [320, 600, 1.04]), function (u, d, t) {
     s = paper() + G(320, 520, 1.6, toothSec(ease((u - 0.3) / 1.4), t)) + tag("السنان", 320, 260, (u - 0.6) / 0.4, ORANGE, 30) + nb("٦ شهور", 320, 820, (u - 1.0) / 0.4, 26);
   } else {
     var v = u - sw, k = ease(v / 1.2);
-    s = nightRoom(t, { clock: false }) + door(60, FL2, 0.9) + G(lerp(330, 130, k), 0, 1, mama3(0, FL2, 1.2, t, {})) ;
+    s = nightRoom(t, { clock: false }) + door(60, FL2, 0.9) + G(lerp(330, 130, k), 0, 1, mama(0, FL2, 1.2, t, { stand: 1, hand: [40, -250] })) ;
     s += baby(430, FL2, 1.1, SIT, t, { cry: v > 0.8 }) + tube([[440, FL2 - 150], [400, FL2 - 180], [360, FL2 - 200]], 18, ONES) + cry(500, FL2 - 210, ease((v - 0.8) / 0.3), t);
     s += tag("الخوف من بُعدك", 320, 260, (v - 0.2) / 0.4, ORANGE, 28) + nb("٨ شهور", 320, 1000, (v - 0.6) / 0.4, 24);
   }
@@ -281,7 +281,7 @@ shot(20, camMove([320, 580, 1.0], [320, 580, 1.05]), function (u, d, t) {
 // 21: «نام الليل كله» في الأبحاث = ٥ ساعات بس!
 shot(21, camMove([320, 600, 1.0], [320, 600, 1.06]), function (u, d, t) {
   var k = ease((u - 1.2) / 1.6);
-  var s = nightRoom(t, { clock: false, frac: 0 }) + mama3(470, FL2, 1.2, t, { hold: 1, bsleep: 1, smile: u > 3.2 });
+  var s = nightRoom(t, { clock: false, frac: 0 }) + mama(470, FL2, 1.2, t, { stand: 1, hold: 1, bsleep: 1, smile: u > 3.2, hand: [90, -380] });
   s += G(220, 420, 1, card(-170, -170, 340, 340) + arcClock(0, 0, 130, 0, k * 5 / 12, t, OLIVE)) + bubble("نام الليل كله", 220, 180, (u - 0.2) / 0.4, 26);
   s += nb("٥ ساعات بس!", 220, 700, (u - 2.8) / 0.4, 28) + shade(0.6);
   return s;

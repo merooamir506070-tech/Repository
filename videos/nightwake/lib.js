@@ -74,7 +74,7 @@ function flip(x, inner) { return '<g transform="translate(' + f(2 * x) + ' 0) sc
 // كل وضع: hip الورك، s1 s2 الضهر، nk قاعدة الرقبة، hd نص الراس، sh الكتف، elF/haF الدراع اللي قدام، elB/haB اللي ورا، knF/ftF و knB/ftB الرجلين.
 // الإحداثيات محلية: الأرض y = 0، والبيبي وشه لليمين (+x). الراس نص قطرها 44.
 var SKINB = "#f2c7a6", SKINS = "#e3a98a";
-var ONES = "#9cc9bd", ONESD = "#78a99c", DIAP = "#f6f1e4", HAIRB = "#7a5236", BLUSH = "#f0a08e", MUSC = "#c4524a", PILLA = "#e8cf9c", PILLB = "#c9b6d9", RUG = "#d7bf98", FLOORC = "#e6d6b6";
+var ONES = "#f2c96b", ONESD = "#d6a94a", DIAP = "#f6f1e4", HAIRB = "#2b1d16", BLUSH = "#f0a08e", MUSC = "#c4524a", PILLA = "#e8cf9c", PILLB = "#c9b6d9", RUG = "#d7bf98", FLOORC = "#e6d6b6";
 var SIT = { hip: [0, -34], s1: [2, -74], s2: [4, -112], nk: [6, -140], hd: [12, -188], sh: [6, -126], elF: [28, -86], haF: [52, -50], elB: [14, -86], haB: [38, -52], knF: [62, -24], ftF: [110, -14], knB: [56, -20], ftB: [102, -10] };
 var SLUMP = { hip: [0, -34], s1: [16, -72], s2: [42, -98], nk: [66, -108], hd: [104, -94], sh: [56, -102], elF: [66, -62], haF: [76, -26], elB: [52, -62], haB: [62, -24], knF: [62, -24], ftF: [110, -14], knB: [56, -20], ftB: [102, -10] };
 var CHIN = { hip: [0, -34], s1: [4, -74], s2: [10, -110], nk: [16, -136], hd: [50, -122], sh: [12, -124], elF: [30, -84], haF: [52, -50], elB: [18, -84], haB: [38, -52], knF: [62, -24], ftF: [110, -14], knB: [56, -20], ftB: [102, -10] };
@@ -117,7 +117,7 @@ function babyHead(o, t) {
   var g = "";
   g += circle(-10, 4, 11, SKINB, false, 2);   // الودن
   g += circle(0, 0, 44, SKINB, false, 2.4);
-  g += '<path d="M-30 -30 C-20 -50 14 -52 30 -34 C14 -40 -6 -40 -30 -30 Z" fill="' + HAIRB + '" stroke="' + INK + '" stroke-width="1.6"/><path d="M2 -44 q8 -14 -4 -20 q14 0 12 14" stroke="' + HAIRB + '" stroke-width="4" fill="none" stroke-linecap="round"/>';
+  [[-30, -28, 11], [-18, -38, 12], [-4, -43, 12], [11, -42, 11], [24, -35, 10], [-36, -14, 9]].forEach(function (c) { g += circle(c[0], c[1], c[2], HAIRB, false, 1.6) + '<path d="M' + f(c[0] - 4) + ' ' + f(c[1] - 2) + ' q4 -5 8 0" stroke="#5a3a28" stroke-width="1.6" fill="none"/>'; });
   g += circle(24, 14, 8, BLUSH, false, 0).replace("<circle", '<circle opacity=".7"');
   g += '<path d="M42 -2 q8 6 0 12" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2"/>';   // المناخير
   if (o.sleep) g += '<path d="M16 -8 q7 6 14 0" stroke="' + INK + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
@@ -136,7 +136,7 @@ function baby(x, y, s, P, t, o) {
   body += limb(P.hip, P.knB, P.ftB, 24, ONESD) + E(P.ftB[0] + 6, P.ftB[1] - 2, 14, 10, SKINB, 2);
   body += limb(P.sh, P.elB, P.haB, 17, ONESD) + circle(P.haB[0], P.haB[1], 9, SKINB, false, 1.8);
   var S = crPts([P.hip, P.s1, P.s2, P.nk], 6);
-  body += tube(S, 58, ONES) + '<path d="' + smooth(S) + '" stroke="url(#hatch)" stroke-width="56" fill="none" stroke-linecap="round"/>';
+  body += tube(S, 58, ONES) + '<path d="' + smooth(S) + '" stroke="#6f94c4" stroke-width="56" fill="none" stroke-dasharray="5 13" opacity=".75"/>';
   body += circle(P.hip[0], P.hip[1], 30, DIAP, false, 2.2);
   body += tube([P.nk, lp(P.nk, P.hd, 0.5)], 22, SKINB);
   body += limb(P.hip, P.knF, P.ftF, 25, ONES) + E(P.ftF[0] + 6, P.ftF[1] - 2, 15, 10, SKINB, 2);
@@ -204,12 +204,13 @@ function mama(x, y, s, t, o) {
   body += '<path d="M-32 -372 C-40 -420 20 -432 44 -394 C30 -404 12 -406 0 -398 C-8 -380 -10 -360 -12 -300 L-24 -300 C-28 -330 -30 -352 -32 -372 Z" fill="' + HAIRS + '" stroke="' + INK + '" stroke-width="1.8"/>';
   body += '<path d="M-4 -396 C-10 -370 -12 -340 -14 -306" stroke="' + HAIRS2 + '" stroke-width="1.6" fill="none"/>';
   body += circle(-4, -352, 3.5, "#f4efe0", false, 1.2);   // حلق لولي صغير
-  body += circle(24, -384, 4, INK, false, 0) + line(24, -388, 34, -392, INK, 2) + line(14, -398, 32, -400, HAIRS, 2.6);
+  body += (o.sleep ? '<path d="M18 -384 q6 5 12 0" stroke="' + INK + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>' : circle(24, -384, 4, INK, false, 0) + line(24, -388, 34, -392, INK, 2)) + (o.worry ? line(14, -396, 32, -405, HAIRS, 2.6) : line(14, -398, 32, -400, HAIRS, 2.6));
   if (o.smile) body += '<path d="M22 -360 q8 7 15 -1" stroke="#b8434f" stroke-width="3" fill="none" stroke-linecap="round"/>' + circle(18, -366, 7, "#f0a58e", false, 0).replace("<circle", '<circle opacity=".7"');
   else body += line(24, -358, 35, -359, "#b8434f", 3);
   // الدراع اللي قدام: من الكتف لـo.hand
   var H = o.hand || [70, -200], sx = 8, sy = -294, hx = H[0], hy = H[1] + by - 60 + up, L1 = 82, dx = hx - sx, dy = hy - sy, dd = Math.max(1, Math.hypot(dx, dy)), mx = (sx + hx) / 2, my = (sy + hy) / 2, off = Math.sqrt(Math.max(0, L1 * L1 - dd * dd / 4)), ex = mx - dy / dd * off, ey = my + dx / dd * off;
   if (ey < my) { ex = mx + dy / dd * off; ey = my - dx / dd * off; }
+  if (o.hold) body += '<g transform="translate(52 -322) scale(0.95) rotate(6)">' + babyF({ sleep: o.bsleep, cry: o.bcry }, t) + '</g>';
   body += leg([[sx, sy], [ex, ey], [hx, hy]], BLOUSE, 22) + circle(hx, hy, 11, SKINB, false, 2);
   g += '<g transform="translate(0 ' + f(by + 60 - up) + ')">' + body + '</g>';
   return '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + f(s) + ')">' + g + '</g>';
@@ -231,10 +232,10 @@ var HIJ = "#9b86b8", HIJD = "#7d6a99", CARD3 = "#8fa47e", CARD3D = "#71865f", TO
 function limb3(P, col, w) { var d = poly(P); return '<path d="' + d + '" stroke="' + INK + '" stroke-width="' + (w + 6) + '" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="' + d + '" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'; }
 // بيبي صغير من قدام (للشيلة على الكتف)
 function babyF(o, t) {
-  o = o || {}; var g = "";
-  g += shape("M-26 10 C-34 40 -30 78 -10 92 L22 92 C34 70 30 36 18 10 Z", ONES2, true, 2.2);
+  o = o || {}; var g = "", ONES2 = ONES, ONES2D = ONESD;
+  g += shape("M-26 10 C-34 40 -30 78 -10 92 L22 92 C34 70 30 36 18 10 Z", ONES2, false, 2.2) + [30, 50, 70].map(function (yy) { return line(-28, yy, 26, yy, "#6f94c4", 4, ' opacity=".75"'); }).join("");
   g += limb3([[-14, 88], [-20, 118]], ONES2, 16) + circle(-20, 122, 8, SKINB, false, 1.6) + limb3([[12, 88], [8, 118]], ONES2D, 16) + circle(8, 122, 8, SKINB, false, 1.6);
-  g += circle(0, -4, 30, SKINB, false, 2.2) + '<path d="M-20 -26 q8 -10 18 -4 q6 -8 14 0" stroke="' + HAIRB + '" stroke-width="2.2" fill="none"/>' + circle(-26, -2, 6, SKINB, false, 1.6);
+  g += circle(0, -4, 30, SKINB, false, 2.2) + circle(-26, -2, 6, SKINB, false, 1.6); [[-18, -28, 9], [-6, -33, 9], [7, -33, 9], [18, -27, 8]].forEach(function (c) { g += circle(c[0], c[1], c[2], HAIRB, false, 1.4); });
   if (o.stain) g += E(4, 40, 12, 8, "#fbfaf2", 1.4);
   if (o.cry) g += '<path d="M-10 -8 l6 -3 M16 -8 l-6 -3" stroke="' + INK + '" stroke-width="2.2"/>' + E(3, 12, 7, 5 + 2 * Math.abs(Math.sin(t * 8)), "#7a3a30", 1.4);
   else if (o.burp) g += '<path d="M-10 -6 q4 3 8 0" stroke="' + INK + '" stroke-width="2" fill="none"/><path d="M4 -6 q4 3 8 0" stroke="' + INK + '" stroke-width="2" fill="none"/>' + E(2, 10, 6, 5, "#b8434f", 1.4);
