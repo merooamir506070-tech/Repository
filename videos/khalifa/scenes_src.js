@@ -133,17 +133,72 @@ function dates(x, y) { var g = ""; for (var i = 0; i < 5; i++) g += E(x - 40 + i
 function table(x, y, s, t) { return G(x, y, s, R(-150, 0, 300, 16, WOOD, 2.4, 4) + R(-130, 16, 12, 70, WOOD, 2) + R(118, 16, 12, 70, WOOD, 2) + E(-60, -8, 50, 10, "#fbf7ee", 2) + dates(-60, -16) + R(30, -50, 34, 50, "#cfe3ee", 2.2, 4) + R(80, -40, 30, 40, "#f2c14e", 2, 4)); }
 function crescent(x, y, r) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#f2c14e" stroke="' + INK + '" stroke-width="2"/><circle cx="' + f(x + r * 0.45) + '" cy="' + f(y - r * 0.2) + '" r="' + f(r * 0.85) + '" fill="#f8f2e4"/>'; }
 var WOOD = "#9a6a3e";
+
+// ══ برج خليفة بشكل أقرب للحقيقة (مشهد 0): درجات حقيقية للأجنحة، زجاج فضي مزرق بتدرج، خطوط رأسية، والسن بشبكته ══
+// الأرقام بالمتر: ارتفاع كل تراجع، ونص عرض الجناح بعده
+var RL = { h: [0, 110, 200, 270, 335, 390, 440, 480, 515, 545, 585], w: [210, 186, 162, 138, 115, 95, 77, 61, 47, 34, 26] };
+var RR = { h: [0, 140, 230, 300, 360, 410, 460, 495, 530, 560, 585], w: [204, 180, 156, 132, 110, 90, 72, 57, 44, 32, 26] };
+var RC = { h: [0, 170, 250, 320, 375, 425, 470, 505, 540, 585], w: [118, 104, 90, 77, 64, 53, 43, 35, 28, 24] };
+function stepD(P, mirror) {   // مسار جناح: من تحت لفوق بدرجات، وبعدين يرجع على النص
+  var d = "", x0 = function (w) { return mirror ? CX + w : CX - w; };
+  for (var i = 0; i < P.h.length - 1; i++) { var y0 = GY - P.h[i] * MM, y1 = GY - P.h[i + 1] * MM; d += (i ? " L" : "M") + f(x0(P.w[i])) + " " + f(y0) + " L" + f(x0(P.w[i] * 0.97)) + " " + f(y1 + 6); if (i < P.h.length - 2) d += " Q" + f(x0(P.w[i] * 0.97)) + " " + f(y1) + " " + f(x0(P.w[i + 1])) + " " + f(y1); }
+  return d + " L" + f(CX) + " " + f(GY - P.h[P.h.length - 1] * MM) + " L" + f(CX) + " " + f(GY) + " Z";
+}
+var RLD = stepD(RL, false), RRD = stepD(RR, true), RCD = stepD(RC, false) + stepD(RC, true).replace("M", " M");
+function realTower(t, o) {
+  o = o || {}; var sw = o.sw || 1, n = o.night, g = "";
+  g += '<defs><linearGradient id="rtL" x1="0" x2="1"><stop offset="0" stop-color="' + (n ? "#1b2a44" : "#6f8ea6") + '"/><stop offset="1" stop-color="' + (n ? "#3a5578" : "#b9cfdc") + '"/></linearGradient>'
+     + '<linearGradient id="rtR" x1="0" x2="1"><stop offset="0" stop-color="' + (n ? "#4a6a90" : "#dce9f0") + '"/><stop offset="1" stop-color="' + (n ? "#22334f" : "#8eaabd") + '"/></linearGradient>'
+     + '<linearGradient id="rtC" x1="0" x2="1"><stop offset="0" stop-color="' + (n ? "#2d4466" : "#a7c0cf") + '"/><stop offset=".5" stop-color="' + (n ? "#6b8fb8" : "#f2f7fa") + '"/><stop offset="1" stop-color="' + (n ? "#2a3f60" : "#9db7c8") + '"/></linearGradient>'
+     + '<linearGradient id="rtS" x1="0" x2="1"><stop offset="0" stop-color="#8a96a6"/><stop offset=".45" stop-color="#eef2f5"/><stop offset="1" stop-color="#7d8898"/></linearGradient></defs>';
+  // السن: جزء تحت أتخن بشبكة، وفوق رفيع جداً
+  var sb = CTOP + 10, sm = GY - 700 * MM, sp = "M" + f(CX - 24) + " " + f(sb) + " L" + f(CX - 9) + " " + f(sm) + " L" + f(CX - 2.5) + " " + f(STOP) + " L" + f(CX + 2.5) + " " + f(STOP) + " L" + f(CX + 9) + " " + f(sm) + " L" + f(CX + 24) + " " + f(sb) + " Z";
+  g += '<path d="' + sp + '" fill="url(#rtS)" stroke="' + INK + '" stroke-width="' + f(1.6 * sw) + '"/>';
+  var lat = ""; for (var y = sb - 40; y > sm; y -= 46) { var w1 = lerp(24, 9, (sb - y) / (sb - sm)), w2 = lerp(24, 9, (sb - y + 46) / (sb - sm)); lat += "M" + f(CX - w2) + " " + f(y + 46) + " L" + f(CX + w1) + " " + f(y) + " M" + f(CX + w2) + " " + f(y + 46) + " L" + f(CX - w1) + " " + f(y); }
+  g += '<path d="' + lat + '" stroke="' + INK + '" stroke-width="' + f(0.8 * sw) + '" opacity=".55" fill="none"/>';
+  // الأجنحة: الشمال في الضل، اليمين منوّر، واللي في النص قدام
+  g += '<path d="' + RLD + '" fill="url(#rtL)" stroke="' + INK + '" stroke-width="' + f(1.8 * sw) + '"/><path d="' + RRD + '" fill="url(#rtR)" stroke="' + INK + '" stroke-width="' + f(1.8 * sw) + '"/>';
+  g += '<path d="' + RCD + '" fill="url(#rtC)" stroke="' + INK + '" stroke-width="' + f(1.6 * sw) + '"/>';
+  // خطوط رأسية (الزعانف المعدن) وخطوط الأدوار
+  var v = "", hz = "";
+  [RL, RR, RC].forEach(function (P, k) { var dir = k === 1 ? 1 : -1; for (var i = 0; i < P.h.length - 1; i++) { var y0 = GY - P.h[i] * MM, y1 = GY - P.h[i + 1] * MM, w = P.w[i]; for (var j = 1; j < 5; j++) { var xx = CX + dir * w * (k === 2 ? j / 5 : 0.4 + j * 0.12); v += "M" + f(xx) + " " + f(y0) + " V" + f(y1 + 4); if (k === 2) v += " M" + f(2 * CX - xx) + " " + f(y0) + " V" + f(y1 + 4); } } });
+  for (var yy = GY - 24; yy > CTOP; yy -= 24) { var wl = 0; [RL, RR].forEach(function (P) { for (var i = 0; i < P.h.length - 1; i++) if (yy <= GY - P.h[i] * MM && yy > GY - P.h[i + 1] * MM) wl = Math.max(wl, P.w[i]); }); hz += "M" + f(CX - wl + 3) + " " + f(yy) + " H" + f(CX + wl - 3); }
+  g += '<path d="' + v + '" stroke="' + (n ? "#9fc4ea" : "#ffffff") + '" stroke-width="' + f(1.1 * sw) + '" opacity="' + (n ? ".45" : ".7") + '" fill="none"/>';
+  g += clipD(RLD + " " + RRD, '<path d="' + hz + '" stroke="' + (n ? "#0e1626" : INK) + '" stroke-width="' + f(0.6 * sw) + '" opacity=".35"/>');
+  // انعكاس ضي على الزجاج
+  if (!n) g += clipD(RRD + " " + RCD, '<rect x="' + f(CX + 20) + '" y="' + f(STOP) + '" width="' + f(40 * sw) + '" height="4000" fill="#fff" opacity=".35" transform="rotate(4 ' + CX + ' ' + GY + ')"/>');
+  if (n) {   // بالليل: خطوط نور رأسية على أطراف الأجنحة، وشبابيك منوّرة، ولمبة حمرا فوق
+    var lt = ""; [RL, RR, RC].forEach(function (P, k) { for (var i = 0; i < P.h.length - 1; i++) { var y0 = GY - P.h[i] * MM, y1 = GY - P.h[i + 1] * MM, x = k === 1 ? CX + P.w[i] * 0.95 : CX - P.w[i] * 0.95; lt += "M" + f(x) + " " + f(y0 - 4) + " V" + f(y1 + 8); if (k === 2) lt += " M" + f(2 * CX - x) + " " + f(y0 - 4) + " V" + f(y1 + 8); } });
+    g += '<path d="' + lt + '" stroke="#e8f3ff" stroke-width="' + f(3 * sw) + '" opacity="' + f(0.75 + 0.2 * Math.sin(t * 2)) + '" fill="none"/><path d="' + lt + '" stroke="#9fd0ff" stroke-width="' + f(9 * sw) + '" opacity=".18" fill="none"/>';
+    var wd = ""; for (var i2 = 0; i2 < 260; i2++) { var y2 = GY - 10 - hash(i2) * (GY - CTOP - 30), w3 = 0; [RL, RR].forEach(function (P) { for (var q = 0; q < P.h.length - 1; q++) if (y2 <= GY - P.h[q] * MM && y2 > GY - P.h[q + 1] * MM) w3 = Math.max(w3, P.w[q]); }); var x2 = CX - w3 * 0.9 + hash(i2 + 40) * w3 * 1.8, on = Math.sin(t * (0.5 + hash(i2 + 9)) + i2) > -0.3; wd += '<rect x="' + f(x2) + '" y="' + f(y2) + '" width="' + f(5 * sw) + '" height="' + f(3 * sw) + '" fill="#ffe6a8" opacity="' + (on ? 0.85 : 0.2) + '"/>'; }
+    g += wd + '<circle cx="' + CX + '" cy="' + f(STOP - 4) + '" r="' + f(7 * sw) + '" fill="#ff4a3a" opacity="' + f(0.4 + 0.6 * Math.abs(Math.sin(t * 3))) + '"/><circle cx="' + CX + '" cy="' + f(STOP - 4) + '" r="' + f(22 * sw) + '" fill="#ff4a3a" opacity="' + f(0.15 * Math.abs(Math.sin(t * 3))) + '"/>';
+  }
+  return g;
+}
+// سما الليل بتدرج، ومدينة، والبحيرة اللي تحت البرج بتعكسه
+function dubaiNight(t) {
+  var g = '<defs><linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1626"/><stop offset=".7" stop-color="#25304d"/><stop offset="1" stop-color="#5a4a6a"/></linearGradient></defs><rect x="-3000" y="-6000" width="7000" height="' + f(6000 + GY) + '" fill="url(#nsky)"/>';
+  for (var i = 0; i < 120; i++) g += '<circle cx="' + f(-1200 + hash(i) * 3000) + '" cy="' + f(-3600 + hash(i + 7) * 3200) + '" r="' + f(2 + hash(i + 2) * 3) + '" fill="#efe6cf" opacity="' + f(0.2 + 0.6 * Math.abs(Math.sin(t * (0.6 + hash(i)) + i))) + '"/>';
+  // المدينة: عماير بارتفاعات مختلفة وشبابيك
+  for (var b = 0; b < 30; b++) { var w = 70 + hash(b) * 80, h = 120 + hash(b + 3) * 420, x = -1000 + b * 92 + hash(b + 5) * 20; if (x > CX - 260 && x < CX + 230) continue; g += R(x, GY - h, w, h, "#1c2436", 2, 2); for (var k = 0; k < 10; k++) { var on = Math.sin(t * (0.6 + hash(b * 9 + k)) + k + b) > -0.1; g += '<rect x="' + f(x + 10 + (k % 3) * (w / 3 - 2)) + '" y="' + f(GY - h + 24 + Math.floor(k / 3) * h / 4.2) + '" width="14" height="12" fill="#f6d98a" opacity="' + (on ? 0.85 : 0.15) + '"/>'; } }
+  return g;
+}
+function lake(t, inner) {   // البحيرة: انعكاس البرج متموّج وغامق
+  var g = '<rect x="-3000" y="' + GY + '" width="7000" height="1400" fill="#141c2c"/>';
+  g += '<g opacity=".35" transform="translate(0 ' + f(2 * GY) + ') scale(1 -1)">' + inner + '</g>';
+  for (var i = 0; i < 26; i++) { var y = GY + 20 + i * 24, x = -900 + hash(i) * 2200 + Math.sin(t * 1.5 + i) * 40; g += '<path d="M' + f(x) + ' ' + f(y) + ' h' + f(160 + hash(i + 3) * 300) + '" stroke="#9fb8d8" stroke-width="4" opacity=".35" stroke-linecap="round"/>'; }
+  return g + '<path d="M-3000 ' + GY + ' H4000" stroke="#0a0f18" stroke-width="6"/>';
+}
 // الكاميرا على البرج كله
 var FULL = [320, (GY + STOP) / 2 + 60, 0.29];
 
 // ══════════════ المشاهد ══════════════
 // 0: دبي بالليل، البرج كله منوّر، والسحاب بيعدّي من نصه، ومسطرة ٨٢٨ متر
 shot(0, camMove([320, -2000, 0.62], FULL), function (u, d, t) {
-  var s = nightBg(t) + '<rect x="-3000" y="-6000" width="7000" height="6000" fill="' + NIGHT + '"/>' + moonFull(-200, -2700, 120);
-  for (var i = 0; i < 90; i++) s += '<circle cx="' + f(-1200 + hash(i) * 3000) + '" cy="' + f(-3400 + hash(i + 7) * 3800) + '" r="' + f(3 + hash(i + 2) * 4) + '" fill="#efe6cf" opacity="' + f(0.3 + 0.6 * Math.abs(Math.sin(t * (0.6 + hash(i)) + i))) + '"/>';
-  s += nightGround(GY) + city(t, true, 2.4) + tower(t, { night: 1, glass: 1, spire: 1, sw: 2.6 });
-  s += op(0.9, cloud(-300 + ((t * 60) % 1400), -700, 3.2) + cloud(900 - ((t * 45) % 1500), -1250, 2.6));
-  s += rulerV(CX + 300, GY, STOP, "٨٢٨ م", (u - 1.6) / 1.2, 3, 60);
+  var tw = realTower(t, { night: 1, sw: 2.6 });
+  var s = dubaiNight(t) + moonFull(-260, -2800, 110) + lake(t, tw) + tw;
+  s += op(0.35, cloud(-300 + ((t * 60) % 1400), -900, 3.2) + cloud(900 - ((t * 45) % 1500), -1450, 2.6));
+  s += rulerV(CX + 330, GY, STOP, "٨٢٨ م", (u - 1.6) / 1.2, 3, 60);
   return s;
 });
 // 1: ريح جامدة على البرج، ورمل طاير تحت، وعلامة استفهام
