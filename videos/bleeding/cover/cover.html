@@ -1,0 +1,39 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- غلاف استايل ٢ «قبل / بعد»: فوق كريمي (الغلط: بن على الجرح)، وتحت كحلي (الصح: قماشة وضغط عشر دقايق)، وبوكس برتقالي في النص بالسؤال. -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#24304a}
+svg{position:absolute;inset:0}
+.lt{position:absolute;top:22px;right:20px;font:900 26px "Noto Sans Arabic";color:#2a2622}
+.lb{position:absolute;bottom:22px;left:20px;font:900 26px "Noto Sans Arabic";color:#fff}
+.q{position:absolute;left:0;right:0;top:296px;text-align:center}.q span{display:inline-block;background:#c4532c;color:#fff;font:900 21px/1.4 "Noto Sans Arabic";padding:2px 16px 6px;border-radius:6px;border:3px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+</style></head><body><div class="c">
+<svg viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+<clipPath id="topc"><rect width="360" height="320"/></clipPath>
+</defs><g id="g"></g></svg>
+<div class="lt">بن على الجرح؟ ✗</div><div class="lb">اضغط ١٠ دقايق ✓</div>
+<div class="q"><span>لو حد نزف قدامك… تعمل إيه؟</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:26},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 1.3, up = "", bot = "";
+function hs(i) { var x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); }
+// فوق: الدراع بينزف، وعلبة بن بتتكب على الجرح، وميكروبات، و✗
+up += '<rect width="360" height="320" fill="#f6e7c8"/><rect width="360" height="320" fill="url(#hatch)" opacity=".5"/>';
+up += G(0, -60, 0.56, armClose(t) + E(380, 476, 34, 8, BLD, 1.6) + pool(470, 700, 90, 1));
+for (var i = 0; i < 5; i++) up += dropS(213 + (i - 2) * 9, 230 + hs(i) * 30, 0.22, BLD);
+up += G(150, 120, 0.62, R(-50, -40, 100, 110, "#6b4a2e", 2.4, 10) + R(-56, -62, 112, 26, "#c9a77a", 2.4, 6) + T("بن", 0, 30, 30, "#fff", 900), 50);
+for (var j = 0; j < 14; j++) up += circle(185 + hs(j + 4) * 40, 150 + hs(j + 9) * 60, 2.6, "#4a3120", false, 0);
+for (var m = 0; m < 5; m++) up += G(150 + hs(m + 20) * 160, 195 + hs(m + 30) * 30, 0.5, E(0, 0, 16, 10, "#9fbf5a", 2) + '<path d="M-16 0 l-10 -4 M16 0 l10 4" stroke="' + INK + '" stroke-width="1.6"/>', m * 40);
+up += crossMark(290, 110, 0.9, 1);
+// تحت: كحلي بنجوم، قماشة على الجرح وإيد ضاغطة، وساعة عشر دقايق، و✓
+bot += '<rect y="320" width="360" height="320" fill="#24304a"/>';
+for (var s = 0; s < 26; s++) bot += '<circle cx="' + f(hs(s) * 360) + '" cy="' + f(340 + hs(s + 7) * 90) + '" r="' + f(0.8 + hs(s + 3) * 1.4) + '" fill="#efe6cf" opacity="' + f(0.3 + hs(s + 5) * 0.6) + '"/>';
+bot += G(0, 160, 0.56, armClose(t) + R(300, 450, 170, 24, CLOTH, 2.4, 6) + '<path d="M330 450 C320 420 350 395 395 395 C440 395 460 420 450 450 Z" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2.4"/>' + tube([[420, 405], [500, 260], [560, 120]], 62, SKINB) + tube([[505, 245], [580, 90]], 70, SHIRT) + arrow(270, 390, 270, 440, ORANGE, 6, 1));
+bot += G(70, 395, 1, clockC(0, 0, 30, 0.75, t, "#7fae5a") );
+bot += check(310, 380, 1).replace(/scale\(([\d.]+)\)/, function (mm, z) { return "scale(" + f(z * 0.6) + ")"; });
+document.getElementById("g").innerHTML = bot + '<g clip-path="url(#topc)">' + up + '</g>' + line(0, 320, 360, 320, "#fff", 3);
+</script></body></html>
