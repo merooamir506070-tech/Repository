@@ -118,8 +118,12 @@ function personSit(x, o, tgt) { var P = lerpPose(POSE.SIT, POSE.SIT, 0), y = FLR
 // ══════════════ المشاهد ══════════════
 // 0: زيزو قاعد على المكتب بيبص في الموبايل، ودايرة تكبير على عينه بترف
 shot(0, camMove([330, 600, 1.1], [320, 560, 1.0]), function (u, d, t) {
-  var Z = personSit(250, { mouth: 0 }, [420, 660]), s = roomE(t) + chair(232, FLR - 80, 1) + desk(340, 690, 260) + Z.svg + phoneS(430, 640, 0.6, t, 1);
-  s += inset(400, 330, 150, G(0, 0, 1.7, G(-EX, -EY - 20, 1, faceF(t, { tw: twv(t), noBlink: 1 }))), (u - 0.5) / 0.5);
+  // الإيد مرفوعة قدام الوش والموبايل جواها، والصباع الكبير على الشاشة
+  var x = 250, y = FLR - 94, P = ik(x, y, ZS, POSE.SIT, [372 + Math.sin(t * 1.5) * 3, 600]), W = jw(x, y, ZS, P, "W1");
+  var s = roomE(t) + chair(232, FLR - 80, 1) + desk(340, 690, 260) + person(x, y, ZS, P, { mouth: 0 });
+  s += G(W[0] + 22, W[1] - 26, 0.5, phoneS(0, 0, 1, t, 1), 12);
+  s += G(W[0], W[1], 1, '<path d="M-6 -14 C4 -22 22 -20 26 -8 C30 6 22 22 8 22 C-4 22 -12 12 -12 0 Z" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2.4"/><path d="M14 -18 C18 -34 34 -40 40 -30" stroke="' + INK + '" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M14 -18 C18 -34 34 -40 40 -30" stroke="' + SKINB + '" stroke-width="8.5" fill="none" stroke-linecap="round"/><path d="M4 0 h16 M4 8 h14" stroke="' + INK + '" stroke-width="1.4" opacity=".45"/>');
+  s += inset(430, 330, 150, G(0, 0, 1.7, G(-EX, -EY - 20, 1, faceF(t, { tw: twv(t), noBlink: 1 }))), (u - 0.5) / 0.5);
   s += line(330, 470, 300, 520, INK, 2, ' stroke-dasharray="6 6"');
   return s;
 });
