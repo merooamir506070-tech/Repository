@@ -638,6 +638,52 @@ function stressCloud(x, y, s, t) { var g = ""; for (var i = 0; i < 5; i++) g += 
 function bigCount(x, y, n, unit, k, col) { k = pop(k); if (k <= 0) return ""; return G(x, y, k, card(-120, -80, 240, 160) + T(n, 0, 20, 70, col || ORANGE, 900) + T(unit, 0, 62, 24, INK, 800)); }
 function personSit(x, o, tgt) { var P = lerpPose(POSE.SIT, POSE.SIT, 0), y = FLR - 94; if (tgt) P = ik(x, y, ZS, P, tgt); return { svg: person(x, y, ZS, P, o || {}), y: y, P: P }; }
 
+// ── ستتين جداد لمشهد ٢ (من الجنب، وشهم لليمين، الرجلين عند y = 0) ──
+// woman1: طرحة نبيتي، عباية زيتوني طويلة بكمام كريمي، وماسكة كوباية شاي
+function woman1(x, y, s, t, o) {
+  o = o || {}; var b = Math.sin(t * 2.2) * 1.5, g = "", HJ = "#8e3b4a", HJD = "#6e2c38", AB = "#6f7a3a", ABD = "#58612d";
+  g += E(-14, -6, 26, 9, "#4a3426", 2) + E(26, -6, 28, 9, "#4a3426", 2);
+  var u = "";
+  u += limb3([[-8, -392], [-20, -300], [-10, -226]], ABD, 24) + R(-20, -238, 22, 16, "#f1e6d0", 2, 4) + circle(-10, -218, 10, SKINB, false, 1.8);
+  u += shape("M-30 -404 Q2 -418 32 -404 L54 -20 Q4 -8 -50 -20 Z", AB, true, 2.6) + line(4, -380, 6, -30, INK, 1.4, ' opacity=".4"');
+  // الراس والطرحة
+  u += shape("M-44 -460 C-56 -520 -8 -556 34 -530 C58 -512 60 -470 50 -440 C60 -420 54 -394 30 -386 L-38 -380 C-52 -400 -50 -430 -44 -460 Z", HJ, true, 2.4);
+  u += shape("M8 -514 C34 -516 46 -494 44 -470 C44 -452 34 -436 16 -436 C4 -436 -2 -450 -2 -470 C-2 -494 0 -512 8 -514 Z", SKINS, false, 2.2);
+  u += '<path d="M44 -480 q8 6 2 13" fill="' + SKINS + '" stroke="' + INK + '" stroke-width="2"/>';
+  u += '<path d="M6 -516 C-8 -500 -10 -460 4 -436 C14 -426 34 -428 44 -440" stroke="' + HJD + '" stroke-width="7" fill="none" stroke-linecap="round"/>';
+  u += E(28, -484, 3.6, 4.4, INK, 0) + line(20, -498, 38, -500, "#3a2418", 2.6);
+  var m = o.talk ? Math.abs(Math.sin(t * 9)) : 0;
+  u += o.talk ? E(32, -457, 5, 2 + 4 * m, "#7a3a33", 1.4) : '<path d="M26 -458 q8 7 15 -1" stroke="#b8434f" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  // الدراع اللي قدام ماسك كوباية شاي
+  u += limb3([[14, -392], [40, -318], [76, -330]], AB, 24) + R(66, -340, 22, 16, "#f1e6d0", 2, 4) + circle(92, -332, 10, SKINS, false, 2);
+  u += G(100, -352, 0.32, teaGlass(0, 0, 1, t).replace(/<text[^>]*>شاي<\/text>/, ""));
+  g += '<g transform="translate(0 ' + f(b) + ')">' + u + '</g>';
+  return '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + f(s) + ')">' + g + '</g>';
+}
+// woman2: شعر كيرلي قصير بني محمر، نضارة، كارديجان مرجاني فوق بلوزة بيضا، جيبة كحلي، وشنطة على كتفها
+function woman2(x, y, s, t, o) {
+  o = o || {}; var b = Math.sin(t * 2.4 + 1) * 1.5, g = "", CD = "#e07a5f", CDD = "#c0604a", SK = "#2f3d5c", HR = "#8a4a2a", HRD = "#6a361e";
+  g += limb3([[-10, -130], [-14, -14]], "#e9b896", 16) + shape("M-26 -14 C-28 -2 4 -2 8 -8 L0 -14 Z", "#2a2622", false, 2);
+  g += limb3([[8, -130], [12, -14]], SKINB, 16) + shape("M0 -14 C-2 -2 32 0 34 -8 L26 -14 Z", "#2a2622", false, 2);
+  var u = "";
+  u += limb3([[-8, -392], [-14, -300], [-4, -236]], CDD, 22) + circle(-4, -228, 10, SKINB, false, 1.8);
+  u += shape("M-34 -256 L38 -256 L48 -120 L-44 -120 Z", SK, true, 2.4);
+  u += shape("M-26 -400 Q2 -414 30 -400 L36 -250 Q2 -240 -34 -250 Z", "#f8f5ee", false, 2.4);
+  u += shape("M-30 -404 Q-16 -410 -4 -404 L4 -320 L10 -230 Q-14 -222 -40 -230 L-38 -300 Z", CD, true, 2.4) + shape("M22 -398 Q30 -404 36 -396 L42 -232 Q34 -228 26 -230 L22 -300 Z", CDD, true, 2.2);
+  u += '<path d="M-20 -400 C-40 -340 -50 -300 -44 -250" stroke="#7a4a2a" stroke-width="5" fill="none"/>' + R(-64, -262, 40, 52, "#b07a45", 2.4, 8);
+  u += R(-7, -440, 16, 30, SKINB, 2) + circle(6, -476, 36, SKINB, false, 2.4) + '<path d="M40 -480 q10 9 0 17" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2.2"/>';
+  // شعر كيرلي
+  var C = [[-30, -500], [-14, -516], [6, -520], [20, -516], [-36, -478], [-34, -456], [-26, -436], [-40, -500], [32, -506]];
+  C.forEach(function (q, i) { u += circle(q[0], q[1], (q[0] > 25 ? 10 : 15 + (i % 3) * 2), i % 2 ? HR : HRD, false, 1.6); });
+  u += circle(-4, -462, 7, SKINB, false, 1.6) + circle(-4, -450, 3.5, "#e8c66a", false, 1.1);
+  u += circle(26, -480, 3.6, INK, false, 0) + '<circle cx="26" cy="-480" r="10" fill="none" stroke="' + INK + '" stroke-width="2.2"/><path d="M16 -482 L-4 -476" stroke="' + INK + '" stroke-width="2"/>' + line(16, -496, 34, -497, HRD, 2.6);
+  var m = o.talk ? Math.abs(Math.sin(t * 9 + 1)) : 0;
+  u += o.talk ? E(30, -455, 5, 2 + 4 * m, "#7a3a33", 1.4) : '<path d="M22 -458 q8 7 15 -1" stroke="#b8434f" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  u += limb3([[14, -392], [30, -320], [66, -300]], CD, 22) + circle(72, -298, 10, SKINB, false, 2);
+  g += '<g transform="translate(0 ' + f(b) + ')">' + u + '</g>';
+  return '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + f(s) + ')">' + g + '</g>';
+}
+
 // ══════════════ المشاهد ══════════════
 // 0: زيزو قاعد على المكتب بيبص في الموبايل، ودايرة تكبير على عينه بترف
 shot(0, camMove([330, 600, 1.1], [320, 560, 1.0]), function (u, d, t) {
@@ -656,7 +702,7 @@ shot(1, camMove([360, 520, 1.15], [400, 500, 1.6]), function (u, d, t) {
 });
 // 2: ستتين بيتكلموا «حد بيجيب في سيرتك»، وبعدين ✗ وعلامة استفهام
 shot(2, camMove([320, 580, 1.0], [320, 560, 1.06]), function (u, d, t) {
-  var s = roomE(t) + G(0, 0, 1, mama3(150, FLR, 1.15, t, { smile: 1 })) + flip(490, mama(490, FLR, 1.15, t, { stand: 1, smile: 1 }));
+  var s = roomE(t) + woman1(150, FLR, 1.15, t, { talk: u < 1.9 && Math.sin(t * 1.2) > 0 }) + flip(490, woman2(490, FLR, 1.15, t, { talk: u < 1.9 && Math.sin(t * 1.2) <= 0 }));
   s += bubble("حد بيجيب في سيرتك!", 320, 220, (u - 0.3) / 0.4, 30, -80);
   s += crossMark(320, 220, 1.4, (u - 1.9) / 0.4) + qMark(320, 430, (u - 2.3) / 0.4, t, 0.9);
   return s;
