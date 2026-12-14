@@ -613,12 +613,39 @@ shot(2, camMove([320, 800, 1.0], [320, 840, 1.06]), function (u, d, t) {
   s += label(420, WY + 80, 520, WY + 240, "مية مالحة", BLUE, ease((u - 3.0) / 0.8), 22);
   return s;
 });
-// 3: الأعمدة بتنزل في الأرض واحد ورا التاني، وعدّاد لحد ١٩٢
-shot(3, camMove([320, 860, 0.95], [320, 880, 1.0]), function (u, d, t) {
-  var pk = clamp((u - 0.6) / (d - 1.4)), s = sky(t) + under(t, { piles: pk }) + '<path d="M-600 ' + GY + ' H1240" stroke="' + INK + '" stroke-width="3"/>';
-  var nx = CX - 200 + Math.min(10, Math.floor(pk * 11)) * 40, bob = Math.abs(Math.sin(t * 9)) * 10;
-  if (pk < 1) s += R(nx - 6, GY - 180, 12, 180, "#7b6f5f", 2) + R(nx - 30, GY - 210 - bob, 60, 40, ORANGE, 2.4, 4);
-  s += numBox(ar(counter(u, 0.6, d - 0.8, 0, 192)) + " عمود", 320, 400, (u - 0.2) / 0.4, 34);
+// حفّار الخوازيق: جنزير، وكابينة، وصاري طويل، وبريمة بتلف وبتنزل في الأرض لعمق dep (y)
+function rig(x, dep, t, spin) {
+  var g = "", top = GY - 330, sh = spin ? Math.sin(t * 40) * 1.2 : 0;
+  // البريمة والعمود اللي شايلها (الكيلي)
+  g += R(x - 5, top + 20, 10, dep - top - 30, "#8a8f96", 1.8);
+  var ag = ""; for (var yy = Math.max(GY - 60, dep - 160); yy < dep - 10; yy += 18) { var ph = (t * 8 + yy * 0.08) % 1; ag += '<path d="M' + f(x - 16) + ' ' + f(yy + ph * 18) + ' L' + f(x + 16) + ' ' + f(yy + ph * 18 + 9) + '" stroke="' + INK + '" stroke-width="3"/>'; }
+  g += R(x - 16, Math.max(GY - 60, dep - 160), 32, dep - Math.max(GY - 60, dep - 160), "#b9bcc0", 2) + ag + shape("M" + f(x - 16) + " " + f(dep) + " L" + f(x) + " " + f(dep + 22) + " L" + f(x + 16) + " " + f(dep) + " Z", "#8a8f96", false, 2);
+  // الصاري
+  g += R(x - 9, top, 18, GY - 40 - top, "#e0a63a", 2.2) + members(latV(x - 9, x + 9, top, GY - 40, 18), 1.6, "#b07f2e") + R(x - 14, top - 14, 28, 18, "#e0a63a", 2.2, 3);
+  // الجسم والكابينة والجنزير
+  g += G(sh, 0, 1, shape("M" + f(x + 6) + " " + f(GY - 120) + " L" + f(x + 40) + " " + f(GY - 210) + " L" + f(x + 52) + " " + f(GY - 205) + " L" + f(x + 26) + " " + f(GY - 112) + " Z", "#e0a63a", false, 2)
+    + R(x + 10, GY - 100, 150, 52, "#e0a63a", 2.4, 6) + '<rect x="' + f(x + 10) + '" y="' + f(GY - 100) + '" width="150" height="52" fill="url(#hatch)"/>'
+    + R(x + 20, GY - 150, 56, 52, "#e0a63a", 2.4, 6) + R(x + 30, GY - 142, 36, 26, "#9fc3d6", 1.8, 3)
+    + R(x + 120, GY - 128, 14, 30, "#5b5450", 1.8, 2) + op(0.5 + 0.3 * Math.sin(t * 6), circle(x + 127, GY - 140 - ((t * 30) % 20), 7, "#cfcfcf", false, 1)));
+  g += R(x - 4, GY - 46, 176, 40, "#3b3f46", 2.4, 20); for (var w = 0; w < 6; w++) g += circle(x + 16 + w * 29, GY - 26, 11, "#8a8f96", false, 1.8);
+  return g;
+}
+// 3: حفّار بيحفر مكان كل عمود، وبعدين العمود بيتصب فيه، وعدّاد لحد ١٩٢
+shot(3, camMove([320, 820, 0.95], [320, 830, 0.98]), function (u, d, t) {
+  var pk = clamp((u - 0.3) / (d - 0.8)), n = 11, j = Math.min(n - 1, Math.floor(pk * n)), fr = pk >= 1 ? 1 : pk * n - j;
+  var s = sky(t) + under(t, { piles: j / n });
+  var px = CX - 200 + j * 40, mv = clamp(fr / 0.12), rx = j ? lerp(px - 40, px, ease(mv)) : px;
+  var dig = clamp((fr - 0.12) / 0.5), fill = clamp((fr - 0.62) / 0.3), dep = fr < 0.62 ? lerp(GY - 10, PBOT, ease(dig)) : lerp(PBOT, GY - 10, ease(fill));
+  // الحفرة اللي البريمة عملتها، وبعدين الخرسانة بتملاها
+  var holeB = fr < 0.62 ? dep : PBOT;
+  if (fr > 0.12) s += R(px - 11, PTOP, 22, holeB - PTOP, "#6a5a44", 1.6);
+  if (fill > 0) s += R(px - 9, lerp(PBOT, PTOP, fill), 18, PBOT - lerp(PBOT, PTOP, fill), CONC, 1.8) + '<rect x="' + f(px - 9) + '" y="' + f(lerp(PBOT, PTOP, fill)) + '" width="18" height="' + f(PBOT - lerp(PBOT, PTOP, fill)) + '" fill="url(#hatch)"/>';
+  // تراب طالع من الحفرة
+  if (fr > 0.12 && fr < 0.62) for (var i = 0; i < 6; i++) { var q = (t * 2 + i / 6) % 1; s += op(1 - q, circle(px + (i % 2 ? 1 : -1) * (14 + q * 40), GY - 6 - Math.sin(q * 3.14) * 40, 5, SANDD, false, 1.2)); }
+  s += shape("M" + f(CX - 260) + " " + GY + " Q" + f(CX - 236) + " " + f(GY - 20 - pk * 20) + " " + f(CX - 212) + " " + GY + " Z", SANDD, true, 2);
+  s += '<path d="M-600 ' + GY + ' H1240" stroke="' + INK + '" stroke-width="3"/>' + rig(pk >= 1 ? CX + 240 : rx, pk >= 1 ? GY - 10 : dep, t, fr > 0.12 && fr < 0.62);
+  s += numBox(ar(counter(u, 0.3, d - 0.5, 0, 192)) + " عمود", 320, 320, (u - 0.2) / 0.4, 34);
+  s += label(rx + 80, GY - 150, 520, 420, "حفّار", OLIVE, ease((u - 0.6) / 0.6), 24);
   return s;
 });
 // 4: تكبير على عمود واحد: عرضه متر ونص، وعمقه أكتر من ٤٠ متر
@@ -637,10 +664,32 @@ shot(5, camMove([320, 900, 1.0], [320, 880, 1.04]), function (u, d, t) {
   s += inset(470, 470, 130, G(0, -10, 0.9, nailWood(t)), (u - 3.4) / 0.4);
   return s;
 });
+// عربية بامب الخرسانة: دراع بتلات وصلات، وخرطوم بيصب على x = px
+function pumpTruck(t, pour, px) {
+  var g = "", y0 = GY - 4, tx = 440;
+  // العربية
+  g += R(tx - 20, y0 - 70, 160, 46, "#e6e1d6", 2.4, 4) + '<rect x="' + f(tx - 20) + '" y="' + f(y0 - 70) + '" width="160" height="46" fill="url(#hatch)"/>' + R(tx + 140, y0 - 96, 46, 72, "#d0553a", 2.4, 8) + R(tx + 150, y0 - 88, 28, 24, "#9fc3d6", 1.8, 3);
+  g += R(tx - 30, y0 - 26, 220, 10, "#5b5450", 2) + R(tx - 34, y0 - 40, 20, 30, "#7b6f5f", 2, 2);
+  [tx + 4, tx + 44, tx + 160].forEach(function (cx) { g += circle(cx, y0 - 12, 14, "#3b3f46", false, 2.2) + circle(cx, y0 - 12, 5, "#9aa0a6", false, 1.4); });
+  // الدراع
+  var J0 = [tx + 20, y0 - 82], J1 = [tx - 40, GY - 400], J2 = [lerp(tx - 100, px + 120, 0.5), GY - 370 + 10 * Math.sin(t * 1.1)], J3 = [px, GY - 260];
+  g += R(tx + 6, y0 - 96, 28, 26, "#d0553a", 2, 4);
+  [[J0, J1], [J1, J2], [J2, J3]].forEach(function (p, i) { g += line(p[0][0], p[0][1], p[1][0], p[1][1], INK, 17 - i * 3) + line(p[0][0], p[0][1], p[1][0], p[1][1], "#d0553a", 12 - i * 3); });
+  g += line(J0[0] + 6, J0[1] - 6, lerp(J0[0], J1[0], 0.5) + 8, lerp(J0[1], J1[1], 0.5), "#8a8f96", 5);
+  [J1, J2].forEach(function (j) { g += circle(j[0], j[1], 8, "#5b5450", false, 2); });
+  // الخرطوم والخرسانة نازلة
+  var hb = GY - 60 + Math.sin(t * 3) * 4;
+  g += '<path d="M' + f(px) + ' ' + f(J3[1]) + ' Q' + f(px + 8 * Math.sin(t * 2)) + ' ' + f((J3[1] + hb) / 2) + ' ' + f(px) + ' ' + f(hb) + '" stroke="' + INK + '" stroke-width="13" fill="none"/><path d="M' + f(px) + ' ' + f(J3[1]) + ' Q' + f(px + 8 * Math.sin(t * 2)) + ' ' + f((J3[1] + hb) / 2) + ' ' + f(px) + ' ' + f(hb) + '" stroke="#3b3f46" stroke-width="8" fill="none"/>';
+  if (pour) { for (var i = 0; i < 6; i++) { var q = (t * 2.4 + i / 6) % 1; g += circle(px + Math.sin(i * 3 + t * 5) * 4, lerp(hb + 6, GY + 30, q), 7 - q * 2, CONC, false, 1.4); } g += E(px, GY + 4, 34, 8, CONC, 1.6); }
+  // نقط خرسانة ماشية في الدراع
+  if (pour) g += flow([J0, J1, J2, J3], t, 7, "#b9b2a4", 0.6, 4, 1, INK);
+  return g;
+}
 // 6: صبّ اللبشة فوق الأعمدة
-shot(6, camMove([320, 780, 1.1], [320, 760, 1.18]), function (u, d, t) {
+shot(6, camMove([340, 730, 1.05], [340, 720, 1.1]), function (u, d, t) {
   var rk = clamp((u - 0.4) / 2.6), s = sky(t) + under(t, { piles: 1, raft: rk }) + '<path d="M-600 ' + GY + ' H1240" stroke="' + INK + '" stroke-width="3"/>';
-  if (rk < 1) s += tube([[700, 420], [560, 460], [420, 560], [380, 640]], 18, "#7b6f5f") + flow([[700, 420], [560, 460], [420, 560], [380, 640]], t, 6, CONC, 0.8, 7);
+  s += pumpTruck(t, rk < 1, CX - 70 + 120 * Math.sin(t * 1.1));
+  s += label(470, GY - 50, 400, GY - 420, "بامب", OLIVE, ease((u - 0.3) / 0.6), 24);
   s += rulerV(CX + 160, GY + 42, GY - 2, "٣٫٧ م", (u - 3.0) / 0.6, 0.7, 20);
   s += label(CX - 150, GY + 20, 70, GY - 120, "لبشة", OLIVE, ease((u - 1.0) / 0.8), 24);
   s += tag("شايلة البرج كله", 320, 520, (u - 3.6) / 0.4, ORANGE, 28);
