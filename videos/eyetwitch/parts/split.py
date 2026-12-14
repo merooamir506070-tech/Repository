@@ -8,6 +8,8 @@ os.makedirs(D + "/build", exist_ok=True)
 T, frames, t, li = [], b"\x00\x00" * int(0.3 * SR), 0.3, 0
 # حدود مظبوطة بالإيد (بداية السكتة بالثانية) للأجزاء اللي التقسيم التلقائي غلط فيها
 FORCE = {}
+# قص آخر الجزء (بالثانية بعد شيل السكوت اللي في الأول): زيادات بعد آخر كلمة
+CUTEND = {1: 17.25}
 GAP = b"\x00\x00" * int(0.35 * SR)
 for p, n in enumerate(SIZES, 1):
     src = f"{D}/parts/p{p}.wav"
@@ -18,6 +20,11 @@ for p, n in enumerate(SIZES, 1):
         print(f"part {p}: missing, estimated"); continue
     tmp = D + "/build/tmp.wav"; V.decode(src, tmp, trim=True); fr = V.wav_frames(tmp)
     sg, total = V.speech_segments(tmp, 0.08 if p in FORCE else 0.12)
+    if p in CUTEND:
+        n_ = int(CUTEND[p] * SR); fade = int(0.08 * SR); import struct
+        smp = list(struct.unpack('<%dh' % (len(fr) // 2), fr))[:n_]
+        for k in range(fade): smp[n_ - fade + k] = int(smp[n_ - fade + k] * (1 - k / fade))
+        fr = struct.pack('<%dh' % len(smp), *smp); sg = [[a, min(b, CUTEND[p])] for a, b in sg if a < CUTEND[p]]
     # نختار حدود السطور من بين السكتات: أقرب سكتة للحد المتوقع (بنسبة عدد الحروف)، ونفضّل السكتات الطويلة
     a0, a1 = sg[0][0], sg[-1][1]; L_ = [len(lines[li + k].replace(" ", "")) for k in range(n)]
     exp = [a0 + (a1 - a0) * sum(L_[:k + 1]) / sum(L_) for k in range(n - 1)]
