@@ -109,19 +109,24 @@ function ep(a, k) { a = a * Math.PI / 180; return [HX * k * Math.cos(a), HY * k 
 function ellP(k, dx, dy) { return "M" + f(-HX * k + (dx || 0)) + " " + f(dy || 0) + " a" + f(HX * k) + " " + f(HY * k) + " 0 1 0 " + f(2 * HX * k) + " 0 a" + f(HX * k) + " " + f(HY * k) + " 0 1 0 " + f(-2 * HX * k) + " 0 Z"; }
 function headSec(t, o) {
   o = o || {}; var s = "";
-  // الرقبة والوش
-  s += shape("M-60 150 L-70 330 L110 330 L100 170 Z", SKINB, true, 2.4);
-  s += shape("M120 40 C170 60 200 90 214 120 L236 170 L214 180 L220 214 C210 250 190 262 150 266 L110 270 L60 220 Z", SKINB, false, 2.4);
-  s += '<path d="M168 92 q14 -8 26 0" stroke="' + INK + '" stroke-width="3" fill="none"/>' + E(180, 104, 9, 5, "#fff", 1.6) + circle(184, 104, 3.6, INK, false, 0) + '<path d="M180 230 q12 4 22 -2" stroke="#9a5a4a" stroke-width="3" fill="none"/>';
-  // الفروة بالشعر
-  s += shape(ellP(1), SCALP, false, 2.6) + '<path d="' + ellP(1) + '" fill="url(#hatch)" opacity=".3"/>';
-  s += '<path d="M' + f(ep(185, 1.02)[0]) + ' ' + f(ep(185, 1.02)[1]) + ' A' + f(HX * 1.04) + ' ' + f(HY * 1.04) + ' 0 0 1 ' + f(ep(-20, 1.02)[0]) + ' ' + f(ep(-20, 1.02)[1]) + '" stroke="' + HAIRC + '" stroke-width="14" fill="none" stroke-linecap="round"/>';
+  // الراس كلها من الجنب في خط واحد: قفا، جمجمة، جبهة، مناخير، شفايف، دقن، رقبة
+  var nape = ep(140, 1), fh = ep(-35, 1);
+  var HEAD = "M-100 340 L-112 205 C-128 168 -148 140 " + f(nape[0]) + " " + f(nape[1]) + " A" + HX + " " + HY + " 0 1 1 " + f(fh[0]) + " " + f(fh[1]) +
+    " C196 -80 208 -40 210 -6 C212 10 216 22 226 40 L254 84 C258 92 250 98 238 96 C230 98 226 104 232 112 C236 118 230 124 224 124 C230 130 232 140 224 146 C228 160 228 182 214 196 C190 214 150 214 110 206 C90 202 80 214 88 240 L100 340 Z";
+  s += shape(HEAD, SKINB, false, 2.8) + '<path d="M-100 340 L-112 205 C-128 168 -148 140 ' + f(nape[0]) + ' ' + f(nape[1]) + ' L-40 340 Z" fill="url(#hatch)" opacity=".35"/>';
+  // الشعر ماشي مع شكل الجمجمة من القفا للجبهة
+  var h0 = ep(132, 1.0), h1 = ep(-38, 1.0);
+  s += '<path d="M' + f(h0[0]) + ' ' + f(h0[1]) + ' A' + HX + ' ' + HY + ' 0 1 1 ' + f(h1[0]) + ' ' + f(h1[1]) + '" stroke="' + INK + '" stroke-width="26" fill="none" stroke-linecap="round"/>';
+  s += '<path d="M' + f(h0[0]) + ' ' + f(h0[1]) + ' A' + HX + ' ' + HY + ' 0 1 1 ' + f(h1[0]) + ' ' + f(h1[1]) + '" stroke="' + HAIRC + '" stroke-width="21" fill="none" stroke-linecap="round"/>';
   // أوعية الفروة (كتير)
   var vk = clamp(o.vess || 0), vp = 0.5 + 0.5 * Math.sin(t * 6);
-  for (var i = 0; i < 26; i++) { var a = 170 + i * 8.4, p1 = ep(a, 0.955), p2 = ep(a + 4, 0.94); s += '<path d="M' + f(p1[0]) + ' ' + f(p1[1]) + ' Q' + f((p1[0] + p2[0]) / 2 + 4) + ' ' + f((p1[1] + p2[1]) / 2 - 4) + ' ' + f(p2[0]) + ' ' + f(p2[1]) + '" stroke="' + BLD + '" stroke-width="' + f(2.4 + vk * 2 * vp) + '" fill="none" stroke-linecap="round" opacity="' + f(0.55 + 0.45 * vk) + '"/>'; }
+  for (var i = 0; i < 22; i++) { var a = 170 + i * 8.4, p1 = ep(a, 0.955), p2 = ep(a + 4, 0.94); s += '<path d="M' + f(p1[0]) + ' ' + f(p1[1]) + ' Q' + f((p1[0] + p2[0]) / 2 + 4) + ' ' + f((p1[1] + p2[1]) / 2 - 4) + ' ' + f(p2[0]) + ' ' + f(p2[1]) + '" stroke="' + BLD + '" stroke-width="' + f(2.4 + vk * 2 * vp) + '" fill="none" stroke-linecap="round" opacity="' + f(0.55 + 0.45 * vk) + '"/>'; }
   // الجمجمة
   s += shape(ellP(0.9), SKULL, false, 2.4) + '<path d="' + ellP(0.9) + '" fill="url(#hatch)" opacity=".45"/>';
   for (var d = 0; d < 30; d++) { var pd = ep(d * 12, 0.85); s += circle(pd[0], pd[1], 2.2, "#d8c8a6", false, 0); }
+  // ملامح الوش (عين وحاجب ومناخير وبُق) بره الجمجمة
+  s += '<path d="M194 6 q10 -6 20 0" stroke="' + HAIRC + '" stroke-width="4" fill="none" stroke-linecap="round"/>' + shape("M196 22 q8 -7 15 0 q-7 6 -15 0 Z", "#fff", false, 1.6) + circle(205, 22, 3, INK, false, 0);
+  s += '<path d="M238 86 q-8 -2 -10 -10" stroke="' + INK + '" stroke-width="2" fill="none"/><path d="M224 124 h-10" stroke="#9a5a4a" stroke-width="3" stroke-linecap="round"/>';
   // المخ (بيتزق لما النزيف يكبر)
   var hk = clamp(o.hema || 0), bx = 26 * hk, by = 18 * hk, bk = 0.78 - 0.07 * hk;
   s += shape(ellP(0.8), "#e9dfd0", false, 1.6);   // الأم الجافية
@@ -162,7 +167,7 @@ function headSec(t, o) {
   var bxk = clamp(o.box || 0);
   if (bxk > 0) s += op(bxk, '<rect x="-245" y="-225" width="490" height="450" rx="18" fill="none" stroke="' + ORANGE + '" stroke-width="5" stroke-dasharray="18 10"/>' + G(-245, -225, 1, R(-22, -6, 44, 36, "#f2c14e", 2.4, 5) + '<path d="M-12 -6 V-18 a12 12 0 0 1 24 0 V-6" stroke="' + INK + '" stroke-width="4" fill="none"/>'));
   var lk = clamp(o.lab || 0);
-  if (lk > 0) s += label(ep(-150, 0.97)[0], ep(-150, 0.97)[1], -250, -280, "فروة الراس", OLIVE, lk) + label(ep(150, 0.86)[0], ep(150, 0.86)[1], -260, 260, "الجمجمة", INK, lk) + label(-40, 40, -150, 330, "المخ", BRAIND, lk);
+  if (lk > 0) s += label(ep(-120, 0.97)[0], ep(-120, 0.97)[1], 30, -290, "فروة الراس", OLIVE, lk) + label(ep(160, 0.88)[0], ep(160, 0.88)[1], -150, 300, "الجمجمة", INK, lk) + label(-40, 40, 110, 250, "المخ", BRAIND, lk);
   return s;
 }
 
@@ -318,13 +323,13 @@ shot(14, camMove([300, 640, 1.1], [300, 640, 1.18]), function (u, d, t) {
   return s;
 });
 // 15: قطاع الراس: الفروة مليانة أوعية بتنبض، والجرح الصغير بينزف كتير
-shot(15, camMove([320, 560, 1.0], [360, 480, 1.12]), function (u, d, t) {
-  return paper() + G(300, 560, 1.05, headSec(t, { vess: ease((u - 0.6) / 0.6), cut: ease((u - 2.4) / 0.4), lab: (u - 0.3) / 0.7 })) + tag("أوعية دموية كتير", 320, 160, (u - 1.0) / 0.4, BLD, 24) + tag("جرح صغير = دم كتير", 380, 900, (u - 3.4) / 0.4, OLIVE, 24);
+shot(15, camMove([320, 560, 1.0], [320, 520, 1.06]), function (u, d, t) {
+  return paper() + G(270, 580, 0.95, headSec(t, { vess: ease((u - 0.6) / 0.6), cut: ease((u - 2.4) / 0.4), lab: (u - 0.3) / 0.7 })) + tag("أوعية دموية كتير", 320, 160, (u - 1.0) / 0.4, BLD, 24) + tag("جرح صغير = دم كتير", 400, 940, (u - 3.4) / 0.4, OLIVE, 24);
 });
 // 16: ضغط بالراحة، وبعدين العضمة لينة وداخلة لجوه، فالإيدين يضغطوا حوالين الجرح
-shot(16, camMove([360, 480, 1.05], [360, 470, 1.15]), function (u, d, t) {
+shot(16, camMove([320, 520, 1.04], [330, 500, 1.1]), function (u, d, t) {
   var fr = ease((u - 2.6) / 0.6), ar = ease((u - 4.3) / 0.8);
-  var s = paper() + G(300, 560, 1.05, headSec(t, { vess: 0.4, cut: 1, press: ease((u - 0.2) / 0.8), frac: fr, around: ar }));
+  var s = paper() + G(270, 580, 0.95, headSec(t, { vess: 0.4, cut: 1, press: ease((u - 0.2) / 0.8), frac: fr, around: ar }));
   s += tag("بالراحة", 150, 200, (u - 0.8) / 0.4, OLIVE, 26) + tag("لينة أو داخلة لجوه؟", 330, 900, (u - 2.8) / 0.4, ORANGE, 24);
   s += crossMark(380, 330, 0.9, (u - 3.8) / 0.4);
   return s;
@@ -342,14 +347,14 @@ shot(17, camMove([320, 680, 1.15], [320, 660, 1.1]), function (u, d, t) {
   return s;
 });
 // 18: الدم اللي بره خفيف، والنزيف اللي جوه بيكبر
-shot(18, camMove([300, 560, 1.0], [280, 500, 1.15]), function (u, d, t) {
-  var hk = ease((u - 1.6) / 1.6) * 0.45, s = paper() + G(300, 560, 1.05, headSec(t, { cut: 1, vess: 0.3, hema: hk }));
-  s += tag("بره", 560, 300, (u - 0.4) / 0.4, OLIVE, 26) + tag("جوه", 120, 250, (u - 2.0) / 0.4, BLD, 30) + ring(180, 400, 90, t, ease((u - 2.4) / 0.6));
+shot(18, camMove([310, 560, 1.0], [300, 530, 1.08]), function (u, d, t) {
+  var hk = ease((u - 1.6) / 1.6) * 0.45, s = paper() + G(270, 580, 0.95, headSec(t, { cut: 1, vess: 0.3, hema: hk }));
+  s += tag("بره", 500, 300, (u - 0.4) / 0.4, OLIVE, 26) + tag("جوه", 120, 250, (u - 2.0) / 0.4, BLD, 30) + ring(205, 450, 85, t, ease((u - 2.4) / 0.6));
   return s;
 });
 // 19: الجمجمة صندوق مقفول، والدم بيتجمع ويضغط على المخ
 shot(19, camMove([300, 560, 1.12], [300, 560, 1.0]), function (u, d, t) {
-  var hk = 0.45 + 0.5 * ease((u - 1.4) / 2), s = paper() + G(300, 560, 1.05, headSec(t, { hema: hk, box: ease((u - 0.2) / 0.6) }));
+  var hk = 0.45 + 0.5 * ease((u - 1.4) / 2), s = paper() + G(270, 580, 0.95, headSec(t, { hema: hk, box: ease((u - 0.2) / 0.6) }));
   s += tag("صندوق مقفول", 320, 180, (u - 0.6) / 0.4, ORANGE, 26) + tag("بيضغط على المخ", 320, 920, (u - 2.8) / 0.4, BLD, 26);
   return s;
 });
