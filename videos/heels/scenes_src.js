@@ -153,14 +153,14 @@ function gluco(x, y, s, t, k) { var b = 0.6 + 0.4 * Math.sin(t * 5); return G(x,
 function thyroid(x, y, s, t, k) { var g = R(-40, -140, 80, 280, SKINB, 0, 30) + '<path d="M-4 -140 L-4 140 M4 -140 L4 140" stroke="#e8b9a3" stroke-width="10"/>'; g += shape("M0 10 C-20 -6 -30 -60 -58 -64 C-90 -66 -96 0 -70 40 C-50 66 -20 50 0 30 C20 50 50 66 70 40 C96 0 90 -66 58 -64 C30 -60 20 -6 0 10 Z", "#d77a73", true, 2.6); return G(x, y, s, g) + zzz(x + 70 * s, y - 70 * s, t, k, BLUE); }
 function basin(x, y, s, t, inner) {
   var g = inner || "";
-  g += '<path d="M-260 -150 L260 -150 L230 40 Q226 60 206 60 L-206 60 Q-226 60 -230 40 Z" fill="' + WATER + '" opacity=".55" stroke="' + INK + '" stroke-width="3"/>';
+  g += '<path d="M-260 -150 L260 -150 L230 40 Q226 60 206 60 L-206 60 Q-226 60 -230 40 Z" fill="' + WATER + '" opacity=".25" stroke="' + INK + '" stroke-width="3"/>';
   var wv = "M-255 -120"; for (var xx = -255; xx <= 255; xx += 15) wv += " L" + xx + " " + f(-120 + Math.sin(xx / 25 + t * 3) * 4); g += '<path d="' + wv + '" stroke="' + WATERD + '" stroke-width="3" fill="none"/>';
   g += R(-270, -162, 540, 16, "#c96f4a", 2.6, 8);
   for (var j = 0; j < 4; j++) { var q = (t * 0.35 + j / 4) % 1; g += op(1 - q, '<path d="M' + f(-150 + j * 100) + ' ' + f(-170 - q * 110) + ' q-14 -20 0 -40 q14 -20 0 -40" stroke="#c4b9a6" stroke-width="5" fill="none" stroke-linecap="round"/>'); }
   return G(x, y, s, g);
 }
 function pumice(x, y, s) { var g = shape("M-60 -20 C-56 -44 40 -48 60 -22 C70 0 50 26 0 26 C-50 26 -66 4 -60 -20 Z", "#a9a49a", false, 2.6); for (var i = 0; i < 14; i++) g += circle(-46 + hash(i) * 92, -26 + hash(i + 5) * 44, 2.5 + hash(i + 9) * 3, "#7d786f", false, 0); return G(x, y, s, g); }
-function razor(x, y, s, rot) { return G(x, y, s, R(-10, 0, 20, 150, "#4f7aa0", 2.4, 6) + R(-50, -30, 100, 34, STEEL, 2.6, 4) + line(-46, -30, 46, -30, INK, 3), rot); }
+function razor(x, y, s, rot) { var g = R(-80, -36, 160, 72, "#d4d7da", 2.6, 6) + '<rect x="-80" y="-36" width="160" height="72" rx="6" fill="url(#hatch)" opacity=".5"/>' + line(-74, -30, 74, -30, "#fff", 3) + line(-74, 30, 74, 30, "#fff", 3) + R(-46, -7, 92, 14, PAPER, 2, 7) + circle(-58, 0, 9, PAPER, false, 2) + circle(58, 0, 9, PAPER, false, 2); return G(x, y, s, g, rot); }
 function scissors(x, y, s, rot) { return G(x, y, s, '<path d="M-6 0 L-30 -150 M6 0 L30 -150" stroke="' + INK + '" stroke-width="13" stroke-linecap="round"/><path d="M-6 0 L-30 -150 M6 0 L30 -150" stroke="' + STEEL + '" stroke-width="8" stroke-linecap="round"/>' + circle(-26, 40, 26, "none", false, 0) + '<circle cx="-26" cy="40" r="24" fill="none" stroke="' + INK + '" stroke-width="12"/><circle cx="-26" cy="40" r="24" fill="none" stroke="' + ORANGE + '" stroke-width="7"/><circle cx="26" cy="40" r="24" fill="none" stroke="' + INK + '" stroke-width="12"/><circle cx="26" cy="40" r="24" fill="none" stroke="' + ORANGE + '" stroke-width="7"/>' + circle(0, 2, 6, INK, false, 0), rot); }
 function creamTube(x, y, s, t, k, text) { var sq = clamp(k); return G(x, y, s, shape("M-50 -120 L50 -120 L60 160 L-60 160 Z", "#f6f3ea", true, 2.8) + R(-62, 154, 124, 18, "#4f7aa0", 2.4, 3) + R(-22, -160, 44, 40, "#4f7aa0", 2.4, 6) + T(text || "UREA", 0, 40, 28, BLUE, 900) + T("٢٠٪", 0, 84, 30, ORANGE, 900) + (sq > 0 ? E(0, -172 - sq * 24, 16, 10 + sq * 16, "#fffdf6", 2) : "")); }
 function towel(x, y, s, t) { var w = Math.sin(t * 3) * 6; return G(x, y, s, shape("M-120 -60 L120 -60 L" + f(126 + w) + " 60 L" + f(-114 + w) + " 60 Z", "#f6f3ea", false, 2.6) + R(-120, -40, 246, 14, "#6f9f94", 0) + R(-120, 34, 246, 14, "#6f9f94", 0)); }
@@ -201,17 +201,21 @@ function heelFoot(x, y, s, o) {
   inner += '<pattern id="brk' + id + '" width="8" height="4" patternUnits="userSpaceOnUse"><rect width="8" height="4" fill="' + cc + '"/><path d="M0 0 H8 M0 2 H8 M0 0 V2 M4 2 V4" stroke="' + INK + '" stroke-width=".5" opacity=".55"/></pattern>';
   inner += '<path d="' + sd + '" stroke="' + INK + '" stroke-width="' + (2 * C + 1.2) + '" fill="none"/><path d="' + sd + '" stroke="url(#brk' + id + ')" stroke-width="' + (2 * C) + '" fill="none"/>';
   if (o.glow) inner += op(o.glow * (0.4 + 0.2 * Math.sin(t * 5)), '<path d="' + sd + '" stroke="' + ORANGE + '" stroke-width="' + (2 * C) + '" fill="none"/>');
+  if (o.urea) inner += op(o.urea * 0.85, '<path d="' + sd + '" stroke="#efd2b8" stroke-width="' + (2 * C) + '" fill="none"/>');   // الطبقة الميتة بقت طرية
+  if (o.water) for (var wd = 0; wd < 10; wd++) { var pw = (t * 0.5 + hash(wd + 50)) % 1, fr = 0.22 + hash(wd + 60) * 0.5, q = solePt(fr, lerp(-14, C * 0.8, pw)); inner += op(o.water * Math.sin(pw * Math.PI), circle(q[0], q[1], 2.6, WATER, false, 0.8)); }
   [0.3, 0.42, 0.54].forEach(function (fr, k) { var g0 = solePt(fr, C + Lv + Dm * 0.6); inner += '<path d="M' + f(g0[0] - 4) + ' ' + f(g0[1]) + ' c2 -5 6 5 8 0" stroke="' + WATERD + '" stroke-width="1.8" fill="none"/>'; if (o.sweat) { var pp = (t * 0.6 + k / 3) % 1, g1 = solePt(fr, (C + Lv + Dm * 0.6) * (1 - pp)); inner += op(o.sweat, circle(g1[0], g1[1], 2.4, WATER, false, 0.8)); } });
   if (o.noOil) { var gp = solePt(0.36, C + Lv + Dm * 0.5); inner += op(o.noOil, '<circle cx="' + f(gp[0]) + '" cy="' + f(gp[1]) + '" r="9" fill="none" stroke="' + INK + '" stroke-width="1.4" stroke-dasharray="3 3"/>'); }
   // الشرخ: شق على شكل V من بطن الكعب لجوه
   var cr = clamp(o.crack || 0);
   if (cr > 0) { var fr0 = 0.4, w = 0.018 * cr, A = solePt(fr0 - w, -2), B = solePt(fr0 + w, -2), M1 = solePt(fr0 - w * 0.3, 10 * cr), M2 = solePt(fr0 + w * 0.2, 12 * cr), TIP = solePt(fr0, (C + Lv + Dm * 0.8) * cr);
     inner += '<path d="M' + f(A[0]) + ' ' + f(A[1]) + ' L' + f(M1[0]) + ' ' + f(M1[1]) + ' L' + f(TIP[0]) + ' ' + f(TIP[1]) + ' L' + f(M2[0]) + ' ' + f(M2[1]) + ' L' + f(B[0]) + ' ' + f(B[1]) + ' Z" fill="' + (o.ground ? FLOORT : PAPER) + '" stroke="' + INK + '" stroke-width="1.8" stroke-linejoin="round"/>';
-    if (o.blood) inner += op(o.blood, circle(TIP[0], TIP[1], 3, RED, false, 0)); }
+    if (o.blood) inner += op(o.blood, '<path d="M' + f(M1[0]) + ' ' + f(M1[1]) + ' L' + f(TIP[0]) + ' ' + f(TIP[1]) + ' L' + f(M2[0]) + ' ' + f(M2[1]) + ' Z" fill="' + RED + '"/>'); }
   var g = footS(0, 0, 1, { t: t, dry: dry, cracks: o.cracks || 0 });
   g += '<clipPath id="' + id + '"><path d="' + FOOT + '"/></clipPath><clipPath id="' + id2 + '"><path d="' + CUTW + '"/></clipPath>';
   g += '<g clip-path="url(#' + id + ')"><g clip-path="url(#' + id2 + ')">' + inner + '</g><path d="M-30 -172 L172 -172 L218 30" stroke="' + INK + '" stroke-width="1.8" stroke-dasharray="6 4" fill="none"/></g>';
   g += '<path d="' + FOOT + '" fill="none" stroke="' + INK + '" stroke-width="2.8"/>';
+  if (o.water) for (var wo = 0; wo < 8; wo++) { var pq = (t * 0.5 + hash(wo + 70)) % 1, fo = 0.24 + hash(wo + 80) * 0.45, qo = solePt(fo, lerp(-30, -4, pq)); g += op(o.water * (1 - pq) * 0.9, dropS(qo[0], qo[1], 0.12, WATER)); }
+  if (o.urea) for (var uf = 0; uf < 8; uf++) { var pu = (t * 0.6 + hash(uf + 90)) % 1, fu = 0.25 + hash(uf + 95) * 0.45, qu = solePt(fu, -2 - pu * 26); g += op(o.urea * (1 - pu), R(qu[0] - 2.5, qu[1] - 1.5, 5, 3, BRICK, 0.6, 1)); }
   var out = '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + f(s) + ')">' + g + '</g>';
   if (o.ground) out = R(-600, y + 3 * s, 1840, 600, FLOORT, 0) + '<rect x="-600" y="' + f(y + 3 * s) + '" width="1840" height="600" fill="url(#hatch)" opacity=".5"/>' + line(-600, y + 3 * s, 1240, y + 3 * s, INK, 3) + out;
   return out;
@@ -225,6 +229,24 @@ function slipperR(p, a) {
   return G(p[0], p[1], 1, g, a);
 }
 function inSlippers(fn) { var old = shoeR; shoeR = slipperR; var r = fn(); shoeR = old; return r; }
+// ══ راجل وزنه زيادة من الجنب (وشه لليمين)، رجليه تخان زي جسمه. (x, y) = تحت رجليه ══
+var PANTF = "#4a4f5a", PANTFD = "#3a3e48", SHIRTF = "#c0703f", SHIRTFD = "#a35c31";
+function fatMan(x, y, s, t, o) {
+  o = o || {}; var b = Math.sin(t * 2) * 1.5, g = "";
+  var leg = function (x0, col) { return '<path d="M' + x0 + ' -170 L' + (x0 + 2) + ' -14" stroke="' + INK + '" stroke-width="54" stroke-linecap="round"/><path d="M' + x0 + ' -170 L' + (x0 + 2) + ' -14" stroke="' + col + '" stroke-width="48" stroke-linecap="round"/>'; };
+  g += leg(-6, PANTFD) + E(14, -6, 34, 12, "#2a2622", 2) + leg(12, PANTF) + E(34, -4, 36, 13, "#2a2622", 2);
+  var body = "";
+  body += shape("M-44 -150 C-60 -210 -52 -280 -14 -300 L32 -300 C62 -286 72 -258 78 -222 C100 -184 98 -140 64 -122 C30 -106 -24 -110 -42 -130 Z", SHIRTF, true, 2.6);   // جسم وكرش
+  body += '<path d="M60 -128 C40 -116 0 -116 -30 -126" stroke="' + SHIRTFD + '" stroke-width="3" fill="none"/>' + R(-42, -150, 104, 14, "#2a2622", 1.6, 4);
+  body += '<path d="M6 -288 C2 -240 8 -200 22 -170" stroke="' + INK + '" stroke-width="34" fill="none" stroke-linecap="round"/><path d="M6 -288 C2 -240 8 -200 22 -170" stroke="' + SHIRTFD + '" stroke-width="28" fill="none" stroke-linecap="round"/>' + circle(24, -164, 14, SKINB, false, 2);   // الدراع
+  body += R(-12, -320, 34, 26, SKINB, 2, 8);   // رقبة قصيرة
+  body += circle(6, -352, 40, SKINB, false, 2.6) + '<path d="M18 -318 C30 -312 44 -318 44 -330" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2"/>';   // راس ودقن مزدوجة
+  body += '<path d="M-32 -362 C-36 -400 20 -408 44 -376 C30 -384 10 -386 0 -378 C-10 -372 -20 -360 -32 -362 Z" fill="' + HAIRC + '" stroke="' + INK + '" stroke-width="1.8"/>';
+  body += circle(-12, -350, 9, SKINB, false, 1.6) + circle(26, -358, 4, INK, false, 0) + line(18, -372, 34, -370, INK, 3) + '<path d="M44 -352 q8 6 0 12" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2"/>' + line(28, -332, 40, -334, INK, 2.4);
+  body += op(0.8, dropS(36, -380 + ((t * 0.6) % 1) * 30, 0.22, WATER));   // عرق
+  g += '<g transform="translate(0 ' + f(b) + ')">' + body + '</g>';
+  return G(x, y, s, g);
+}
 // ══════════════ المشاهد ══════════════
 var FX = 150, FY = 880, FS = 1.25;   // مكان الرجل الكبيرة
 // 0: كعب متشقق زي الأرض العطشانة
@@ -319,11 +341,12 @@ shot(10, camMove([320, 580, 1.0], [320, 560, 1.05]), function (u, d, t) {
 });
 // 11: الوزن الزيادة والميه السخنة اللي بتشيل الزيوت
 shot(11, camMove([320, 560, 1.0], [320, 570, 1.05]), function (u, d, t) {
-  var s = paper();
-  s += pbub(170, 330, (u - 0.1) / 0.4, card(-130, -130, 260, 260, "#f8f2e4") + scaleW(0, 60, 1.1, ease((u - 0.4) / 1.0), t) + T("الوزن", 0, -60, 30, OLIVE, 900));
-  s += pbub(450, 640, (u - 1.4) / 0.4, card(-160, -260, 320, 460, "#f8f2e4") + showerH(10, -110, 1, t, 1) + footS(-100, 170, 0.5, { t: t, wet: 1 }));
-  for (var i = 0; i < 5; i++) { var p = (t * 0.5 + i / 5) % 1; s += op(ease((u - 2.4) / 0.4) * (1 - p), dropS(400 + i * 22, 760 + p * 160, 0.35, "#f2c14e")); }
-  s += tag("ميه سخنة", 450, 350, (u - 1.8) / 0.4, RED, 26) + tag("الزيوت بتمشي", 300, 990, (u - 2.6) / 0.4, ORANGE, 24);
+  var s = paper() + line(-600, 682, 320, 682, INK, 3);
+  s += pbub(170, 642, (u - 0.1) / 0.4, scaleW(0, 0, 1.35, ease((u - 0.4) / 1.0), t)) + op(ease((u - 0.1) / 0.4), fatMan(150, 600, 1.1, t));
+  s += nb("١٢٠ كجم", 170, 760, (u - 0.8) / 0.4, 24) + tag("الوزن الزيادة", 420, 220, (u - 0.3) / 0.4, OLIVE, 26);
+  s += pbub(460, 680, (u - 1.4) / 0.4, G(0, 0, 0.8, card(-160, -260, 320, 460, "#f8f2e4") + showerH(10, -110, 1, t, 1) + footS(-100, 170, 0.5, { t: t, wet: 1 })));
+  for (var i = 0; i < 5; i++) { var p = (t * 0.5 + i / 5) % 1; s += op(ease((u - 2.4) / 0.4) * (1 - p), dropS(420 + i * 22, 860 + p * 100, 0.35, "#f2c14e")); }
+  s += tag("ميه سخنة", 460, 430, (u - 1.8) / 0.4, RED, 26) + tag("الزيوت بتمشي", 440, 1010, (u - 2.6) / 0.4, ORANGE, 24);
   return s;
 });
 // 12: السكر أو الغدة الدرقية الكسلانة
@@ -334,9 +357,25 @@ shot(12, camMove([320, 560, 1.0], [320, 560, 1.05]), function (u, d, t) {
   return s;
 });
 // 13: نقع الرجل في ميه دافية ربع ساعة
-shot(13, camMove([320, 580, 1.0], [320, 600, 1.06]), function (u, d, t) {
-  var dip = ease((u - 0.2) / 0.8), s = paper() + basin(320, 820, 1.0, t, footS(-180, lerp(-260, -40, dip), 1.0, { t: t }));
-  s += card(410, 190, 180, 180, "#f8f2e4") + clockC(500, 280, 70, ease((u - 1.0) / 2.0) * 0.25, t, BLUE) + nb("١٥ دقيقة", 260, 280, (u - 1.2) / 0.4, 26) + tag("ميه دافية", 320, 1000, (u - 0.8) / 0.4, BLUE, 26);
+function bareR(p, a) { return G(p[0], p[1], 1, '<path d="M-7 -6 C1 -9 10 -7 16 -3 C24 -2 29 1 28 5 L-8 5 C-10 1 -9 -3 -7 -6 Z" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="1.4" stroke-linejoin="round"/>', a); }
+function sofa(x, y, s) {   // كنبة من الجنب: (x, y) = قدام المقعدة فوق
+  var C1 = "#9b6b8e", C2 = "#7f5574", g = "";
+  g += R(-250, -230, 60, 290, C2, 2.6, 16) + '<rect x="-250" y="-230" width="60" height="290" fill="url(#hatch)"/>';   // الضهر
+  g += R(-240, 10, 250, 60, C2, 2.6, 10) + R(-232, -22, 236, 44, C1, 2.6, 14) + '<rect x="-232" y="-22" width="236" height="44" fill="url(#hatch)" opacity=".6"/>';   // المقعدة
+  g += R(-220, 70, 16, 24, WOOD, 2, 3) + R(-20, 70, 16, 24, WOOD, 2, 3);
+  return G(x, y, s, g);
+}
+// 13: راجل قاعد على كنبة وحاطط رجليه في طشت ميه دافية ربع ساعة
+shot(13, camMove([320, 600, 1.05], [330, 620, 1.12]), function (u, d, t) {
+  var S1 = 2.4, PX = 200, PY = 640, P = lerpPose(POSE.SIT, POSE.SIT, 0); P.hd = 6;
+  var dip = ease((u - 0.2) / 0.9); P.sh1 = lerp(40, 72, dip); P.sh2 = lerp(46, 78, dip); P.th1 = lerp(-24, -12, dip); P.th2 = lerp(-18, -6, dip); P.ua1 = 66; P.fa1 = 6; P.ua2 = 74; P.fa2 = 12;
+  var FLY = 760, s = paper() + R(-600, FLY, 1840, 600, FLOORT, 0) + '<rect x="-600" y="' + FLY + '" width="1840" height="600" fill="url(#hatch)" opacity=".5"/>' + line(-600, FLY, 1240, FLY, INK, 3);
+  s += sofa(PX + 40, PY + 24, 1.0);
+  var old = shoeR; shoeR = bareR; s += person(PX, PY, S1, P, { who: "zizo" }); shoeR = old;
+  [["K2", "A2"], ["K1", "A1"]].forEach(function (q) { var k = jw(PX, PY, S1, P, q[0]), a_ = jw(PX, PY, S1, P, q[1]), m = [lerp(k[0], a_[0], 0.25), lerp(k[1], a_[1], 0.25)]; s += '<path d="' + taperPath(m, a_, 11 * S1, 8.5 * S1) + '" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2.4"/>' + R(m[0] - 7 * S1, m[1] - 4 * S1, 14 * S1, 7 * S1, PANTS, 2, 6); });
+  [["A2", P.sh2], ["A1", P.sh1]].forEach(function (q) { var a_ = jw(PX, PY, S1, P, q[0]); s += G(a_[0], a_[1], S1, bareR([0, 0], q[1] - 90)); });
+  s += basin(380, FLY - 32, 0.52, t, "");
+  s += card(430, 200, 170, 170, "#f8f2e4") + clockC(515, 285, 66, ease((u - 1.0) / 2.0) * 0.25, t, BLUE) + nb("١٥ دقيقة", 260, 285, (u - 1.2) / 0.4, 26) + tag("ميه دافية", 380, 870, (u - 0.8) / 0.4, BLUE, 26);
   return s;
 });
 // 14: حجر الخفاف بالراحة، من غير ما توصل للجلد الأحمر
@@ -362,9 +401,9 @@ shot(16, camMove([320, 580, 1.0], [320, 580, 1.05]), function (u, d, t) {
   return s;
 });
 // 17: اليوريا بتشد الميه جوه وبتدوّب الطبقة الميتة
-shot(17, camMove([320, 640, 1.0], [320, 720, 1.3]), function (u, d, t) {
-  var s = paper() + heelSec({ t: t, water: ease((u - 0.2) / 0.5), urea: ease((u - 1.6) / 1.4) });
-  s += tag("بتشد الميه", 180, 230, (u - 0.4) / 0.4, BLUE, 26) + tag("بتدوّب الميت", 460, 230, (u - 1.6) / 0.4, ORANGE, 26);
+shot(17, camMove([300, 700, 1.0], [190, 830, 1.8]), function (u, d, t) {
+  var s = paper() + heelFoot(BX, BY, BS, { t: t, water: ease((u - 0.2) / 0.5), urea: ease((u - 1.6) / 1.4) });
+  s += tag("بتشد الميه", 150, 640, (u - 0.4) / 0.4, BLUE, 18) + tag("بتدوّب الميت", 220, 1000, (u - 1.6) / 0.4, ORANGE, 18);
   return s;
 });
 // 18: فازلين فوق الكريم، وشراب قطن وإنت نايم
@@ -375,9 +414,10 @@ shot(18, camMove([320, 580, 1.0], [320, 590, 1.05]), function (u, d, t) {
 });
 // 19: شقوق عميقة بتنزف، أو سكر = دكتور
 shot(19, camMove([320, 560, 1.0], [320, 560, 1.04]), function (u, d, t) {
-  var s = paper() + G(230, 520, 0.62, G(-320, -560, 1, heelSec({ t: t, crack: 1, blood: ease((u - 0.4) / 0.5) })));
-  s += tag("عميقة وبتنزف", 230, 230, (u - 0.6) / 0.4, RED, 24) + pbub(150, 880, (u - 1.6) / 0.4, gluco(0, 0, 0.7, t));
-  var S1 = 2.3; s += op(ease((u - 2.4) / 0.4), doctorF(470, 1000 - 96 * S1, S1, t)) + tag("دكتور", 470, 500, (u - 2.8) / 0.4, OLIVE, 30);
+  var X9 = 40, Y9 = 760, S9 = 1.05, bl = ease((u - 0.4) / 0.5), s = paper() + heelFoot(X9, Y9, S9, { t: t, crack: 1, blood: bl, dry: 1 });
+  var c9 = hp(X9, Y9, S9, solePt(0.4, 0)[0], solePt(0.4, 0)[1]), pb = (t * 0.7) % 1; s += op(bl * (1 - pb), dropS(c9[0], c9[1] + 10 + pb * 60, 0.35, RED)) + op(bl, E(c9[0] + 6, Y9 + 60, 18, 5, RED, 1.4));
+  s += tag("عميقة وبتنزف", 230, 300, (u - 0.6) / 0.4, RED, 24) + pbub(150, 920, (u - 1.6) / 0.4, gluco(0, 0, 0.7, t)) + tag("سكر", 150, 1020, (u - 1.9) / 0.4, ORANGE, 22);
+  var S1 = 2.3; s += op(ease((u - 2.4) / 0.4), doctorF(540, 1000 - 96 * S1, S1, t)) + tag("دكتور", 530, 500, (u - 2.8) / 0.4, OLIVE, 30);
   return s;
 });
 // 20: الفازلين اتكتشف سنة ١٨٥٩ في آبار البترول
