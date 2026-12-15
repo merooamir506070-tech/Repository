@@ -519,36 +519,50 @@ var FLUID = "#f3e4a6", FLUIDD = "#e6cf7a", CART = "#bcdbe6", CAPS = "#c98a7a", S
 
 // ── الإيد الكبيرة من فوق (ضهر الإيد)، الصوابع لفوق، الرسغ عند (0,0). إيد يمين: الإبهام على الشمال ──
 // o: xray (عضم جوه)، hot (رقم الصباع اللي مفصله منوّر)، swell (ورم أحمر على مفصل hot)، pull (السبابة بتطول)، crack (خطوط طق عند المفصل)، t
-var FING = [[-64, 150, 40], [-21, 170, 42], [22, 160, 40], [62, 124, 34]];
+// كل صباع: [x, y] مكان مفصل القاعدة (العُقلة)، الميل بالدرجات، الطول، العرض
+var FING = [[-60, -196, -7, 150, 38], [-19, -206, -2, 168, 40], [22, -201, 3, 156, 38], [60, -186, 9, 122, 32]];
+// صباع مخروطي بعُقل: من القاعدة (0,0) لفوق
+function fingerD(L_, w) { var a = w / 2, b = w * 0.43, c = w * 0.4, j1 = -L_ * 0.5, j2 = -L_ * 0.78; return "M" + f(-a) + " 20 L" + f(-a) + " " + f(j1) + " Q" + f(-a - 1.5) + " " + f(j1 - 6) + " " + f(-b) + " " + f(j1 - 12) + " L" + f(-c) + " " + f(j2) + " L" + f(-c) + " " + f(-L_ + c) + " Q" + f(-c) + " " + f(-L_) + " 0 " + f(-L_) + " Q" + f(c) + " " + f(-L_) + " " + f(c) + " " + f(-L_ + c) + " L" + f(c) + " " + f(j2) + " L" + f(b) + " " + f(j1 - 12) + " Q" + f(a + 1.5) + " " + f(j1 - 6) + " " + f(a) + " " + f(j1) + " L" + f(a) + " 20 Z"; }
+function knuckleAt(i) { return [FING[i][0], FING[i][1]]; }
 function bigHand(x, y, s, o) {
-  o = o || {}; var t = o.t || 0, g = "", xr = o.xray || 0, sk = xr > 0.5 ? "#d9e4e8" : SKINB;
-  // الإبهام
-  g += G(-86, -70, 1, R(-23, -120, 46, 140, sk, 2.6, 23) + (xr > 0.5 ? "" : R(-14, -116, 28, 26, NAIL, 1.8, 10)) + line(-12, -66, 12, -66, INK, 1.6, ' opacity=".5"'), -38);
+  o = o || {}; var t = o.t || 0, g = "", xr = o.xray || 0, xray = xr > 0.5, sk = xray ? "#dfe8ec" : SKINB, skD = xray ? "#c9d4d9" : "#e3a98a";
+  // الدراع وكُم القميص
+  g += shape("M-66 -10 L-62 230 L64 230 L70 -10 Z", sk, false, 2.6) + (xray ? "" : R(-80, 120, 162, 130, SHIRT, 2.6, 8) + R(-80, 120, 162, 22, "#44698c", 2.2, 6));
+  // الإبهام (مفصلين)، بيطلع من جنب الكف
+  var th = G(-62, -40, 1, '<path d="M-26 0 C-34 -40 -40 -70 -56 -96 C-66 -112 -70 -130 -64 -146 C-58 -160 -40 -160 -32 -146 C-24 -132 -22 -116 -12 -98 C-2 -80 14 -50 22 -20 Z" fill="' + sk + '" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>' + (xray ? "" : '<path d="M-60 -140 C-58 -152 -44 -154 -38 -144 L-40 -126 C-48 -122 -58 -126 -60 -140 Z" fill="' + NAIL + '" stroke="' + INK + '" stroke-width="1.6"/><path d="M-48 -100 q8 4 16 -2" stroke="' + INK + '" stroke-width="1.5" fill="none" opacity=".5"/>'));
+  g += th;
   // الصوابع
   FING.forEach(function (q, i) {
-    var L_ = q[1] + (i === 0 ? (o.pull || 0) * 16 : 0), w = q[2], x0 = q[0];
-    g += R(x0 - w / 2, -196 - L_, w, L_ + 30, sk, 2.6, w / 2);
-    if (xr <= 0.5) g += R(x0 - w * 0.32, -196 - L_ + 6, w * 0.64, 26, NAIL, 1.8, 9);
-    [0.48, 0.76].forEach(function (k) { var yy = -196 - L_ * k; g += '<path d="M' + f(x0 - w * 0.3) + ' ' + f(yy) + ' q' + f(w * 0.3) + ' 5 ' + f(w * 0.6) + ' 0" stroke="' + INK + '" stroke-width="1.6" fill="none" opacity=".55"/>'; });
+    var L_ = q[3] + (i === 0 ? (o.pull || 0) * 16 : 0), w = q[4], fg = '<path d="' + fingerD(L_, w) + '" fill="' + sk + '" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>';
+    if (!xray) {
+      fg += '<path d="M' + f(-w * 0.3) + ' ' + f(-L_ + 4) + ' Q0 ' + f(-L_ - 1) + ' ' + f(w * 0.3) + ' ' + f(-L_ + 4) + ' L' + f(w * 0.3) + ' ' + f(-L_ + 28) + ' Q0 ' + f(-L_ + 33) + ' ' + f(-w * 0.3) + ' ' + f(-L_ + 28) + ' Z" fill="' + NAIL + '" stroke="' + INK + '" stroke-width="1.6"/>';
+      [0.5, 0.78].forEach(function (k, j) { var yy = -L_ * k - (j ? 0 : 12); for (var m = 0; m < 2; m++) fg += '<path d="M' + f(-w * 0.22) + ' ' + f(yy + m * 5) + ' q' + f(w * 0.22) + ' ' + f(-4 + m * 2) + ' ' + f(w * 0.44) + ' 0" stroke="' + INK + '" stroke-width="1.3" fill="none" opacity=".45"/>'; });
+    }
+    g += G(q[0], q[1], 1, fg, q[2]);
   });
-  // الكف
-  g += shape("M-94 0 L-100 -176 Q-100 -214 -70 -214 L80 -214 Q100 -214 98 -186 L90 0 Q0 18 -94 0 Z", sk, xr <= 0.5, 2.8);
-  FING.forEach(function (q) { g += '<path d="M' + f(q[0] - 14) + ' -206 q14 -10 28 0" stroke="' + INK + '" stroke-width="1.8" fill="none" opacity=".6"/>'; });   // عُقل المفاصل
+  // الكف (ضهر الإيد)
+  g += '<path d="M-70 0 C-74 -40 -88 -80 -92 -120 C-96 -160 -90 -196 -78 -208 C-60 -222 -40 -218 -20 -224 C4 -228 30 -222 44 -214 C64 -206 82 -200 86 -176 C92 -130 84 -60 72 0 Z" fill="' + sk + '" stroke="' + INK + '" stroke-width="2.8" stroke-linejoin="round"/>';
+  if (!xray) {
+    g += '<path d="M-70 0 C-74 -40 -88 -80 -92 -120 C-96 -160 -90 -196 -78 -208 C-60 -222 -40 -218 -20 -224 C4 -228 30 -222 44 -214 C64 -206 82 -200 86 -176 C92 -130 84 -60 72 0 Z" fill="url(#hatch)" opacity=".18"/>';
+    FING.forEach(function (q) { g += '<path d="M' + f(q[0] * 0.35) + ' -20 Q' + f(q[0] * 0.7) + ' -110 ' + f(q[0]) + ' ' + f(q[1] + 14) + '" stroke="' + skD + '" stroke-width="2.4" fill="none" opacity=".7"/>' + '<path d="M' + f(q[0] - 12) + ' ' + f(q[1] + 6) + ' q12 -9 24 0" stroke="' + INK + '" stroke-width="1.8" fill="none" opacity=".55"/>'; });
+  }
   // العضم (أشعة)
   if (xr > 0) {
-    var b = "";
+    var b = "", bn = function (x1, y1, x2, y2, w) { return '<path d="M' + f(x1) + ' ' + f(y1) + ' L' + f(x2) + ' ' + f(y2) + '" stroke="' + INK + '" stroke-width="' + f(w + 4) + '" stroke-linecap="round"/><path d="M' + f(x1) + ' ' + f(y1) + ' L' + f(x2) + ' ' + f(y2) + '" stroke="' + BONE + '" stroke-width="' + f(w) + '" stroke-linecap="round"/>'; };
+    for (var c = 0; c < 6; c++) b += circle(-40 + (c % 3) * 34 + (c > 2 ? 8 : 0), -14 - (c > 2 ? 26 : 0), 13, BONE, false, 2);   // عضم الرسغ
     FING.forEach(function (q, i) {
-      var L_ = q[1] + (i === 0 ? (o.pull || 0) * 16 : 0), x0 = q[0], bw = q[2] * 0.42, mx = x0 * 0.55;
-      b += '<path d="M' + f(mx) + ' -16 L' + f(x0) + ' -190" stroke="' + INK + '" stroke-width="' + f(bw + 4) + '" stroke-linecap="round"/><path d="M' + f(mx) + ' -16 L' + f(x0) + ' -190" stroke="' + BONE + '" stroke-width="' + f(bw) + '" stroke-linecap="round"/>';
-      var segs = [[0.02, 0.44], [0.5, 0.74], [0.8, 0.96]];
-      segs.forEach(function (sg) { b += R(x0 - bw / 2, -196 - L_ * sg[1], bw, L_ * (sg[1] - sg[0]), BONE, 2, bw / 2); });
+      var L_ = q[3] + (i === 0 ? (o.pull || 0) * 16 : 0), bw = q[4] * 0.4;
+      b += bn(q[0] * 0.5, -52, q[0], q[1] + 4, bw + 2);
+      var ph = bn(0, -6, 0, -L_ * 0.47, bw) + bn(0, -L_ * 0.53, 0, -L_ * 0.75, bw * 0.92) + bn(0, -L_ * 0.81, 0, -L_ + 10, bw * 0.85);
+      b += G(q[0], q[1], 1, ph, q[2]);
     });
-    b += '<path d="M-60 -60 L-110 -150" stroke="' + INK + '" stroke-width="20" stroke-linecap="round"/><path d="M-60 -60 L-110 -150" stroke="' + BONE + '" stroke-width="16" stroke-linecap="round"/>';
+    b += G(-62, -40, 1, bn(-6, -6, -30, -76, 14) + bn(-40, -94, -50, -132, 12));
     g += op(xr, b);
   }
-  if (o.hot != null) { var hq = FING[o.hot], gl = 0.6 + 0.4 * Math.sin(t * 6); g += op(o.hotK == null ? 1 : o.hotK, op(0.35, circle(hq[0], -200, 26 + 6 * gl, ORANGE, false, 0)) + circle(hq[0], -200, 14, "#ffd27a", false, 2)); }
-  if (o.swell) { var sq = FING[o.hot || 0], p = 1 + 0.08 * Math.sin(t * 7); g += op(o.swell, '<ellipse cx="' + f(sq[0]) + '" cy="-200" rx="' + f(34 * p) + '" ry="' + f(30 * p) + '" fill="' + RED + '" opacity=".55" stroke="' + RED + '" stroke-width="3"/>'); }
-  if (o.crack) g += crackLines(FING[o.hot || 0][0], -205, t, o.crack, 0.8);
+  var hq = FING[o.hot || 0];
+  if (o.hot != null) { var gl = 0.6 + 0.4 * Math.sin(t * 6); g += op(o.hotK == null ? 1 : o.hotK, op(0.35, circle(hq[0], hq[1], 24 + 6 * gl, ORANGE, false, 0)) + circle(hq[0], hq[1], 12, "#ffd27a", false, 2)); }
+  if (o.swell) { var p = 1 + 0.08 * Math.sin(t * 7); g += op(o.swell, '<ellipse cx="' + f(hq[0]) + '" cy="' + f(hq[1]) + '" rx="' + f(32 * p) + '" ry="' + f(28 * p) + '" fill="' + RED + '" opacity=".55" stroke="' + RED + '" stroke-width="3"/>'); }
+  if (o.crack) g += crackLines(hq[0], hq[1] - 4, t, o.crack, 0.8);
   return '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + f(s * (o.flip ? -1 : 1)) + ' ' + f(s) + ')">' + g + '</g>';
 }
 // خطوط "طق!" حوالين نقطة
@@ -762,22 +776,22 @@ shot(18, camMove([320, 600, 1.0], [320, 580, 1.1]), function (u, d, t) {
 // 19: بيطقطق إيده الشمال بس، مرتين كل يوم، ٦٠ سنة
 shot(19, camMove([320, 580, 1.0], [320, 580, 1.04]), function (u, d, t) {
   var c = clamp(1 - Math.abs(((u * 1.2) % 1.2) - 0.6) / 0.16), s = paper();
-  s += bigHand(165, 900, 0.95, { t: t, flip: 1, hot: 0, hotK: c, crack: c }) + bigHand(475, 900, 0.95, { t: t });
-  s += tag("الشمال", 170, 380, (u - 0.5) / 0.4, ORANGE, 30) + nb("٢× كل يوم", 170, 960, (u - 2.0) / 0.4, 22);
-  s += nb(ar(counter(u, 2.6, 4.8, 0, 60)) + " سنة", 470, 300, (u - 2.6) / 0.4, 28);
+  s += bigHand(150, 860, 0.85, { t: t, flip: 1, hot: 0, hotK: c, crack: c }) + bigHand(490, 860, 0.85, { t: t });
+  s += tag("الشمال", 150, 400, (u - 0.5) / 0.4, ORANGE, 30) + nb("٢× كل يوم", 150, 990, (u - 2.0) / 0.4, 22);
+  s += nb(ar(counter(u, 2.6, 4.8, 0, 60)) + " سنة", 490, 330, (u - 2.6) / 0.4, 28);
   return s;
 });
 // 20: اليمين ما اتطقطقتش خالص
 shot(20, camMove([320, 580, 1.04], [400, 580, 1.12]), function (u, d, t) {
-  var s = paper() + bigHand(165, 900, 0.95, { t: t, flip: 1 }) + bigHand(475, 900, 0.95, { t: t, hot: 0, hotK: 0.3 });
-  s += tag("اليمين", 470, 380, (u - 0.2) / 0.4, BLUE, 30) + noSign(470, 560, (u - 0.8) / 0.4, 1);
+  var s = paper() + bigHand(150, 860, 0.85, { t: t, flip: 1 }) + bigHand(490, 860, 0.85, { t: t, hot: 0, hotK: 0.3 });
+  s += tag("اليمين", 490, 400, (u - 0.2) / 0.4, BLUE, 30) + noSign(490, 560, (u - 0.8) / 0.4, 1);
   return s;
 });
 // 21: الإيدين الاتنين سليمين في الأشعة
 shot(21, camMove([320, 580, 1.0], [320, 580, 1.05]), function (u, d, t) {
   var xr = ease((u - 0.3) / 0.6), s = paper() + op(xr, R(10, 260, 620, 720, XRAY, 3, 16));
-  s += bigHand(165, 900, 0.95, { t: t, flip: 1, xray: xr }) + bigHand(475, 900, 0.95, { t: t, xray: xr });
-  s += check(170, 330, (u - 1.6) / 0.4) + check(470, 330, (u - 2.0) / 0.4) + tag("مفيش خشونة", 320, 1010, (u - 3.0) / 0.4, OLIVE, 28);
+  s += bigHand(150, 860, 0.85, { t: t, flip: 1, xray: xr }) + bigHand(490, 860, 0.85, { t: t, xray: xr });
+  s += check(150, 330, (u - 1.6) / 0.4) + check(490, 330, (u - 2.0) / 0.4) + tag("مفيش خشونة", 320, 1010, (u - 3.0) / 0.4, OLIVE, 28);
   return s;
 });
 // 22: جايزة إيج نوبل ٢٠٠٩
