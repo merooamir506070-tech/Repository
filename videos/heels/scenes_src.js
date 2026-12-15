@@ -434,11 +434,18 @@ shot(21, camMove([320, 560, 1.0], [320, 560, 1.06]), function (u, d, t) {
   return s;
 });
 // 22: الكيميائي كان بياكل منه معلقة كل يوم… وعاش ٩٦ سنة
-shot(22, camMove([320, 600, 1.0], [320, 580, 1.08]), function (u, d, t) {
-  var S1 = 2.6, P = lerpPose(POSE.STAND, POSE.STAND, 0); P = reach(220, 920 - 96 * S1, S1, P, false, 290, 920 - 96 * S1 - 150, 1);
-  var s = paper() + R(-600, 920, 1840, 600, FLOORT, 0) + line(-600, 920, 1240, 920, INK, 3) + oldMan(220, 920 - 96 * S1, S1, P, { who: "zizo", coat: 1, mouth: 1 });
-  s += spoon(296, 920 - 96 * S1 - 205, 0.55, 160) + pbub(500, 760, (u - 0.3) / 0.4, jar(0, 0, 0.9, t)) + tag("معلقة كل يوم", 470, 250, (u - 0.8) / 0.4, ORANGE, 26);
-  s += nb(ar(counter(u, 2.6, 4.6, 0, 96)) + " سنة", 470, 400, (u - 2.6) / 0.4, 34);
+shot(22, camMove([320, 600, 1.0], [300, 560, 1.12]), function (u, d, t) {
+  var S1 = 2.6, PX = 200, PY = 920 - 96 * S1, P0 = lerpPose(POSE.STAND, POSE.STAND, 0);
+  var C = jw(PX, PY, S1, P0, "C"), M = [C[0] + 13 * S1, C[1] + 7 * S1];   // مكان البق
+  var cyc = (u * 0.55) % 1, k = 0.5 - 0.5 * Math.cos(cyc * 6.283);   // 1 = المعلقة عند البق
+  var JR = [330, 720], tip = [lerp(JR[0] - 6, M[0] + 2, k), lerp(JR[1] - 40, M[1], k)], rot = lerp(180, -38, k);
+  var r = rot * Math.PI / 180, hx = tip[0] - Math.sin(r) * 50, hy = tip[1] + Math.cos(r) * 50;   // الإيد ماسكة نص اليد
+  var P = reach(PX, PY, S1, lerpPose(POSE.STAND, POSE.STAND, 0), false, hx, hy, 1); P.hd = lerp(4, -4, k);
+  var s = paper() + R(-600, 920, 1840, 600, FLOORT, 0) + line(-600, 920, 1240, 920, INK, 3);
+  s += R(270, 760, 130, 16, WOOD, 2.4, 3) + R(282, 776, 12, 144, WOOD, 2, 2) + R(376, 776, 12, 144, WOOD, 2, 2) + jar(JR[0], JR[1] - 4, 0.7, t);   // ترابيزة صغيرة والبرطمان
+  s += oldMan(PX, PY, S1, P, { who: "zizo", coat: 1, mouth: k > 0.8 ? 1 : 0 });
+  s += spoon(tip[0], tip[1], 0.32, rot);
+  s += tag("معلقة كل يوم", 470, 250, (u - 0.8) / 0.4, ORANGE, 26) + nb(ar(counter(u, 2.6, 4.6, 0, 96)) + " سنة", 470, 400, (u - 2.6) / 0.4, 34);
   return s;
 });
 function reach(x, y, s, P, flip, tx, ty, arm) {
