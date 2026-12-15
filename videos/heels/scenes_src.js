@@ -177,6 +177,54 @@ function spoon(x, y, s, rot) { return G(x, y, s, line(0, 0, 0, 160, INK, 12) + l
 function doctorF(x, y, s, t) { return person(x, y, s, lerpPose(POSE.STAND, POSE.STAND, 0), { who: "fikri", coat: 1, flip: 1 }); }
 function oldMan(x, y, s, P, o) { var h = HAIRC; HAIRC = "#c9c5bc"; var r = person(x, y, s, P, o); HAIRC = h; return r; }
 
+
+// ══ الرجل مفتوحة من الكعب: طبقات الجلد ماشية مع بطن الرجل، وجوه الكعب دهون وعضمة ══
+// o: t، glow (الطبقة الميتة منورة)، dry، sweat، noOil (دايرة مكان الغدة الدهنية)، press (الوسادة بتتفرش)، cracks، ground
+var SOLE = [[40, -160], [26, -128], [10, -96], [0, -64], [-2, -34], [8, -10], [30, 1], [62, 3], [96, 2], [130, -5], [190, -11], [232, -4], [270, 2], [300, 3], [350, 3]];
+var CUTW = "M-30 -172 L172 -172 L218 30 L-30 30 Z";
+function solePt(fr, off) { var a = along(SOLE, fr), b = along(SOLE, Math.min(1, fr + 0.01)), nx = b[1] - a[1], ny = -(b[0] - a[0]), nl = Math.hypot(nx, ny) || 1; return [a[0] + nx / nl * off, a[1] + ny / nl * off]; }
+var CALC = "M30 -150 C64 -162 116 -132 150 -102 C162 -90 152 -74 130 -74 C104 -74 86 -64 68 -54 C48 -44 26 -48 18 -68 C10 -92 14 -136 30 -150 Z";
+var FATP = "M10 -76 C18 -48 44 -42 68 -54 C86 -64 110 -74 140 -72 L190 -60 L190 20 L-20 20 Z";
+function heelFoot(x, y, s, o) {
+  o = o || {}; var t = o.t || 0, pr = clamp(o.press || 0), dry = clamp(o.dry || 0), id = "hf" + (++CLIPN), id2 = "hw" + (++CLIPN), id3 = "fp" + (++CLIPN);
+  var C = 8, Lv = 2, Dm = 8, sd = smooth(SOLE), inner = "";
+  inner += '<rect x="-60" y="-320" width="340" height="360" fill="#f0bfa8"/><rect x="-60" y="-320" width="340" height="360" fill="url(#hatch)" opacity=".3"/>';
+  // وسادة الدهون: فصوص صفرا، بتتفرش للجناب مع الضغط
+  var fat = '<path d="' + FATP + '" fill="#f7e3a6"/>';
+  for (var r = 0; r < 4; r++) for (var c = 0; c < 9; c++) fat += E(-4 + c * 20 + (r % 2) * 10, -66 + r * 17, 9.5, 8, FATC, 1);
+  inner += '<clipPath id="' + id3 + '"><path d="' + FATP + '"/></clipPath><g transform="translate(60 0) scale(' + f(1 + 0.22 * pr) + ' ' + f(1 - 0.12 * pr) + ') translate(-60 0)"><g clip-path="url(#' + id3 + ')">' + fat + '</g></g>';
+  inner += G(0, 7 * pr, 1, shape(CALC, BONE, false, 2.4) + '<path d="M40 -120 C70 -126 104 -110 126 -96 M34 -96 C60 -100 88 -90 104 -80" stroke="#d9cfb3" stroke-width="3" fill="none"/>');
+  // طبقات الجلد على بطن الرجل
+  var cc = dry > 0.5 ? BRICKDRY : BRICK;
+  inner += '<path d="' + sd + '" stroke="' + INK + '" stroke-width="' + (2 * (C + Lv + Dm) + 2) + '" fill="none"/><path d="' + sd + '" stroke="' + DERM + '" stroke-width="' + (2 * (C + Lv + Dm)) + '" fill="none"/>';
+  inner += '<path d="' + sd + '" stroke="' + LIVE + '" stroke-width="' + (2 * (C + Lv)) + '" fill="none"/>';
+  inner += '<pattern id="brk' + id + '" width="8" height="4" patternUnits="userSpaceOnUse"><rect width="8" height="4" fill="' + cc + '"/><path d="M0 0 H8 M0 2 H8 M0 0 V2 M4 2 V4" stroke="' + INK + '" stroke-width=".5" opacity=".55"/></pattern>';
+  inner += '<path d="' + sd + '" stroke="' + INK + '" stroke-width="' + (2 * C + 1.2) + '" fill="none"/><path d="' + sd + '" stroke="url(#brk' + id + ')" stroke-width="' + (2 * C) + '" fill="none"/>';
+  if (o.glow) inner += op(o.glow * (0.4 + 0.2 * Math.sin(t * 5)), '<path d="' + sd + '" stroke="' + ORANGE + '" stroke-width="' + (2 * C) + '" fill="none"/>');
+  [0.3, 0.42, 0.54].forEach(function (fr, k) { var g0 = solePt(fr, C + Lv + Dm * 0.6); inner += '<path d="M' + f(g0[0] - 4) + ' ' + f(g0[1]) + ' c2 -5 6 5 8 0" stroke="' + WATERD + '" stroke-width="1.8" fill="none"/>'; if (o.sweat) { var pp = (t * 0.6 + k / 3) % 1, g1 = solePt(fr, (C + Lv + Dm * 0.6) * (1 - pp)); inner += op(o.sweat, circle(g1[0], g1[1], 2.4, WATER, false, 0.8)); } });
+  if (o.noOil) { var gp = solePt(0.36, C + Lv + Dm * 0.5); inner += op(o.noOil, '<circle cx="' + f(gp[0]) + '" cy="' + f(gp[1]) + '" r="9" fill="none" stroke="' + INK + '" stroke-width="1.4" stroke-dasharray="3 3"/>'); }
+  // الشرخ: شق على شكل V من بطن الكعب لجوه
+  var cr = clamp(o.crack || 0);
+  if (cr > 0) { var fr0 = 0.4, w = 0.018 * cr, A = solePt(fr0 - w, -2), B = solePt(fr0 + w, -2), M1 = solePt(fr0 - w * 0.3, 10 * cr), M2 = solePt(fr0 + w * 0.2, 12 * cr), TIP = solePt(fr0, (C + Lv + Dm * 0.8) * cr);
+    inner += '<path d="M' + f(A[0]) + ' ' + f(A[1]) + ' L' + f(M1[0]) + ' ' + f(M1[1]) + ' L' + f(TIP[0]) + ' ' + f(TIP[1]) + ' L' + f(M2[0]) + ' ' + f(M2[1]) + ' L' + f(B[0]) + ' ' + f(B[1]) + ' Z" fill="' + (o.ground ? FLOORT : PAPER) + '" stroke="' + INK + '" stroke-width="1.8" stroke-linejoin="round"/>';
+    if (o.blood) inner += op(o.blood, circle(TIP[0], TIP[1], 3, RED, false, 0)); }
+  var g = footS(0, 0, 1, { t: t, dry: dry, cracks: o.cracks || 0 });
+  g += '<clipPath id="' + id + '"><path d="' + FOOT + '"/></clipPath><clipPath id="' + id2 + '"><path d="' + CUTW + '"/></clipPath>';
+  g += '<g clip-path="url(#' + id + ')"><g clip-path="url(#' + id2 + ')">' + inner + '</g><path d="M-30 -172 L172 -172 L218 30" stroke="' + INK + '" stroke-width="1.8" stroke-dasharray="6 4" fill="none"/></g>';
+  g += '<path d="' + FOOT + '" fill="none" stroke="' + INK + '" stroke-width="2.8"/>';
+  var out = '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + f(s) + ')">' + g + '</g>';
+  if (o.ground) out = R(-600, y + 3 * s, 1840, 600, FLOORT, 0) + '<rect x="-600" y="' + f(y + 3 * s) + '" width="1840" height="600" fill="url(#hatch)" opacity=".5"/>' + line(-600, y + 3 * s, 1240, y + 3 * s, INK, 3) + out;
+  return out;
+}
+function hp(x, y, s, lx, ly) { return [x + lx * s, y + ly * s]; }   // نقطة جوه الرجل الكبيرة
+
+// ══ رجل حافية في شبشب مفتوح من ورا (بدل الجزمة في person) ══
+function slipperR(p, a) {
+  var g = R(-10, 5, 40, 3.4, "#5d9a8a", 1.2, 1.5) + '<path d="M-6 -5 C2 -8 10 -6 16 -3 C24 -2 29 1 28 5 L-7 5 C-9 1 -8 -3 -6 -5 Z" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="1.4" stroke-linejoin="round"/>';
+  g += '<path d="M10 5 C11 -6 22 -6 24 5" stroke="' + INK + '" stroke-width="4.6" fill="none"/><path d="M10 5 C11 -6 22 -6 24 5" stroke="#e08a3c" stroke-width="3" fill="none"/>';
+  return G(p[0], p[1], 1, g, a);
+}
+function inSlippers(fn) { var old = shoeR; shoeR = slipperR; var r = fn(); shoeR = old; return r; }
 // ══════════════ المشاهد ══════════════
 var FX = 150, FY = 880, FS = 1.25;   // مكان الرجل الكبيرة
 // 0: كعب متشقق زي الأرض العطشانة
@@ -193,60 +241,69 @@ shot(1, camMove([320, 580, 1.0], [320, 570, 1.04]), function (u, d, t) {
   s += footS(120, 930, 1.0, { t: t, cracks: 0.9, dry: 0.7 }) + ring(160, 895, 75, t, ease((u - 1.4) / 0.6)) + qMark(520, 720, (u - 1.8) / 0.4, t, 0.8);
   return s;
 });
-// 2: أتخن طبقة خارجية في الجسم (القطاع متصغر شوية عشان الأسامي تبان على اليمين)
-function m2x(x) { return 280 + (x - 320) * 0.82; } function m2y(y) { return 600 + (y - 560) * 0.82; }
-shot(2, camMove([320, 560, 1.0], [320, 600, 1.06]), function (u, d, t) {
-  var s = paper() + op(ease(u / 0.6), G(280, 600, 0.82, G(-320, -560, 1, heelSec({ t: t, glowC: ease((u - 1.2) / 0.5) }))));
-  s += pbub(130, 200, (u - 0.3) / 0.4, card(-90, -70, 180, 140, "#f8f2e4") + footS(-70, 40, 0.42, { t: t }) + '<circle cx="-50" cy="25" r="26" fill="none" stroke="' + ORANGE + '" stroke-width="4"/>');
-  s += label(m2x(500), m2y(310), 492, m2y(310), "عضم", GREY, ease((u - 0.8) / 0.5), 24) + label(m2x(520), m2y(480), 492, m2y(480), "دهون", OLIVE, ease((u - 1.1) / 0.5), 24) + label(m2x(520), m2y(640), 492, m2y(640), "أدمة", ORANGE, ease((u - 1.4) / 0.5), 24);
-  s += ruler(m2x(575), m2y(YC), m2y(YB), (u - 1.0) / 0.8) + label(m2x(420), m2y(750), 470, 960, "أتخن طبقة", ORANGE, ease((u - 1.4) / 0.6), 30);
+// 2: أتخن طبقة خارجية في الجسم: الرجل مفتوحة من الكعب
+var BX = 40, BY = 900, BS = 1.6;
+shot(2, camMove([320, 640, 1.0], [300, 680, 1.08]), function (u, d, t) {
+  var s = paper() + heelFoot(BX, BY, BS, { t: t, glow: ease((u - 1.4) / 0.5) }), b = hp(BX, BY, BS, 80, -110), fa = hp(BX, BY, BS, 70, -40), sk = hp(BX, BY, BS, 96, -4);
+  s += label(b[0], b[1], 340, 470, "عضمة الكعب", GREY, ease((u - 0.5) / 0.5), 26) + label(fa[0], fa[1], 340, 560, "دهون", OLIVE, ease((u - 0.8) / 0.5), 26) + label(sk[0], sk[1], 300, 1000, "أتخن طبقة جلد", ORANGE, ease((u - 1.4) / 0.6), 30);
   return s;
 });
-// 3: خلايا ميتة متراصة زي الطوب
-shot(3, camMove([320, 650, 1.0], [320, 740, 1.6]), function (u, d, t) {
-  var s = paper() + heelSec({ t: t, glowC: 0.5 + 0.5 * Math.sin(t * 2) });
-  s += label(220, 735, 160, 880, "خلايا ميتة", OLIVE, ease((u - 0.8) / 0.6), 26) + pbub(400, 900, (u - 1.8) / 0.4, card(-80, -40, 160, 80, "#f8f2e4") + R(-60, -24, 40, 18, BRICK, 1.6, 2) + R(-16, -24, 40, 18, BRICK, 1.6, 2) + R(-38, -2, 40, 18, BRICK, 1.6, 2) + R(6, -2, 40, 18, BRICK, 1.6, 2)) + tag("زي الطوب", 400, 980, (u - 2.0) / 0.4, ORANGE, 24);
+// 3: خلايا ميتة متراصة زي الطوب (الكاميرا بتقرب على بطن الكعب)
+shot(3, camMove([300, 700, 1.0], [160, 840, 2.2]), function (u, d, t) {
+  var s = paper() + heelFoot(BX, BY, BS, { t: t, glow: 0.4 + 0.4 * Math.sin(t * 2) }), p = hp(BX, BY, BS, 62, -6);
+  s += label(p[0], p[1], 50, 990, "خلايا ميتة", OLIVE, ease((u - 1.4) / 0.5), 16) + pbub(240, 1040, (u - 2.0) / 0.4, G(0, 0, 0.5, card(-80, -40, 160, 80, "#f8f2e4") + R(-60, -24, 40, 18, BRICK, 1.6, 2) + R(-16, -24, 40, 18, BRICK, 1.6, 2) + R(-38, -2, 40, 18, BRICK, 1.6, 2) + R(6, -2, 40, 18, BRICK, 1.6, 2)) + T("زي الطوب", 0, 46, 14, ORANGE, 900));
   return s;
 });
 // 4: الدراع فيه غدة دهنية، بطن الرجل مفيهاش
-shot(4, camMove([320, 560, 1.0], [320, 560, 1.05]), function (u, d, t) {
-  var s = paper() + pbub(320, 340, (u - 0.1) / 0.4, armSkin(0, 0, 1.3, t, 1)) + tag("جلد الدراع", 320, 170, (u - 0.3) / 0.4, BLUE, 26);
-  s += G(320, 800, 0.62, G(-320, -560, 1, heelSec({ t: t }))) + tag("بطن الرجل", 320, 600, (u - 1.2) / 0.4, ORANGE, 26);
-  s += op(ease((u - 1.8) / 0.4), '<circle cx="320" cy="740" r="40" fill="none" stroke="' + INK + '" stroke-width="3" stroke-dasharray="7 6"/>') + crossMark(320, 740, 1.0, (u - 2.2) / 0.4) + nb("صفر غدد دهنية", 320, 1000, (u - 2.6) / 0.4, 24);
+shot(4, camMove([320, 600, 1.0], [320, 600, 1.05]), function (u, d, t) {
+  var s = paper() + pbub(320, 330, (u - 0.1) / 0.4, armSkin(0, 0, 1.2, t, 1)) + tag("جلد الدراع", 320, 170, (u - 0.3) / 0.4, BLUE, 26);
+  var X4 = 60, Y4 = 980, S4 = 1.3, g = hp(X4, Y4, S4, solePt(0.4, 21)[0], solePt(0.4, 21)[1]);
+  s += heelFoot(X4, Y4, S4, { t: t, noOil: ease((u - 1.8) / 0.4) }) + tag("بطن الرجل", 450, 640, (u - 1.2) / 0.4, ORANGE, 26);
+  s += crossMark(g[0], g[1], 0.8, (u - 2.2) / 0.4) + nb("صفر غدد دهنية", 430, 760, (u - 2.6) / 0.4, 22);
   return s;
 });
-// 5: مفيش زيت طبيعي يرطّبه
-shot(5, camMove([320, 600, 1.0], [320, 620, 1.06]), function (u, d, t) {
-  var s = paper() + heelSec({ t: t, sweat: 1 }), p = (u * 0.6) % 1;
-  s += op(1 - p, dropS(320, lerp(170, 760, p), 0.9, "#f2c14e")) + crossMark(320, 230, 0.8, (u - 1.2) / 0.4) + tag("مفيش زيت", 320, 920, (u - 1.0) / 0.4, ORANGE, 30) + label(170, 650, 140, 1000, "غدد عرق بس", BLUE, ease((u - 1.6) / 0.5), 24);
+// 5: مفيش زيت طبيعي يرطّبه (العرق بس)
+shot(5, camMove([300, 700, 1.0], [260, 760, 1.15]), function (u, d, t) {
+  var s = paper() + heelFoot(BX, BY, BS, { t: t, sweat: 1 }), p = (u * 0.6) % 1, h = hp(BX, BY, BS, 30, 8);
+  s += op(1 - p, dropS(h[0] + 30, lerp(420, h[1] - 30, p), 0.8, "#f2c14e")) + crossMark(h[0] + 30, 450, 0.8, (u - 1.2) / 0.4) + tag("مفيش زيت", 420, 470, (u - 1.0) / 0.4, ORANGE, 28);
+  var gl = hp(BX, BY, BS, solePt(0.45, 23)[0], solePt(0.45, 23)[1]); s += label(gl[0], gl[1], 300, 1010, "غدد عرق بس", BLUE, ease((u - 1.6) / 0.5), 24);
   return s;
 });
 // 6: الجلد ينشف: تخين وناشف ومش بيتمط
-shot(6, camMove([320, 640, 1.0], [320, 700, 1.25]), function (u, d, t) {
-  var dk = ease((u - 0.2) / 1.0), tug = Math.abs(Math.sin(u * 2.4)), s = paper() + heelSec({ t: t, dry: dk, crack: dk * tug * 0.12 });
-  s += arrow(250, 860, 90 - 20 * tug, 860, ORANGE, 6, ease((u - 1.2) / 0.4)) + arrow(390, 860, 550 + 20 * tug, 860, ORANGE, 6, ease((u - 1.2) / 0.4));
-  s += tag("ناشف", 180, 960, (u - 0.6) / 0.4, ORANGE, 26) + tag("مش بيتمط", 460, 960, (u - 1.8) / 0.4, ORANGE, 26);
+shot(6, camMove([300, 700, 1.0], [220, 800, 1.3]), function (u, d, t) {
+  var dk = ease((u - 0.2) / 1.0), tug = Math.abs(Math.sin(u * 2.4)), s = paper() + heelFoot(BX, BY, BS, { t: t, dry: dk, cracks: dk * tug * 0.5 });
+  var a = hp(BX, BY, BS, 40, 14), b = hp(BX, BY, BS, 140, 6);
+  s += arrow(a[0] + 20, a[1] + 26, a[0] - 70 - 14 * tug, a[1] + 26, ORANGE, 6, ease((u - 1.2) / 0.4)) + arrow(b[0] - 20, a[1] + 26, b[0] + 70 + 14 * tug, a[1] + 26, ORANGE, 6, ease((u - 1.2) / 0.4));
+  s += tag("ناشف", 360, 620, (u - 0.6) / 0.4, ORANGE, 24) + tag("مش بيتمط", 360, 700, (u - 1.8) / 0.4, ORANGE, 24);
   return s;
 });
-// 7: وزن جسمك كله بيضغط على وسادة الدهون
+// 7: شخص ماشي، ومع كل خطوة وزن جسمه بيضغط على وسادة الدهون في كعبه
+function swapLegs(P) { var o = {}; for (var k in P) o[k] = P[k]; o.th1 = P.th2; o.th2 = P.th1; o.sh1 = P.sh2; o.sh2 = P.sh1; o.ua1 = P.ua2; o.ua2 = P.ua1; o.fa1 = P.fa2; o.fa2 = P.fa1; return o; }
 shot(7, camMove([320, 560, 1.0], [320, 580, 1.04]), function (u, d, t) {
-  var step = Math.max(0, Math.sin(u * 3.2)), s = paper() + heelSec({ t: t, dry: 1, ground: 1, press: step * 0.5 });
-  s += G(320, 160 + 20 * step, 1, shape("M-50 -70 L50 -70 L50 0 L90 0 L0 80 L-90 0 L-50 0 Z", ORANGE, true, 3)) + nb("وزن جسمك", 320, 60, (u - 0.4) / 0.4, 24);
-  s += nb("وسادة دهون", 320, 930, (u - 1.4) / 0.4, 26);
+  var ph = (u * 0.9) % 1, k = 0.5 - 0.5 * Math.cos(ph * 6.283), P = lerpPose(POSE.WALK, swapLegs(POSE.WALK), k), S1 = 1.9, wy = 400;
+  var step = Math.max(0, Math.cos(ph * 6.283));   // اللحظة اللي الكعب نازل فيها على الأرض
+  var s = paper() + line(-600, wy + 92 * S1, 1240, wy + 92 * S1, INK, 3) + person(150, wy, S1, P, { who: "zizo" });
+  s += G(370, 230 + 14 * step, 0.8, shape("M-50 -70 L50 -70 L50 0 L90 0 L0 80 L-90 0 L-50 0 Z", ORANGE, true, 3)) + nb("وزن جسمك", 370, 150, (u - 0.4) / 0.4, 22);
+  var X7 = 70, Y7 = 960, S7 = 1.3;
+  var hz = jw(150, wy, S1, P, "A2"); s += op(ease((u - 0.6) / 0.4), '<circle cx="' + f(hz[0]) + '" cy="' + f(hz[1]) + '" r="22" fill="none" stroke="' + ORANGE + '" stroke-width="3" stroke-dasharray="6 4"/>' + line(hz[0], hz[1] + 22, X7 + 50 * S7, Y7 - 175 * S7, ORANGE, 2.4, ' stroke-dasharray="6 6"'));
+  s += heelFoot(X7, Y7, S7, { t: t, press: step * 0.9, ground: 1 }) + G(X7 + 60 * S7, Y7 - 210 * S7 - 24 * step, 0.7, shape("M-30 -60 L30 -60 L30 0 L56 0 L0 56 L-56 0 L-30 0 Z", ORANGE, false, 2.6));
+  var fp = hp(X7, Y7, S7, 70, -40); s += label(fp[0], fp[1], 360, 720, "وسادة دهون", OLIVE, ease((u - 1.4) / 0.6), 26);
   return s;
 });
-// 8: الوسادة بتتفرش للجناب والجلد بيتشد
-shot(8, camMove([320, 580, 1.0], [320, 600, 1.08]), function (u, d, t) {
-  var pr = ease((u - 0.2) / 1.0), s = paper() + heelSec({ t: t, dry: 1, ground: 1, press: pr });
-  s += G(320, 170, 1, shape("M-50 -70 L50 -70 L50 0 L90 0 L0 80 L-90 0 L-50 0 Z", ORANGE, true, 3));
-  s += arrow(150, 480, 20, 480, OLIVE, 7, ease((u - 0.8) / 0.4)) + arrow(490, 480, 620, 480, OLIVE, 7, ease((u - 0.8) / 0.4));
-  s += arrows(t, 300, 760, 60, 760, 3, ORANGE, 20) + arrows(t, 340, 760, 580, 760, 3, ORANGE, 20) + tag("بيتشد", 320, 950, (u - 1.6) / 0.4, ORANGE, 28);
+// 8: الوسادة بتتفرش للجناب، والجلد اللي حواليها بيتشد
+shot(8, camMove([300, 700, 1.0], [240, 780, 1.2]), function (u, d, t) {
+  var pr = ease((u - 0.2) / 1.0), s = paper() + heelFoot(BX, BY, BS, { t: t, dry: 1, ground: 1, press: pr });
+  s += G(BX + 70 * BS, BY - 200 * BS + 14 * pr, 0.6, shape("M-50 -70 L50 -70 L50 0 L90 0 L0 80 L-90 0 L-50 0 Z", ORANGE, true, 3));
+  var f0 = hp(BX, BY, BS, 60, -30); s += arrow(f0[0] - 20, f0[1], f0[0] - 110, f0[1], OLIVE, 6, ease((u - 0.8) / 0.4)) + arrow(f0[0] + 40, f0[1], f0[0] + 150, f0[1], OLIVE, 6, ease((u - 0.8) / 0.4));
+  var s0 = hp(BX, BY, BS, 60, 3); s += arrows(t, s0[0], s0[1] + 24, s0[0] - 120, s0[1] + 24, 3, ORANGE, 14) + arrows(t, s0[0] + 30, s0[1] + 24, s0[0] + 200, s0[1] + 24, 3, ORANGE, 14);
+  s += tag("بتتفرش", 420, 560, (u - 0.9) / 0.4, OLIVE, 26) + tag("الجلد بيتشد", 330, 1010, (u - 1.6) / 0.4, ORANGE, 24);
   return s;
 });
-// 9: الجلد الناشف ما بيستحملش… فبيتشرخ
-shot(9, camMove([320, 620, 1.0], [320, 700, 1.35]), function (u, d, t) {
-  var pr = 0.8 + 0.2 * Math.sin(t * 3), cr = ease((u - 1.0) / 0.8), s = paper() + heelSec({ t: t, dry: 1, ground: 1, press: pr, crack: cr * 0.75 });
-  s += arrows(t, 300, 760, 60, 760, 3, ORANGE, 20) + arrows(t, 340, 760, 580, 760, 3, ORANGE, 20) + takWord(480, 600, (u - 1.6) / 0.4, 0.9);
+// 9: الجلد الناشف ما بيستحملش الشد… فبيتشرخ
+shot(9, camMove([240, 780, 1.2], [150, 860, 2.0]), function (u, d, t) {
+  var pr = 0.8 + 0.2 * Math.sin(t * 3), cr = ease((u - 1.0) / 0.8), s = paper() + heelFoot(BX, BY, BS, { t: t, dry: 1, ground: 1, press: pr, crack: cr });
+  var s0 = hp(BX, BY, BS, 60, 3); s += arrows(t, s0[0] - 10, s0[1] + 18, s0[0] - 90, s0[1] + 18, 2, ORANGE, 10) + arrows(t, s0[0] + 30, s0[1] + 18, s0[0] + 120, s0[1] + 18, 2, ORANGE, 10);
+  var c0 = hp(BX, BY, BS, solePt(0.4, 10)[0], solePt(0.4, 10)[1]); s += takWord(c0[0] + 80, c0[1] + 70, (u - 1.6) / 0.4, 0.45);
   return s;
 });
 function takWord(x, y, k, s) { k = pop(k); if (k <= 0) return ""; return G(x, y, k * (s || 1), shape("M-80 -50 L-40 -40 L-20 -70 L10 -42 L50 -62 L52 -26 L90 -10 L56 12 L70 50 L28 36 L6 66 L-14 36 L-56 50 L-46 14 L-88 0 L-52 -18 Z", "#ffd23f", false, 3) + T("شَرخ!", 0, 14, 34, INK, 900), -8); }
@@ -255,7 +312,7 @@ shot(10, camMove([320, 580, 1.0], [320, 560, 1.05]), function (u, d, t) {
   var s = paper();
   s += pbub(320, 300, (u - 0.2) / 0.4, card(-260, -130, 520, 240, "#f8f2e4") + slipper(-150, 60, 0.85) + footS(-140, 44, 0.8, { t: t, cracks: 0.5 }) + T("الشبشب المفتوح", 120, -80, 26, ORANGE, 900));
   var S1 = 2.2, P = lerpPose(POSE.STAND, POSE.STAND, 0);
-  s += op(ease((u - 1.8) / 0.4), person(150, 900 - 96 * S1, S1, P, { who: "zizo" }) + card(240, 560, 150, 150, "#f8f2e4") + clockC(315, 635, 58, (u * 0.25) % 1, t, BLUE) + tag("وقوف طويل", 160, 960, 1, BLUE, 22));
+  s += op(ease((u - 1.8) / 0.4), inSlippers(function () { return person(150, 900 - 96 * S1, S1, P, { who: "zizo" }); }) + card(240, 560, 150, 150, "#f8f2e4") + clockC(315, 635, 58, (u * 0.25) % 1, t, BLUE) + tag("وقوف طويل", 160, 960, 1, BLUE, 22));
   s += op(ease((u - 3.4) / 0.4), card(420, 760, 190, 200, "#f8f2e4") + footS(440, 930, 0.45, { t: t, cracks: 0.6 }) + T("حافي", 515, 800, 26, ORANGE, 900));
   s += line(-600, 900, 410, 900, INK, 3);
   return s;
