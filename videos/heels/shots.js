@@ -507,6 +507,29 @@ function jw(x, y, s, P, name, flip) { var p = joints(P)[name]; return [x + p[0] 
 var RED = "#c8383a", WATER = "#8fc3df", WATERD = "#5d9ec4", FATC = "#f3d47c", FATD = "#d9b553", DERM = "#efb6a4", LIVE = "#e99a88", BRICK = "#e3c69c", BRICKDRY = "#efe4c8", WOOD = "#9a6a3e", SEPIA = "#e2cfa6", STEEL = "#b9bcc0", VAS = "#f4efd9", WAX = "#c9a85a", FLOORT = "#e6d6b6";
 function hand(x, y, s, rot) { return G(x, y, s, shape("M0 0 L-8 -60 C-10 -76 8 -78 10 -62 L14 -20 L18 -30 C22 -44 38 -40 36 -26 L40 -30 C46 -42 60 -36 58 -22 L62 -24 C68 -34 82 -28 80 -14 L74 40 C70 60 54 70 34 70 L12 70 C0 60 -6 40 0 0 Z", SKINB, false, 2.4), rot); }
 
+// ══ كف إيد مفتوح من قدام (الصوابع لفوق): الرسم بخط بره بس من غير خطوط جوه عند الوصلات ══
+function palmHand(x, y, s) {
+  var F = [[-33, -26, -8, 66], [-11, -30, -2, 78], [11, -29, 3, 74], [31, -24, 9, 58]], parts = [];
+  F.forEach(function (q) { parts.push('<g transform="translate(' + q[0] + ' ' + q[1] + ') rotate(' + q[2] + ')"><rect x="-10.5" y="' + (-q[3]) + '" width="21" height="' + (q[3] + 14) + '" rx="10.5"/></g>'); });
+  parts.push('<g transform="translate(-40 34) rotate(-52)"><rect x="-11" y="-58" width="22" height="66" rx="11"/></g>');
+  parts.push('<path d="M-44 -30 Q-46 60 -20 78 L22 78 Q46 60 44 -28 Q0 -40 -44 -30 Z"/>');
+  parts.push('<rect x="-26" y="70" width="52" height="40" rx="6"/>');
+  var all = parts.join("");
+  var g = '<g fill="' + INK + '" stroke="' + INK + '" stroke-width="5" stroke-linejoin="round">' + all + '</g><g fill="' + SKINB + '">' + all + '</g>';
+  g += '<path d="M-30 20 Q0 34 34 10 M-36 44 Q-10 30 10 54" stroke="' + SKINS + '" stroke-width="2.4" fill="none" stroke-linecap="round"/>';   // خطوط الكف
+  [[-33, -26, -8, 66], [-11, -30, -2, 78], [11, -29, 3, 74], [31, -24, 9, 58]].forEach(function (q) { g += '<g transform="translate(' + q[0] + ' ' + q[1] + ') rotate(' + q[2] + ')"><path d="M-6 ' + f(-q[3] * 0.5) + ' h12" stroke="' + SKINS + '" stroke-width="2" stroke-linecap="round"/></g>'; });
+  return G(x, y, s, g);
+}
+// ══ رجل مثنية من الجنب عند الركبة (شورت، ركبة، ساق، قدم) ══
+function bentLeg(x, y, s) {
+  var leg = '<path d="M-110 -50 L34 -50 L40 78" stroke="CC" stroke-width="WW" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  var g = leg.replace("CC", INK).replace("WW", "52") + leg.replace("CC", SKINB).replace("WW", "46");
+  g += '<path d="M40 82 C40 100 46 106 92 104 C102 104 104 92 94 89 C78 86 64 80 62 70 Z" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2.4" stroke-linejoin="round"/>';   // القدم
+  g += '<path d="M-120 -80 L-6 -80 L-6 -20 L-120 -20 Z" fill="#4f7aa0" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/><path d="M-120 -80 L-6 -80 L-6 -20 L-120 -20 Z" fill="url(#hatch)"/>';   // الشورت
+  g += '<path d="M52 -70 C66 -62 68 -40 56 -30" stroke="' + INK + '" stroke-width="2" fill="none"/>' + E(50, -50, 10, 14, "none", 1.4, ' opacity=".45"');   // صابونة الركبة
+  g += '<path d="M26 -20 C30 0 32 30 30 60" stroke="' + SKINS + '" stroke-width="4" fill="none" opacity=".5"/>';
+  return G(x, y, s, g);
+}
 // ══ شبكة شقوق (أرض عطشانة) جوه مستطيل، k بيرسمها ══
 function crackNet(x, y, w, h, k, col, sw) {
   if (k <= 0) return ""; var s = "", n = 5, m = 4, P = [];
@@ -519,21 +542,39 @@ function crackNet(x, y, w, h, k, col, sw) {
 
 // ══ الرجل من الجنب: الكعب على الشمال والصوابع لليمين. (x, y) = تحت الكعب من ورا ══
 // o: cracks (0..1)، red (الشقوق بتنزف)، dry (قشر أبيض)، shine (فازلين بيلمع)، sock (0..1 الشراب داخل)، wet (نقط ميه)
-var FOOT = "M4 -6 C-6 -30 -8 -70 4 -110 C12 -140 16 -190 18 -260 L100 -260 C98 -200 100 -160 114 -130 C132 -100 172 -84 222 -70 C272 -58 312 -50 338 -40 C358 -32 364 -14 356 -4 C352 0 346 2 338 2 L262 2 C222 -8 162 -8 122 2 L40 2 C20 2 8 0 4 -6 Z";
+var FOOT = "M30 -300 C32 -236 46 -186 42 -152 C38 -120 12 -100 2 -72 C-6 -46 -4 -14 12 -4 C26 4 70 4 96 2 C130 -6 190 -12 232 -4 C256 0 272 3 300 3 L352 3 C368 3 380 -4 378 -14 C376 -24 366 -31 348 -31 C324 -33 300 -37 270 -47 C236 -59 196 -77 160 -105 C138 -123 120 -152 116 -192 L112 -300 Z";
+// خط حافة الكعب (ورا وتحت) اللي الشقوق بتطلع منه
+var HEELRIM = [[34, -150], [18, -118], [4, -86], [-2, -56], [0, -28], [12, -6], [34, 2], [62, 3], [92, 2]];
 function footS(x, y, s, o) {
   o = o || {}; var t = o.t || 0, g = "", id = "ft" + (++CLIPN);
-  g += shape(FOOT, SKINB, false, 2.8);
+  g += '<path d="' + FOOT + '" fill="' + SKINB + '"/>';
   g += '<clipPath id="' + id + '"><path d="' + FOOT + '"/></clipPath><g clip-path="url(#' + id + ')">';
-  g += '<path d="M-20 -30 C40 -10 120 -20 200 -30 L360 -20 L360 20 L-20 20 Z" fill="' + SKINS + '" opacity=".45"/>';   // ضل تحت الرجل
-  if (o.dry) g += op(o.dry, E(40, -24, 70, 40, "#f4ead3", 0) + '<path d="M10 -40 q8 -6 14 0 M40 -52 q8 -6 14 0 M24 -16 q8 -6 14 0 M64 -30 q8 -6 14 0" stroke="#bfae8c" stroke-width="2" fill="none"/>');
-  if (o.cracks) { for (var i = 0; i < 6; i++) { var kk = clamp(o.cracks * 1.5 - i * 0.1); if (kk <= 0) continue; var x0 = 8 + i * 15, P = [[x0, 4]], yy = 4; for (var j = 1; j <= 4; j++) { yy -= (10 + hash(i * 5 + j) * 9) * kk; P.push([x0 + (hash(i + j * 3) - 0.5) * 14, yy]); } var d = poly(P); g += '<path d="' + d + '" stroke="' + INK + '" stroke-width="' + f(3 + 2 * kk) + '" fill="none" stroke-linejoin="round" stroke-linecap="round"/>' + (o.red ? '<path d="' + d + '" stroke="' + RED + '" stroke-width="2" fill="none" opacity="' + f(o.red) + '"/>' : ""); } }
+  g += '<path d="M-20 -14 C40 -2 110 -6 160 -18 C200 -24 240 -14 300 -8 L400 -10 L400 20 L-20 20 Z" fill="' + SKINS + '" opacity=".55"/>';   // ضل بطن الرجل
+  g += '<path d="M-10 -60 C10 -30 30 -10 70 -6 L40 20 L-20 20 Z" fill="' + SKINS + '" opacity=".35"/>';   // تدوير الكعب
+  g += '<path d="M44 -300 C52 -230 62 -180 56 -150" stroke="' + SKINS + '" stroke-width="10" fill="none" opacity=".6"/>';   // وتر أكيليس
+  var dry = o.dry || 0, cr = o.cracks || 0;
+  if (dry > 0 || cr > 0) g += op(Math.max(dry, cr * 0.8), '<path d="' + smooth(HEELRIM) + '" stroke="#f1e2bf" stroke-width="34" fill="none" stroke-linecap="round"/><path d="' + smooth(HEELRIM) + '" stroke="#e8d3a6" stroke-width="14" fill="none" stroke-linecap="round" opacity=".7"/>');   // جلد ميت أصفر ناشف على الحافة
+  if (dry > 0) for (var q = 0; q < 8; q++) { var pt = along(HEELRIM, 0.08 + q * 0.11); g += op(dry, '<path d="M' + f(pt[0] + 4) + ' ' + f(pt[1] - 6) + ' q6 -5 11 1" stroke="#b9a37a" stroke-width="1.6" fill="none"/>'); }
+  if (cr > 0) for (var i = 0; i < 9; i++) {   // شقوق رفيعة طالعة من الحافة لجوه
+    var kk = clamp(cr * 1.6 - hash(i + 31) * 0.6); if (kk <= 0) continue;
+    var a = along(HEELRIM, 0.3 + i * 0.075), b = along(HEELRIM, 0.3 + i * 0.075 + 0.02), nx = b[1] - a[1], ny = -(b[0] - a[0]), nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
+    var L_ = (14 + hash(i) * 14) * kk, P = [[a[0] - nx * 3, a[1] - ny * 3]];
+    for (var j = 1; j <= 3; j++) P.push([a[0] + nx * L_ * j / 3 + (hash(i * 3 + j) - 0.5) * 7, a[1] + ny * L_ * j / 3 + (hash(i * 5 + j) - 0.5) * 7]);
+    var d = poly(P); g += '<path d="' + d + '" stroke="#5a3626" stroke-width="' + f(2.4 + 2.2 * kk) + '" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+    if (kk > 0.6) { var m = P[2]; g += '<path d="M' + f(m[0]) + ' ' + f(m[1]) + ' l' + f(nx * 8 + ny * 8) + ' ' + f(ny * 8 - nx * 8) + '" stroke="#6b4632" stroke-width="1.4" fill="none" stroke-linecap="round"/>'; }
+    if (o.red) g += '<path d="' + d + '" stroke="' + RED + '" stroke-width="1.2" fill="none" opacity="' + f(o.red) + '"/>';
+  }
   if (o.shine) g += op(o.shine, E(60, -40, 90, 50, "#fffbe8", 0, ' opacity=".55"') + '<path d="M20 -70 q30 -20 70 -10" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity="' + f(0.6 + 0.3 * Math.sin(t * 4)) + '"/>');
   if (o.wet) for (var w = 0; w < 6; w++) { var p = (t * 0.5 + hash(w)) % 1; g += op(o.wet * (1 - p), circle(30 + hash(w + 2) * 260, -90 + hash(w + 5) * 70 + p * 30, 5, WATER, false, 1.2)); }
   g += '</g>';
-  g += '<path d="' + FOOT + '" fill="none" stroke="' + INK + '" stroke-width="2.8"/>';
-  g += '<path d="M60 -150 C72 -160 86 -152 82 -138" stroke="' + INK + '" stroke-width="1.6" fill="none" opacity=".5"/>';   // عضمة الكاحل
-  g += '<path d="M318 -46 C328 -50 340 -46 346 -38" stroke="' + INK + '" stroke-width="1.8" fill="none"/>' + E(344, -36, 9, 5, "#f6dcd0", 1.4);   // ضفر الصباع
-  if (o.sock) { var sk = clamp(o.sock), id2 = "sk" + (++CLIPN); g += '<clipPath id="' + id2 + '"><path d="' + FOOT + '" transform="translate(-4 -2) scale(1.03)"/></clipPath><g clip-path="url(#' + id2 + ')"><g transform="translate(' + f(lerp(420, 0, sk)) + ' 0)"><rect x="-20" y="-180" width="420" height="200" fill="#f2f0ea"/><rect x="-20" y="-180" width="420" height="200" fill="url(#hatch)" opacity=".4"/><rect x="-20" y="-180" width="140" height="26" fill="#cfd8de"/>' + line(-20, -154, 120, -154, INK, 2) + '</g></g>'; }
+  g += '<path d="' + FOOT + '" fill="none" stroke="' + INK + '" stroke-width="2.8" stroke-linejoin="round"/>';
+  g += E(76, -138, 15, 12, "none", 1.6, ' opacity=".45"');   // عضمة الكاحل
+  g += '<path d="M120 -186 C130 -150 150 -122 176 -100" stroke="' + INK + '" stroke-width="1.3" fill="none" opacity=".3"/>';   // وش الرجل
+  // الصوابع: صباع كبير بضفر، وتلات خطوط للصوابع الصغيرة
+  g += '<path d="M318 -33 C320 -20 318 -8 312 2" stroke="' + INK + '" stroke-width="1.6" fill="none" opacity=".55"/><path d="M296 -38 C300 -26 298 -12 292 2" stroke="' + INK + '" stroke-width="1.3" fill="none" opacity=".35"/>';
+  g += '<path d="M352 -30 C364 -31 372 -26 374 -18 C366 -16 356 -18 350 -22 Z" fill="#f6dcd0" stroke="' + INK + '" stroke-width="1.5"/>';
+  g += '<path d="M342 -2 q10 3 22 0" stroke="' + INK + '" stroke-width="1.2" fill="none" opacity=".4"/>';
+  if (o.sock) { var sk = clamp(o.sock), id2 = "sk" + (++CLIPN); g += '<clipPath id="' + id2 + '"><path d="' + FOOT + '" transform="translate(-4 -2) scale(1.03)"/></clipPath><g clip-path="url(#' + id2 + ')"><g transform="translate(' + f(lerp(420, 0, sk)) + ' 0)"><rect x="-20" y="-200" width="420" height="220" fill="#f2f0ea"/><rect x="-20" y="-200" width="420" height="220" fill="url(#hatch)" opacity=".4"/><rect x="-20" y="-200" width="160" height="26" fill="#cfd8de"/>' + line(-20, -174, 140, -174, INK, 2) + '</g></g>' + op(sk > 0.9 ? 1 : 0, '<path d="' + FOOT + '" transform="translate(-4 -2) scale(1.03)" fill="none" stroke="' + INK + '" stroke-width="2.4"/>'); }
   return '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + f(s) + ')">' + g + '</g>';
 }
 
@@ -645,15 +686,15 @@ var FX = 150, FY = 880, FS = 1.25;   // مكان الرجل الكبيرة
 // 0: كعب متشقق زي الأرض العطشانة
 shot(0, camMove([320, 600, 1.0], [320, 580, 1.08]), function (u, d, t) {
   var s = paper() + card(70, 170, 500, 300, "#e5c896") + '<rect x="70" y="170" width="500" height="300" fill="url(#hatch)" opacity=".4"/>' + crackNet(70, 170, 500, 300, ease((u - 0.2) / 1.6), "#6b4a2a", 5) + sunS(520, 200, 30, t);
-  s += footS(FX, FY, FS, { t: t, cracks: ease((u - 0.8) / 1.4), dry: 0.8 }) + ring(FX + 55, FY - 30, 80, t, ease((u - 1.6) / 0.6));
+  s += footS(110, 900, 1.15, { t: t, cracks: ease((u - 0.8) / 1.4), dry: 0.8 }) + ring(150, 860, 85, t, ease((u - 1.6) / 0.6));
   return s;
 });
 // 1: ليه الكعب بالذات مش الإيد ولا الركبة
 shot(1, camMove([320, 580, 1.0], [320, 570, 1.04]), function (u, d, t) {
   var s = paper();
-  s += pbub(160, 330, (u - 0.1) / 0.4, card(-100, -110, 200, 220, "#f8f2e4") + hand(-36, 10, 1.1, 0)) + pbub(160, 470, (u - 0.4) / 0.4, tag("الإيد", 0, 0, 1, OLIVE, 24));
-  s += pbub(480, 330, (u - 0.7) / 0.4, card(-100, -110, 200, 220, "#f8f2e4") + G(0, 0, 1, '<path d="M-60 -90 L-10 0 L60 -40" stroke="' + INK + '" stroke-width="44" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-60 -90 L-10 0 L60 -40" stroke="' + SKINB + '" stroke-width="38" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')) + pbub(480, 470, (u - 1.0) / 0.4, tag("الركبة", 0, 0, 1, OLIVE, 24));
-  s += footS(FX + 10, 920, 1.0, { t: t, cracks: 0.9, dry: 0.7 }) + ring(FX + 55, 895, 70, t, ease((u - 1.4) / 0.6)) + qMark(500, 800, (u - 1.8) / 0.4, t, 0.9);
+  s += pbub(160, 330, (u - 0.1) / 0.4, card(-100, -120, 200, 240, "#f8f2e4") + palmHand(0, 0, 1.05)) + pbub(160, 480, (u - 0.4) / 0.4, tag("الإيد", 0, 0, 1, OLIVE, 24));
+  s += pbub(480, 330, (u - 0.7) / 0.4, card(-100, -120, 200, 240, "#f8f2e4") + bentLeg(22, 0, 0.78)) + pbub(480, 480, (u - 1.0) / 0.4, tag("الركبة", 0, 0, 1, OLIVE, 24));
+  s += footS(120, 930, 1.0, { t: t, cracks: 0.9, dry: 0.7 }) + ring(160, 895, 75, t, ease((u - 1.4) / 0.6)) + qMark(520, 720, (u - 1.8) / 0.4, t, 0.8);
   return s;
 });
 // 2: أتخن طبقة خارجية في الجسم (القطاع متصغر شوية عشان الأسامي تبان على اليمين)
