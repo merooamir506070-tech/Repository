@@ -871,15 +871,15 @@ function sofa(x, y, s) {   // كنبة من الجنب: (x, y) = قدام الم
 }
 // 13: راجل قاعد على كنبة وحاطط رجليه في طشت ميه دافية ربع ساعة
 shot(13, camMove([320, 600, 1.05], [330, 620, 1.12]), function (u, d, t) {
-  var S1 = 2.4, PX = 200, PY = 640, P = lerpPose(POSE.SIT, POSE.SIT, 0); P.hd = 6;
+  var S1 = 2.4, PX = 250, PY = 640, P = lerpPose(POSE.SIT, POSE.SIT, 0); P.hd = 6;
   var dip = ease((u - 0.2) / 0.9); P.sh1 = lerp(40, 72, dip); P.sh2 = lerp(46, 78, dip); P.th1 = lerp(-24, -12, dip); P.th2 = lerp(-18, -6, dip); P.ua1 = 66; P.fa1 = 6; P.ua2 = 74; P.fa2 = 12;
   var FLY = 760, s = paper() + R(-600, FLY, 1840, 600, FLOORT, 0) + '<rect x="-600" y="' + FLY + '" width="1840" height="600" fill="url(#hatch)" opacity=".5"/>' + line(-600, FLY, 1240, FLY, INK, 3);
   s += sofa(PX + 40, PY + 24, 1.0);
   var old = shoeR; shoeR = bareR; s += person(PX, PY, S1, P, { who: "zizo" }); shoeR = old;
   [["K2", "A2"], ["K1", "A1"]].forEach(function (q) { var k = jw(PX, PY, S1, P, q[0]), a_ = jw(PX, PY, S1, P, q[1]), m = [lerp(k[0], a_[0], 0.25), lerp(k[1], a_[1], 0.25)]; s += '<path d="' + taperPath(m, a_, 11 * S1, 8.5 * S1) + '" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2.4"/>' + R(m[0] - 7 * S1, m[1] - 4 * S1, 14 * S1, 7 * S1, PANTS, 2, 6); });
   [["A2", P.sh2], ["A1", P.sh1]].forEach(function (q) { var a_ = jw(PX, PY, S1, P, q[0]); s += G(a_[0], a_[1], S1, bareR([0, 0], q[1] - 90)); });
-  s += basin(380, FLY - 32, 0.52, t, "");
-  s += card(430, 200, 170, 170, "#f8f2e4") + clockC(515, 285, 66, ease((u - 1.0) / 2.0) * 0.25, t, BLUE) + nb("١٥ دقيقة", 260, 285, (u - 1.2) / 0.4, 26) + tag("ميه دافية", 380, 870, (u - 0.8) / 0.4, BLUE, 26);
+  s += basin(430, FLY - 32, 0.52, t, "");
+  s += card(430, 200, 170, 170, "#f8f2e4") + clockC(515, 285, 66, ease((u - 1.0) / 2.0) * 0.25, t, BLUE) + nb("١٥ دقيقة", 260, 285, (u - 1.2) / 0.4, 26) + tag("ميه دافية", 430, 870, (u - 0.8) / 0.4, BLUE, 26);
   return s;
 });
 // 14: حجر الخفاف بالراحة، من غير ما توصل للجلد الأحمر
