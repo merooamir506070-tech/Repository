@@ -127,8 +127,8 @@ function faller(x, y, s, t, spin) {
 var HX = 300, HY = 470, HSC = 1.05;
 function BSp() { return HP(HX, HY, HSC, [-24, 150]); }
 function brainView(t, o) {
-  o = o || {}; var s = paper() + headSec(HX, HY, HSC, t, { plain: 1 }), b = BSp(), gk = o.bs || 0;
-  if (gk > 0) s += '<circle cx="' + f(b[0]) + '" cy="' + f(b[1]) + '" r="' + f(70 + 8 * Math.sin(t * 5)) + '" fill="url(#glowO)" opacity="' + f(gk) + '"/>' + G(HX, HY, HSC, '<path d="M-20 70 C-24 120 -30 160 -40 210 L-4 214 C4 160 10 120 18 76 Z" fill="#f0a06a" stroke="' + INK + '" stroke-width="2.4" opacity="' + f(gk) + '"/>');
+  o = o || {}; var s = paper() + headPro(HX, HY, HSC, t, {}), b = BSp(), gk = o.bs || 0;
+  if (gk > 0) s += '<circle cx="' + f(b[0]) + '" cy="' + f(b[1]) + '" r="' + f(70 + 8 * Math.sin(t * 5)) + '" fill="url(#glowO)" opacity="' + f(gk) + '"/>' + G(HX, HY, HSC, '<path d="M-20 46 C-26 90 -14 110 -26 140 C-34 166 -36 190 -40 214 L-6 216 C-2 190 6 168 14 140 C24 110 22 86 20 50 Z" fill="#ff9a4a" stroke="' + INK + '" stroke-width="2.4" opacity="' + f(gk * 0.75) + '"/>');
   return s;
 }
 // عين صغيرة بتراقب (رادار)
@@ -246,7 +246,7 @@ shot(2, camMove([320, 522, 1.05], [320, 522, 1.0]), function (u, d, t) {
 // 3: الكاميرا بتدخل في راس النايم: دايرة تكبير بالمخ
 shot(3, camMove([300, 540, 1.0], [200, 520, 1.25]), function (u, d, t) {
   var s = bedroom(t) + sleeper(t, {});
-  s += inset(220, 330, 150, '<rect x="-200" y="-200" width="400" height="400" fill="' + PAPER + '"/>' + headSec(0, 20, 0.6, t, { plain: 1 }), (u - 0.3) / 0.5);
+  s += inset(220, 330, 150, '<rect x="-200" y="-200" width="400" height="400" fill="' + PAPER + '"/>' + headPro(0, 20, 0.6, t, {}), (u - 0.3) / 0.5);
   s += op(ease((u - 0.3) / 0.5), line(130, 560, 180, 470, ORANGE, 3, ' stroke-dasharray="8 6"'));
   s += tag("جوه دماغك", 220, 150, (u - 0.8) / 0.4, BLUE, 30);
   return s;
@@ -291,8 +291,8 @@ shot(8, camMove([300, 600, 1.05], [300, 600, 1.15]), function (u, d, t) {
 });
 // 9: جرس إنذار بيرن، وكهربا نازلة لكل العضلات
 shot(9, camMove([300, 560, 1.0], [300, 640, 1.08]), function (u, d, t) {
-  var b = BSp(), s = brainView(t, { bs: 1 }) + bell(b[0] + 170, b[1] - 40, 0.9, t, ease((u - 0.2) / 0.3)) + downZap(t, ease((u - 2.0) / 0.8));
-  s += tag("جرس إنذار", 470, 330, (u - 0.5) / 0.4, ORANGE, 28) + tag("شحنة كهربا", 470, 900, (u - 2.2) / 0.4, BLUE, 28);
+  var b = BSp(), s = brainView(t, { bs: 1 }) + bell(510, 850, 0.9, t, ease((u - 0.2) / 0.3)) + downZap(t, ease((u - 2.0) / 0.8));
+  s += tag("جرس إنذار", 510, 730, (u - 0.5) / 0.4, ORANGE, 28) + tag("شحنة كهربا", 150, 900, (u - 2.2) / 0.4, BLUE, 28);
   return s;
 });
 // 10: الجسم كله بيتنفض مرة واحدة: الرعشة النومية
