@@ -144,7 +144,20 @@ function headSec(x, y, s, t, o) {
 // سحابة ريحة ملونة بتتحرك على مسار
 function scentPlume(P, t, col, n) { var s = ""; for (var i = 0; i < (n || 5); i++) { var p = (t * 0.12 + i / (n || 5)) % 1, q = along(P, p); s += op(Math.sin(p * Math.PI) * 0.8, circle(q[0], q[1], 14 + p * 22, col, false, 0)); } return s; }
 // جندي بسيط (سيلويت) من غير وش
-function soldier(x, y, s, t, cheer) { var b = cheer ? Math.abs(Math.sin(t * 6 + x)) * -10 : 0, g = circle(0, -150, 22, SKIN, false, 2) + shape("M-26 -160 C-24 -182 24 -182 26 -160 Z", "#6f6a4a", false, 2) + shape("M-30 -122 C-36 -60 -32 -20 -28 0 H28 C32 -20 36 -60 30 -122 C18 -130 -18 -130 -30 -122 Z", "#7a7354", true, 2); if (cheer) g += line(-26, -116, -46, -190, "#7a7354", 10) + line(26, -116, 46, -190, "#7a7354", 10) + circle(-46, -192, 7, SKIN, false, 1.6) + circle(46, -192, 7, SKIN, false, 1.6); return G(x, y + b, s, g); }
+function soldier(x, y, s, t, cheer) {
+  var ph = t * 6 + x * 0.05, b = cheer ? Math.abs(Math.sin(ph)) * -10 : 0, UNI = "#7a7354", UNID = "#625c42", BOOT = "#3a2f24", g = "";
+  // رجلين: بنطلون ولفافات وجزمة
+  g += shape("M-22 -96 L-24 -40 L-26 -6 L-10 -6 L-8 -40 L-4 -96 Z", UNID, false, 2) + shape("M4 -96 L8 -40 L10 -6 L26 -6 L24 -40 L22 -96 Z", UNI, false, 2);
+  g += R(-27, -40, 20, 30, "#8b8462", 1.6, 2) + R(8, -40, 20, 30, "#8b8462", 1.6, 2) + shape("M-28 -8 L-8 -8 L-6 4 L-38 4 C-38 -2 -34 -6 -28 -8 Z", BOOT, false, 1.8) + shape("M8 -8 L28 -8 C34 -6 38 -2 38 4 L6 4 Z", BOOT, false, 1.8);
+  // الجسم والحزام
+  g += shape("M-30 -176 C-36 -150 -34 -120 -28 -92 H28 C34 -120 36 -150 30 -176 C18 -184 -18 -184 -30 -176 Z", UNI, true, 2.2) + R(-30, -104, 60, 10, "#4a3a2a", 1.6, 2) + line(0, -176, 0, -104, UNID, 1.6);
+  // دراعات
+  if (cheer) { var w = Math.sin(ph) * 6; g += line(-26, -168, -48, -236 + w, UNI, 12) + line(26, -168, 48, -236 - w, UNI, 12) + circle(-48, -240 + w, 8, SKIN, false, 1.6) + circle(48, -240 - w, 8, SKIN, false, 1.6); }
+  else g += line(-28, -168, -34, -108, UNI, 12) + line(28, -168, 34, -108, UNI, 12) + circle(-34, -104, 7, SKIN, false, 1.6) + circle(34, -104, 7, SKIN, false, 1.6);
+  // راس وخوذة
+  g += R(-6, -190, 12, 14, SKIN, 1.6) + circle(0, -204, 20, SKIN, false, 2) + shape("M-30 -208 C-28 -236 28 -236 30 -208 Z", "#6f6a4a", false, 2) + line(-34, -208, 34, -208, INK, 3);
+  return G(x, y + b, s, g);
+}
 function wire(x0, x1, y) { var d = "M" + x0 + " " + y; for (var x = x0; x < x1; x += 30) d += " L" + (x + 15) + " " + (y - 14) + " L" + (x + 30) + " " + y; var s = '<path d="' + d + '" stroke="#5a4a3a" stroke-width="2.4" fill="none"/>'; for (var x2 = x0; x2 < x1; x2 += 120) s += R(x2 - 3, y - 40, 6, 50, WOODD, 1.6); return s; }
 function sepiaBg(t, gy) { var s = paper() + '<rect x="-600" y="-600" width="1840" height="2400" fill="' + SEPIA2 + '" opacity=".55"/>'; s += R(-600, gy, 1840, 900, "#b59a6c", 0) + '<rect x="-600" y="' + gy + '" width="1840" height="900" fill="url(#hatch)" opacity=".7"/>' + line(-600, gy, 1240, gy, INK, 3); for (var i = 0; i < 4; i++) { var p = (t * 0.08 + i / 4) % 1; s += op(0.5 * Math.sin(p * Math.PI), circle(-40 + i * 200, gy - 40 - p * 200, 40 + p * 50, "#9a8b74", false, 0)); } return s; }
 function distBar(x0, x1, y, k, txt, t) { var xe = lerp(x0, x1, ease(k)); return line(x0, y, xe, y, INK, 3) + line(x0, y - 14, x0, y + 14, INK, 3) + (k > 0.98 ? line(x1, y - 14, x1, y + 14, INK, 3) : "") + nb(txt, (x0 + x1) / 2, y + 50, (k - 0.6) / 0.4, 22); }
@@ -334,7 +347,7 @@ shot(21, camMove([320, 620, 1.0], [320, 620, 1.05]), function (u, d, t) {
 });
 // 22: الحرب العالمية الأولى: شير آمي اتضربت بالنار وهي طايرة
 shot(22, camMove([320, 620, 1.0], [320, 610, 1.06]), function (u, d, t) {
-  var s = sepiaBg(t, 860) + wire(-40, 680, 900) + soldier(80, 1000, 1.1, t) + soldier(560, 1000, 1.0, t + 1);
+  var s = sepiaBg(t, 860) + wire(-40, 680, 900) + soldier(80, 1000, 1.0, t) + soldier(560, 990, 0.95, t + 1);
   var hit = 2.4, px = 260 + u * 18, py = 560 + (u > hit ? Math.sin(t * 20) * 4 : 0);
   s += pigeon(px, py, 1.8, t, { fly: 1, tube: 1 });
   var bp = clamp((u - (hit - 0.4)) / 0.4); if (bp > 0 && bp < 1) s += line(lerp(-60, px, bp), lerp(860, py, bp), lerp(-20, px, bp), lerp(830, py, bp), ORANGE, 4);
@@ -353,7 +366,7 @@ shot(23, camMove([320, 620, 1.0], [360, 600, 1.12]), function (u, d, t) {
 // 24: الرسالة أنقذت ١٩٤ عسكري
 shot(24, camMove([320, 640, 1.06], [320, 620, 1.0]), function (u, d, t) {
   var s = sepiaBg(t, 900);
-  for (var i = 0; i < 6; i++) s += soldier(70 + i * 100, 1010 - (i % 2) * 30, 0.9, t, u > 1.4);
+  for (var i = 0; i < 6; i++) s += soldier(70 + i * 100, 960 - (i % 2) * 40, 0.8, t, u > 1.4);
   s += pigeon(320, 640, 1.6, t, { blind: 1, oneLeg: 1, tube: 1, bob: 1 }) + medal(420, 600, 1.0 * pop((u - 2.4) / 0.4));
   s += nb(ar(counter(u, 0.4, 2.0, 0, 194)) + " عسكري", 320, 360, (u - 0.3) / 0.4, 30);
   return s;
