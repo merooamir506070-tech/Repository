@@ -102,7 +102,7 @@ function pumpClose(x, y, s, t, o) {
 }
 
 // ══ الشخصيات (جديدة، من قدام) ══ o: shirt pants hair("short","grey","hijab") beard expr("worry","smile","happy","calm") coat mask arm("press","hip","wave","heart") glasses dress
-function person(x, y, s, t, o) {
+function personF(x, y, s, t, o) {
   o = o || {}; var g = "", b = Math.sin(t * 2.1 + x) * 1.6, sk = o.skin || "#d8a07f", sh = o.shirt || "#2f8f9d", pa = o.pants || "#2a3550", hc = o.hairC || "#1d1714";
   var lw = function (d, w, col) { return pth(d, INK, w + 5) + pth(d, col, w); };
   // رجلين
@@ -190,7 +190,7 @@ function pageCardN(t, followed, k) {
   if (k <= 0) return ""; var ink0 = INK; INK = "#1b222b"; var g = "", RC = "M-80 0 A80 80 0 1 0 80 0 A80 80 0 1 0 -80 0 Z";
   g += R(46, 156, 560, 780, "#1b222b", 0, 26) + '<rect x="40" y="150" width="560" height="780" rx="26" fill="#ffffff" stroke="#1b222b" stroke-width="3"/>';
   g += clipD("M40 176 Q40 150 66 150 L574 150 Q600 150 600 176 L600 330 L40 330 Z", R(40, 150, 560, 180, "#f2dfe4", 0) + heart(210, 250, 3.2 + 0.08 * Math.sin(t * 4), "#c8323a") + heart(360, 230, 2.6, "#fff6f6") + T("شكراً", 120, 310, 34, "#c9a23a", 900));
-  var av = '<circle r="80" fill="#cfe3ec"/>' + person(-34, 190, 0.5, t, mixo(MAN, { expr: "happy" })) + person(36, 190, 0.48, t, mixo(WIFE, { expr: "happy" }));
+  var av = '<circle r="80" fill="#cfe3ec"/>' + personF(-34, 190, 0.5, t, mixo(MAN, { expr: "happy" })) + personF(36, 190, 0.48, t, mixo(WIFE, { expr: "happy" }));
   g += G(470, 330, 1, '<circle r="90" fill="#fff" stroke="#b9c2ca" stroke-width="8"/>' + clipD(RC, av) + '<circle r="80" fill="none" stroke="#1b222b" stroke-width="2"/>' + circle(62, 62, 17, "#2fa84f", false, 3));
   g += T("محبة - m7ba", 250, 470, 40, "#1b222b", 900) + T("منشئ محتوى ريلز", 270, 515, 24, "#6b7680", 700);
   g += T("المتابعون ٢٫٧ مليون", 320, 570, 24, "#1b222b", 800);
