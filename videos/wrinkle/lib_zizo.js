@@ -70,14 +70,17 @@ function headR(o, rot) {   // راس حقيقية من الجنب، الوش ن�
   else g += '<path d="M6.5 -2.8 q2.6 1.4 5 -0.2" stroke="' + INK + '" stroke-width="1.1" fill="none"/>';
   g += '<path d="M6 -6.5 q3 -1.3 6.5 -0.3" stroke="' + HAIRC + '" stroke-width="1.5" fill="none" stroke-linecap="round"/>';
   g += o.mouth ? '<path d="M11 7 q1.5 1 2.6 0" stroke="' + INK + '" stroke-width="1.1" fill="#7a3a33"/>' : '<path d="M10.5 7 q1.6 0.5 3 -0.2" stroke="#9a5a4a" stroke-width="1.1" fill="none"/>';
-  if (fik) g += '<path d="M-11 -2 C-13 -10 -8 -18 1 -18 C6 -19 11 -16 13 -11 L10 -12 L11 -9 L7 -11 L6 -8 L3 -12 L1 -8 L-2 -12 L-3 -7 L-6 -10 L-6 -4 L-9 -7 Z" fill="' + HAIRC + '" stroke="' + INK + '" stroke-width="1.2" stroke-linejoin="round"/>' +
+  if (o.who === "man2") g += '<path d="M-11 1 C-14 -4 -14 -10 -10 -13 C-9 -18 -4 -20 0 -18 C3 -21 8 -20 10 -17 C13 -16 15 -12 13 -9 C10 -11 7 -10 5 -8 C2 -7 -1 -7 -3 -4 C-5 -2 -7 0 -11 1 Z" fill="#1e1612" stroke="' + INK + '" stroke-width="1.2"/>' + '<path d="M-9 -12 q2 -2 4 0 M-4 -16 q2 -2 4 0 M2 -17 q2 -2 4 0 M7 -15 q2 -2 4 0 M-11 -6 q2 -2 4 0" stroke="#5a463a" stroke-width=".9" fill="none"/>' + '<path d="M1 10 C4 12 8 13 12 9 L13.5 6 C11 8 8 9 5 8 C3 8 2 7 1 6 Z" fill="#3a2a22" opacity=".55"/>';
+  else if (o.who === "doc") g += '<path d="M-11 1 C-13 -6 -11 -11 -7 -13 C-6 -9 -6 -6 -4 -4 C-6 -2 -8 0 -11 1 Z" fill="#c9c6c0" stroke="' + INK + '" stroke-width="1.1"/>' + '<path d="M-7 -13 C-2 -16 6 -16 11 -12" stroke="#c9c6c0" stroke-width="1.6" fill="none" opacity=".8"/>' + '<path d="M0 9 C3 13 8 14 12 11 L13.6 6 C11 9 8 9 6 8 C4 8 2 7 0 6 Z" fill="#d9d6d0" stroke="' + INK + '" stroke-width=".9"/>' + '<path d="M9 5 q2.4 -0.8 4.4 0.4" stroke="#bdbab4" stroke-width="1.6" fill="none"/>' + R(6.4, -5.2, 6.8, 4.4, "none", 1.2, 1) + '<path d="M6.4 -3.4 L-2 -2.2" stroke="' + INK + '" stroke-width="1"/>';
+  else if (o.who === "doc2") g += '<path d="M-11 0 C-13 -9 -7 -17 2 -17 C8 -17 12 -14 13 -10 C8 -12 2 -12 -2 -10 C-5 -8 -6 -5 -7 -2 C-8 0 -9 1 -11 0 Z" fill="#3a2a22" stroke="' + INK + '" stroke-width="1.2"/>' + '<path d="M-2 -10 C3 -12 8 -12 13 -10" stroke="#6b5444" stroke-width=".8" fill="none"/>' + '<path d="M9.5 4.6 q2 -1.6 4.6 0.2 q-2 1.2 -4.6 -0.2 Z" fill="#3a2a22" stroke="' + INK + '" stroke-width=".8"/>';
+  else if (fik) g += '<path d="M-11 -2 C-13 -10 -8 -18 1 -18 C6 -19 11 -16 13 -11 L10 -12 L11 -9 L7 -11 L6 -8 L3 -12 L1 -8 L-2 -12 L-3 -7 L-6 -10 L-6 -4 L-9 -7 Z" fill="' + HAIRC + '" stroke="' + INK + '" stroke-width="1.2" stroke-linejoin="round"/>' +
     '<circle cx="9.5" cy="-3" r="3.6" fill="none" stroke="' + INK + '" stroke-width="1.2"/><path d="M6 -3.3 L-2 -2" stroke="' + INK + '" stroke-width="1"/><path d="M-7 -9 L0 -3" stroke="' + ORANGE + '" stroke-width="2.2" stroke-linecap="round"/><path d="M-7 -9 l-1.4 -1.2" stroke="' + INK + '" stroke-width="2.2" stroke-linecap="round"/>';
   else g += '<path d="M-11 0 C-13 -9 -7 -17 2 -17 C8 -17 12 -14 13 -9 C9 -11 4 -11 1 -8 C-2 -6 -4 -6 -5 -3 C-6 -1 -8 1 -11 0 Z" fill="' + HAIRC + '" stroke="' + INK + '" stroke-width="1.2"/>' + '<path d="M13.4 2 C13 6 11 9 7.5 10" stroke="' + INK + '" stroke-width=".6" fill="none" opacity=".35"/>';
   return '<g transform="rotate(' + f(rot) + ')">' + g + '</g>';
 }
 function person(x, y, s, P, o) {
-  o = o || {}; var J = joints(P), fik = o.who === "fikri", sh = o.bare ? SKINB : o.coat ? COAT : (fik ? FSHIRT : SHIRT), pa = fik ? FPANTS : PANTS, skin = o.pale ? "#ead6c6" : SKINB, g = "";
-  var shD = o.bare ? "#e6b896" : o.coat ? "#dcd8cc" : (fik ? "#357a75" : "#44698c"), paD = fik ? "#5a4b3a" : "#333e4e";
+  o = o || {}; var J = joints(P), fik = o.who === "fikri", sh = o.bare ? SKINB : o.coat ? COAT : (o.shirt || (fik ? FSHIRT : SHIRT)), pa = o.pants || (fik ? FPANTS : PANTS), skin = o.pale ? "#ead6c6" : SKINB, g = "";
+  var shD = o.bare ? "#e6b896" : o.coat ? "#dcd8cc" : (o.shirtD || (fik ? "#357a75" : "#44698c")), paD = o.pantsD || (fik ? "#5a4b3a" : "#333e4e");
   // دراع ورجل بعيدين (لون أغمق شوية)
   g += limb2(J.S, J.E2, J.W2, 10, 8.5, 7, shD) + handR(J.W2, P.fa2, o.pale ? "#dcc6b6" : "#e6b896");
   g += limb2(J.H, J.K2, J.A2, 18, 13, 9, paD) + shoeR(J.A2, P.sh2 - 90);
@@ -93,10 +96,11 @@ function person(x, y, s, P, o) {
   if (o.belt !== 0) g += '<path d="M' + f(at(8, -12.6)[0]) + ' ' + f(at(8, -12.6)[1]) + ' L' + f(at(8, 12.2)[0]) + ' ' + f(at(8, 12.2)[1]) + '" stroke="#3a2a20" stroke-width="3.4"/>' + R(at(8, 9)[0] - 2.5, at(8, 9)[1] - 2.5, 5, 5, "#c9b27a", 1);
   else g += '<path d="M' + f(at(9, 4)[0]) + ' ' + f(at(9, 4)[1]) + ' l' + f(fw[0] * 10 + ax[0] * 6) + ' ' + f(fw[1] * 10 + ax[1] * 6) + '" stroke="#3a2a20" stroke-width="3" stroke-linecap="round"/>';
   // زراير وياقة
-  if (!o.coat && !o.bare) for (var b = 0; b < 4; b++) g += circle(at(20 + b * 10, 11.5)[0], at(20 + b * 10, 11.5)[1], 1, INK, false, 0);
+  if (!o.coat && !o.bare && !o.tee) for (var b = 0; b < 4; b++) g += circle(at(20 + b * 10, 11.5)[0], at(20 + b * 10, 11.5)[1], 1, INK, false, 0);
   var c1 = at(60, 8), c2 = at(54, 13), c3 = at(62, 2);
   g += o.bare ? '' : o.collar === 0 ? '<path d="M' + f(c1[0]) + ' ' + f(c1[1]) + ' L' + f(c2[0]) + ' ' + f(c2[1]) + '" stroke="' + INK + '" stroke-width="1.4" fill="none"/>' : '<path d="M' + f(c3[0]) + ' ' + f(c3[1]) + ' L' + f(c2[0]) + ' ' + f(c2[1]) + ' L' + f(c1[0]) + ' ' + f(c1[1]) + ' Z" fill="' + shD + '" stroke="' + INK + '" stroke-width="1.4"/>';
   if (o.coat) { var s1 = at(58, 4), s2 = at(40, 12), s3 = at(28, 13); g += '<path d="M' + f(s1[0]) + ' ' + f(s1[1]) + ' Q' + f(s2[0]) + ' ' + f(s2[1]) + ' ' + f(s3[0]) + ' ' + f(s3[1]) + '" stroke="#444" stroke-width="2.2" fill="none"/>' + circle(s3[0], s3[1], 3.4, "#999", false, 1.2) + R(at(42, 6)[0] - 4, at(42, 6)[1] - 2, 8, 6, "#5b7fa3", 1); }
+  if (o.steth) { var q1 = at(60, -4), q2 = at(40, 6), q3 = at(28, 9), q4 = at(60, 7); g += '<path d="M' + f(q1[0]) + ' ' + f(q1[1]) + ' Q' + f(q2[0]) + ' ' + f(q2[1]) + ' ' + f(q3[0]) + ' ' + f(q3[1]) + ' M' + f(q4[0]) + ' ' + f(q4[1]) + ' Q' + f(at(46, 10)[0]) + ' ' + f(at(46, 10)[1]) + ' ' + f(q3[0]) + ' ' + f(q3[1]) + '" stroke="#2f3a40" stroke-width="1.8" fill="none"/>' + circle(q3[0], q3[1], 3, "#b9bcc0", false, 1.2); }
   // رقبة وراس
   var n0 = at(60, 1), n1 = add(J.N, P.tr, 2);
   g += '<path d="' + taperPath(n0, n1, 11, 9.5) + '" fill="' + skin + '" stroke="' + INK + '" stroke-width="1.6"/>';

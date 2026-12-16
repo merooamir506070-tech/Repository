@@ -171,6 +171,9 @@ function marbleRow(y, speed, wet, wr, t, cnt, labelTxt, col) {
 }
 
 var HX = 320, HY = 760;
+// الشخصيات الجديدة للفيديو ده: راجل بشعر كيرلي ودقن خفيفة وتيشيرت مستردة، ودكتور بشعر ودقن رمادي ونضارة وسماعة
+var MAN2 = { who: "man2", tee: 1, collar: 0, shirt: "#d9a43a", shirtD: "#b9852a", pants: "#4a5873", pantsD: "#3a4660" };
+var DOC = { who: "doc", coat: 1, steth: 1, pants: "#5f9a8e", pantsD: "#4a7d72" };
 // ══════════════ المشاهد ══════════════
 // 0: زيزو في البانيو رافع إيده، ودايرة تكبير على صوابعه وهي بتتكرمش
 shot(0, camMove([320, 560, 1.0], [320, 540, 1.08]), function (u, d, t) {
@@ -180,7 +183,7 @@ shot(0, camMove([320, 560, 1.0], [320, 540, 1.08]), function (u, d, t) {
   s += R(100, 880, 22, 24, "#b9bcc0", 2) + R(530, 880, 22, 24, "#b9bcc0", 2);
   s += shape(tub, "#f8f6f0", false, 3);
   var P = { tr: -72, th1: -4, sh1: -2, th2: -2, sh2: 0, ua1: -20, fa1: -78, ua2: 70, fa2: 20, hd: -4 }, S1 = 2.8;
-  s += clipD("M64 560 L590 560 L580 820 C575 870 540 880 500 880 L150 880 C110 880 75 870 70 820 Z", person(170, 770, S1, P, { who: "zizo", bare: 1, mouth: 1 }) + waterBand(720, t, 40, 620, 0.85) + dots(t, 100, 730, 450, 130, 12, "#ffffff", 0.3));
+  s += clipD("M64 560 L590 560 L580 820 C575 870 540 880 500 880 L150 880 C110 880 75 870 70 820 Z", person(170, 770, S1, P, { who: "man2", bare: 1, mouth: 1 }) + waterBand(720, t, 40, 620, 0.85) + dots(t, 100, 730, 450, 130, 12, "#ffffff", 0.3));
   s += shape("M60 640 L590 640", "none", false, 4) + R(52, 628, 546, 16, "#ffffff", 3, 8);
   s += R(560, 560, 18, 70, "#b9bcc0", 2, 4) + R(540, 548, 60, 16, "#b9bcc0", 2, 6);
   s += steam(200, 610, t, 1);
@@ -313,7 +316,7 @@ shot(18, camMove([320, 560, 1.0], [320, 540, 1.08]), function (u, d, t) {
 shot(19, camMove([320, 560, 1.0], [320, 540, 1.08]), function (u, d, t) {
   var s = paper() + card(40, 200, 560, 640, "#efe2c4"), S1 = 2.3;
   s += clipD("M44 204 h552 v632 h-552 Z", R(40, 200, 560, 640, "#e6d3a8", 0) + R(40, 700, 560, 140, "#cdb48a", 0) + line(40, 700, 600, 700, INK, 2) +
-    person(190, 700 - 96 * S1, S1, POSE.STAND, { who: "fikri", coat: 1 }) + person(450, 700 - 96 * S1, S1, POSE.STAND, { who: "zizo", coat: 1, flip: 1 }) +
+    person(190, 700 - 96 * S1, S1, POSE.STAND, DOC) + person(450, 700 - 96 * S1, S1, POSE.STAND, { who: "doc2", coat: 1, flip: 1, pants: "#4a4440", pantsD: "#3a3430" }) +
     '<rect x="40" y="200" width="560" height="640" fill="' + SEPIAC + '" opacity=".35"/>' + '<rect x="40" y="200" width="560" height="640" fill="url(#hatch)" opacity=".25"/>');
   s += calPageY(320, 130, "١٩٣٥", (u - 0.3) / 0.4) + pbub(320, 330, (u - 2.6) / 0.4, circle(0, 0, 44, BONE, false, 3) + T("!", 0, 22, 64, ORANGE, 900));
   return s;
@@ -332,9 +335,9 @@ shot(21, camMove([320, 580, 1.0], [320, 560, 1.06]), function (u, d, t) {
   s += R(230, 700, 260, 16, WOOD, 2.4, 3) + R(250, 716, 14, 184, WOOD, 2) + R(456, 716, 14, 184, WOOD, 2);
   s += R(40, 790, 120, 14, WOOD, 2, 3) + R(52, 804, 12, 96, WOOD, 2) + R(140, 804, 12, 96, WOOD, 2);
   var P = reach(110, 790, S1, POSE.SIT, false, 350, 680);
-  s += person(110, 790, S1, P, { who: "zizo" });
+  s += person(110, 790, S1, P, MAN2);
   s += shape("M300 640 L400 640 L388 700 L312 700 Z", "#dfeef3", false, 2.6) + '<path d="M304 652 L396 652 L388 700 L312 700 Z" fill="' + WATER + '" opacity=".8"/>';
-  s += person(560, 900 - 96 * S1, S1, POSE.STAND, { who: "fikri", coat: 1, flip: 1 });
+  s += person(560, 900 - 96 * S1, S1, POSE.STAND, Object.assign({ flip: 1 }, DOC));
   s += inset(470, 300, 130, palmHand(0, 150, 0.5, { wr: ease((u - 0.8) / 1.6), arm: 0, t: t }), (u - 0.4) / 0.4) + check(560, 420, (u - 2.8) / 0.4);
   s += tag("العصب سليم", 200, 200, (u - 3.0) / 0.4, OLIVE, 28);
   return s;
