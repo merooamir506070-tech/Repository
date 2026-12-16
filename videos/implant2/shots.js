@@ -862,6 +862,122 @@ function mix(a, b, k) { k = clamp(k); var A = hx(a), B = hx(b); return "rgb(" + 
 function callout(n, x, y, k) { return pbub(x, y, k, '<circle r="26" fill="#f8f2e4" stroke="' + INK + '" stroke-width="2.6"/>' + T(n, 0, 10, 28, ORANGE, 900)); }
 
 function frameHud() { return ""; }
+// دعامة العضو الذكري: مشهد لكل سطر (0 لـ22)، بستايل السكتش. العالم 640×1045، والكاميرا [x, y, zoom] والنص (320, 522).
+// رسمة مشتركة: قطاع طبي جانبي للحوض sec() (المثانة، البروستاتا، عضمة العانة، الجسمين الكهفيين، الشريان والوريد، الصفن)، وعليه الدعامة بنوعيها والخزان والمضخة.
+var BLAD = "#f1d98a", PROS = "#d99aa6", RECTC = "#d7a58e", SIL = "#e3e6e6", SILD = "#b3bcc1", FLU = "#6fa8d6", FLUD = "#4a86b8", ART = "#c8463c", VEIN = "#4f6fae", NERV = "#f2c14e";
+var GLANS = "#e3a19c", SPE = "#efd3ca", SPF = "#c0453c", TES = "#efcfb8", SCR = "#e9bd9e", BODYF = "#f5e2d2", URE = "#f0c4c4", WIRE = "#7d848a", CART = "#cfe6e0", SEPB = "#e6d3ad";
+function hx(c) { return [parseInt(c.substr(1, 2), 16), parseInt(c.substr(3, 2), 16), parseInt(c.substr(5, 2), 16)]; }
+function mix(a, b, k) { k = clamp(k); var A = hx(a), B = hx(b); return "rgb(" + A.map(function (v, i) { return Math.round(lerp(v, B[i], k)); }).join(",") + ")"; }
+function rr(x, y, w, h, r, fill, sw, ex) { return '<rect x="' + f(x) + '" y="' + f(y) + '" width="' + f(Math.max(0, w)) + '" height="' + f(h) + '" rx="' + f(r) + '" fill="' + fill + '" stroke="' + INK + '" stroke-width="' + (sw == null ? 2 : sw) + '"' + (ex || "") + '/>'; }
+
+// ══ القطاع الجانبي (الوش ناحية اليمين) ══
+var BX = 446, BY = 650;                          // قاعدة العضو
+var RV = [434, 446], PM = [452, 800];            // الخزان والمضخة
+function shAng(k) { return lerp(80, -32, k); }
+function shLen(k) { return lerp(150, 212, k); }
+function shW(k) { return lerp(46, 56, k); }
+function SPt(k, u, v) { var a = shAng(k) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return [BX + u * c - v * s, BY + u * s + v * c]; }
+// مكان جوه الجسم الكهفي (u من 0 لـ1 على طوله)
+function CPt(k, u) { var L0 = shLen(k), W = shW(k); return SPt(k, lerp(-40, L0 - 40, u), -W * 0.16); }
+
+// o: k (0 مرتخي → 1 منتصب)، fill (الدم 0..1)، sponge (الإسفنج ظاهر 0..1)، pro ("mal" أو "inf")، cyl (الدعامة ظاهرة 0..1)، slide (الأسطوانة داخلة 0..1)
+//    infl (المحلول في الأسطوانات)، res (الخزان ظاهر)، resV (المحلول في الخزان)، pump، tubes، flow (1 للأسطوانات، -1 راجع)، art (عرض الشريان 0..1)، aflow، vein (0 مفتوح، 1 مقفول)
+//    nerve (الخط بيترسم 0..1)، sig (نبضة الإشارة)، press، btn، drip، ghost (حدود الإسفنج القديم متقطعة)، hlC (توهج الجسم الكهفي)، hlB (المثانة)، hlP (البروستاتا)
+function sec(t, o) {
+  o = o || {}; var k = o.k || 0, s = "", L0 = shLen(k), W = shW(k), a = shAng(k);
+  var sp = o.sponge == null ? 1 : o.sponge;
+  // الصفن والخصية (ورا العضو)
+  s += E(436, 758, 50, 64, SCR, 2.4) + '<ellipse cx="436" cy="758" rx="50" ry="64" fill="url(#hatch)" opacity=".5"/>';
+  s += E(424, 770, 26, 34, TES, 2) + '<path d="M406 752 q14 -10 30 4" stroke="' + INK + '" stroke-width="1.4" fill="none" opacity=".5"/>';
+  // جلد العضو (من بره)
+  var g = rr(-6, -W / 2, L0 + 6, W, W / 2, SKINB, 2.4) + '<rect x="-6" y="' + f(-W / 2) + '" width="' + f(L0 + 6) + '" height="' + f(W) + '" rx="' + f(W / 2) + '" fill="url(#hatch)" opacity=".35"/>';
+  s += '<g transform="translate(' + BX + ' ' + BY + ') rotate(' + f(a) + ')">' + g + '</g>';
+  // الجسم (قطاع من الوسط لتحت)
+  var body = "M118 130 L478 130 C486 250 496 380 472 500 C462 560 456 610 450 650 C446 680 436 700 418 712 C380 736 320 752 270 744 C240 740 216 752 196 748 C150 740 112 690 104 600 C98 480 106 300 118 130 Z";
+  s += shape(body, BODYF, false, 2.6) + '<path d="M118 130 L478 130" stroke="' + INK + '" stroke-width="2" stroke-dasharray="10 8"/>';
+  // الفخد من الجنب (ورا)
+  // العمود الفقري والعجز
+  for (var i = 0; i < 7; i++) s += rr(140, 150 + i * 50, 40, 40, 8, BONE, 2);
+  s += shape("M142 500 C150 560 170 620 210 660 L224 646 C196 610 180 556 182 500 Z", BONE, true, 2);
+  // المستقيم
+  s += tube([[236, 430], [222, 520], [232, 610], [250, 690], [246, 742]], 34, RECTC);
+  // المثانة والبروستاتا
+  s += op(o.hlB || 0, '<circle cx="330" cy="466" r="' + f(96 + 4 * Math.sin(t * 5)) + '" fill="url(#glowO)"/>');
+  s += E(330, 466, 74, 62, BLAD, 2.6) + '<ellipse cx="330" cy="466" rx="74" ry="62" fill="url(#hatch)" opacity=".4"/>';
+  s += op(o.hlP || 0, '<circle cx="324" cy="566" r="' + f(58 + 4 * Math.sin(t * 5)) + '" fill="url(#glowO)"/>');
+  s += E(324, 566, 32, 26, PROS, 2.2);
+  // مجرى البول: من المثانة للبروستاتا لحد قاعدة العضو
+  s += tube([[328, 526], [330, 590], [350, 640], [400, 668], SPt(k, -6, W * 0.28)], 5, URE);
+  // عضمة العانة
+  s += G(404, 580, 1, E(0, 0, 24, 50, BONE, 2.4) + '<ellipse rx="24" ry="50" fill="url(#hatch)" opacity=".5"/>', -18);
+  // العصب (من فوق على طول الضهر لقاعدة العضو)
+  var NP = [[196, 140], [200, 360], [212, 560], [300, 620], [392, 650], SPt(k, 10, -W * 0.16)];
+  if (o.nerve) {
+    var nc = crPts(NP, 8), m = Math.max(2, Math.round(nc.length * clamp(o.nerve)));
+    s += '<path d="' + smooth(nc.slice(0, m)) + '" stroke="' + INK + '" stroke-width="7" fill="none" stroke-linecap="round"/><path d="' + smooth(nc.slice(0, m)) + '" stroke="' + NERV + '" stroke-width="4" fill="none" stroke-linecap="round"/>';
+    if (o.sig != null && o.sig > 0 && o.sig < 1) { var q = along(nc, o.sig); s += '<circle cx="' + f(q[0]) + '" cy="' + f(q[1]) + '" r="22" fill="url(#glowO)"/>' + circle(q[0], q[1], 8, "#fff3b0", false, 2); }
+    if (o.nerveCut) s += crossMark(300, 620, 0.5, o.nerveCut);
+  }
+  // الشريان: جاي من ورا لقاعدة العضو
+  var AW = 3 + 5 * (o.art == null ? 0.5 : o.art);
+  s += '<path d="' + smooth([[250, 330], [270, 520], [330, 630], [400, 660], SPt(k, -30, -W * 0.16)]) + '" stroke="' + INK + '" stroke-width="' + f(AW + 3) + '" fill="none" stroke-linecap="round"/><path d="' + smooth([[250, 330], [270, 520], [330, 630], [400, 660], SPt(k, -30, -W * 0.16)]) + '" stroke="' + ART + '" stroke-width="' + f(AW) + '" fill="none" stroke-linecap="round"/>';
+  if (o.aflow) s += flow([[250, 330], [270, 520], [330, 630], [400, 660], SPt(k, -30, -W * 0.16)], t, 6, "#e8665a", 0.5 * o.aflow, 3 + AW * 0.3);
+  if (o.plaque) for (var pq = 0; pq < 5; pq++) { var pp = along([[270, 520], [330, 630], [400, 660]], 0.15 + pq * 0.17); s += op(o.plaque, circle(pp[0] + 2, pp[1] - 3, 4, "#f2d27a", false, 1.2)); }
+  // جوه العضو
+  var cu0 = -40, cu1 = L0 - 40, cv0 = -W / 2 + 5, cv1 = W / 2 - 15, inner = "";
+  // الجسم الإسفنجي ومجرى البول (تحت)
+  inner += rr(-10, W / 2 - 15, L0 - 18, 11, 5.5, URE, 1.6) + line(-10, W / 2 - 9.5, L0 - 30, W / 2 - 9.5, "#b8706e", 1.4);
+  // الجسم الكهفي (الإسفنج)
+  var cP = "M" + f(cu0 + 10) + " " + f(cv0) + " L" + f(cu1 - 10) + " " + f(cv0) + " Q" + f(cu1) + " " + f(cv0) + " " + f(cu1) + " " + f((cv0 + cv1) / 2) + " Q" + f(cu1) + " " + f(cv1) + " " + f(cu1 - 10) + " " + f(cv1) + " L" + f(cu0 + 10) + " " + f(cv1) + " Q" + f(cu0) + " " + f((cv0 + cv1) / 2) + " " + f(cu0 + 10) + " " + f(cv0) + " Z";
+  if (sp > 0) {
+    var fc = mix(SPE, SPF, o.fill || 0), tex = "";
+    for (var uu = cu0; uu < cu1; uu += 11) for (var vv = cv0 + 4; vv < cv1; vv += 8.5) tex += '<circle cx="' + f(uu + ((vv * 7) % 6)) + '" cy="' + f(vv) + '" r="2.8" fill="none" stroke="' + INK + '" stroke-width=".7" opacity=".45"/>';
+    inner += op(sp, '<path d="' + cP + '" fill="' + fc + '" stroke="' + INK + '" stroke-width="2"/>' + clipD(cP, tex));
+    if (o.hlC) inner += op(o.hlC * sp, '<path d="' + cP + '" fill="none" stroke="' + ORANGE + '" stroke-width="' + f(5 + 2 * Math.sin(t * 6)) + '" opacity=".8"/>');
+  }
+  if (o.ghost) inner += op(o.ghost, '<path d="' + cP + '" fill="none" stroke="' + ORANGE + '" stroke-width="2.4" stroke-dasharray="7 6"/>');
+  // الدعامة
+  if (o.pro && (o.cyl || 0) > 0) {
+    var off = (1 - (o.slide == null ? 1 : o.slide)) * (L0 + 60), y0 = cv0 + 2, h = cv1 - cv0 - 4, cyl = "";
+    if (o.pro === "mal") {
+      cyl += rr(cu0 + 4, y0, cu1 - cu0 - 8, h, h / 2, SILD, 2) + '<rect x="' + f(cu0 + 4) + '" y="' + f(y0) + '" width="' + f(cu1 - cu0 - 8) + '" height="' + f(h) + '" rx="' + f(h / 2) + '" fill="url(#hatch)" opacity=".5"/>';
+      var zz = "M" + f(cu0 + 14) + " " + f(y0 + h / 2); for (var z = cu0 + 14; z < cu1 - 16; z += 8) zz += " L" + f(z + 4) + " " + f(y0 + h / 2 + ((z / 8) % 2 ? -h * 0.22 : h * 0.22));
+      cyl += '<path d="' + zz + '" stroke="' + WIRE + '" stroke-width="2.4" fill="none"/>';
+    } else {
+      var inf = o.infl || 0, hh = h * (0.7 + 0.3 * inf);
+      cyl += rr(cu0 + 4, y0 + (h - hh) / 2, cu1 - cu0 - 8, hh, hh / 2, mix(SIL, FLU, inf), 2.2) + line(cu0 + 14, y0 + (h - hh) / 2 + 4, cu1 - 18, y0 + (h - hh) / 2 + 4, "#fff", 2.4, ' opacity=".7"');
+    }
+    inner += op(o.cyl, '<g transform="translate(' + f(-off) + ' 0)">' + cyl + '</g>');
+  }
+  // الوريد (فوق)
+  var vc = o.vein || 0;
+  inner += line(-30, -W / 2 + 4, L0 - 40, -W / 2 + 4, INK, 6.5 - 2.5 * vc) + line(-30, -W / 2 + 4, L0 - 40, -W / 2 + 4, VEIN, 4 - 2.5 * vc);
+  if (vc > 0.3) for (var c = 0; c < 4; c++) inner += op(vc, '<path d="M' + f(10 + c * (L0 - 60) / 3) + ' ' + f(-W / 2 - 3) + ' l6 7 l6 -7" stroke="' + ORANGE + '" stroke-width="2.2" fill="none"/>');
+  // الشريان جوه الإسفنج
+  if (sp > 0.2) inner += op(sp, line(cu0, (cv0 + cv1) / 2, cu1 - 16, (cv0 + cv1) / 2, ART, 1.4 + 2.2 * (o.art == null ? 0.5 : o.art)));
+  // الحشفة
+  inner += E(L0 - 20, 0, 26, W / 2 + 3, GLANS, 2.2) + '<path d="M' + f(L0 - 2) + ' 4 q4 0 4 -4" stroke="' + INK + '" stroke-width="1.4" fill="none"/>';
+  s += '<g transform="translate(' + BX + ' ' + BY + ') rotate(' + f(a) + ')">' + inner + '</g>';
+  if (o.aflow && sp > 0.2) for (var j = 0; j < 5; j++) { var pu = ((t * 0.4 * o.aflow + j / 5) % 1), q2 = CPt(k, pu); s += circle(q2[0], q2[1], 3.6, "#e8665a", false, 1); }
+  if (o.drip) for (var dj = 0; dj < 3; dj++) { var dp = (t * 0.7 + dj / 3) % 1, q3 = along([[330, 630], [400, 660], SPt(k, -30, -W * 0.16)], dp); s += op(o.drip * (1 - dp), circle(q3[0], q3[1], 4, "#e8665a", false, 1)); }
+  // المواسير والخزان والمضخة
+  var T1 = [[RV[0], RV[1] + 24], [456, 540], [452, 610], [462, 700], [PM[0], PM[1] - 22]], T2 = [[PM[0] - 6, PM[1] - 20], [430, 720], SPt(k, -26, -W * 0.16)];
+  if (o.tubes) {
+    var tb = function (P) { var cp = crPts(P, 8), m2 = Math.max(2, Math.round(cp.length * clamp(o.tubes))); return '<path d="' + smooth(cp.slice(0, m2)) + '" stroke="' + INK + '" stroke-width="7" fill="none" stroke-linecap="round"/><path d="' + smooth(cp.slice(0, m2)) + '" stroke="' + SIL + '" stroke-width="4" fill="none" stroke-linecap="round"/>'; };
+    s += tb(T1) + tb(T2);
+    if (o.flow) { var fl = o.flow > 0 ? 1 : -1, P1 = fl > 0 ? T1 : T1.slice().reverse(), P2 = fl > 0 ? T2 : T2.slice().reverse(); s += flow(crPts(P1, 8), t, 6, FLU, 0.8, 4.5, 1, FLUD) + flow(crPts(P2, 8), t, 4, FLU, 0.8, 4.5, 1, FLUD); }
+  }
+  if (o.res) {
+    var rk = pop(o.res), rv = o.resV == null ? 1 : o.resV;
+    if (rk > 0) s += G(RV[0], RV[1], rk * (0.8 + 0.2 * rv), circle(0, 0, 26, SIL, false, 2.4) + clipD("M-26 0 a26 26 0 1 0 52 0 a26 26 0 1 0 -52 0 Z", R(-30, 26 - 52 * rv + Math.sin(t * 3) * 2, 60, 60, FLU, 0)) + circle(0, 0, 26, "none", false, 2.4) + '<path d="M-12 -14 q6 -6 14 -6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>');
+  }
+  if (o.pump) {
+    var pk = pop(o.pump), pr = o.press || 0, bt = o.btn || 0;
+    if (pk > 0) s += G(PM[0], PM[1], pk, E(0, 0, 12 * (1 - 0.25 * pr), 18, SIL, 2.2) + E(0, 2, 7 * (1 - 0.3 * pr), 11, mix(SIL, FLU, 0.6), 1.2) + rr(-7, -30 + 3 * bt, 14, 9, 3, bt > 0.3 ? ORANGE : SILD, 1.8));
+  }
+  return s;
+}
+function SEC(t, o) { return paper() + sec(t, o); }
 // ══ المشاهد (0 لـ23) ══
 function K(u, a, b) { return clamp((u - a) / ((b || 0.6))); }
 function pulse(u, per) { return Math.max(0, Math.sin(u / per * Math.PI * 2)); }
@@ -877,26 +993,27 @@ shot(0, camPush(320, 560, 1, 1.07), function (u, d, t) {
   return s + tag("بضغطة صباع؟", 320, 160, K(u, 2.6, 0.5), AMB, 40);
 });
 // 1: فين الدعامة؟ صورة أشعة وعلامات استفهام
-shot(1, camPush(320, 600, 1, 1.06), function (u, d, t) {
-  var s = scanBg(t) + bodyScan(t, { art: 0.5 }) + frameHud(70, 90, 500, 920);
-  s += qMark(412, 560, K(u, 0.2), t, 0.6) + qMark(320, 760, K(u, 0.7), t + 1, 0.6) + qMark(420, 860, K(u, 1.2), t + 2, 0.55);
+shot(1, camPush(360, 560, 1.05, 1.1), function (u, d, t) {
+  var s = SEC(t, { k: 0, art: 0.5 }) + frameHud(70, 110, 500, 760);
+  s += qMark(500, 610, K(u, 0.2), t, 0.6) + qMark(560, 420, K(u, 0.7), t + 1, 0.55) + qMark(540, 800, K(u, 1.2), t + 2, 0.55);
   return s;
 });
 // 2: الانتصاب الطبيعي: دم بيملا الاسطوانتين، زي البلونة
-shot(2, camMove([320, 640, 1.08], [330, 600, 1.15]), function (u, d, t) {
-  var bl = ease(K(u, 0.8, 2.2)), e = 0.3 * ease(K(u, 1.6, 2.2));
-  var s = scanBg(t) + bodyScan(t, { art: 1, blood: bl, e: e });
-  s += label(310, 720, 250, 870, "اسطوانتين", AMB, K(u, 0.4, 0.8));
-  s += inset(520, 300, 95, balloon(0, -10, 0.85, bl, t), K(u, 1.6));
-  return s + tag("دم", 160, 360, K(u, 0.6), RED, 34);
+shot(2, camMove([370, 600, 1.15], [400, 580, 1.25]), function (u, d, t) {
+  var bl = ease(K(u, 0.8, 2.2)), e = ease(K(u, 1.4, 2.4));
+  var s = SEC(t, { k: e, fill: bl, aflow: 1, art: 0.8, hlC: K(u, 0.4, 0.6) * (1 - bl) });
+  var q = CPt(e, 0.55);
+  s += label(q[0], q[1], 560, 470, "اسطوانتين", AMB, K(u, 0.4, 0.8));
+  s += inset(540, 300, 80, balloon(0, -10, 0.75, bl, t), K(u, 1.6));
+  return s + tag("دم", 250, 300, K(u, 0.6), RED, 34) + op(K(u, 0.6), pth("M260 330 Q262 420 272 500", RED, 3, "none", ' stroke-dasharray="6 6"'));
 });
 // 3: الشرايين والأعصاب تعبانة
-shot(3, camMove([320, 560, 1.05], [320, 590, 1.1]), function (u, d, t) {
-  var s = scanBg(t) + bodyScan(t, { art: 1, artBad: u > 0.6, nerve: K(u, 1.2), nerveBad: 1, blood: 0.18 + 0.08 * Math.sin(t * 3) });
-  s += label(268, 470, 200, 400, "الشرايين", RED, K(u, 0.3, 0.8)) + label(300, 560, 200, 520, "الأعصاب", YEL, K(u, 1.3, 0.8));
-  s += pbub(520, 300, K(u, 2.2), sugarCube(0, 0, 1.2)) + tag("السكر", 520, 400, K(u, 2.4), AMB, 28);
-  s += tag("البروستاتا", 500, 700, K(u, 3.4), AMB, 28) + op(K(u, 3.4), neon(pth("M440 690 Q380 650 340 630", AMB, 3, "none", ' stroke-dasharray="6 6"')));
-  return s + xMark(160, 860, K(u, 4.6), 0.9);
+shot(3, camMove([350, 540, 1.08], [350, 560, 1.14]), function (u, d, t) {
+  var s = SEC(t, { k: 0, art: u > 0.6 ? 0.15 : 0.5, plaque: K(u, 0.6, 0.8), nerve: K(u, 1.2), nerveCut: K(u, 3.6), fill: 0.15 + 0.06 * Math.sin(t * 3), hlP: K(u, 3.4) * 0.8 });
+  s += label(268, 520, 210, 640, "الشرايين", RED, K(u, 0.3, 0.8)) + label(200, 300, 300, 200, "الأعصاب", YEL, K(u, 1.3, 0.8));
+  s += pbub(540, 260, K(u, 2.2), sugarCube(0, 0, 1.1)) + tag("السكر", 540, 360, K(u, 2.4), AMB, 28);
+  s += tag("البروستاتا", 230, 860, K(u, 3.4), AMB, 28) + op(K(u, 3.4), pth("M250 830 Q290 700 318 590", AMB, 3, "none", ' stroke-dasharray="6 6"'));
+  return s + xMark(560, 560, K(u, 4.6), 0.9);
 });
 // 4: الحبوب والحقن مانفعوش، فبييجي دور الدعامة
 shot(4, camPush(320, 560, 1, 1.06), function (u, d, t) {
@@ -916,23 +1033,24 @@ shot(5, camMove([320, 560, 1.0], [320, 560, 1.06]), function (u, d, t) {
   return s;
 });
 // 6: الاسطوانتين السيليكون مكان الطبيعيين
-shot(6, camMove([320, 700, 1.3], [320, 720, 1.5]), function (u, d, t) {
-  var k = ease(K(u, 0.8, 1.6));
-  var s = scanBg(t) + bodyScan(t, { cyl: k, nat: 1 - k, hl: k > 0.5 ? "cyl" : "", tubes: 0 });
-  s += op(K(u, 0.5) * (1 - k), neon(pth("M220 760 L270 760", AMB, 4) + pth("M262 752 L274 760 L262 768", AMB, 4)));
-  return s + label(306, 770, 250, 880, "سيليكون", SAL, K(u, 1.8, 0.8), 20);
+shot(6, camMove([410, 640, 1.35], [420, 660, 1.45]), function (u, d, t) {
+  var k = ease(K(u, 0.6, 1.8)), sp = 1 - ease(K(u, 0.3, 0.8));
+  var s = SEC(t, { k: 0, sponge: sp, ghost: 1 - sp, pro: "inf", cyl: K(u, 0.6, 0.3), slide: k, infl: 0 });
+  var q = CPt(0, 0.6);
+  return s + label(q[0], q[1], 400, 880, "سيليكون", SAL, K(u, 2.2, 0.8), 22);
 });
 // 7: الخزان جنب المثانة
-shot(7, camMove([330, 650, 1.25], [350, 600, 1.4]), function (u, d, t) {
-  var s = scanBg(t) + bodyScan(t, { cyl: 1, res: K(u, 0.3, 1), tubes: 0, hl: u > 2 ? "blad" : "res" });
-  s += label(440, 548, 470, 450, "خزان", SAL, K(u, 0.9, 0.8), 20) + label(290, 580, 250, 470, "المثانة", AMB, K(u, 2.2, 0.8), 20);
-  return s + op(K(u, 1.4), tag("محلول ملح", 440, 680, 1, SAL, 20));
+shot(7, camMove([360, 520, 1.3], [360, 500, 1.4]), function (u, d, t) {
+  var s = SEC(t, { k: 0, sponge: 0, pro: "inf", cyl: 1, infl: 0, res: K(u, 0.3, 0.6), resV: 1, hlB: K(u, 2.2, 0.5) * (0.6 + 0.4 * Math.sin(t * 5)) });
+  s += label(452, 430, 490, 330, "خزان", SAL, K(u, 0.9, 0.8), 22) + label(300, 470, 270, 330, "المثانة", AMB, K(u, 2.2, 0.8), 22);
+  return s + op(K(u, 1.4), tag("محلول ملح", 490, 270, 1, SAL, 22));
 });
 // 8: المضخة في الكيس، قد حباية العنب
-shot(8, camMove([340, 740, 1.3], [350, 780, 1.45]), function (u, d, t) {
-  var s = scanBg(t) + bodyScan(t, { cyl: 1, res: 1, pump: K(u, 0.3, 1), tubes: 0, hl: "pump" });
-  s += label(394, 836, 450, 920, "مضخة", AMB, K(u, 0.8, 0.8), 20);
-  return s + inset(470, 660, 66, grape(0, 6, 0.9), K(u, 1.8));
+shot(8, camMove([430, 740, 1.35], [440, 770, 1.55]), function (u, d, t) {
+  var s = SEC(t, { k: 0, sponge: 0, pro: "inf", cyl: 1, infl: 0, res: 1, resV: 1, pump: K(u, 0.3, 0.5), tubes: ease(K(u, 1.2, 1.2)) });
+  s += op(K(u, 0.5), '<circle cx="452" cy="800" r="' + f(34 + 3 * Math.sin(t * 5)) + '" fill="none" stroke="' + ORANGE + '" stroke-width="3" stroke-dasharray="7 5"/>');
+  s += label(456, 820, 420, 920, "مضخة", AMB, K(u, 0.8, 0.8), 22);
+  return s + inset(560, 620, 56, grape(0, 6, 0.75), K(u, 1.8));
 });
 // 9: بيضغط على المضخة بصوابعه كذا مرة
 shot(9, camPush(320, 560, 1, 1.05), function (u, d, t) {
@@ -941,18 +1059,19 @@ shot(9, camPush(320, 560, 1, 1.05), function (u, d, t) {
   return s + tag("ضغطة " + ar(n), 320, 970, n > 0 ? 1 : 0, AMB, 34);
 });
 // 10: كل ضغطة بتسحب من الخزان وتدفع في الاسطوانتين
-shot(10, camMove([350, 700, 1.25], [340, 690, 1.3]), function (u, d, t) {
-  var fl = 0.55 * ease(u / d), pr = pulse(u, 0.8);
-  var s = scanBg(t) + bodyScan(t, { dev: 1, fill: fl, flow: 1, press: pr, hl: pr > 0.6 ? "pump" : "" });
-  s += label(446, 560, 470, 450, "خزان", SAL, K(u, 0.3, 0.6), 20) + label(306, 760, 270, 880, "اسطوانتين", SAL, K(u, 1.8, 0.6), 20);
-  return s;
+shot(10, camMove([420, 640, 1.2], [420, 640, 1.28]), function (u, d, t) {
+  var g = 0.5 * ease(u / d), pr = pulse(u, 0.8);
+  var s = SEC(t, { k: g, sponge: 0, pro: "inf", cyl: 1, infl: g, res: 1, resV: 1 - 0.75 * g, pump: 1, tubes: 1, flow: 1, press: pr });
+  s += hand(499, 800 + 4 * pr, 0.6, -90);
+  s += label(452, 430, 540, 340, "خزان", SAL, K(u, 0.3, 0.6), 22);
+  var q = CPt(g, 0.6); return s + label(q[0], q[1], 580, 560, "اسطوانتين", SAL, K(u, 1.8, 0.6), 22);
 });
 // 11: يتملوا ويبقوا جامدين
-shot(11, camMove([330, 640, 1.15], [330, 600, 1.2]), function (u, d, t) {
-  var k = ease(K(u, 0.2, 2.4));
-  var s = scanBg(t) + bodyScan(t, { dev: 1, fill: lerp(0.55, 1, k), e: k, flow: k < 1 ? 1 : 0, hl: k > 0.9 ? "cyl" : "" });
-  s += R(500, 340, 34, 360, "#f8f2e4", 2.4, 17) + R(504, 344 + 352 * (1 - k), 26, 352 * k, SAL, 0, 13, ' opacity=".8"');
-  return s + T(ar(Math.round(100 * k)) + "٪", 517, 320, 32, SAL, 900) + tag("جامدين", 320, 200, K(u, 2.4), SAL, 36);
+shot(11, camMove([400, 620, 1.15], [410, 600, 1.2]), function (u, d, t) {
+  var k = ease(K(u, 0.2, 2.4)), g = lerp(0.5, 1, k);
+  var s = SEC(t, { k: g, sponge: 0, pro: "inf", cyl: 1, infl: g, res: 1, resV: 1 - 0.75 * g, pump: 1, tubes: 1, flow: k < 1 ? 1 : 0 });
+  s += R(580, 250, 34, 220, "#f8f2e4", 2.4, 17) + R(584, 254 + 212 * (1 - k), 26, 212 * k, SAL, 0, 13, ' opacity=".8"');
+  return s + T(ar(Math.round(100 * k)) + "٪", 597, 232, 28, SAL, 900) + tag("جامدين", 360, 200, K(u, 2.4), SAL, 36);
 });
 // 12: الزرار في المضخة
 shot(12, camPush(320, 560, 1.02, 1.08), function (u, d, t) {
@@ -961,11 +1080,11 @@ shot(12, camPush(320, 560, 1.02, 1.08), function (u, d, t) {
   return s + label(340, 516, 520, 400, "زرار", AMB, K(u, 0.6, 0.8));
 });
 // 13: الصمام يفتح والمحلول يرجع للخزان
-shot(13, camMove([330, 620, 1.15], [340, 660, 1.22]), function (u, d, t) {
-  var k = ease(K(u, 0.4, 3.2));
-  var s = scanBg(t) + bodyScan(t, { dev: 1, fill: 1 - k, e: 1 - k, flow: k < 1 ? -1 : 0, hl: u < 1.2 ? "pump" : "res" });
-  s += label(370, 806, 450, 930, "الصمام", AMB, K(u, 0.2, 0.6), 20);
-  return s + op(K(u, 1.5), neon(pth("M470 760 Q500 650 460 590", SAL, 4) + pth("M452 600 L460 588 L470 602", SAL, 4)));
+shot(13, camMove([400, 640, 1.18], [370, 600, 1.24]), function (u, d, t) {
+  var k = ease(K(u, 0.4, 3.2)), g = 1 - k;
+  var s = SEC(t, { k: g, sponge: 0, pro: "inf", cyl: 1, infl: g, res: 1, resV: 1 - 0.75 * g, pump: 1, tubes: 1, flow: k < 1 && u > 0.4 ? -1 : 0, btn: u < 1.2 ? pulse(u, 0.9) : 0 });
+  s += label(452, 772, 560, 880, "الصمام", AMB, K(u, 0.2, 0.6), 22);
+  return s + op(K(u, 1.5), pth("M500 720 Q520 600 480 470", SAL, 4) + pth("M472 482 L480 468 L492 480", SAL, 4));
 });
 // 14: محدش يشوفها من برّه
 shot(14, camPush(320, 600, 1, 1.05), function (u, d, t) {
@@ -978,7 +1097,7 @@ shot(14, camPush(320, 600, 1, 1.05), function (u, d, t) {
 shot(15, camPush(320, 560, 1, 1.05), function (u, d, t) {
   var s = orRoom(t) + person(190, 699, 2.9, POSE.REACH, { who: "fikri", coat: true });
   s += clockW(470, 560, 70, 0.85 * ease(u / d), t) + tag("ساعة", 470, 680, K(u, 0.6), AMB, 30);
-  var mini = G(0, 0, 1.5, G(-320, -710, 1, bodyScan(t, { dev: 1, inc: K(u, 2) })));
+  var mini = G(0, 0, 1.3, G(-430, -700, 1, sec(t, { k: 0, sponge: 0, pro: "inf", cyl: 1, res: 1, resV: 1, pump: 1, tubes: 1 }) + op(K(u, 2), pth("M404 716 Q422 726 440 716", RED, 5))));
   return s + inset(470, 850, 100, mini, K(u, 1.6)) + op(K(u, 2.6), T("جرح صغير", 470, 980, 24, RED, 800));
 });
 // 16: بعد ٤–٦ أسابيع الدكتور بيعلّمه
@@ -989,15 +1108,15 @@ shot(16, camPush(320, 560, 1, 1.05), function (u, d, t) {
   return s + tag("من ٤ لـ٦ أسابيع", 320, 160, K(u, 2.8), AMB, 30);
 });
 // 17: الإحساس والقذف بيفضلوا، والأعصاب سليمة
-shot(17, camMove([320, 600, 1.08], [320, 620, 1.14]), function (u, d, t) {
-  var s = scanBg(t) + bodyScan(t, { dev: 1, nerve: K(u, 0.2, 1), art: 0.6 });
-  s += label(300, 560, 210, 470, "الأعصاب", YEL, K(u, 1.2, 0.8));
-  return s + check(500, 330, K(u, 2.4)) + tag("سليمة", 500, 440, K(u, 2.8), GRN, 30);
+shot(17, camMove([340, 560, 1.08], [350, 580, 1.14]), function (u, d, t) {
+  var s = SEC(t, { k: 1, sponge: 0, pro: "inf", cyl: 1, infl: 1, res: 1, resV: 0.25, pump: 1, tubes: 1, nerve: K(u, 0.2, 1), sig: ((u - 1.2) * 0.5) % 1, art: 0.6 });
+  s += label(200, 300, 300, 200, "الأعصاب", YEL, K(u, 1.2, 0.8));
+  return s + check(540, 330, K(u, 2.4)) + tag("سليمة", 540, 440, K(u, 2.8), GRN, 30);
 });
 // 18: مش بتطوّل، وخطر الالتهاب ٢٪
-shot(18, camPush(320, 600, 1, 1.05), function (u, d, t) {
+shot(18, camPush(380, 580, 1, 1.05), function (u, d, t) {
   var h = d * 0.45, s = scanBg(t);
-  if (u < h + 0.4) s += op(1 - K(u, h, 0.4), bodyScan(t, { dev: 1 }) + ruler(240, 672, 150, K(u, 0.4, 0.8)) + tag("نفس الطول", 320, 220, K(u, 1, 0.5), AMB, 34));
+  if (u < h + 0.4) s += op(1 - K(u, h, 0.4), sec(t, { k: 1, sponge: 0, pro: "inf", cyl: 1, infl: 1, res: 1, resV: 0.25, pump: 1, tubes: 1 }) + ruler(560, 480, 150, K(u, 0.4, 0.8)) + tag("نفس الطول", 320, 220, K(u, 1, 0.5), AMB, 34));
   var k2 = K(u, h, 0.5);
   if (k2 > 0) { s += op(k2, shield(320, 560, 1.6, K(u, h + 1.4)));
     for (var i = 0; i < 4; i++) { var a = i / 4 * 6.283 + t * 0.4, r = lerp(260, 170, ease(K(u, h, 1.2))); s += op(k2, bacterium(320 + Math.cos(a) * r, 560 + Math.sin(a) * r * 0.9, 1.1, t, i)); }
