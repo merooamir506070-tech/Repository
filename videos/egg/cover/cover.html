@@ -1,0 +1,36 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- استايل ١ «ورق كريمي»: ورق كريمي بمربعات خفيفة، رسمة الفيديو في النص، العنوان فوق (سطر غامق + سطر في بوكس برتقالي مايل)، وكبسولة تحت. -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#ede4cf}
+svg{position:absolute;inset:0}
+.t{position:absolute;left:0;right:0;top:46px;text-align:center}
+.l1{font:900 34px/1.25 "Noto Sans Arabic";color:#2a2622}
+.l2{display:inline-block;margin-top:8px;padding:0 16px 6px;background:#c4532c;color:#fff;font:900 36px/1.35 "Noto Sans Arabic";transform:rotate(-2deg);border:2.5px solid #2a2622;box-shadow:4px 4px 0 #2a2622}
+.sub{position:absolute;left:0;right:0;bottom:46px;text-align:center}.sub span{display:inline-block;background:#f8f2e4;color:#2a2622;border:2px solid #2a2622;border-radius:30px;padding:2px 18px 6px;font:800 20px "Noto Sans Arabic";box-shadow:3px 3px 0 #2a2622}
+</style></head><body><div class="c" id="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+</defs><g id="g"></g></svg>
+<div class="t"><div class="l1">إزاي البيضة بتتكون</div><div class="l2">جوه الفرخة؟</div></div>
+<div class="sub"><span>رحلة ٢٥ ساعة جوه الفرخة!</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:24},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 1.1, w = "";
+// كارت بإطار: الفرخة بالأشعة والبيضة في غدة القشرة
+var inner = henSec(t, { hl: 3, egg: 0.76, ovary: 1 });
+var q = OW(0.76); inner += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="58" fill="none" stroke="' + ORANGE + '" stroke-width="5" stroke-dasharray="12 9"/>';
+inner += tag("غدة القشرة", q[0] + 10, q[1] + 110, 1, OLIVE, 26) + tag("المبيض", OW(0)[0] - 150, OW(0)[1] - 70, 1, OLIVE, 26);
+var cx = 30, cy = 175, cw = 300, ch = 360, sc = 0.47, ox = 30, oy = 240;
+w += '<rect x="0" y="0" width="360" height="640" fill="url(#grid)"/>';
+w += R(cx + 5, cy + 6, cw, ch, INK, 0, 14);
+w += '<clipPath id="cc"><rect x="' + cx + '" y="' + cy + '" width="' + cw + '" height="' + ch + '" rx="14"/></clipPath><g clip-path="url(#cc)"><g transform="translate(' + (cx - ox * sc) + ' ' + (cy - oy * sc) + ') scale(' + sc + ')">' + inner + '</g></g>';
+w += R(cx, cy, cw, ch, "none", 2.6, 14);
+// بادج دايرة فيه بيضة بالقطاع
+w += G(62, 215, 1, circle(0, 0, 40, "#f8f2e4", false, 2.6) + eggAt(0, 0, 22, -90, { white: 1, chal: 1, mem: 1, plump: 1, shell: 1, color: 1, cut: 0, chalT: 2 }, t));
+document.getElementById("g").innerHTML = w;
+</script></body></html>
