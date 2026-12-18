@@ -41,7 +41,7 @@ function bottle(kind, x, y, s, rot) {
     g += '<path d="M-44 -130 C-44 -150 -20 -150 -14 -160 L-14 -176 L14 -176 L14 -160 C30 -152 44 -146 44 -126 L44 -10 C44 0 -44 0 -44 -10 Z" fill="' + b.c + '" stroke="' + INK + '" stroke-width="2.6"/>' + R(-16, -194, 32, 20, b.cap, 2.2, 4);
     if (kind === "bleach") g += '<path d="M18 -138 C40 -138 40 -96 24 -96" stroke="' + INK + '" stroke-width="2.4" fill="none"/>';
   }
-  g += '<path d="M-30 -104 L30 -104 L30 -40 L-30 -40 Z" fill="' + b.l + '" stroke="' + INK + '" stroke-width="2"/>' + T(b.t, 0, -64, b.t.length > 4 ? 13 : 20, b.tc || (kind === "bleach" ? "#fff" : INK), 900);
+  g += '<path d="M-30 -104 L30 -104 L30 -40 L-30 -40 Z" fill="' + b.l + '" stroke="' + INK + '" stroke-width="2"/>' + T(b.t, 0, -64, b.t.length > 4 ? 11 : 20, b.tc || (kind === "bleach" ? "#fff" : INK), 900);
   g += '<path d="M-26 -130 L-26 -116" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>';
   return '<g transform="translate(' + f(x) + ' ' + f(y) + ') rotate(' + f(rot || 0) + ') scale(' + f(s || 1) + ')">' + g + '</g>';
 }
