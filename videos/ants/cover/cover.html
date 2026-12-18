@@ -1,0 +1,42 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- استايل ٢ «قبل وبعد»: النص اللي فوق كريمي (من غير ريحة: النملة تايهة)، واللي تحت كحلي (بالريحة: صف نمل راجع البيت)، وبوكس برتقالي في النص فيه السؤال. -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#f6e7c8}
+svg{position:absolute;inset:0}
+.lab{position:absolute;font:900 24px/1 "Noto Sans Arabic";padding:4px 12px 8px;border-radius:20px}
+.l1{top:18px;right:16px;color:#2a2622;background:#f6e7c8;border:2px solid #2a2622}
+.l2{bottom:20px;left:16px;color:#fff;background:#24304a;border:2px solid #fff}
+.q{position:absolute;left:0;right:0;top:296px;text-align:center}
+.q span{display:inline-block;background:#c4532c;color:#fff;font:900 25px/1.3 "Noto Sans Arabic";padding:2px 16px 8px;border-radius:6px;outline:3px solid #fff;box-shadow:0 0 0 5px #2a2622;white-space:nowrap}
+</style></head><body><div class="c">
+<svg viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#b9f07a" stop-opacity=".9"/><stop offset="1" stop-color="#b9f07a" stop-opacity="0"/></radialGradient>
+</defs><g id="g"></g></svg>
+<div class="lab l1">من غير ريحة</div>
+<div class="lab l2">بالريحة ✓</div>
+<div class="q"><span>إزاي النمل مش بيتوه؟</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:23},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 1.3, w = "", sc = 0.6;
+// فوق: نملة تايهة، مسار متلخبط، وعلامة استفهام
+var LOST = curve([[60, 760], [180, 640], [120, 520], [260, 480], [330, 600], [230, 700], [380, 760], [470, 620], [440, 560], [400, 600]], 10);
+var a = soil() + leafTop(560, 700, 1, -20) + tuft(80, 470, 1, t) + nestTop(100, 790, t);
+a += '<path d="' + poly(LOST) + '" stroke="' + ORANGE + '" stroke-width="5" stroke-dasharray="10 9" fill="none" stroke-linecap="round"/>';
+a += antTop(400, 600, 2.0, 140, t, {}) + qMark(520, 470, 1, 0, 0.9);
+w += '<clipPath id="ct"><rect x="0" y="0" width="360" height="320"/></clipPath><g clip-path="url(#ct)"><g transform="translate(0 ' + (-300 * sc) + ') scale(' + sc + ')">' + a + '</g></g>';
+// تحت: ليل كحلي، خط ريحة أخضر منوّر، وصف نمل داخل العش
+var b = '<rect x="-600" y="-600" width="1840" height="2400" fill="#24304a"/><rect x="-600" y="-600" width="1840" height="2400" fill="url(#hatch)" opacity=".5"/>';
+for (var i = 0; i < 26; i++) b += circle(hash(i) * 640, 300 + hash(i + 40) * 700, 2 + hash(i + 9) * 2, "#e8eef8", false, 0);
+var P = curve([[20, 380], [150, 480], [260, 600], [360, 700], [460, 790], [520, 840]]);
+b += '<path d="' + poly(P) + '" stroke="url(#glowG)" stroke-width="0"/>' + '<path d="' + poly(P) + '" stroke="#b9f07a" stroke-width="44" fill="none" stroke-linecap="round" opacity=".45"/>' + trail(P, 1, 1, 2.0, 1.8, "#9be05a");
+b += E(530, 850, 70, 50, "#3a4560", 2.4) + E(530, 850, 26, 20, "#111622", 2.4);
+for (var k = 0; k < 6; k++) b += antOn(P, 0.1 + k * 0.15, 1.3, t + k * 0.7, { crumb: k % 2, col: k % 2 ? null : null });
+b += G(520, 470, 1.0, check(0, 0, 1));
+w += '<rect x="0" y="320" width="360" height="320" fill="#24304a"/><clipPath id="cb"><rect x="0" y="320" width="360" height="320"/></clipPath><g clip-path="url(#cb)"><g transform="translate(0 ' + (320 - 380 * sc) + ') scale(' + sc + ')">' + b + '</g></g>';
+w += '<line x1="0" y1="320" x2="360" y2="320" stroke="#2a2622" stroke-width="3"/>';
+document.getElementById("g").innerHTML = w;
+</script></body></html>
