@@ -1,0 +1,94 @@
+{
+ "style": "custom",
+ "title": "",
+ "sub": "",
+ "brand": "",
+ "music": true,
+ "keywords": {
+  "0": {
+   "falling": "o",
+   "pounding?": "o"
+  },
+  "1": {
+   "moving…": "b",
+   "pushed": "o"
+  },
+  "2": {
+   "never": "o"
+  },
+  "3": {
+   "inner": "g",
+   "ear.": "g"
+  },
+  "4": {
+   "three": "b",
+   "fluid": "b"
+  },
+  "5": {
+   "calcium": "g",
+   "gravity,": "b"
+  },
+  "6": {
+   "tilting…": "b",
+   "falling.": "o"
+  },
+  "7": {
+   "elevator": "b",
+   "coaster.": "g"
+  },
+  "8": {
+   "relax": "o"
+  },
+  "9": {
+   "misreads": "o",
+   "fall.": "o"
+  },
+  "10": {
+   "electric": "b",
+   "jerk.": "o"
+  },
+  "11": {
+   "step,": "b",
+   "roof.": "o"
+  },
+  "12": {
+   "REM.": "o"
+  },
+  "13": {
+   "paralyzed,": "b"
+  },
+  "14": {
+   "balance": "g",
+   "brainstem": "g"
+  },
+  "15": {
+   "flying…": "b",
+   "falling": "o"
+  },
+  "16": {
+   "common": "o"
+  },
+  "17": {
+   "eighty-three": "o"
+  },
+  "18": {
+   "Japan": "g",
+   "seventy-four": "o"
+  },
+  "19": {
+   "won't": "o",
+   "myth": "o"
+  },
+  "20": {
+   "born": "o"
+  },
+  "21": {
+   "arms": "o",
+   "holding": "g"
+  },
+  "22": {
+   "Moro": "o",
+   "fifth": "b"
+  }
+ }
+}
