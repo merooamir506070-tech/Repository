@@ -240,15 +240,18 @@ shot(6, camMove([320, 520, 1.0], [320, 420, 1.3]), function (u, d, t) {
   return s;
 });
 // 7: والمشكلة إن البيبي مش هيقدر يقولك إن الجزمة ضيقة عليه
-shot(7, camMove([320, 580, 1.0], [300, 600, 1.06]), function (u, d, t) {
-  var s = scene(t), P = SIT, bx = 240, by = FL + 10, bs = 1.05;
-  s += mama(500, FL + 10, 0.98, t, { stand: 1, smile: 1 });
-  s += baby(bx, by, bs, P, t, { worry: 1 });
-  var a = footPos(bx, by, bs, P, "F"), b = footPos(bx, by, bs, P, "B");
-  s += shoeOnFoot(b[0], b[1], bs * BSC, SHOEPD) + shoeOnFoot(a[0], a[1], bs * BSC);
-  s += cry(a[0] + 6, a[1] - 10, ease((u - 0.6) / 0.4), t);
-  s += pbub(230, 430, (u - 0.8) / 0.4, card(-80, -46, 160, 92) + T(Math.floor(t * 3) % 2 ? "…" : "؟", 0, 16, 48, GREY, 900));
-  s += tag("مش هيقدر يقولك", 320, 220, (u - 1.2) / 0.4, ORANGE, 28);
+shot(7, camMove([320, 600, 1.0], [320, 620, 1.1]), function (u, d, t) {
+  // نفس مشهد ٠: الأم قاعدة على رجليها، والبيبي قدامها على البوف لابس الجزمة ومضايق
+  var s = scene(t), P = SIT, bx = 380, by = FL - 180, bs = 1.05, MXo = 150, MYo = FL + 10, MSc = 1.2;
+  s += R(bx - 110, by - 6, 200, FL + 14 - by, "#c9b6d9", 2.6, 26) + '<rect x="' + (bx - 110) + '" y="' + (by - 6) + '" width="200" height="' + (FL + 14 - by) + '" rx="26" fill="url(#hatch)" opacity=".4"/>' + line(bx - 100, by + 30, bx + 80, by + 30, "#a993c4", 3);
+  var a = footPos(bx, by, bs, P, "F"), b = footPos(bx, by, bs, P, "B"); a = [2 * bx - a[0], a[1]]; b = [2 * bx - b[0], b[1]];
+  var kick = Math.sin(t * 9) * 3 * ease((u - 0.4) / 0.4);
+  s += flip(bx, baby(bx, by + kick * 0.3, bs, P, t, { worry: 1, cry: u > 1.0 && Math.sin(t * 2) > 0 }));
+  s += flip(b[0], shoeOnFoot(b[0], b[1], bs * BSC, SHOEPD)) + flip(a[0], shoeOnFoot(a[0], a[1] + kick, bs * BSC));
+  s += cry(a[0] - 4, a[1] - 6, ease((u - 0.5) / 0.4), t);
+  s += mama(MXo, MYo, MSc, t, { smile: 1, hand: [(a[0] - 40 - MXo) / MSc, (a[1] + 30 - MYo) / MSc] });
+  s += pbub(540, 360, (u - 0.8) / 0.4, card(-60, -40, 120, 80) + T(Math.floor(t * 3) % 2 ? "…" : "؟", 0, 16, 46, GREY, 900));
+  s += tag("مش هيقدر يقولك", 320, 260, (u - 1.2) / 0.4, ORANGE, 28);
   return s;
 });
 // 8: ورجله بتكبر بسرعة جدًا… ممكن تكبر نص مقاس كل شهرين تلاتة
