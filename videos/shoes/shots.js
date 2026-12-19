@@ -606,16 +606,38 @@ function shoeTop(x, y, s, w, h, k, col) {
   return G(x, y, s, op(k, '<path d="' + d + '" stroke="' + (col || SHOEPD) + '" stroke-width="16" fill="none" stroke-linecap="round" opacity=".85"/><path d="' + d + '" stroke="' + INK + '" stroke-width="2.4" fill="none"/>'));
 }
 
-// ── هيكل رجل كبير من فوق (٢٦ عضمة) ── n = عدد العضم الظاهر
+// ── رجل كبير حقيقية من فوق (الجلد شفاف والـ٢٦ عضمة جواها) ── n = عدد العضم الظاهر
+function boneSeg(x1, y1, x2, y2, w) {
+  var a = Math.atan2(y2 - y1, x2 - x1), nx = -Math.sin(a), ny = Math.cos(a), r1 = w * 0.62, r2 = w * 0.55, sw = w * 0.34;
+  var d = "M" + f(x1 + nx * sw) + " " + f(y1 + ny * sw) + " Q" + f((x1 + x2) / 2 + nx * sw * 0.7) + " " + f((y1 + y2) / 2 + ny * sw * 0.7) + " " + f(x2 + nx * sw) + " " + f(y2 + ny * sw) + " L" + f(x2 - nx * sw) + " " + f(y2 - ny * sw) + " Q" + f((x1 + x2) / 2 - nx * sw * 0.7) + " " + f((y1 + y2) / 2 - ny * sw * 0.7) + " " + f(x1 - nx * sw) + " " + f(y1 - ny * sw) + " Z";
+  return E(x1, y1, r1, r1 * 0.85, BONE, 2) + E(x2, y2, r2, r2 * 0.9, BONE, 2) + '<path d="' + d + '" fill="' + BONE + '" stroke="' + INK + '" stroke-width="2"/>' + '<path d="' + d + '" fill="url(#hatch)" opacity=".25"/>';
+}
+var RAY = [   // [قاعدة المشط, راس المشط, مفاصل الصوابع...] (الصباع الكبير يمين)
+  [[40, 2], [56, -122], [64, -170], [70, -214]],
+  [[18, -4], [26, -134], [30, -170], [32, -196], [34, -216]],
+  [[-2, -2], [0, -128], [0, -162], [0, -186], [0, -204]],
+  [[-22, 4], [-26, -116], [-30, -148], [-33, -170], [-35, -188]],
+  [[-42, 14], [-52, -98], [-58, -128], [-62, -148], [-64, -164]]
+];
 function skelTop(x, y, s, n, t) {
-  var g = shape("M-80 240 C-120 120 -120 -40 -96 -140 C-80 -230 90 -240 104 -150 C122 -40 110 120 80 240 C50 290 -50 290 -80 240 Z", "#f3e4d4", false, 2.4).replace("<path", '<path opacity=".6"');
-  var bones = [], add = function (b) { bones.push(b); };
-  add(E(0, 190, 46, 62, BONE, 2.2)); add(E(8, 100, 40, 30, BONE, 2.2)); add(E(42, 46, 26, 16, BONE, 2.2)); add(E(-38, 44, 26, 24, BONE, 2.2));
-  add(E(56, 10, 14, 14, BONE, 2)); add(E(26, 6, 13, 13, BONE, 2)); add(E(0, 6, 12, 13, BONE, 2));
-  var base = [[62, -10], [32, -14], [6, -14], [-20, -10], [-44, 0]], head = [[78, -140], [36, -150], [2, -142], [-30, -130], [-60, -110]];
-  for (var i = 0; i < 5; i++) add('<path d="M' + base[i][0] + ' ' + base[i][1] + ' L' + head[i][0] + ' ' + head[i][1] + '" stroke="' + INK + '" stroke-width="' + (i ? 16 : 22) + '" stroke-linecap="round"/><path d="M' + base[i][0] + ' ' + base[i][1] + ' L' + head[i][0] + ' ' + head[i][1] + '" stroke="' + BONE + '" stroke-width="' + (i ? 11 : 17) + '" stroke-linecap="round"/>');
-  for (var r = 0; r < 5; r++) { var segs = r ? 3 : 2, dx = (head[r][0] - base[r][0]) / 130, dy = (head[r][1] - base[r][1]) / 130, px = head[r][0], py = head[r][1]; for (var k = 0; k < segs; k++) { var L_ = (r ? 22 : 30) - k * 4, nx = px + dx * L_ * 1.25, ny = py + dy * L_ * 1.25 - 4; add('<path d="M' + f(px + dx * 6) + ' ' + f(py + dy * 6 - 3) + ' L' + f(nx) + ' ' + f(ny) + '" stroke="' + INK + '" stroke-width="' + (r ? 13 : 18) + '" stroke-linecap="round"/><path d="M' + f(px + dx * 6) + ' ' + f(py + dy * 6 - 3) + ' L' + f(nx) + ' ' + f(ny) + '" stroke="' + BONE + '" stroke-width="' + (r ? 8.5 : 13) + '" stroke-linecap="round"/>'); px = nx; py = ny - 2; } }
-  for (var j = 0; j < Math.min(n, bones.length); j++) g += bones[j];
+  var g = "";
+  // الجلد: شكل رجل حقيقية (كعب ضيق، قدّام عريض، وصوابع منفصلة)
+  var body = "M-40 262 C-70 236 -74 150 -78 60 C-82 -20 -86 -90 -80 -120 C-74 -142 70 -160 86 -138 C96 -96 84 -10 66 70 C56 130 54 200 42 246 C30 274 -16 280 -40 262 Z";
+  var sk = '<path d="' + body + '" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2.6"/>';
+  var tw = [30, 21, 19, 18, 16];
+  for (var i = 0; i < 5; i++) { var L_ = RAY[i][RAY[i].length - 1], M_ = RAY[i][1]; sk += '<path d="M' + f(M_[0] - tw[i]) + ' ' + f(M_[1] + 10) + ' L' + f(L_[0] - tw[i] * 0.9) + ' ' + f(L_[1] + 4) + ' A' + f(tw[i] * 0.95) + ' ' + f(tw[i]) + ' 0 0 1 ' + f(L_[0] + tw[i] * 0.9) + ' ' + f(L_[1] + 4) + ' L' + f(M_[0] + tw[i]) + ' ' + f(M_[1] + 10) + ' Z" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2.4"/>' + E(L_[0], L_[1] - tw[i] * 0.35, tw[i] * 0.55, tw[i] * 0.5, NAIL, 1.4); }
+  g += '<g opacity=".55">' + sk + '</g>' + '<path d="M-60 180 q40 20 90 0" stroke="#e3a98a" stroke-width="2" fill="none" opacity=".6"/>';
+  // العضم بالترتيب: ٧ رسغ، ٥ مشط، ١٤ سلامية
+  var B = [];
+  B.push('<path d="M-30 250 C-58 236 -56 160 -38 136 C-20 120 22 120 36 138 C50 170 42 236 20 252 C8 262 -16 260 -30 250 Z" fill="' + BONE + '" stroke="' + INK + '" stroke-width="2.2"/>');   // العقب
+  B.push('<path d="M-6 132 C-30 120 -30 84 -12 70 C6 58 40 62 50 80 C58 98 46 128 24 134 C14 136 4 136 -6 132 Z" fill="' + BONE + '" stroke="' + INK + '" stroke-width="2.2"/>');   // الكاحل (التالوس)
+  B.push(E(42, 44, 24, 15, BONE, 2.2));   // الزورقي
+  B.push('<path d="M-56 56 C-58 34 -46 18 -26 18 C-14 22 -10 48 -16 66 C-26 78 -50 76 -56 56 Z" fill="' + BONE + '" stroke="' + INK + '" stroke-width="2.2"/>');   // النردي
+  B.push(E(42, 14, 13, 13, BONE, 2)); B.push(E(18, 12, 11, 12, BONE, 2)); B.push(E(-2, 16, 10, 12, BONE, 2));   // الإسفيني
+  for (var r = 0; r < 5; r++) B.push(boneSeg(RAY[r][0][0], RAY[r][0][1] - 8, RAY[r][1][0], RAY[r][1][1], r ? 18 : 26));
+  for (var q = 0; q < 5; q++) for (var k = 1; k < RAY[q].length - 1; k++) { var a = RAY[q][k], b = RAY[q][k + 1], w = (q ? 14 : 22) - (k - 1) * 2; B.push(boneSeg(a[0] + (b[0] - a[0]) * 0.18, a[1] + (b[1] - a[1]) * 0.18, b[0] - (b[0] - a[0]) * 0.12, b[1] - (b[1] - a[1]) * 0.12, w)); }
+  for (var j = 0; j < Math.min(n, B.length); j++) g += B[j];
+  if (n > 0 && n < B.length) g += '';
   return G(x, y, s, g);
 }
 
@@ -664,14 +686,17 @@ function babyHead(o, t) {
 
 // ════════════════ المشاهد ════════════════
 // 0: أوعا تلبّس طفلك الرضيع جزمة… عارف ليه؟
-shot(0, camMove([320, 580, 1.0], [310, 600, 1.06]), function (u, d, t) {
-  var s = scene(t), P = SIT, bx = 240, by = FL + 10, bs = 1.05;
-  s += mama(500, FL + 10, 0.98, t, { stand: 1, smile: u < 1.4 });
-  s += baby(bx, by, bs, P, t, { smile: 1 });
-  var ft = footPos(bx, by, bs, P, "F"), p = ease((u - 0.2) / 1.0);
-  s += babyShoe(lerp(560, ft[0] + 20, p), lerp(560, ft[1] - 10, p) - Math.sin(p * 3.14) * 60, 0.9, lerp(-20, 0, p));
-  s += crossMark(ft[0] + 20, ft[1] - 20, 1.6, (u - 1.2) / 0.35) + tag("أوعا!", 320, 240, (u - 1.3) / 0.4, ORANGE, 40);
-  s += qMark(400, 330, (u - 1.8) / 0.4, t, 0.6);
+shot(0, camMove([320, 600, 1.0], [320, 640, 1.12]), function (u, d, t) {
+  // الأم قاعدة على رجليها شمال، والبيبي قدامها (وشه ليها) وهي بتلبسه الجزمة
+  var s = scene(t), P = SIT, bx = 380, by = FL - 180, bs = 1.05, MXo = 150, MYo = FL + 10, MSc = 1.2;
+  s += R(bx - 110, by - 6, 200, FL + 14 - by, "#c9b6d9", 2.6, 26) + '<rect x="' + (bx - 110) + '" y="' + (by - 6) + '" width="200" height="' + (FL + 14 - by) + '" rx="26" fill="url(#hatch)" opacity=".4"/>' + line(bx - 100, by + 30, bx + 80, by + 30, "#a993c4", 3);   // بوف قدام الأم
+  var ft = footPos(bx, by, bs, P, "F"); ft = [2 * bx - ft[0], ft[1]];   // البيبي معكوس
+  var p = ease((u - 0.2) / 1.0), tx = lerp(MXo + 100 * MSc, ft[0] + 4, p), ty = lerp(MYo - 230 * MSc, ft[1] - 8, p);
+  s += flip(bx, baby(bx, by, bs, P, t, { smile: 1 }));
+  s += mama(MXo, MYo, MSc, t, { smile: u < 1.4, hand: [(tx - 10 - MXo) / MSc, (ty + 6 - MYo) / MSc] });
+  s += flip(tx, babyShoe(tx, ty, 0.62, 0));
+  s += crossMark(ft[0], ft[1] - 20, 1.5, (u - 1.2) / 0.35) + tag("أوعا!", 320, 260, (u - 1.3) / 0.4, ORANGE, 40);
+  s += qMark(500, 380, (u - 1.8) / 0.4, t, 0.6);
   return s;
 });
 // 1: طب جزمة صغيرة وشكلها حلو… ممكن تأذيه إزاي؟
@@ -687,8 +712,8 @@ shot(1, camMove([320, 560, 1.0], [320, 540, 1.08]), function (u, d, t) {
 shot(2, camMove([320, 560, 1.0], [320, 540, 1.06]), function (u, d, t) {
   var s = paper(), n = Math.floor(clamp((u - 0.2) / 1.6) * 26 + 0.001);
   s += skelTop(300, 560, 1.45, n, t);
-  s += numBox(ar(n) + " عضمة", 320, 950, (u - 0.1) / 0.3, 30) + (n >= 26 ? ring(300, 560, 250, t, ease((u - 1.9) / 0.5)) : "");
-  s += label(300, 840, 470, 880, "الكعب", OLIVE, ease((u - 0.4) / 0.6)) + label(410, 300, 520, 230, "الصوابع", OLIVE, ease((u - 1.4) / 0.6));
+  s += numBox(ar(n) + " عضمة", 320, 1000, (u - 0.1) / 0.3, 30) + (n >= 26 ? ring(300, 560, 250, t, ease((u - 1.9) / 0.5)) : "");
+  s += label(300, 840, 470, 880, "الكعب", OLIVE, ease((u - 0.4) / 0.6)) + label(212, 330, 120, 250, "الصوابع", OLIVE, ease((u - 1.4) / 0.6));
   return s;
 });
 // 3: لكن البيبي لما بيتولد، أغلب رجله لسه غضروف طري مش عضم
