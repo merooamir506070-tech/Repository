@@ -14,26 +14,23 @@ svg{position:absolute;inset:0}
 <radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
 <radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
 </defs><g id="g"></g></svg>
-<div class="t"><div class="l1">الـ١٤ رقم اللي في بطاقتك</div><div class="l2">بيقولوا إيه عنك؟</div></div>
-<div class="sub"><span>سنك ومحافظتك وكمان نوعك!</span></div>
+<div class="t"><div class="l1">أوعا تلبّس طفلك</div><div class="l2">الرضيع جزمة!</div></div>
+<div class="sub"><span>رجله لسه غضروف طري!</span></div>
 </div>
 <script>window.TIMING={duration:120,lines:Array.from({length:24},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
 <script src="../style/helpers.js"></script><script src="../shots.js"></script>
 <script>
 var t = 1.2, w = '<rect x="0" y="0" width="360" height="640" fill="url(#grid)"/>';
-// البطاقة (شبه الحقيقية، بيانات متألفة) مايلة شوية
-w += idCard(180, 300, 0.54, t, { rot: -4 });
-// شريط الخانات الملوّن تحتها
-var ss = 0.54, oy = 470;
-w += '<g transform="translate(' + (180 - 320 * ss) + ' ' + (oy - SY * ss) + ') scale(' + ss + ')">' + strip(t, { col: true }) + '</g>';
-var labs = [[0, 0, "القرن", CEN], [1, 6, "الميلاد", DAT], [7, 8, "المحافظة", GOV], [9, 12, "الترتيب", SEQ], [13, 13, "تأكيد", CHK]];
-for (var i = 0; i < labs.length; i++) {
-  var a = labs[i], x0 = 180 + (bx(a[0]) - BW / 2 - 320) * ss, x1 = 180 + (bx(a[1]) + BW / 2 - 320) * ss, y = oy + 32, up = i % 2;
-  var yy = up ? oy - 32 : y;
-  w += '<path d="M' + x0 + ' ' + (yy + (up ? 5 : -5)) + ' L' + x0 + ' ' + yy + ' L' + x1 + ' ' + yy + ' L' + x1 + ' ' + (yy + (up ? 5 : -5)) + '" stroke="' + a[3] + '" stroke-width="2.4" fill="none"/>';
-  w += T(a[2], (x0 + x1) / 2, yy + (up ? -8 : 20), 15, a[3], 900);
-}
-// بادج: عدسة مكبرة
-w += G(48, 212, 1, circle(0, 0, 36, "#f8f2e4", false, 2.6) + circle(-5, -5, 15, "#dce9ef", false, 3) + line(6, 6, 20, 20, INK, 6) + T("؟", -5, 2, 18, ORANGE, 900));
+// كارت بإطار فيه البيبي قاعد على السجادة ولابس جزمة، وعليها ✗
+var card_ = R(36, 186, 296, 330, INK, 0, 12) + R(30, 180, 296, 330, "#f8f2e4", 2.4, 12);
+var inner = R(30, 420, 296, 90, "#e6d6b6", 0) + '<rect x="30" y="420" width="296" height="90" fill="url(#hatch)" opacity=".5"/>' + line(30, 420, 326, 420, INK, 2) + E(178, 446, 130, 22, "#d7bf98", 1.8);
+inner += R(50, 220, 80, 96, "#cfe6f2", 2, 4) + line(90, 220, 90, 316, INK, 2) + line(50, 268, 130, 268, INK, 2);
+var bx = 120, by = 446, bs = 0.68, a = footPos(bx, by, bs, SIT, "F"), b = footPos(bx, by, bs, SIT, "B");
+inner += baby(bx, by, bs, SIT, t, { worry: 1 }) + shoeOnFoot(b[0], b[1], bs * BSC, SHOEPD) + shoeOnFoot(a[0], a[1], bs * BSC);
+inner += crossMark(a[0] + 30, a[1] - 46, 0.55, 1);
+w += card_ + clipD("M30 180 H326 V510 H30 Z", inner) + R(30, 180, 296, 330, "none", 2.4, 12).replace('fill="none"', 'fill="none"');
+// بادج: قطاع رجل البيبي (غضروف أزرق)
+w += G(270, 250, 1, circle(0, 0, 52, "#f8f2e4", false, 2.6) + clipD("M-50 0 A50 50 0 1 0 50 0 A50 50 0 1 0 -50 0 Z", footSec(4, 22, 0.19, t, { oss: 0 })) + circle(0, 0, 52, "none", false, 2.6));
+w += T("غضروف", 270, 322, 16, BLUE, 900);
 document.getElementById("g").innerHTML = w;
 </script></body></html>
