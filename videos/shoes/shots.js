@@ -508,7 +508,7 @@ function person(x, y, s, P, o) {
 }
 function jw(x, y, s, P, name, flip) { var p = joints(P)[name]; return [x + p[0] * s * (flip ? -1 : 1), y + p[1] * s]; }
 // أوعا تلبّس طفلك الرضيع جزمة: مشهد لكل سطر (0 لـ23)، بستايل السكتش. العالم 640×1045، والكاميرا [x, y, zoom] والنص (320, 522).
-// رسمات مشتركة: قطاع جانبي لرجل البيبي footSec()، ورجل من فوق footTop() (جلد وصوابع)، وهيكل رجل كبير skelTop()، والأوضة room() بالأم رقم ٣ والبيبي.
+// رسمات مشتركة: قطاع جانبي لرجل البيبي footSec()، ورجل من فوق footTop() (جلد وصوابع)، وهيكل رجل كبير skelTop()، والأوضة room() بالست رقم ٢ mama() والبيبي.
 function R2(x, y, w, h, fill, sw, rx, ex) { return R(x, y, w, h, fill, sw, rx, ex).replace(' stroke="' + INK + '" stroke-width="0"', ''); }
 function mixC(c, k) { var a = parseInt(c.slice(1), 16), r = a >> 16, g = (a >> 8) & 255, b = a & 255; r = Math.round(r * k + 255 * (1 - k)); g = Math.round(g * k + 255 * (1 - k)); b = Math.round(b * k + 255 * (1 - k)); return "rgb(" + r + "," + g + "," + b + ")"; }
 var CART = "#bfe0ec", CARTD = "#8fbfd3", NERV = "#f2c230", FATC = "#f3d77a", SHOEP = "#e98aa6", SHOEPD = "#c9637f", SOLE = "#f4efe0", SOCK = "#9fc6e8", SOCKD = "#7aa8d0", NAIL = "#f6e3da";
@@ -641,16 +641,35 @@ function scene(t, o) {
   return s;
 }
 
+// ── البيبي الجديد: شعر غامق كيرلي، بيبي أصفر مخطط، عيون أكبر ──
+ONES = "#f2c14e"; ONESD = "#d4a23a"; HAIRB = "#3a2418"; DIAP = "#fbf6ea";
+function babyHead(o, t) {
+  var g = "";
+  g += circle(-10, 4, 11, SKINB, false, 2);
+  g += circle(0, 0, 44, SKINB, false, 2.4);
+  for (var i = 0; i < 7; i++) { var a = -2.7 + i * 0.36; g += circle(Math.cos(a) * 36, Math.sin(a) * 36 - 4, 13, HAIRB, false, 1.6); }
+  g += '<path d="M-38 -12 C-30 -44 20 -50 36 -26 C16 -34 -10 -30 -38 -12 Z" fill="' + HAIRB + '" stroke="' + INK + '" stroke-width="1.4"/>';
+  g += circle(24, 16, 8, BLUSH, false, 0).replace("<circle", '<circle opacity=".75"');
+  g += '<path d="M42 -2 q8 6 0 12" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2"/>';
+  if (o.sleep) g += '<path d="M16 -8 q7 6 14 0" stroke="' + INK + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  else { var bl = Math.abs(Math.sin(t * 0.9)) > 0.97 ? 0.2 : 1; g += E(24, -8, 6, 7.5 * bl, INK, 0) + circle(26, -11, 2.2, "#fff", false, 0) + line(18, -18, 30, -19, HAIRB, 2.4); }
+  if (o.cry) g += E(32, 22, 7, 6 + 2 * Math.abs(Math.sin(t * 8)), "#7a3a30", 1.6);
+  else if (o.smile) g += '<path d="M26 18 q8 8 14 -1" stroke="' + INK + '" stroke-width="2.4" fill="#c4535a" stroke-linecap="round"/>';
+  else g += '<path d="M28 22 q6 2 10 -1" stroke="' + INK + '" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+  if (o.worry) g += line(16, -22, 30, -16, INK, 2.2);
+  return g;
+}
+
 // ════════════════ المشاهد ════════════════
 // 0: أوعا تلبّس طفلك الرضيع جزمة… عارف ليه؟
-shot(0, camMove([320, 600, 1.0], [300, 640, 1.18]), function (u, d, t) {
-  var s = scene(t), P = SIT, bx = 250, by = FL + 10, bs = 1.25;
-  s += mama3(500, FL + 10, 1.15, t, { smile: u < 1.4, worry: u >= 1.4 });
+shot(0, camMove([320, 580, 1.0], [310, 600, 1.06]), function (u, d, t) {
+  var s = scene(t), P = SIT, bx = 240, by = FL + 10, bs = 1.05;
+  s += mama(500, FL + 10, 0.98, t, { stand: 1, smile: u < 1.4 });
   s += baby(bx, by, bs, P, t, { smile: 1 });
   var ft = footPos(bx, by, bs, P, "F"), p = ease((u - 0.2) / 1.0);
   s += babyShoe(lerp(560, ft[0] + 20, p), lerp(560, ft[1] - 10, p) - Math.sin(p * 3.14) * 60, 0.9, lerp(-20, 0, p));
   s += crossMark(ft[0] + 20, ft[1] - 20, 1.6, (u - 1.2) / 0.35) + tag("أوعا!", 320, 240, (u - 1.3) / 0.4, ORANGE, 40);
-  s += qMark(500, 380, (u - 1.8) / 0.4, t, 0.7);
+  s += qMark(400, 330, (u - 1.8) / 0.4, t, 0.6);
   return s;
 });
 // 1: طب جزمة صغيرة وشكلها حلو… ممكن تأذيه إزاي؟
@@ -703,9 +722,9 @@ shot(6, camMove([320, 520, 1.0], [320, 420, 1.3]), function (u, d, t) {
   return s;
 });
 // 7: والمشكلة إن البيبي مش هيقدر يقولك إن الجزمة ضيقة عليه
-shot(7, camMove([300, 620, 1.05], [280, 640, 1.15]), function (u, d, t) {
-  var s = scene(t), P = SIT, bx = 250, by = FL + 10, bs = 1.25;
-  s += mama3(500, FL + 10, 1.15, t, { smile: 1 });
+shot(7, camMove([320, 580, 1.0], [300, 600, 1.06]), function (u, d, t) {
+  var s = scene(t), P = SIT, bx = 240, by = FL + 10, bs = 1.05;
+  s += mama(500, FL + 10, 0.98, t, { stand: 1, smile: 1 });
   s += baby(bx, by, bs, P, t, { worry: 1 });
   var a = footPos(bx, by, bs, P, "F"), b = footPos(bx, by, bs, P, "B");
   s += shoeOnFoot(b[0], b[1], bs, SHOEPD) + shoeOnFoot(a[0], a[1], bs);
