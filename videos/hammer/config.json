@@ -1,0 +1,29 @@
+{
+ "style": "custom", "title": "", "sub": "", "brand": "", "music": true,
+ "keywords": {
+  "0": {"hammer,": "o", "black?": "o"},
+  "1": {"throbbing": "o"},
+  "2": {"fingertip": "b"},
+  "3": {"keratin,": "b", "half": "o"},
+  "4": {"bed.": "g"},
+  "5": {"blood": "b", "vessels,": "b"},
+  "6": {"bone": "g"},
+  "7": {"crushed": "o"},
+  "8": {"tear,": "o"},
+  "9": {"blue": "b", "bruise.": "b"},
+  "10": {"stretch,": "o", "nowhere": "o"},
+  "11": {"subungual": "b", "hematoma.": "b"},
+  "12": {"nerves": "g", "sensitive": "o"},
+  "13": {"heartbeat,": "o"},
+  "14": {"red,": "o", "black.": "o"},
+  "15": {"oxygen,": "b", "clots,": "g"},
+  "16": {"Ice": "b", "up": "o"},
+  "17": {"hole": "o", "seconds.": "g"},
+  "18": {"forward": "o"},
+  "19": {"three": "b", "millimeters": "b", "months": "o"},
+  "20": {"fall": "o", "new": "g"},
+  "21": {"dark": "o", "checked.": "o"},
+  "22": {"Bob": "b", "Marley": "b", "toenail": "o"},
+  "23": {"skin": "o", "cancer,": "o", "thirty-six.": "o"}
+ }
+}
