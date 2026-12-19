@@ -1,5 +1,5 @@
 // ليه الراجل بينام بعد العلاقة: مشهد لكل سطر (0 لـ22)، بستايل السكتش. العالم 640×1045، والكاميرا [x, y, zoom].
-// رسومات مشتركة: أوضة النوم بالليل bedroom() + الزوجين في السرير couple()، وقطاع الراس headPro() للهرمونات (السطور 3–9) مع كاس الكوكتيل cocktail().
+// رسومات مشتركة: أوضة النوم بالليل bedroom() + الزوجين في السرير couple()، وقطاع الراس headNew() للهرمونات (السطور 3–9) مع كاس الكوكتيل cocktail().
 var NIGHTW = "#3b4660", NIGHTF = "#5a5048", BEDC = "#8c6a4a", SHEETC = "#e9e4d6", BLANK = "#7e9cc4", BLANKD = "#5f7ea6", PILLOW = "#f4efe0";
 var BEDY = 640, SX = 340, SS = 2.8, WX = 232, WS = 2.6;   // سطح المرتبة، وحوض زيزو، وحوض الست
 var PRL = "#8a6bbf", OXT = "#e0708a", AVP = "#4f86c6", SER = "#e2b23c", END = "#7ea04a";
@@ -50,14 +50,57 @@ function ZH() { return [SX - 79 * SS, BEDY - 40]; }            // راس زيز�
 function WH(wl) { return [WX - 100 + 30 * (wl || 0), 438]; }    // راس الست
 function dim(k) { return '<rect x="-600" y="-600" width="1840" height="2300" fill="#10141c" opacity="' + f(0.5 * k) + '"/>'; }
 
+
+// ══ راس شرح جديدة (قطاع سهمي بشكل زيزو): كتاف بقميص أزرق وياقة، شعر قصير، ودن، والمخ متلوّن بفصوصه، وتحت المهاد والغدة النخامية واضحين ══
+var HNN = 0;
+function headNew(x, y, s, t, o) {
+  o = o || {}; var id = "hn" + (++HNN), g = "";
+  var HEAD = "M-46 300 L-40 200 C-150 186 -224 108 -226 -8 C-228 -150 -126 -236 8 -236 C134 -236 214 -160 220 -58 C222 -34 220 -20 226 -4 C234 16 246 36 258 60 C250 70 240 72 232 74 C236 88 234 100 228 110 C232 126 226 142 212 150 C206 176 190 196 160 200 C128 204 108 214 100 240 L96 300 Z";
+  var SK = "M-150 128 C-218 76 -216 -142 -122 -204 C-40 -250 112 -240 178 -154 C214 -104 214 -40 204 -2 C196 28 176 44 154 44 C126 44 112 62 102 84 L40 116 C0 144 -80 156 -150 128 Z";
+  var BR = "M-138 100 C-200 46 -196 -128 -112 -180 C-32 -224 100 -214 160 -140 C190 -100 192 -40 180 -10 C170 14 150 22 130 22 C106 22 92 40 80 60 C40 76 0 70 -30 80 C-70 96 -110 112 -138 100 Z";
+  g += '<defs><clipPath id="' + id + 'b"><path d="' + BR + '"/></clipPath></defs>';
+  // كتاف وقميص بياقة
+  g += shape("M-250 420 C-250 330 -170 290 -60 280 L120 280 C220 290 290 330 290 420 Z", SHIRT, true, 2.8);
+  g += shape("M-50 276 L20 330 L-20 360 L-70 290 Z", "#44698c", false, 2.2) + shape("M100 276 L40 330 L80 358 L118 290 Z", "#44698c", false, 2.2);
+  for (var b = 0; b < 2; b++) g += circle(30, 370 + b * 30, 4, INK, false, 0);
+  // الراس والرقبة
+  g += '<path d="' + HEAD + '" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2.8" stroke-linejoin="round"/><path d="' + HEAD + '" fill="url(#hatch)" opacity=".3"/>';
+  // شعر قصير بخصلات
+  g += '<path d="M-232 -10 C-238 -130 -160 -238 0 -246 C130 -250 204 -186 222 -110 C200 -120 190 -150 160 -166 C150 -150 130 -156 120 -176 C100 -160 70 -170 60 -190 C40 -172 0 -180 -14 -196 C-40 -176 -90 -180 -110 -196 C-130 -170 -170 -160 -190 -120 C-200 -80 -210 -40 -232 -10 Z" fill="' + HAIRC + '" stroke="' + INK + '" stroke-width="2.2"/>';
+  // الجمجمة رفيعة
+  g += '<path d="' + SK + '" fill="#f6f0e2" stroke="' + INK + '" stroke-width="2.6"/>';
+  // المخ بفصوصه
+  g += '<g clip-path="url(#' + id + 'b)">';
+  g += '<path d="M30 -260 L300 -260 L300 100 L70 100 L50 20 Z" fill="#f2c48d"/>';
+  g += '<path d="M30 -260 L50 20 L-60 -20 L-130 -260 Z" fill="#d9c6e8"/>';
+  g += '<path d="M-130 -260 L-60 -20 L-90 120 L-260 120 L-260 -260 Z" fill="#bcd6ea"/>';
+  g += '<path d="M-60 -20 L50 20 L70 100 L-90 120 Z" fill="#cfe2b8"/>';
+  ["M-170 -60 C-150 -90 -160 -120 -130 -140", "M-140 0 C-110 -30 -130 -60 -96 -84", "M-80 -160 C-50 -176 -20 -168 0 -192", "M70 -176 C96 -150 120 -166 140 -146", "M120 -100 C150 -80 156 -50 178 -48", "M90 -40 C110 -30 120 -10 150 -14", "M-40 -110 C-20 -90 0 -110 20 -94", "M-10 30 C10 20 30 34 50 30", "M-60 60 C-40 46 -20 60 0 52"].forEach(function (d) { g += '<path d="' + d + '" stroke="' + INK + '" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".45"/>'; });
+  g += '<path d="M40 -214 C30 -140 60 -60 50 20" stroke="' + INK + '" stroke-width="3" fill="none" stroke-dasharray="2 6" stroke-linecap="round" opacity=".7"/>';
+  g += '</g><path d="' + BR + '" fill="none" stroke="' + INK + '" stroke-width="2.8"/>';
+  // الجسم الجاسئ
+  g += '<path d="M-90 -14 C-70 -70 60 -84 104 -26 C76 -50 -46 -50 -70 -4 Z" fill="#fbf4ea" stroke="' + INK + '" stroke-width="2"/>';
+  // المخيخ بخطوط
+  g += E(-108, 108, 56, 34, "#e3a79c", 2.4);
+  for (var i = 0; i < 5; i++) g += '<path d="M' + (-156 + i * 6) + ' ' + (92 + i * 8) + ' q44 -14 94 0" stroke="#b96f66" stroke-width="2" fill="none"/>';
+  // جذع المخ والحبل الشوكي
+  g += '<path d="M-20 46 C-24 90 -16 112 -26 140 C-34 168 -38 200 -42 300 L-8 300 C-4 200 4 168 12 140 C22 110 20 86 18 50 Z" fill="#f0c49a" stroke="' + INK + '" stroke-width="2.4"/>';
+  // تحت المهاد والغدة النخامية
+  g += '<path d="M40 56 L54 76" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/>' + E(56, 84, 14, 10, "#e58fa8", 2.2) + E(38, 50, 22, 14, "#f6b5c8", 2.2) + '<ellipse cx="38" cy="50" rx="22" ry="14" fill="url(#hatch)" opacity=".4"/>';
+  // الوش: عين مقفولة مرتاحة وحاجب ودن
+  g += '<path d="M194 -4 q16 8 30 0" stroke="' + INK + '" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M196 2 l-3 6 M206 6 l-1 6 M216 5 l1 6" stroke="' + INK + '" stroke-width="1.4"/>';
+  g += '<path d="M190 -26 q18 -10 36 -2" stroke="' + HAIRC + '" stroke-width="6" fill="none" stroke-linecap="round"/>';
+  g += '<path d="M220 150 q8 5 14 -2" stroke="#9a5a4a" stroke-width="2.6" fill="none"/>';
+  return G(x, y, s, g);
+}
+
 // ══ قطاع الراس ══
 var HX = 300, HY = 450, HSC = 1.05;
 function hp(p) { return [HX + p[0] * HSC, HY + p[1] * HSC]; }
 var HYPO = [40, 52], FRONT = [140, -60];
 function brainView(t, o) {
-  o = o || {}; var s = paper() + headPro(HX, HY, HSC, t, {});
+  o = o || {}; var s = paper() + headNew(HX, HY, HSC, t, {});
   // الغدة النخامية وتحت المهاد
-  s += G(HX, HY, HSC, '<path d="M40 52 L52 74" stroke="' + INK + '" stroke-width="5"/>' + E(54, 82, 13, 9, "#d98aa0", 2) + E(40, 50, 18, 12, "#e6b4c8", 1.8));
   var src = hp(HYPO);
   if (o.glow) s += '<circle cx="' + f(src[0]) + '" cy="' + f(src[1]) + '" r="' + f(50 + 6 * Math.sin(t * 6)) + '" fill="url(#glowO)" opacity="' + f(o.glow) + '"/>';
   if (o.front != null) {   // مقدمة المخ: 1 منوّرة، 0 مطفية
@@ -150,7 +193,7 @@ shot(2, camMove([220, 520, 1.25], [200, 540, 1.15]), function (u, d, t) {
   s += op(1 - ease((u - 1.0) / 0.3), tag("كسلان؟", 180, 260, 1, BLUE, 28) + tag("مش مهتم؟", 260, 340, 1, ORANGE, 28) + crossMark(180, 260, 0.8, (u - 0.1) / 0.3) + crossMark(260, 340, 0.8, (u - 0.4) / 0.3));
   var ik = (u - 1.1) / 0.4;
   s += op(ease(ik), line(z[0], z[1] - 10, 220, 400, ORANGE, 3, ' stroke-dasharray="8 6"'));
-  s += inset(260, 330, 140, '<rect x="-200" y="-200" width="400" height="400" fill="' + PAPER + '"/>' + headPro(0, 20, 0.55, t, {}) + hormones(t * 1.2, [0, 1, 2, 3, 4], 1, 3), ik);
+  s += inset(260, 330, 140, '<rect x="-200" y="-200" width="400" height="400" fill="' + PAPER + '"/>' + headNew(0, 20, 0.55, t, {}) + hormones(t * 1.2, [0, 1, 2, 3, 4], 1, 3), ik);
   s += tag("كيمياء", 260, 520, (u - 1.5) / 0.4, OLIVE, 30) + sparkle(260, 330, t, ease(ik), 6, 120);
   return s;
 });
