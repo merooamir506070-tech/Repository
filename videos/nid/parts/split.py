@@ -7,7 +7,7 @@ lines = V.lines_of(D); SIZES = [5, 4, 4, 5, 4, 1]; SR = V.SR
 os.makedirs(D + "/build", exist_ok=True)
 T, frames, t, li = [], b"\x00\x00" * int(0.3 * SR), 0.3, 0
 # حدود مظبوطة بالإيد (بداية السكتة بالثانية) للأجزاء اللي التقسيم التلقائي غلط فيها
-FORCE = {1: [3.84, 8.34, 11.62, 14.26], 4: [4.52, 7.38, 11.07, 15.82]}
+FORCE = {1: [3.84, 8.34, 11.62, 14.26]}
 GAP = b"\x00\x00" * int(0.35 * SR)
 for p, n in enumerate(SIZES, 1):
     src = f"{D}/parts/p{p}.wav"
