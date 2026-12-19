@@ -1,0 +1,43 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- استايل ١ «ورق كريمي»: عنوان فوق + بوكس برتقالي مايل، رسمة الفيديو في كارت، شارة مدورة، وكبسولة تحت. -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#ede4cf}
+svg{position:absolute;inset:0}
+.t1{position:absolute;top:26px;left:0;right:0;text-align:center;font:900 36px/1.3 "Noto Sans Arabic";color:#2a2622}
+.t2{position:absolute;top:84px;left:0;right:0;text-align:center}
+.t2 span{display:inline-block;background:#c4532c;color:#fff;font:900 32px/1.45 "Noto Sans Arabic";padding:0 16px 6px;border:3px solid #2a2622;border-radius:8px;box-shadow:4px 4px 0 #2a2622;transform:rotate(-2deg)}
+.pill{position:absolute;bottom:34px;left:0;right:0;text-align:center}
+.pill span{display:inline-block;background:#f8f2e4;color:#2a2622;font:900 23px/1.5 "Noto Sans Arabic";padding:2px 20px 6px;border:3px solid #2a2622;border-radius:30px;box-shadow:4px 4px 0 #2a2622}
+</style></head><body><div class="c" id="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+</defs><rect width="360" height="640" fill="url(#grid)"/><g id="g"></g></svg>
+<div class="t1">أوعى تشد السيفون</div>
+<div class="t2"><span>والغطا مفتوح!</span></div>
+<div class="pill"><span>الرذاذ بيوصل لوشك!</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:24},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 2.4, w = "";
+// الكارت: الحمام، زيزو واقف جنب التواليت والغطا مفتوح، وسحابة الرذاذ والجراثيم طالعة لفوق وشه
+var zx = TX0 - 60, cx = (TX0 + TX1) / 2;
+var up = bath(t, { lid: 0 }) + zizoAt(zx, ZHY, POSE.STAND, {});
+up += plume(cx, RIM, 1.5 * PXM, 420, t, 140, 1, DROP) + plume(cx, RIM, 1.5 * PXM, 380, t + 5, 26, 1, "#c9d46a");
+up += virus(cx - 60, RIM - 250, 11, t) + bact(cx + 50, RIM - 190, 0.8, 30) + virus(cx + 20, RIM - 330, 9, t + 1) + bact(cx - 20, RIM - 120, 0.7, -20) + virus(zx + 70, RIM - 300, 8, t + 2);
+var face = jw(zx, ZHY, MS, POSE.STAND, "C");
+up += ring(face[0] + 8, face[1], 50, t, 1) + ruler(624, RIM, 1.5, 1, ORANGE);
+up += '<path d="M' + (zx - 40) + ' ' + (RIM - 1.5 * PXM) + ' L640 ' + (RIM - 1.5 * PXM) + '" stroke="' + ORANGE + '" stroke-width="3" stroke-dasharray="10 8"/>';
+up += tag("متر ونص", 548, RIM - 1.5 * PXM - 36, 1, ORANGE, 22);
+var sc = 0.68, ox = 160, oy = 375, X = 20, Y = 160, W = 320, H = 380;
+w += '<rect x="' + (X + 5) + '" y="' + (Y + 6) + '" width="' + W + '" height="' + H + '" rx="14" fill="#2a2622"/>';
+w += '<clipPath id="ct"><rect x="' + X + '" y="' + Y + '" width="' + W + '" height="' + H + '" rx="14"/></clipPath><g clip-path="url(#ct)"><g transform="translate(' + (X - ox * sc) + ' ' + (Y - oy * sc) + ') scale(' + sc + ')">' + up + '</g></g>';
+w += '<rect x="' + X + '" y="' + Y + '" width="' + W + '" height="' + H + '" rx="14" fill="none" stroke="#2a2622" stroke-width="3"/>';
+// شارة مدورة: فرشة السنان والجراثيم عليها
+var b = circle(0, 0, 46, "#f8f2e4", false, 3) + G(0, 30, 0.55, brushCup(0, 0, 1, { dirty: 1 })) + bact(-18, -24, 0.4, 30) + virus(18, -18, 4.5, t);
+w += '<g transform="translate(66 478)">' + b + '</g>';
+document.getElementById("g").innerHTML = w;
+</script></body></html>
