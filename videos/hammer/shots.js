@@ -293,7 +293,7 @@ function bench(t, u, hitAt) {
   s += R(472, 600, 12, 176, STEELC, 2) + R(452, 590, 52, 14, STEELD, 2.2, 3);
   // hand: palm + finger on the plank
   var hk = u > hitAt ? ease((u - hitAt) / 0.4) : 0, sh = u > hitAt && u < hitAt + 0.35 ? 6 * Math.sin(u * 80) : 0;
-  var hand = G(118, 417, 0.55, fingerSec(t, { solid: 1, spot: hk })) + shape("M-120 610 C-40 590 40 600 80 640 C96 690 90 760 60 776 L-120 778 Z", SKN, false, 2.6) +
+  var hand = G(96, 396, 0.6, fingerSec(t, { solid: 1, spot: hk })) + shape("M-120 610 C-40 590 40 600 80 640 C96 690 90 760 60 776 L-120 778 Z", SKN, false, 2.6) +
     shape("M30 620 C60 600 100 600 130 612 C140 626 130 640 110 644 C80 648 50 646 30 640 Z", SKN, false, 2.2) + R(-140, 640, 40, 140, "#4f7aa0", 2.4, 8);
   s += G(sh, 0, 1, hand);
   // spot appears on the nail after the hit

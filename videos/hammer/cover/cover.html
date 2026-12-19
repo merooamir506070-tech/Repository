@@ -1,0 +1,44 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- Cover style 3 (night): navy sky + stars, the video's drawing lit for night, white title with the key phrase in orange, grey sub-line, glowing badge in a bottom corner. -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:linear-gradient(#0e1220,#2a2f45)}
+svg{position:absolute;inset:0}
+.t{position:absolute;left:14px;right:14px;top:34px;text-align:center;font:900 35px/1.2 "Noto Sans Arabic",sans-serif;color:#fff;text-shadow:3px 3px 0 #000}
+.t .o{color:#ff8a3a}
+.s{position:absolute;left:20px;right:20px;top:132px;text-align:center;font:700 17px/1.35 "Noto Sans Arabic",sans-serif;color:#c9ccd6}
+</style></head><body><div class="c">
+<svg viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowR" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff4a3a" stop-opacity=".8"/><stop offset="1" stop-color="#ff4a3a" stop-opacity="0"/></radialGradient>
+<filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4"/></filter>
+</defs><g id="g"></g></svg>
+<div class="t">Why does your<br>nail <span class="o">turn BLACK?</span></div>
+<div class="s">One hit with a hammer… and blood gets trapped under it</div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:24},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 2.2, w = "";
+for (var i = 0; i < 46; i++) { var x = hash(i) * 360, y = hash(i + 50) * 330, r = 0.5 + hash(i + 9) * 1.6; w += '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" fill="#fff" opacity="' + f(0.3 + hash(i + 3) * 0.7) + '"/>'; }
+w += '<path d="M322 236 a22 22 0 1 0 14 38 a18 18 0 1 1 -14 -38 Z" fill="#f3e6b8" opacity=".9"/>';
+// the scene: hand on the bench, hammer just hit, at night with a warm lamp glow
+var sc = 0.56, sx = 0, sy = 230 - 380 * sc;
+var g = '<ellipse cx="380" cy="640" rx="380" ry="300" fill="url(#glowW)" opacity=".45"/>';
+g += R(-600, 775, 1840, 400, "#7a5a3a", 2.6) + '<rect x="-600" y="775" width="1840" height="400" fill="url(#hatch)"/>';
+for (var j = 0; j < 6; j++) g += '<path d="M' + (-40 + j * 130) + ' 800 q40 8 90 0 q30 -6 60 4" stroke="#5e442b" stroke-width="2" fill="none"/>';
+g += R(472, 600, 12, 176, STEELC, 2) + R(452, 590, 52, 14, STEELD, 2.2, 3);
+g += '<ellipse cx="360" cy="650" rx="120" ry="60" fill="url(#glowR)"/>';
+g += G(96, 396, 0.6, fingerSec(t, { solid: 1, spot: 1 })) + shape("M-120 610 C-40 590 40 600 80 640 C96 690 90 760 60 776 L-120 778 Z", SKN, false, 2.6) +
+     shape("M30 620 C60 600 100 600 130 612 C140 626 130 640 110 644 C80 648 50 646 30 640 Z", SKN, false, 2.2);
+g += hammerAt(360, 646, 2, 0.9) + stars(360, 560, t, 1, 7);
+w += '<g transform="translate(' + f(sx) + ' ' + f(sy) + ') scale(' + sc + ')">' + g + '</g>';
+// glowing badge bottom-right: the section with the trapped blood
+var bx = 286, by = 562, br = 58, bs = 0.42;
+w += '<circle cx="' + bx + '" cy="' + by + '" r="' + (br + 26) + '" fill="url(#glowO)"/>';
+w += '<clipPath id="bc"><circle cx="' + bx + '" cy="' + by + '" r="' + br + '"/></clipPath><g clip-path="url(#bc)"><rect x="0" y="0" width="360" height="640" fill="' + PAPER + '"/><g transform="translate(' + f(bx - 470 * bs) + ' ' + f(by - 470 * bs) + ') scale(' + bs + ')">' + fingerSec(t, { blood: 0.9, col: 2 }) + '</g></g>';
+w += '<circle cx="' + bx + '" cy="' + by + '" r="' + br + '" fill="none" stroke="#ff8a3a" stroke-width="4"/>';
+document.getElementById("g").innerHTML = w;
+</script></body></html>
