@@ -43,7 +43,7 @@ function couple(t, o) {
   var ZP = lerpPose(POSE.LIE, POSE.HOLD, hug);
   s += person(SX, BEDY - 13 * SS + br, SS, ZP, { who: "zizo", eyes: (o.zs || 0) > 0.5 ? 0 : 1, mouth: o.yawn ? 1 : 0 });
   s += blanket(t);
-  if ((o.zs || 0) > 0.5) s += zzz(150, BEDY - 120, t, 1, "#cfe0ff");
+  if ((o.zs || 0) > 0.5 && !o.noZ) s += zzz(150, BEDY - 120, t, 1, "#cfe0ff");
   return s;
 }
 function ZH() { return [SX - 79 * SS, BEDY - 40]; }            // راس زيزو نايم

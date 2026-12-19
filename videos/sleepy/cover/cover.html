@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
-<!-- غلاف استايل ٢ (قبل/بعد): فوق كريمي «في الحلم» بيقع من فوق العمارة، تحت كحلي «على السرير» بيصحى مخضوض، وبوكس برتقالي في النص -->
+<!-- غلاف استايل ٢ (قبل/بعد): فوق كريمي «كسلان؟» هو نايم وهي صاحية، تحت كحلي «هرمونات ✓» قطاع الراس بالهرمونات وكاس الكوكتيل، وبوكس برتقالي في النص -->
 <style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#24304a}
 svg{position:absolute;inset:0}
 .lt{position:absolute;top:16px;right:16px;font:900 26px/1.3 "Noto Sans Arabic";color:#2a2622;background:#f8f2e4;border:2.4px solid #2a2622;border-radius:24px;padding:0 14px 4px}
@@ -14,24 +14,25 @@ svg{position:absolute;inset:0}
 <radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
 <clipPath id="ct"><rect x="0" y="0" width="360" height="320"/></clipPath><clipPath id="cb"><rect x="0" y="320" width="360" height="320"/></clipPath>
 </defs><g id="g"></g></svg>
-<div class="lt">في الحلم…</div>
-<div class="lb">على السرير!</div>
-<div class="mid"><span>حلم الوقعة… بينقذك من الموت؟</span></div>
+<div class="lt">كسلان؟ ✗</div>
+<div class="lb">هرمونات ✓</div>
+<div class="mid"><span>ليه الراجل بينام على طول؟</span></div>
 </div>
 <script>window.TIMING={duration:120,lines:Array.from({length:23},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
 <script src="../style/helpers.js"></script><script src="../shots.js"></script>
 <script>
 var t = 1.3, up = "", dn = "", K = 360 / 640;
-// فوق: ورق كريمي، عمارات سكتش، وزيزو بيقع من الحافة
+// فوق: ورق كريمي، السرير، هو نايم وهي صاحية بتبصله
 up += '<rect width="360" height="320" fill="#f6e7c8"/><rect width="360" height="320" fill="url(#hatch)" opacity=".5"/>';
-var w = "";
-[[380, 140, 260], [520, 130, 330], [-60, 170, 360]].forEach(function (b) { w += R(b[0], 640 - b[2], b[1], 600, "#d9cdb2", 2.4, 0); for (var r = 0; r < 6; r++) for (var c = 0; c < 3; c++) w += R(b[0] + 16 + c * 40, 670 - b[2] + r * 60, 24, 32, "#c9bb9c", 1.6, 2); });
-w += R(-200, 330, 330, 800, "#b9ad94", 2.6, 0) + '<rect x="-200" y="330" width="330" height="800" fill="url(#hatch)" opacity=".6"/>' + R(-200, 306, 340, 26, "#cfc3a8", 2.6, 2);
-w += faller(330, 330, 2.0, t, -20);
-w += qMark(110, 190, 1, t, 0.85);
-up += G(0, -20, K, w);
-// تحت: كحلي، أوضة النوم وهو قايم مخضوض
-var b = bedroom(t, { clock: 0 }) + sleeper(t, { up: 0.8, eyes: 1, mouth: 1 }) + shake(210, 470, 1, t) + tag("!", 150, 330, 1, ORANGE, 60);
-dn += '<rect y="320" width="360" height="320" fill="#24304a"/>' + G(0, 320 - 270 * K, K, b);
+var w = R(40, BEDY - 170, 34, 350, BEDC, 2.6, 6) + R(60, BEDY, 560, 50, SHEETC, 2.6, 10) + R(60, BEDY + 50, 560, 70, BEDC, 2.6, 4) + '<rect x="60" y="' + (BEDY + 50) + '" width="560" height="70" fill="url(#hatch)" opacity=".5"/>';
+w += G(112, BEDY - 70, 1, E(0, 0, 40, 64, PILLOW, 2.4), -18) + E(122, BEDY - 8, 62, 22, PILLOW, 2.4) + couple(t, { zs: 1, noZ: 1 }) + shape('M440 ' + (BEDY - 60) + ' C470 ' + (BEDY - 150) + ' 580 ' + (BEDY - 160) + ' 680 ' + (BEDY - 150) + ' L680 ' + (BEDY + 60) + ' L440 ' + (BEDY + 60) + ' Z', BLANK, true, 2.6) + zzz(250, BEDY - 40, t, 1, BLUE);
+w += qMark(330, 380, 1, t, 1.1) + crossMark(520, 420, 1.3, 1);
+up += G(0, 300 - 760 * K, K, w);
+// تحت: كحلي، قطاع الراس الجديد والهرمونات طالعة، وكاس الكوكتيل مليان
+var hx = 165, hy = 438, hs = 0.42, d = '<circle cx="' + (hx + 17) + '" cy="' + (hy + 22) + '" r="60" fill="url(#glowO)"/>';
+for (var i = 0; i < 26; i++) { var a = hash(i) * 6.283, r = 16 + hash(i + 50) * 58; d += hShape(i % 5, hx + 17 + Math.cos(a) * r * 1.1, hy + 22 + Math.sin(a) * r * 0.75 - 10, 0.75); }
+dn += '<rect y="320" width="360" height="320" fill="#24304a"/>';
+for (var k = 0; k < 16; k++) dn += circle(10 + hash(k + 9) * 340, 330 + hash(k + 30) * 300, 1.6, "#fff8d8", false, 0);
+dn += headNew(hx, hy, hs, t, {}) + d + cocktail(305, 600, 0.42, t, 5, 1) + check(305, 400, 1);
 document.getElementById("g").innerHTML = '<g clip-path="url(#ct)">' + up + '</g><g clip-path="url(#cb)">' + dn + '</g><path d="M0 320 H360" stroke="#fff" stroke-width="3"/>';
 </script></body></html>
