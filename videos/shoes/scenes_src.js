@@ -33,14 +33,19 @@ function footSec(x, y, s, t, o) {
   if ((o.fat || 0) > 0) g += op(o.fat, shape("M-150 0 C-110 " + f(-24 - 10 * o.fat) + " 20 " + f(-30 - 10 * o.fat) + " 120 0 C40 6 -100 6 -150 0 Z", FATC, true, 2));
   // العضم/الغضروف: [cx, cy, rx, ry, rot, نسبة العضم وقت الولادة]
   var B = [[-108, -232, 30, 66, 0, 0.55], [-112, -128, 44, 28, -10, 0.38], [-160, -58, 56, 38, -6, 0.42], [-46, -92, 24, 20, -20, 0], [4, -72, 24, 18, -18, 0], [-80, -40, 22, 18, 0, 0], [82, -46, 64, 15, -14, 0.5], [158, -30, 18, 11, -6, 0.3], [194, -26, 14, 10, -4, 0.25], [222, -22, 11, 9, 0, 0.2]];
-  var curl = clamp(o.curl || 0) * 0.6 + pr * 0.5;
+  var curl = clamp(o.curl || 0) * 0.8 + pr * 0.5, tb = "";
   for (var i = 0; i < B.length; i++) {
-    var b = B[i], toe = i >= 7, cx = b[0] * (toe ? sq : 1), cy = b[1] + (toe ? -curl * (i - 6) * 8 : 0) - (i >= 3 && i <= 6 ? lift * 0.7 : 0), rot = b[4] + (toe ? curl * 22 * (i - 6) : 0);
+    var b = B[i], toe = i >= 7, cx = b[0] * (toe ? sq : 1), cy = b[1] - (i >= 3 && i <= 6 ? lift * 0.7 : 0), rot = b[4];
     var cart = '<ellipse cx="0" cy="0" rx="' + b[2] + '" ry="' + b[3] + '" fill="' + CART + '" stroke="' + CARTD + '" stroke-width="2.2" opacity=".95"/>';
     var k = clamp(b[5] + (1 - b[5]) * clamp(oss * 1.25 - (b[5] ? 0 : 0.15 + i * 0.03)));
     var bone = k > 0.02 ? '<ellipse cx="0" cy="0" rx="' + f(b[2] * k) + '" ry="' + f(b[3] * k) + '" fill="' + BONE + '" stroke="' + INK + '" stroke-width="2"/><ellipse cx="0" cy="0" rx="' + f(b[2] * k) + '" ry="' + f(b[3] * k) + '" fill="url(#hatch)" opacity=".35"/>' : "";
-    g += G(cx, cy, 1, (k < 0.99 ? cart : "") + bone, rot);
+    if (toe) tb += G(cx, cy, 1, (k < 0.99 ? cart : "") + bone, rot); else g += G(cx, cy, 1, (k < 0.99 ? cart : "") + bone, rot);
   }
+  // الصوابع (جلد): صباع كبير وتحته باقي الصوابع، وبتتني لتحت لما تمسك
+  var PX = 150 * sq, PY = -30, ang = curl * 26;
+  var ts = E(186 * sq, -58, 26, 20, SKINS, 2.2) + E(214 * sq, -54, 24, 19, SKINS, 2.2) + E(240 * sq, -44, 20, 16, SKINS, 2.2) + E(200 * sq, -72, 7, 5, NAIL, 1.2) + E(228 * sq, -68, 7, 5, NAIL, 1.2) + E(252 * sq, -56, 6, 4, NAIL, 1.2);
+  ts += E(222 * sq, -24, 44, 28, SKINB, 2.8) + E(254 * sq, -38, 13, 8, NAIL, 1.6) + '<path d="M' + f(196 * sq) + ' -4 q14 5 30 0 M' + f(190 * sq) + ' -40 q6 6 0 14" stroke="#e3a98a" stroke-width="1.8" fill="none"/>';
+  g += '<g transform="rotate(' + f(ang) + ' ' + f(PX) + ' ' + PY + ')">' + ts + tb + '</g>';
   // الأعصاب تحت النعل
   var nv = clamp(o.nerve || 0);
   if (nv > 0) {
@@ -318,11 +323,11 @@ shot(12, camMove([320, 560, 1.0], [320, 520, 1.04]), function (u, d, t) {
   return s;
 });
 // 13: والصوابع بتمسك في الأرض، فالعضلات الصغيرة اللي في القدم بتقوى
-shot(13, camMove([340, 600, 1.05], [360, 600, 1.12]), function (u, d, t) {
+shot(13, camMove([390, 620, 1.3], [440, 630, 1.55]), function (u, d, t) {
   var s = paper() + floorUnder(320, 692, 600, "rough", t), c = 0.5 + 0.5 * Math.sin(t * 3.4);
   s += footSec(300, 680, 1.05, t, { oss: 0.1, curl: c * ease(u / 0.6), mus: ease((u - 1.4) / 1.4), curlOn: 1 });
-  s += label(520, 640, 560, 450, "الصوابع بتمسك", BLUE, ease((u - 0.3) / 0.6)) + label(300, 645, 200, 860, "العضلات", BLOOD, ease((u - 1.6) / 0.6));
-  s += tag("بتقوى 💪", 380, 270, (u - 2.4) / 0.4, OLIVE, 28);
+  s += label(530, 650, 470, 470, "الصوابع بتمسك", BLUE, ease((u - 0.3) / 0.6)) + label(380, 655, 330, 790, "العضلات", BLOOD, ease((u - 1.6) / 0.6));
+  s += tag("بتقوى 💪", 520, 790, (u - 2.4) / 0.4, OLIVE, 28);
   return s;
 });
 // 14: لكن الجزمة الجامدة بتعزل ده كله، كأنه بيتعلم المشي وهو لابس جوانتي في رجله
