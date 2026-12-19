@@ -527,7 +527,7 @@ function babyShoe(x, y, s, rot, o) {
 // جزمة صغيرة على رجل البيبي في الأوضة (فوق إليبس الرجل)
 function shoeOnFoot(x, y, s, col) { return G(x, y, s, shape("M-18 6 C-20 -6 -14 -14 -4 -14 C8 -14 16 -8 22 -2 C26 2 24 8 20 8 Z", col || SHOEP, false, 2) + R(-20, 5, 46, 6, SOLE, 1.6, 3)); }
 function sockOnFoot(x, y, s, col) { return G(x, y, s, shape("M-20 8 C-22 -6 -14 -14 -2 -14 C10 -14 18 -8 22 0 C24 6 20 10 14 10 L-18 10 Z", col || SOCK, false, 2) + R(-22, -22, 18, 14, col || SOCK, 1.8, 4) + line(-20, -18, -6, -18, "#fff", 2)); }
-function footPos(x, y, s, P, which) { var q = which === "B" ? P.ftB : P.ftF; return [x + (q[0] + 6) * s, y + (q[1] - 2) * s]; }
+function footPos(x, y, s, P, which) { s *= BSC; var q = which === "B" ? P.ftB : P.ftF; return [x + (q[0] + 6) * s, y + (q[1] - 2) * s]; }
 
 // ── قطاع جانبي لرجل البيبي (الكعب شمال، الصوابع يمين، النعل y=0) ──
 // o: oss 0..1 (الغضروف بيتحول لعضم)، nerve 0..1، nervOff، mus 0..1، curl 0..1 (الصوابع بتمسك)، press 0..1 (جزمة ضاغطة)، shoe 0..1، stiff، arch 0..1 (القوس)، fat 0..1، glove 0..1، floor ("flat"|"rough"|"tilt")، grow
@@ -641,14 +641,16 @@ function scene(t, o) {
   return s;
 }
 
+var BSC = 0.85, baby0 = baby;
+baby = function (x, y, s, P, t, o) { return baby0(x, y, s * BSC, P, t, o); };
 // ── البيبي الجديد: شعر غامق كيرلي، بيبي أصفر مخطط، عيون أكبر ──
 ONES = "#f2c14e"; ONESD = "#d4a23a"; HAIRB = "#3a2418"; DIAP = "#fbf6ea";
 function babyHead(o, t) {
   var g = "";
   g += circle(-10, 4, 11, SKINB, false, 2);
   g += circle(0, 0, 44, SKINB, false, 2.4);
-  for (var i = 0; i < 7; i++) { var a = -2.7 + i * 0.36; g += circle(Math.cos(a) * 36, Math.sin(a) * 36 - 4, 13, HAIRB, false, 1.6); }
-  g += '<path d="M-38 -12 C-30 -44 20 -50 36 -26 C16 -34 -10 -30 -38 -12 Z" fill="' + HAIRB + '" stroke="' + INK + '" stroke-width="1.4"/>';
+  g += '<path d="M-44 0 C-50 -40 -14 -56 16 -50 C36 -46 46 -32 42 -18 C30 -32 4 -36 -14 -28 C-28 -22 -36 -12 -44 0 Z" fill="' + HAIRB + '" stroke="' + INK + '" stroke-width="1.6"/>';
+  g += '<path d="M-26 -42 q-6 -12 6 -14 q10 0 6 10 M-4 -50 q-4 -12 8 -12 q10 2 4 12 M18 -46 q2 -12 12 -8 q8 6 0 12" stroke="' + HAIRB + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
   g += circle(24, 16, 8, BLUSH, false, 0).replace("<circle", '<circle opacity=".75"');
   g += '<path d="M42 -2 q8 6 0 12" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2"/>';
   if (o.sleep) g += '<path d="M16 -8 q7 6 14 0" stroke="' + INK + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
@@ -727,7 +729,7 @@ shot(7, camMove([320, 580, 1.0], [300, 600, 1.06]), function (u, d, t) {
   s += mama(500, FL + 10, 0.98, t, { stand: 1, smile: 1 });
   s += baby(bx, by, bs, P, t, { worry: 1 });
   var a = footPos(bx, by, bs, P, "F"), b = footPos(bx, by, bs, P, "B");
-  s += shoeOnFoot(b[0], b[1], bs, SHOEPD) + shoeOnFoot(a[0], a[1], bs);
+  s += shoeOnFoot(b[0], b[1], bs * BSC, SHOEPD) + shoeOnFoot(a[0], a[1], bs * BSC);
   s += cry(a[0] + 6, a[1] - 10, ease((u - 0.6) / 0.4), t);
   s += pbub(230, 430, (u - 0.8) / 0.4, card(-80, -46, 160, 92) + T(Math.floor(t * 3) % 2 ? "…" : "؟", 0, 16, 48, GREY, 900));
   s += tag("مش هيقدر يقولك", 320, 220, (u - 1.2) / 0.4, ORANGE, 28);
@@ -775,10 +777,10 @@ shot(12, camMove([320, 560, 1.0], [320, 520, 1.04]), function (u, d, t) {
   var s = scene(t), bx = 260, by = FL + 10, bs = 1.3, P = STAND;
   var lean = Math.sin(t * 3) * 6 * (1 - ease((u - 1.4) / 1.2));
   s += G(bx, by, 1, baby(0, 0, bs, P, t, { smile: u > 1.8 }), lean);
-  var a = footPos(bx, by, bs, P, "F"), hd = [bx + P.hd[0] * bs, by + P.hd[1] * bs];
+  var a = footPos(bx, by, bs, P, "F"), hd = [bx + P.hd[0] * bs * BSC, by + P.hd[1] * bs * BSC];
   var path = [[a[0], a[1] - 4], [bx + 16, by - 120], [bx + 10, by - 260], [hd[0], hd[1]]];
   s += op(ease((u - 0.2) / 0.4), '<path d="' + smooth(path) + '" stroke="' + NERV + '" stroke-width="4" fill="none" stroke-dasharray="8 8"/>' + flow(path, t, 5, NERV, 0.6, 7));
-  s += pbub(hd[0] + 4, hd[1] - 6, (u - 0.6) / 0.4, E(0, 0, 34, 26, "#f2b8c6", 2.2) + '<path d="M-24 -4 q8 -10 16 0 q8 -10 16 0 q8 -10 14 0" stroke="#b86a80" stroke-width="2" fill="none"/>' + circle(0, 0, 40, "none", false, 0).replace('stroke="' + INK + '" stroke-width="0"', 'stroke="' + NERV + '" stroke-width="' + f(2 + 2 * Math.sin(t * 6)) + '"'));
+  s += pbub(hd[0] + 90, hd[1] - 70, (u - 0.6) / 0.4, E(0, 0, 34, 26, "#f2b8c6", 2.2) + '<path d="M-24 -4 q8 -10 16 0 q8 -10 16 0 q8 -10 14 0" stroke="#b86a80" stroke-width="2" fill="none"/>' + circle(0, 0, 40, "none", false, 0).replace('stroke="' + INK + '" stroke-width="0"', 'stroke="' + NERV + '" stroke-width="' + f(2 + 2 * Math.sin(t * 6)) + '"'));
   s += seesaw(480, 600, 150, Math.sin(t * 3) * (1 - ease((u - 1.4) / 1.2)), t) + tag("التوازن", 480, 720, (u - 1.4) / 0.4, OLIVE, 30);
   return s;
 });
@@ -812,7 +814,7 @@ shot(16, camMove([300, 620, 1.0], [270, 660, 1.2]), function (u, d, t) {
   var s = scene(t, { snow: 1 }), bx = 300, by = FL + 10, bs = 1.3, P = SIT;
   s += baby(bx, by, bs, P, t, { smile: 1 });
   var a = footPos(bx, by, bs, P, "F"), b = footPos(bx, by, bs, P, "B"), k = ease((u - 0.8) / 0.6);
-  if (k > 0) s += op(k, sockOnFoot(b[0], b[1] - (1 - k) * 60, bs, SOCKD) + sockOnFoot(a[0], a[1] - (1 - k) * 60, bs));
+  if (k > 0) s += op(k, sockOnFoot(b[0], b[1] - (1 - k) * 60, bs * BSC, SOCKD) + sockOnFoot(a[0], a[1] - (1 - k) * 60, bs * BSC));
   s += tag("❄ برد", 125, 260, (u - 0.1) / 0.4, BLUE, 24) + tag("شراب", 470, 380, (u - 1.0) / 0.4, BLUE, 28) + tag("بوت قماش طري", 440, 470, (u - 1.9) / 0.4, OLIVE, 26);
   s += sparkle(a[0], a[1] - 10, t, ease((u - 1.3) / 0.4), 5, 70);
   return s;
