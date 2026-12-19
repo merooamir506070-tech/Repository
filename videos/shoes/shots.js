@@ -132,13 +132,13 @@ function baby(x, y, s, P, t, o) {
   o = o || {}; var g = "", xr = clamp(o.xray || 0);
   var limb = function (a, b, c, w, col) { return tube([a, b, c], w, col); };
   var body = "";
-  body += limb(P.hip, P.knB, P.ftB, 24, ONESD) + E(P.ftB[0] + 6, P.ftB[1] - 2, 14, 10, SKINB, 2);
+  body += limb(P.hip, P.knB, P.ftB, 24 * (o.legW || 1), ONESD) + E(P.ftB[0] + 6, P.ftB[1] - 2, 14, 10, SKINB, 2);
   body += limb(P.sh, P.elB, P.haB, 17, ONESD) + circle(P.haB[0], P.haB[1], 9, SKINB, false, 1.8);
   var S = crPts([P.hip, P.s1, P.s2, P.nk], 6);
   body += tube(S, 58, ONES) + '<path d="' + smooth(S) + '" stroke="url(#hatch)" stroke-width="56" fill="none" stroke-linecap="round"/>';
   body += circle(P.hip[0], P.hip[1], 30, DIAP, false, 2.2);
   body += tube([P.nk, lp(P.nk, P.hd, 0.5)], 22, SKINB);
-  body += limb(P.hip, P.knF, P.ftF, 25, ONES) + E(P.ftF[0] + 6, P.ftF[1] - 2, 15, 10, SKINB, 2);
+  body += limb(P.hip, P.knF, P.ftF, 25 * (o.legW || 1), ONES) + E(P.ftF[0] + 6, P.ftF[1] - 2, 15, 10, SKINB, 2);
   var a = Math.atan2(P.hd[1] - P.nk[1], P.hd[0] - P.nk[0]) * 57.3 + 90;
   body += G(P.hd[0], P.hd[1], 1, babyHead(o, t), a);
   var front = limb(P.sh, P.elF, P.haF, 18, ONES) + circle(P.haF[0], P.haF[1], 10, SKINB, false, 2);
@@ -684,6 +684,20 @@ function babyHead(o, t) {
   return g;
 }
 
+// ── بيبي واقف برجلين مليانين ورجل حقيقية من الجنب ──
+var STAND2 = { hip: [0, -122], s1: [0, -154], s2: [0, -184], nk: [0, -212], hd: [4, -258], sh: [2, -200], elF: [14, -164], haF: [26, -132], elB: [-6, -164], haB: [-2, -130], knF: [16, -66], ftF: [22, -16], knB: [-14, -66], ftB: [-20, -16] };
+function bareFoot(x, y, s, col) {   // رجل بيبي من الجنب، الصوابع ناحية +x، y = الأرض
+  var g = shape("M-16 -22 C-24 -20 -26 -4 -20 0 L30 0 C38 0 40 -8 34 -12 C26 -16 14 -16 4 -22 C-2 -26 -10 -26 -16 -22 Z", col || SKINB, false, 2.2);
+  g += '<path d="M22 -12 q4 -4 8 0 M14 -14 q4 -4 8 0" stroke="' + INK + '" stroke-width="1.4" fill="none"/>' + '<path d="M-14 -6 q10 4 24 2" stroke="#e3a98a" stroke-width="1.6" fill="none"/>';
+  return G(x, y, s, g);
+}
+function babyStand(x, y, s, t, o) {
+  var k = s * BSC, P = STAND2; o = o || {}; o.legW = 1.4; var g = baby(x, y, s, P, t, o);
+  g += bareFoot(x + (P.ftB[0] - 2) * k, y, k * 1.05, SKINS) + bareFoot(x + (P.ftF[0] - 2) * k, y, k * 1.1);
+  return g;
+}
+function standFoot(x, y, s, which) { var k = s * BSC, q = which === "B" ? STAND2.ftB : STAND2.ftF; return [x + (q[0] + 6) * k, y - 4]; }
+
 // ════════════════ المشاهد ════════════════
 // 0: أوعا تلبّس طفلك الرضيع جزمة… عارف ليه؟
 shot(0, camMove([320, 600, 1.0], [320, 640, 1.12]), function (u, d, t) {
@@ -785,8 +799,8 @@ shot(9, camMove([320, 540, 1.0], [320, 470, 1.12]), function (u, d, t) {
 // 10: وكمان رجل البيبي هي اللي بيحس بيها الأرض
 shot(10, camMove([320, 600, 1.0], [300, 700, 1.25]), function (u, d, t) {
   var s = scene(t), bx = 300, by = FL + 30, bs = 1.3;
-  s += baby(bx, by, bs, STAND, t, { smile: 1 });
-  var a = footPos(bx, by, bs, STAND, "F"), b = footPos(bx, by, bs, STAND, "B");
+  s += babyStand(bx, by, bs, t, { smile: 1 });
+  var a = standFoot(bx, by, bs, "F"), b = standFoot(bx, by, bs, "B");
   for (var i = 0; i < 3; i++) { var p = wrap(t * 0.8 + i / 3, 0, 1); s += op(ease((u - 0.4) / 0.4) * (1 - p), E((a[0] + b[0]) / 2, a[1] + 14, 30 + p * 110, 6 + p * 20, "none", 0).replace('stroke="' + INK + '" stroke-width="0"', 'stroke="' + NERV + '" stroke-width="4"')); }
   s += tag("بيحس بالأرض", 450, 330, (u - 0.8) / 0.4, OLIVE, 30);
   return s;
@@ -802,10 +816,10 @@ shot(11, camMove([320, 600, 1.0], [320, 620, 1.04]), function (u, d, t) {
 });
 // 12: والمخ بياخد الإحساس ده ويتعلم منه التوازن
 shot(12, camMove([320, 560, 1.0], [320, 520, 1.04]), function (u, d, t) {
-  var s = scene(t), bx = 260, by = FL + 10, bs = 1.3, P = STAND;
+  var s = scene(t), bx = 260, by = FL + 10, bs = 1.3, P = STAND2;
   var lean = Math.sin(t * 3) * 6 * (1 - ease((u - 1.4) / 1.2));
-  s += G(bx, by, 1, baby(0, 0, bs, P, t, { smile: u > 1.8 }), lean);
-  var a = footPos(bx, by, bs, P, "F"), hd = [bx + P.hd[0] * bs * BSC, by + P.hd[1] * bs * BSC];
+  s += G(bx, by, 1, babyStand(0, 0, bs, t, { smile: u > 1.8 }), lean);
+  var a = standFoot(bx, by, bs, "F"), hd = [bx + P.hd[0] * bs * BSC, by + P.hd[1] * bs * BSC];
   var path = [[a[0], a[1] - 4], [bx + 16, by - 120], [bx + 10, by - 260], [hd[0], hd[1]]];
   s += op(ease((u - 0.2) / 0.4), '<path d="' + smooth(path) + '" stroke="' + NERV + '" stroke-width="4" fill="none" stroke-dasharray="8 8"/>' + flow(path, t, 5, NERV, 0.6, 7));
   s += pbub(hd[0] + 90, hd[1] - 70, (u - 0.6) / 0.4, E(0, 0, 34, 26, "#f2b8c6", 2.2) + '<path d="M-24 -4 q8 -10 16 0 q8 -10 16 0 q8 -10 14 0" stroke="#b86a80" stroke-width="2" fill="none"/>' + circle(0, 0, 40, "none", false, 0).replace('stroke="' + INK + '" stroke-width="0"', 'stroke="' + NERV + '" stroke-width="' + f(2 + 2 * Math.sin(t * 6)) + '"'));

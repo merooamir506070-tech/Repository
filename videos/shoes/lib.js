@@ -132,13 +132,13 @@ function baby(x, y, s, P, t, o) {
   o = o || {}; var g = "", xr = clamp(o.xray || 0);
   var limb = function (a, b, c, w, col) { return tube([a, b, c], w, col); };
   var body = "";
-  body += limb(P.hip, P.knB, P.ftB, 24, ONESD) + E(P.ftB[0] + 6, P.ftB[1] - 2, 14, 10, SKINB, 2);
+  body += limb(P.hip, P.knB, P.ftB, 24 * (o.legW || 1), ONESD) + E(P.ftB[0] + 6, P.ftB[1] - 2, 14, 10, SKINB, 2);
   body += limb(P.sh, P.elB, P.haB, 17, ONESD) + circle(P.haB[0], P.haB[1], 9, SKINB, false, 1.8);
   var S = crPts([P.hip, P.s1, P.s2, P.nk], 6);
   body += tube(S, 58, ONES) + '<path d="' + smooth(S) + '" stroke="url(#hatch)" stroke-width="56" fill="none" stroke-linecap="round"/>';
   body += circle(P.hip[0], P.hip[1], 30, DIAP, false, 2.2);
   body += tube([P.nk, lp(P.nk, P.hd, 0.5)], 22, SKINB);
-  body += limb(P.hip, P.knF, P.ftF, 25, ONES) + E(P.ftF[0] + 6, P.ftF[1] - 2, 15, 10, SKINB, 2);
+  body += limb(P.hip, P.knF, P.ftF, 25 * (o.legW || 1), ONES) + E(P.ftF[0] + 6, P.ftF[1] - 2, 15, 10, SKINB, 2);
   var a = Math.atan2(P.hd[1] - P.nk[1], P.hd[0] - P.nk[0]) * 57.3 + 90;
   body += G(P.hd[0], P.hd[1], 1, babyHead(o, t), a);
   var front = limb(P.sh, P.elF, P.haF, 18, ONES) + circle(P.haF[0], P.haF[1], 10, SKINB, false, 2);
