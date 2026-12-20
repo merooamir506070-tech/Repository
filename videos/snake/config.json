@@ -1,0 +1,29 @@
+{
+ "style": "custom", "title": "", "sub": "", "brand": "", "music": true,
+ "keywords": {
+  "0": {"snake": "o", "sixty": "o", "seconds?": "o"},
+  "1": {"Suck": "o", "Tie": "o", "none": "b"},
+  "2": {"step": "o", "back,": "o", "half": "b"},
+  "3": {"catch": "o", "kill": "o", "twice.": "o"},
+  "4": {"photo": "b", "antivenom.": "g"},
+  "5": {"emergency": "o", "services": "o"},
+  "6": {"still": "o", "calm.": "b"},
+  "7": {"blood,": "o", "lymphatic": "g", "system.": "g"},
+  "8": {"lymph": "g", "muscles": "o", "move.": "o"},
+  "9": {"step": "o", "deeper": "o"},
+  "10": {"rings,": "b", "watches": "b", "swell": "o", "fast.": "o"},
+  "11": {"splint,": "g", "heart.": "o"},
+  "12": {"time": "b"},
+  "13": {"NOT": "o"},
+  "14": {"cut": "o", "infection.": "g"},
+  "15": {"suck": "o", "germs.": "g"},
+  "16": {"tourniquet,": "o", "traps": "o", "limb.": "o"},
+  "17": {"ice,": "b", "alcohol,": "o", "energy": "g", "drinks.": "g"},
+  "18": {"four": "o", "dry": "g", "bite,": "g"},
+  "19": {"hospital.": "o"},
+  "20": {"antivenom,": "g", "horses": "b", "antibodies": "b"},
+  "21": {"five": "o", "million": "o", "die.": "o"},
+  "22": {"Tim": "b", "Friede,": "b", "two": "o", "hundred": "o"},
+  "23": {"antibodies": "b", "nineteen": "o", "deadly": "o"}
+ }
+}
