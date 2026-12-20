@@ -405,7 +405,6 @@ var HYMP = [324, 830];                                                    // م�
 function pelvisSec(t, o) {
   o = o || {}; var s = "", pulse = 0.55 + 0.45 * Math.sin(t * 4);
   var BODY = "M130 170 C104 360 100 560 150 700 C180 790 250 852 320 862 C400 868 470 842 520 792 C582 720 592 560 562 400 L548 170 Z";
-  s += legsSide(t);
   s += shape(BODY, SKINP, false, 3);
   s += clipD(BODY, '<rect x="0" y="0" width="700" height="1000" fill="url(#hatch)" opacity=".18"/>' + line(100, 170, 600, 170, INK, 2.4, ' stroke-dasharray="10 8"'));
   // مصارين خفيفة فوق
@@ -443,54 +442,6 @@ function pelvisSec(t, o) {
   if (o.pain > 0) for (var q = 0; q < 3; q++) { var p = (t * 0.8 + q / 3) % 1; s += op(o.pain * (1 - p), '<circle cx="300" cy="560" r="' + f(60 + p * 180) + '" fill="none" stroke="' + ORANGE + '" stroke-width="4" stroke-dasharray="14 10"/>'); }
   // ميكروبات بتخبط في المدخل وترجع
   if (o.germ > 0) for (var g = 0; g < 3; g++) { var gp = Math.abs(Math.sin(t * 2 + g * 1.4)); s += op(o.germ, germ(260 + g * 50, 930 - gp * 50, 0.9, t + g, g % 2 ? GERMC2 : GERMC)); }
-  return s;
-}
-
-// الرجلين من الجنب (واقفة، الوش ناحية الشمال): رجل بعيدة أغمق ورا، ورجل قريبة قدامها، لحد القدم عند y = 1900
-var SKINL = "#e8bfa6", SKINL2 = "#d9ab90";
-function legsSide(t) {
-  // الرجل: من الفخد (عريض قد الحوض) للركبة للسمانة للقدم، والقدم لقدام (شمال)
-  var leg = "M128 620 C118 820 160 1080 200 1300 C210 1380 214 1520 224 1680 C230 1760 236 1810 240 1850 C200 1856 150 1864 122 1878 C104 1890 112 1914 150 1914 L360 1914 C368 1890 366 1860 352 1830 C350 1760 360 1700 390 1600 C420 1500 430 1430 400 1360 C384 1330 380 1310 384 1290 C430 1100 520 960 548 760 C556 700 560 660 562 620 Z";
-  var g = G(34, 6, 1, shape(leg, SKINL2, true, 2.6));
-  g += shape(leg, SKINL, false, 3) + clipD(leg, '<rect x="0" y="0" width="700" height="2000" fill="url(#hatch)" opacity=".12"/>');
-  g += '<path d="M206 1296 C260 1330 340 1330 400 1296" stroke="' + INK + '" stroke-width="2" fill="none" opacity=".45"/>' + E(214, 1290, 14, 22, "none", 1.8, ' opacity=".45"') + '<path d="M548 840 C520 900 470 920 430 910" stroke="' + INK + '" stroke-width="2" fill="none" opacity=".45"/>';
-  g += '<path d="M236 1850 C250 1880 300 1890 360 1880" stroke="' + INK + '" stroke-width="2" fill="none" opacity=".4"/>';
-  return g;
-}
-
-// ── الرحم من قدام (رسم تعليمي): الرحم والأنابيب والمبايض والمهبل، والغشاء على المدخل تحت ──
-// o.hl: "ut" | "vag" | "hym"، o.flow: دم الدورة نازل، o.closed: غشاء مقفول، o.trap: دم محبوس (0..1)، o.pain: موجات وجع
-var HYMY = 984;
-function tubeSide(sx) {   // أنبوبة ومبيض في ناحية (sx = 1 يمين، -1 شمال)
-  var P = [[320 + sx * 125, 330], [320 + sx * 175, 292], [320 + sx * 235, 290], [320 + sx * 268, 330], [320 + sx * 266, 392]];
-  var g = tube(P, 20, UTER) + '<path d="' + smooth(P) + '" stroke="' + UTERD + '" stroke-width="2" fill="none" stroke-dasharray="3 6"/>';
-  var e = P[4]; for (var i = -2; i <= 2; i++) g += line(e[0] + i * 6, e[1], e[0] + i * 11, e[1] + 26, INK, 2.4) + line(e[0] + i * 6, e[1], e[0] + i * 11, e[1] + 26, UTER, 1.2);
-  g += line(320 + sx * 140, 420, 320 + sx * 190, 446, UTERD, 4);
-  g += E(320 + sx * 212, 452, 44, 30, "#f0dca0", 2.6);
-  for (var j = 0; j < 4; j++) g += circle(320 + sx * (196 + (j % 2) * 22), 444 + Math.floor(j / 2) * 14, 7, "#fbf3d4", false, 1.4);
-  return g;
-}
-function frontUt(t, o) {
-  o = o || {}; var s = "", pulse = 0.55 + 0.45 * Math.sin(t * 4), tr = clamp(o.trap || 0), vw = 1 + 0.35 * tr;
-  s += tubeSide(-1) + tubeSide(1);
-  var VO = "M" + f(320 - 92 * vw) + " 640 C" + f(320 - 102 * vw) + " 720 " + f(320 - 96 * vw) + " 900 230 1000 L410 1000 C" + f(320 + 96 * vw) + " 900 " + f(320 + 102 * vw) + " 720 " + f(320 + 92 * vw) + " 640 C380 612 260 612 " + f(320 - 92 * vw) + " 640 Z";
-  var VI = "M" + f(320 - 64 * vw) + " 660 C" + f(320 - 74 * vw) + " 740 " + f(320 - 70 * vw) + " 900 258 990 L382 990 C" + f(320 + 70 * vw) + " 900 " + f(320 + 74 * vw) + " 740 " + f(320 + 64 * vw) + " 660 Z";
-  s += shape(VO, VAG, true, 3) + shape(VI, "#f6d3d3", false, 2);
-  for (var r = 0; r < 7; r++) { var yy = 700 + r * 40; s += '<path d="M' + f(320 - 82 * vw) + ' ' + yy + ' q8 6 0 14 M' + f(320 + 82 * vw) + ' ' + yy + ' q-8 6 0 14" stroke="' + VAGD + '" stroke-width="2" fill="none"/>'; }
-  if (tr > 0) s += clipD(VI, '<rect x="200" y="' + f(990 - 320 * tr) + '" width="240" height="400" fill="#8e2f34"/>' + op(0.6, '<path d="M240 ' + f(990 - 320 * tr + 10) + ' q40 -10 80 0 t80 0" stroke="#b8483e" stroke-width="5" fill="none"/>'));
-  var UO = "M170 330 C170 298 196 290 226 300 L414 300 C444 290 470 298 470 330 C470 440 430 520 386 578 C372 598 368 620 368 690 C368 706 272 706 272 690 C272 620 268 598 254 578 C210 520 170 440 170 330 Z";
-  s += shape(UO, UTER, true, 3);
-  s += shape("M206 330 L434 330 C424 420 380 500 350 540 C340 554 336 566 336 580 L304 580 C304 566 300 554 290 540 C260 500 216 420 206 330 Z", UTERD, false, 2);
-  s += shape("M226 344 L414 344 L334 556 L306 556 Z", "#f7e3df", false, 2);
-  s += line(320, 580, 320, 700, CAV, 3);
-  var hc = o.closed ? "#d98c8c" : HYM;
-  if (o.closed) s += R(232, HYMY - 7, 176, 14, hc, 2.4, 7);
-  else s += shape("M230 " + (HYMY - 8) + " C260 " + (HYMY - 8) + " 296 " + (HYMY - 4) + " 304 " + HYMY + " C296 " + (HYMY + 6) + " 260 " + (HYMY + 8) + " 230 " + (HYMY + 8) + " Z", hc, false, 2.2) + shape("M410 " + (HYMY - 8) + " C380 " + (HYMY - 8) + " 344 " + (HYMY - 4) + " 336 " + HYMY + " C344 " + (HYMY + 6) + " 380 " + (HYMY + 8) + " 410 " + (HYMY + 8) + " Z", hc, false, 2.2);
-  if (o.hl === "ut") s += '<ellipse cx="320" cy="420" rx="200" ry="170" fill="url(#glowO)" opacity="' + f(0.5 * pulse) + '"/>';
-  if (o.hl === "vag") s += op(0.4 + 0.4 * pulse, '<path d="' + VI + '" fill="none" stroke="' + ORANGE + '" stroke-width="7"/>');
-  if (o.hl === "hym") s += '<ellipse cx="320" cy="' + HYMY + '" rx="' + f(104 + 8 * pulse) + '" ry="' + f(26 + 4 * pulse) + '" fill="none" stroke="' + ORANGE + '" stroke-width="5"/>';
-  if (o.flow) s += flow([[320, 470], [320, 560], [320, 700], [318, 820], [322, 940], [320, 1000], [320, 1100]], t, 7, "#b8483e", 0.3, 7, 1, INK);
-  if (o.pain > 0) for (var q = 0; q < 3; q++) { var p = (t * 0.8 + q / 3) % 1; s += op(o.pain * (1 - p), '<circle cx="320" cy="560" r="' + f(80 + p * 220) + '" fill="none" stroke="' + ORANGE + '" stroke-width="4" stroke-dasharray="14 10"/>'); }
   return s;
 }
 
@@ -572,26 +523,26 @@ shot(1, camMove([320, 540, 1.0], [320, 530, 1.06]), function (u, d, t) {
   return s;
 });
 // 2: بص، الجهاز التناسلي للست من جوه فيه الرحم، ونازل منه لبرّه قناة اسمها المهبل.
-shot(2, camMove([320, 640, 0.92], [320, 650, 1.0]), function (u, d, t) {
-  var s = paper() + op(ease(u / 0.8), frontUt(t, { hl: u > 4.2 ? "vag" : u > 2.2 ? "ut" : "" }));
-  s += label(230, 470, 110, 600, "الرحم", OLIVE, ease((u - 2.4) / 0.5), 30);
-  s += label(400, 840, 480, 1010, "المهبل", BLUE, ease((u - 4.4) / 0.5), 30);
-  s += label(540, 460, 560, 600, "المبيض", "#7d7466", ease((u - 1.0) / 0.5), 22) + label(100, 340, 210, 210, "الأنبوبة", "#7d7466", ease((u - 1.3) / 0.5), 22);
+shot(2, camMove([320, 530, 1.08], [320, 545, 1.15]), function (u, d, t) {
+  var s = paper() + op(ease(u / 0.8), pelvisSec(t, { hl: u > 4.2 ? "vag" : u > 2.2 ? "ut" : "" }));
+  s += label(300, 480, 200, 300, "الرحم", OLIVE, ease((u - 2.4) / 0.5), 30);
+  s += label(352, 720, 220, 930, "المهبل", BLUE, ease((u - 4.4) / 0.5), 30);
+  s += label(240, 600, 160, 520, "المثانة", "#7d7466", ease((u - 1.0) / 0.5), 22) + label(430, 640, 420, 960, "المستقيم", "#7d7466", ease((u - 1.3) / 0.5), 22);
   return s;
 });
 // 3: غشاء البكارة مش جوه الرحم، ولا في نص المهبل.
-shot(3, camMove([320, 650, 1.0], [320, 660, 1.04]), function (u, d, t) {
-  var s = paper() + frontUt(t, {});
-  s += crossMark(320, 440, 1.3, (u - 0.6) / 0.3) + crossMark(320, 820, 1.1, (u - 1.8) / 0.3);
-  s += tag("مش في الرحم", 320, 200, (u - 0.8) / 0.4, ORANGE, 30) + tag("مش في النص", 520, 900, (u - 2.0) / 0.4, ORANGE, 26);
+shot(3, camMove([320, 545, 1.15], [320, 560, 1.18]), function (u, d, t) {
+  var s = paper() + pelvisSec(t, {});
+  s += crossMark(310, 490, 1.2, (u - 0.6) / 0.3) + crossMark(354, 720, 0.9, (u - 1.8) / 0.3);
+  s += tag("مش في الرحم", 180, 330, (u - 0.8) / 0.4, ORANGE, 28) + tag("مش في النص", 470, 920, (u - 2.0) / 0.4, ORANGE, 28);
   return s;
 });
 // 4: هو موجود على مدخل المهبل بالظبط، على بعد حوالي سنتيمتر أو اتنين من برّه.
-shot(4, camMove([320, 650, 1.0], [320, 900, 1.75]), function (u, d, t) {
-  var s = paper() + frontUt(t, { hl: u > 0.6 ? "hym" : "" });
+shot(4, camMove([320, 560, 1.15], [330, 760, 1.7]), function (u, d, t) {
+  var s = paper() + pelvisSec(t, { hl: u > 0.6 ? "hym" : "" });
   var k = ease((u - 2.6) / 0.5);
-  if (k > 0) s += op(k, line(210, 924, 210, 984, INK, 3) + line(202, 924, 218, 924, INK, 3) + line(202, 984, 218, 984, INK, 3) + T("١ لـ ٢ سم", 196, 912, 17, BLUE, 900));
-  s += op(ease((u - 1.0) / 0.4), line(320, HYMY + 10, 320, 1062, INK, 2.4) + circle(320, HYMY, 5, ORANGE, false, 2)) + tag("غشاء البكارة", 320, 1100, (u - 1.2) / 0.4, ORANGE, 26);
+  if (k > 0) s += op(k, line(280, 790, 268, 852, INK, 3) + line(272, 790, 288, 790, INK, 3) + line(260, 852, 276, 852, INK, 3) + T("١ لـ ٢ سم", 232, 828, 17, BLUE, 900));
+  s += label(HYMP[0] + 14, HYMP[1] + 6, 350, 960, "غشاء البكارة", ORANGE, ease((u - 1.0) / 0.5), 20);
   return s;
 });
 // 5: وهو مش غشاء مقفول، ده طبقة رقيقة ومرنة على شكل حلقة أو هلال حوالين الفتحة.
@@ -604,10 +555,10 @@ shot(5, camMove([320, 540, 1.0], [320, 530, 1.06]), function (u, d, t) {
   return s;
 });
 // 6: وفي النص فيه فتحة طبيعية، عشان دم الدورة الشهرية يعرف ينزل.
-shot(6, camMove([320, 680, 1.0], [320, 700, 1.04]), function (u, d, t) {
-  var s = paper() + frontUt(t, { flow: u > 1.2 });
-  s += inset(530, 850, 100, hymenF(0, 0, 0.5, "ring", t, { drops: u > 0.6 }), (u - 0.3) / 0.4);
-  s += tag("فتحة طبيعية", 520, 1000, (u - 0.6) / 0.4, OLIVE, 24) + tag("دم الدورة", 320, 250, (u - 1.8) / 0.4, ORANGE, 28);
+shot(6, camMove([320, 600, 1.15], [320, 640, 1.2]), function (u, d, t) {
+  var s = paper() + pelvisSec(t, { flow: u > 1.2 });
+  s += inset(160, 360, 120, hymenF(0, 0, 0.6, "ring", t, { drops: u > 0.6 }), (u - 0.3) / 0.4);
+  s += tag("فتحة طبيعية", 470, 330, (u - 0.6) / 0.4, OLIVE, 26) + tag("دم الدورة", 470, 960, (u - 1.8) / 0.4, ORANGE, 26);
   return s;
 });
 // 7: وشكله بيختلف من بنت للتانية، زي بصمة الصباع.
@@ -645,10 +596,10 @@ shot(10, camMove([320, 540, 1.0], [320, 540, 1.04]), function (u, d, t) {
   return s;
 });
 // 11: وساعتها دم الدورة بيتحبس جوه، والبنت تحس بوجع وانتفاخ في أسفل البطن كل شهر.
-shot(11, camMove([320, 650, 1.0], [320, 670, 1.04]), function (u, d, t) {
-  var s = paper() + frontUt(t, { closed: 1, trap: ease((u - 0.4) / 2.0), pain: ease((u - 2.4) / 0.5) });
-  s += tag("بيتحبس", 120, 860, (u - 0.8) / 0.4, ORANGE, 28) + tag("وجع وانتفاخ", 320, 200, (u - 2.6) / 0.4, ORANGE, 30);
-  s += tag("كل شهر", 530, 760, (u - 4.0) / 0.4, BLUE, 28);
+shot(11, camMove([320, 600, 1.15], [320, 620, 1.2]), function (u, d, t) {
+  var s = paper() + pelvisSec(t, { closed: 1, trap: ease((u - 0.4) / 2.0), pain: ease((u - 2.4) / 0.5) });
+  s += tag("بيتحبس", 170, 880, (u - 0.8) / 0.4, ORANGE, 28) + tag("وجع وانتفاخ", 320, 270, (u - 2.6) / 0.4, ORANGE, 30);
+  s += tag("كل شهر", 470, 380, (u - 4.0) / 0.4, BLUE, 28);
   return s;
 });
 // 12: والحل عملية صغيرة الدكتور بيعمل فيها فتحة، وبتخلص في وقت قصير.
