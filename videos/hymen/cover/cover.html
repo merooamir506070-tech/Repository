@@ -1,0 +1,35 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- استايل ١ «ورق كريمي»: ورق كريمي بمربعات خفيفة، رسمة الفيديو في النص، العنوان فوق (سطر غامق + سطر في بوكس برتقالي مايل)، وكبسولة تحت. -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#ede4cf}
+svg{position:absolute;inset:0}
+.t{position:absolute;left:0;right:0;top:46px;text-align:center}
+.l1{font:900 30px/1.25 "Noto Sans Arabic";color:#2a2622}
+.l2{display:inline-block;margin-top:8px;padding:0 16px 6px;background:#c4532c;color:#fff;font:900 36px/1.35 "Noto Sans Arabic";transform:rotate(-2deg);border:2.5px solid #2a2622;box-shadow:4px 4px 0 #2a2622}
+.sub{position:absolute;left:0;right:0;bottom:46px;text-align:center}.sub span{display:inline-block;background:#f8f2e4;color:#2a2622;border:2px solid #2a2622;border-radius:30px;padding:2px 18px 6px;font:800 20px "Noto Sans Arabic";box-shadow:3px 3px 0 #2a2622}
+</style></head><body><div class="c" id="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+</defs><g id="g"></g></svg>
+<div class="t"><div class="l1">غشاء البكارة</div><div class="l2">فين بالظبط؟</div></div>
+<div class="sub"><span>مش مقفول زي ما إنت فاكر!</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:24},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 1.2, w = '<rect x="0" y="0" width="360" height="640" fill="url(#grid)"/>';
+// كارت بإطار فيه قطاع الحوض من الفيديو، والغشاء عليه دايرة برتقالي
+var CX = 30, CY = 170, CW = 296, CH = 350;
+var card_ = R(CX + 6, CY + 6, CW, CH, INK, 0, 12) + R(CX, CY, CW, CH, "#f8f2e4", 2.4, 12);
+var inner = '<rect x="0" y="0" width="360" height="640" fill="url(#grid)"/>' + G(6, 86, 0.5, pelvisSec(t, {}));
+var hx = 6 + HYMP[0] * 0.5, hy = 86 + HYMP[1] * 0.5;
+inner += '<circle cx="' + hx + '" cy="' + hy + '" r="17" fill="none" stroke="' + ORANGE + '" stroke-width="3.5"/>';
+w += card_ + clipD("M" + CX + " " + CY + " h" + CW + " v" + CH + " h" + (-CW) + " Z", inner) + R(CX, CY, CW, CH, "none", 2.4, 12);
+// بادج: الغشاء من قدام (حلقة فيها فتحة)، وخط متقطع منه للمكان
+w += '<path d="M' + (hx + 16) + ' ' + (hy - 10) + ' C300 470 300 380 286 312" stroke="' + ORANGE + '" stroke-width="2.6" fill="none" stroke-dasharray="6 5"/>';
+w += G(280, 258, 1, circle(0, 0, 54, "#f8f2e4", false, 2.6) + hymenF(0, 0, 0.27, "ring", t, {}));
+document.getElementById("g").innerHTML = w;
+</script></body></html>
