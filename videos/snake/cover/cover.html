@@ -1,0 +1,42 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- Cover style 3 (night): navy sky + stars, the video's drawing lit for night, white title with the key phrase in orange, grey sub-line, glowing badge in a bottom corner. -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:linear-gradient(#0e1220,#2a2f45)}
+svg{position:absolute;inset:0}
+.t{position:absolute;left:14px;right:14px;top:34px;text-align:center;font:900 35px/1.2 "Noto Sans Arabic",sans-serif;color:#fff;text-shadow:3px 3px 0 #000}
+.t .o{color:#ff8a3a}
+.s{position:absolute;left:20px;right:20px;top:132px;text-align:center;font:700 17px/1.35 "Noto Sans Arabic",sans-serif;color:#c9ccd6}
+</style></head><body><div class="c">
+<svg viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowR" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff4a3a" stop-opacity=".8"/><stop offset="1" stop-color="#ff4a3a" stop-opacity="0"/></radialGradient>
+<filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4"/></filter>
+</defs><g id="g"></g></svg>
+<div class="t">What to do if a<br><span class="o">snake bites you?</span></div>
+<div class="s">The next 60 seconds matter… and sucking the venom is wrong</div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:24},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 2.2, w = "";
+for (var i = 0; i < 46; i++) { var x = hash(i) * 360, y = hash(i + 50) * 300, r = 0.5 + hash(i + 9) * 1.6; w += '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" fill="#fff" opacity="' + f(0.3 + hash(i + 3) * 0.7) + '"/>'; }
+w += '<path d="M322 206 a22 22 0 1 0 14 38 a18 18 0 1 1 -14 -38 Z" fill="#f3e6b8" opacity=".9"/>';
+var sc = 0.56, sy = 520 - 820 * sc, GYc = 820;
+var g = '<path d="M-600 760 C-200 600 40 700 200 630 C380 560 560 700 1240 660 L1240 820 L-600 820 Z" fill="#1c2233" stroke="#000" stroke-width="2"/>';
+g += '<rect x="-600" y="820" width="1840" height="600" fill="#3a3326" stroke="' + INK + '" stroke-width="2.4"/><rect x="-600" y="820" width="1840" height="600" fill="url(#hatch)"/>';
+g += '<ellipse cx="300" cy="760" rx="340" ry="240" fill="url(#glowW)" opacity=".4"/>';
+var P = POSE.BACK, px = 170;
+g += person(px, GYc - 252, 2.6, P, { who: "hk", worry: 1, mouth: 1 });
+g += '<ellipse cx="320" cy="830" rx="170" ry="40" fill="url(#glowR)" opacity=".7"/>';
+g += flipX(470, GYc, snake(0, 0, 1.3, t, { strike: 0.72, open: 1 }));
+var ak = jw(px, GYc - 252, 2.6, P, "A1"); g += impactS(ak[0] + 14, ak[1] - 10, 0.5);
+w += '<g transform="translate(0 ' + f(sy) + ') scale(' + sc + ')">' + g + '</g>';
+var bx = 290, by = 584, br = 52, bs = 0.36;
+w += '<circle cx="' + bx + '" cy="' + by + '" r="' + (br + 26) + '" fill="url(#glowO)"/>';
+w += '<clipPath id="bc"><circle cx="' + bx + '" cy="' + by + '" r="' + br + '"/></clipPath><g clip-path="url(#bc)"><rect x="0" y="0" width="360" height="640" fill="' + PAPER + '"/><g transform="translate(' + f(bx - 404 * bs) + ' ' + f(by - 530 * bs) + ') scale(' + bs + ')">' + legC(t, { venom: 0.6 }) + '</g></g>';
+w += '<circle cx="' + bx + '" cy="' + by + '" r="' + br + '" fill="none" stroke="#ff8a3a" stroke-width="4"/>';
+document.getElementById("g").innerHTML = w;
+</script></body></html>
