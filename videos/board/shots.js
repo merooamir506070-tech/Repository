@@ -470,6 +470,14 @@ function headR(o, rot) {   // راس حقيقية من الجنب، الوش ن�
     [[-10, -2], [-10.5, -7.5], [-7.5, -12.5], [-3, -16], [2, -17.5], [7, -16.5], [11, -13]].forEach(function (c) { g += circle(c[0], c[1], 4.4, HAIRC, false, 0.9); });
     g += '<path d="M-1.5 8.5 C2 12.5 8 13.6 12.6 9.6 L13.4 6.2 C11 9.6 6 10.6 2.2 8.4 C1 9 -0.4 8.8 -1.5 8.5 Z" fill="' + HAIRC + '" opacity=".9"/>' + '<path d="M10.6 5.3 q1.8 -1.1 3 0.2" stroke="' + HAIRC + '" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
   }
+  else if (o.who === "z3") {   // شعر قصير واقف لفوق وذقن خفيفة
+    g += '<path d="M-11 0 C-13 -8 -9 -15 -3 -17 L-1 -21 L2 -17.5 L5 -21.5 L7 -17 L10.5 -20 L11 -15 L14 -15.5 L12.5 -10 C9 -11.5 4 -11 1 -8.5 C-2 -6 -4 -6 -5 -3 C-6 -1 -8 1 -11 0 Z" fill="#3b2a1e" stroke="' + INK + '" stroke-width="1.2" stroke-linejoin="round"/>';
+    g += '<path d="M-1 9.5 C2 12.8 8 13.4 12.8 9.8 L13.4 6.4 C11 9.8 6 10.4 2.2 8.6 Z" fill="#3b2a1e" opacity=".35"/><path d="M10.6 5.4 q1.6 -0.6 2.8 0" stroke="#3b2a1e" stroke-width="1" fill="none" opacity=".5"/>';
+  }
+  else if (o.who === "dr3") {   // شعر رمادي منفوش وشنب أسود تقيل
+    [[-11, -1], [-11.5, -7], [-8.5, -12.5], [-4, -16.5], [1.5, -18], [6.5, -17], [10.5, -14]].forEach(function (c) { g += circle(c[0], c[1], 4.6, "#bdb7ac", false, 0.9); });
+    g += '<path d="M9.6 5.1 C11 3.6 13.4 3.8 14.6 5.4 C13.6 6.4 11.4 6.6 9.6 5.1 Z" fill="#1f1a17"/><path d="M6 -6.6 q3 -1.4 6.5 -0.4" stroke="#8d877c" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
+  }
   else g += '<path d="M-11 0 C-13 -9 -7 -17 2 -17 C8 -17 12 -14 13 -9 C9 -11 4 -11 1 -8 C-2 -6 -4 -6 -5 -3 C-6 -1 -8 1 -11 0 Z" fill="' + HAIRC + '" stroke="' + INK + '" stroke-width="1.2"/>' + '<path d="M13.4 2 C13 6 11 9 7.5 10" stroke="' + INK + '" stroke-width=".6" fill="none" opacity=".35"/>';
   return '<g transform="rotate(' + f(rot) + ')">' + g + '</g>';
 }
@@ -477,6 +485,8 @@ function person(x, y, s, P, o) {
   o = o || {}; if (!o.who) o.who = "nw"; var nw = o.who === "nw"; if (nw) { o.belt = 0; o.collar = 0; }
   var J = joints(P), fik = o.who === "fikri", sh = o.coat ? COAT : (fik ? FSHIRT : nw ? "#a8434f" : SHIRT), pa = fik ? FPANTS : nw ? "#7d8590" : PANTS, skin = o.pale ? "#ead6c6" : SKINB, g = "";
   var shD = o.coat ? "#dcd8cc" : (fik ? "#357a75" : nw ? "#86333d" : "#44698c"), paD = fik ? "#5a4b3a" : nw ? "#636a74" : "#333e4e";
+  if (o.who === "z3") { if (!o.coat) { sh = "#6f8a4a"; shD = "#58703a"; } pa = "#c2a77a"; paD = "#a68c60"; }
+  if (o.who === "dr3") { pa = "#4a4f5a"; paD = "#3a3e47"; }
   // دراع ورجل بعيدين (لون أغمق شوية)
   g += limb2(J.S, J.E2, J.W2, 10, 8.5, 7, shD) + handR(J.W2, P.fa2, o.pale ? "#dcc6b6" : "#e6b896");
   g += limb2(J.H, J.K2, J.A2, 18, 13, 9, paD) + shoeR(J.A2, P.sh2 - 90);
@@ -606,7 +616,7 @@ function kitchenB(t, o) {
   if (o.board !== 0) s += R(BCX - BW / 2, CT - 14, BW, 14, o.boardCol || PLAST, 2.4, 4) + '<rect x="' + (BCX - BW / 2) + '" y="' + (CT - 14) + '" width="' + BW + '" height="14" rx="4" fill="url(#hatch)" opacity=".25"/>';
   return s;
 }
-function zizoAt2(x, P, o) { o = o || {}; o.who = "zizo"; return person(x, ZHY, MS, P, o); }
+function zizoAt2(x, P, o) { o = o || {}; o.who = "z3"; return person(x, ZHY, MS, P, o); }
 POSE.CUT = { tr: -82, th1: 94, sh1: 90, th2: 84, sh2: 90, ua1: 50, fa1: 10, ua2: 64, fa2: 20, hd: 22 };
 POSE.SHRUG = { tr: -90, th1: 94, sh1: 90, th2: 84, sh2: 90, ua1: 120, fa1: -40, ua2: 60, fa2: -40, hd: -4 };
 POSE.BELLY = { tr: -74, th1: 100, sh1: 92, th2: 80, sh2: 92, ua1: 70, fa1: -40, ua2: 80, fa2: -30, hd: 18 };
@@ -823,7 +833,7 @@ shot(20, camMove([320, 600, 1.0], [330, 600, 1.08]), function (u, d, t) {
   s += G(560, 640, 1, R(-30, -16, 60, 16, "#6b5a45", 2) + R(-8, -110, 16, 96, "#8a7a62", 2) + R(-26, -140, 34, 40, "#6b5a45", 2, 4) + R(-40, -60, 30, 8, "#6b5a45", 1.6));
   s += G(430, 640, 1, R(-60, -170, 120, 170, PLAST, 2.6, 12) + circle(0, -150, 9, SEPIA, false, 2)) + T("بلاستيك", 430, 600, 24, INK, 900);
   var P = { tr: -90, th1: 94, sh1: 90, th2: 84, sh2: 90, ua1: 30, fa1: -40, ua2: 50, fa2: -30, hd: 0 }, X = 170, Y = 924 - 90 * 2.2 - 4;
-  s += person(X, Y, 2.2, P, { who: "fikri", coat: true });
+  s += person(X, Y, 2.2, P, { who: "dr3", coat: true });
   var h1 = jw(X, Y, 2.2, P, "W1"); s += G(h1[0] + 30, h1[1] - 50, 1, R(-55, -90, 110, 160, WOODC, 2.6, 12) + '<rect x="-55" y="-90" width="110" height="160" rx="12" fill="url(#hatch)" opacity=".3"/>' + T("خشب", 0, 0, 24, INK, 900), 6);
   s += tag("التسعينات", 330, 290, (u - 0.2) / 0.4, BLUE, 28) + tag("دين كليفر", 170, 990, (u - 1.5) / 0.4, ORANGE, 28);
   s += qMark(470, 420, (u - 3.6) / 0.4, t, 0.6);

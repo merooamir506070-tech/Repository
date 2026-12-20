@@ -98,7 +98,7 @@ function kitchenB(t, o) {
   if (o.board !== 0) s += R(BCX - BW / 2, CT - 14, BW, 14, o.boardCol || PLAST, 2.4, 4) + '<rect x="' + (BCX - BW / 2) + '" y="' + (CT - 14) + '" width="' + BW + '" height="14" rx="4" fill="url(#hatch)" opacity=".25"/>';
   return s;
 }
-function zizoAt2(x, P, o) { o = o || {}; o.who = "zizo"; return person(x, ZHY, MS, P, o); }
+function zizoAt2(x, P, o) { o = o || {}; o.who = "z3"; return person(x, ZHY, MS, P, o); }
 POSE.CUT = { tr: -82, th1: 94, sh1: 90, th2: 84, sh2: 90, ua1: 50, fa1: 10, ua2: 64, fa2: 20, hd: 22 };
 POSE.SHRUG = { tr: -90, th1: 94, sh1: 90, th2: 84, sh2: 90, ua1: 120, fa1: -40, ua2: 60, fa2: -40, hd: -4 };
 POSE.BELLY = { tr: -74, th1: 100, sh1: 92, th2: 80, sh2: 92, ua1: 70, fa1: -40, ua2: 80, fa2: -30, hd: 18 };
@@ -315,7 +315,7 @@ shot(20, camMove([320, 600, 1.0], [330, 600, 1.08]), function (u, d, t) {
   s += G(560, 640, 1, R(-30, -16, 60, 16, "#6b5a45", 2) + R(-8, -110, 16, 96, "#8a7a62", 2) + R(-26, -140, 34, 40, "#6b5a45", 2, 4) + R(-40, -60, 30, 8, "#6b5a45", 1.6));
   s += G(430, 640, 1, R(-60, -170, 120, 170, PLAST, 2.6, 12) + circle(0, -150, 9, SEPIA, false, 2)) + T("بلاستيك", 430, 600, 24, INK, 900);
   var P = { tr: -90, th1: 94, sh1: 90, th2: 84, sh2: 90, ua1: 30, fa1: -40, ua2: 50, fa2: -30, hd: 0 }, X = 170, Y = 924 - 90 * 2.2 - 4;
-  s += person(X, Y, 2.2, P, { who: "fikri", coat: true });
+  s += person(X, Y, 2.2, P, { who: "dr3", coat: true });
   var h1 = jw(X, Y, 2.2, P, "W1"); s += G(h1[0] + 30, h1[1] - 50, 1, R(-55, -90, 110, 160, WOODC, 2.6, 12) + '<rect x="-55" y="-90" width="110" height="160" rx="12" fill="url(#hatch)" opacity=".3"/>' + T("خشب", 0, 0, 24, INK, 900), 6);
   s += tag("التسعينات", 330, 290, (u - 0.2) / 0.4, BLUE, 28) + tag("دين كليفر", 170, 990, (u - 1.5) / 0.4, ORANGE, 28);
   s += qMark(470, 420, (u - 3.6) / 0.4, t, 0.6);
