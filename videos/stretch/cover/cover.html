@@ -1,10 +1,10 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
-<!-- غلاف استايل ١ (ورق كريمي): عنوان «علامات التمدد» + بوكس برتقالي «بتيجي منين؟»، قطاع الجلد في كارت، بادج سطح الجلد، وتاج تحت -->
+<!-- غلاف استايل ١ (ورق كريمي): عنوان «علامات التمدد» + بوكس برتقالي «بتيجي منين؟»، صورة المشهد الأول في كارت، بادج قطاع الجلد المشقوق، وتاج تحت -->
 <style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#ede4cf}
 svg{position:absolute;inset:0}
 .t1{position:absolute;top:34px;left:0;right:0;text-align:center;font:900 36px/1.3 "Noto Sans Arabic";color:#2a2622}
 .t2{position:absolute;top:92px;left:0;right:0;text-align:center}.t2 span{display:inline-block;background:#c4532c;color:#fff;font:900 32px/1.35 "Noto Sans Arabic";padding:0 16px 6px;border:2.6px solid #2a2622;border-radius:8px;box-shadow:4px 5px 0 #2a2622;transform:rotate(-2deg)}
-.pill{position:absolute;bottom:34px;left:0;right:0;text-align:center}.pill span{display:inline-block;background:#f8f2e4;color:#2a2622;font:900 23px/1.4 "Noto Sans Arabic";padding:2px 18px 6px;border:2.4px solid #2a2622;border-radius:30px;box-shadow:3px 4px 0 #2a2622}
+.pill{position:absolute;bottom:20px;left:0;right:0;text-align:center}.pill span{display:inline-block;background:#f8f2e4;color:#2a2622;font:900 23px/1.4 "Noto Sans Arabic";padding:2px 18px 6px;border:2.4px solid #2a2622;border-radius:30px;box-shadow:3px 4px 0 #2a2622}
 </style></head><body><div class="c">
 <svg viewBox="0 0 360 640"><defs>
 <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
@@ -19,14 +19,15 @@ svg{position:absolute;inset:0}
 <script src="../style/helpers.js"></script><script src="../shots.js"></script>
 <script>
 var t = 1.3, s = "";
-// الكارت: قطاع الجلد مشقوق والوعا أحمر
-var inner = paper() + skinSec(t, { st: 0.95, tear: 1, red: 1 });
-s += '<g transform="translate(22 186)">' + R(5, 6, 316, 330, INK, 0, 16) + R(0, 0, 316, 330, "#f8f2e4", 2.6, 16) +
-  '<clipPath id="cc"><rect x="8" y="8" width="300" height="314" rx="10"/></clipPath><g clip-path="url(#cc)"><g transform="translate(158 165) scale(0.5) translate(-320 -600)">' + inner +
-  ring(320, 500, 100, t, 1) + '</g></g>' +
-  '<g transform="translate(158 165) scale(0.5) translate(-320 -600)">' + tag("اتقطع", 320, 760, 1, ORANGE, 40) + label(200, 330, 170, 230, "سليمة", OLIVE, 1, 36) + '</g></g>';
-// بادج: سطح الجلد بالخطوط
-s += '<g transform="translate(286 196)">' + circle(4, 5, 54, INK, false, 0) + circle(0, 0, 54, "#f8f2e4", false, 2.6) + '<clipPath id="cb"><circle r="48"/></clipPath><g clip-path="url(#cb)">' + skinTop(0, 0, 120, 120, t, { n: 3, red: 1, rot: 75 }) + '</g></g>';
-s += '<path d="M250 230 C230 280 200 300 186 330" stroke="' + ORANGE + '" stroke-width="3" stroke-dasharray="7 5" fill="none"/>';
+// الكارت: صورة المشهد الأول بأصلها
+var W = 250, H = W * 1672 / 1079, X = 55, Y = 160;
+s += R(X - 8 + 5, Y - 8 + 6, W + 16, H + 16, INK, 0, 14) + R(X - 8, Y - 8, W + 16, H + 16, "#f8f2e4", 2.6, 14);
+s += '<clipPath id="ph"><rect x="' + X + '" y="' + Y + '" width="' + W + '" height="' + f(H) + '" rx="6"/></clipPath><image clip-path="url(#ph)" href="../img/belly.jpg" x="' + X + '" y="' + Y + '" width="' + W + '" height="' + f(H) + '" preserveAspectRatio="none"/>';
+s += R(X, Y, W, H, "none", 2, 6);
+// دواير على الخطوط
+s += ring(X + W * 0.13, Y + H * 0.45, 30, t, 1) + ring(X + W * 0.76, Y + H * 0.46, 32, t, 1);
+// بادج: قطاع الجلد المشقوق
+s += '<g transform="translate(300 214)">' + circle(4, 5, 52, INK, false, 0) + circle(0, 0, 52, "#f8f2e4", false, 2.6) + '<clipPath id="cb"><circle r="46"/></clipPath><g clip-path="url(#cb)"><g transform="scale(0.32) translate(-320 -500)">' + paper() + skinSec(t, { st: 0.95, tear: 1, red: 1 }) + '</g></g></g>';
+s += '<path d="M282 262 C276 300 262 320 252 334" stroke="' + ORANGE + '" stroke-width="3" stroke-dasharray="7 5" fill="none"/>';
 document.getElementById("g").innerHTML = s;
 </script></body></html>
