@@ -573,12 +573,24 @@ function dna(x, y, h, t, k) { if (k <= 0) return ""; var s = "", n = 12; for (va
 function scaleTop(x, y, s, k, t) { var g = R(-110, -110, 220, 220, "#e9e4da", 3, 34) + '<rect x="-110" y="-110" width="220" height="220" rx="34" fill="url(#hatch)" opacity=".3"/>' + R(-60, -84, 120, 70, "#f8f2e4", 2.4, 10); for (var i = 0; i <= 8; i++) { var a = -2.4 + i * 0.6; g += line(Math.sin(a) * 50, -20 - Math.cos(a) * 50, Math.sin(a) * 58, -20 - Math.cos(a) * 58, INK, 2); } var a2 = -2.4 + 4.8 * k + Math.sin(t * 9) * 0.03; g += line(0, -20, Math.sin(a2) * 52, -20 - Math.cos(a2) * 52, ORANGE, 4) + circle(0, -20, 5, INK, false, 0); g += E(-46, 40, 30, 44, "#cfc8bb", 2) + E(46, 40, 30, 44, "#cfc8bb", 2); return G(x, y, s, g); }
 // دراع بيعمل عضلة (من الجنب): big حجم العضلة، marks خطوط على الكتف
 function armFlex(x, y, s, t, big, marks) {
-  var bb = 26 + 34 * big, g = "";
-  g += shape("M-60 -30 C-30 -40 30 -40 60 -30 L70 30 C30 40 -30 40 -60 30 Z", SKINB, false, 2.4);
-  g += shape("M40 -26 C70 -30 120 -40 160 -30 L176 -150 C180 -170 210 -170 212 -150 L200 -10 C196 24 150 32 40 28 Z", SKINB, false, 2.4);
-  g += '<path d="M60 -26 C80 ' + f(-26 - bb) + ' 150 ' + f(-26 - bb) + ' 166 -30" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2.4"/>';
-  g += circle(194, -178, 26, SKINB, false, 2.4);
-  if (marks > 0) { var c = markCol(1, 0); for (var i = 0; i < 4; i++) g += stripe(-10 + i * 18, -10 + (i % 2) * 8, 46, 4, 80, c, marks); for (var j = 0; j < 3; j++) g += stripe(90 + j * 18, -26 - bb * 0.55, 30, 4, 100, c, marks); }
+  var bb = 14 + 40 * big + 2 * Math.sin(t * 5) * big, g = "";
+  // حتة من الصدر بفانلة حمالات
+  g += shape("M-150 -60 C-110 -80 -60 -80 -30 -60 L-10 150 L-150 150 Z", SKINB, false, 2.4);
+  g += shape("M-150 0 C-120 -6 -96 4 -84 20 L-70 -70 L-52 -68 L-40 150 L-150 150 Z", "#6f7f99", true, 2.4);
+  // الدراع: فوق أفقي والساعد لفوق
+  g += shape("M-40 -46 C30 " + f(-46 - bb) + " 118 " + f(-42 - bb) + " 150 -46 L164 -168 L216 -170 C224 -80 232 0 214 28 C196 54 150 50 120 44 C70 40 10 48 -40 44 Z", SKINB, false, 2.6);
+  // الكتف (من غير خط على ناحية الدراع)
+  g += '<path d="M-74 40 C-84 -20 -70 -78 -20 -80 C20 -82 44 -60 46 -36 C48 -10 30 20 4 40 Z" fill="' + SKINB + '"/>';
+  g += '<path d="M-74 40 C-84 -20 -70 -78 -20 -80 C20 -82 44 -60 46 -36 C48 -14 36 10 20 26" stroke="' + INK + '" stroke-width="2.6" fill="none"/>' + line(-74, 40, -36, 44, INK, 2.6);
+  // خطوط العضلات
+  g += '<path d="M40 ' + f(-30 - bb * 0.2) + ' C70 ' + f(-20 - bb * 0.5) + ' 110 ' + f(-22 - bb * 0.5) + ' 140 -36" stroke="' + SKINS + '" stroke-width="2.4" fill="none"/>';
+  g += '<path d="M176 -150 C186 -100 190 -40 184 10" stroke="' + SKINS + '" stroke-width="2.2" fill="none"/>' + '<path d="M150 30 q14 6 30 0" stroke="' + SKINS + '" stroke-width="2" fill="none"/>';
+  // القبضة
+  g += R(156, -236, 72, 70, SKINB, 2.6, 22);
+  for (var i = 0; i < 3; i++) g += line(158, -218 + i * 16, 186, -218 + i * 16, INK, 1.8);
+  g += '<path d="M200 -232 C218 -230 224 -210 214 -196" stroke="' + INK + '" stroke-width="2" fill="none"/>';
+  // خطوط التمدد على الكتف وبداية العضلة
+  if (marks > 0) { var c = markCol(1, 0); [[-44, -40, 34, 62], [-28, -50, 40, 66], [-10, -54, 42, 70], [8, -52, 40, 74], [24, -44, 34, 78], [-34, -10, 30, 60], [-14, -16, 32, 64]].forEach(function (q) { g += stripe(q[0], q[1], q[2], 3.4, q[3], c, marks); }); }
   return G(x, y, s, g);
 }
 // أنبوبة كريم كورتيزون
@@ -736,8 +748,8 @@ shot(15, camMove([320, 600, 1.0], [320, 580, 1.04]), function (u, d, t) {
 shot(16, camMove([320, 560, 1.0], [320, 560, 1.04]), function (u, d, t) {
   var s = paper() + scaleTop(320, 330, 1.15, ease((u - 0.2) / 1.0), t) + tag("الوزن", 320, 150, (u - 0.3) / 0.4, ORANGE, 30);
   var bg = ease((u - 1.8) / 1.2);
-  s += op(clamp((u - 1.5) / 0.4), armFlex(180, 800, 1.2, t, bg, ease((u - 2.6) / 0.6)));
-  s += tag("العضلة", 500, 470, (u - 1.9) / 0.4, OLIVE, 30);
+  s += op(clamp((u - 1.5) / 0.4), armFlex(250, 800, 1.15, t, bg, ease((u - 2.6) / 0.6)));
+  s += tag("العضلة", 170, 650, (u - 1.9) / 0.4, OLIVE, 30);
   return s;
 });
 // 17: وكمان الكورتيزون بيضعّف الخلايا اللي بتصنع الكولاجين، فالجلد يتقطع أسهل.
