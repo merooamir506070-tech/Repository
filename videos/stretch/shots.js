@@ -621,11 +621,22 @@ function ruler(x, yB, h, t) { var s = R(x - 20, yB - h, 40, h, "#f2e2b8", 2.4, 4
 var GROUND = 900;
 function floorBg(t) { return paper() + R(-600, GROUND, 1840, 600, "#e3d6bb", 0) + '<rect x="-600" y="' + GROUND + '" width="1840" height="600" fill="url(#hatch)" opacity=".4"/>' + line(-600, GROUND, 1240, GROUND, INK, 2.6); }
 
-// 0: ليه بتظهر خطوط على جلدك كأنه اتشرخ من جوه؟  (صورة المستخدم بأصلها، من غير أي رسم فوقها ولا حركة كاميرا)
+// 0: ليه بتظهر خطوط على جلدك كأنه اتشرخ من جوه؟  (صورة المستخدم بأصلها، والحركة كلها مونتاج: زوم وتنقّل للكاميرا)
 STILL[0] = 1; RAW[0] = 1;
-shot(0, camMove([320, 560, 1.0], [320, 560, 1.0]), function (u, d, t) {
-  var h = 640 * 1672 / 1079;
-  return paper() + '<image href="../img/belly.jpg" x="0" y="' + f(560 - h / 2) + '" width="640" height="' + f(h) + '" preserveAspectRatio="none"/>';
+function cam0(u, d) {
+  var K = [[0, 320, 560, 1.22], [0.5, 320, 560, 1.0], [1.5, 213, 500, 1.5], [2.5, 427, 520, 1.5], [3.4, 320, 560, 1.06], [9, 320, 560, 1.03]];
+  for (var i = 0; i < K.length - 1; i++) if (u < K[i + 1][0]) { var k = ease((u - K[i][0]) / (K[i + 1][0] - K[i][0])); return [lerp(K[i][1], K[i + 1][1], k), lerp(K[i][2], K[i + 1][2], k), lerp(K[i][3], K[i + 1][3], k)]; }
+  return [320, 560, 1.03];
+}
+shot(0, cam0, function (u, d, t) {
+  var h = 640 * 1672 / 1079, s = paper() + '<image href="../img/belly.jpg" x="0" y="' + f(560 - h / 2) + '" width="640" height="' + f(h) + '" preserveAspectRatio="none"/>';
+  // فلاش أبيض خفيف في الأول
+  s += op(clamp(1 - u / 0.35) * 0.8, '<rect x="-600" y="-600" width="1840" height="2400" fill="#fff"/>');
+  // دواير بتترسم حوالين الخطوط وهي بتظهر
+  s += op(u < 1.9 ? 1 : clamp(1 - (u - 1.9) / 0.3), ring(92, 515, 66, t, ease((u - 0.9) / 0.5)));
+  s += op(u < 3.0 ? 1 : clamp(1 - (u - 3.0) / 0.3), ring(488, 500, 70, t, ease((u - 1.9) / 0.5)));
+  s += qMark(500, 300, (u - 2.9) / 0.4, t, 0.6);
+  return s;
 });
 // 1: علامات التمدد دي بتظهر في البطن والفخاد والجنب والدراع.
 shot(1, camMove([320, 540, 1.0], [320, 520, 1.04]), function (u, d, t) {
