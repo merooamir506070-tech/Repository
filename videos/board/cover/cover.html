@@ -1,0 +1,43 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- استايل ٢ «قبل وبعد»: فوق كريمي (الفراخ والخضار على نفس اللوح)، تحت كحلي (لوح أحمر للفراخ ولوح أخضر للخضار)، وبوكس برتقالي في النص فيه السؤال. -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#24304a}
+svg{position:absolute;inset:0}
+.lab{position:absolute;font:900 22px "Noto Sans Arabic";padding:0 12px 4px;border-radius:20px;border:2px solid #2a2622}
+.l1{top:16px;right:14px;background:#f8f2e4;color:#2a2622;box-shadow:3px 3px 0 #2a2622}
+.l2{bottom:16px;left:14px;background:#24304a;color:#fff;border-color:#fff}
+.q{position:absolute;left:0;right:0;top:296px;text-align:center}
+.q span{display:inline-block;background:#c4532c;color:#fff;font:900 20px/1.5 "Noto Sans Arabic";padding:2px 14px 5px;border-radius:6px;border:3px solid #fff;white-space:nowrap;box-shadow:0 3px 0 #2a2622}
+</style></head><body><div class="c" id="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+</defs><g id="g"></g></svg>
+<div class="lab l1">نفس اللوح ✗</div>
+<div class="lab l2">لوحين ✓</div>
+<div class="q"><span>فراخ وسلطة على نفس اللوح؟!</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:23},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 2.4, w = "";
+// فوق: لوح واحد عليه الفرخة النيّة والخضار، والبكتيريا ماشية بينهم، والسكينة، و✗
+var up = paper() + boardTop(320, 560, 1.25, { stain: 1, germs: 1 }, t);
+up += G(320 - 110, 560, 1.25 * 0.62, chickenTop(0, 0, 1)) + G(320 + 120, 560, 1.25 * 0.62, vegItems());
+for (var i = 0; i < 4; i++) up += '<path d="M' + (230 + i * 10) + ' ' + (520 + i * 20) + ' Q320 ' + (430 + i * 18) + ' ' + (410 + i * 10) + ' ' + (520 + i * 22) + '" stroke="#c4532c" stroke-width="3" stroke-dasharray="7 7" fill="none"/>' + bug(i, 410 + i * 10, 520 + i * 22, 0.7, t);
+up += knife(360, 420, 1.0, -18) + crossMark(540, 700, 1.0, 1);
+var sc = 0.56, ox = 0, oy = 290;
+w += '<clipPath id="ct"><rect x="0" y="0" width="360" height="320"/></clipPath><g clip-path="url(#ct)"><g transform="translate(' + (-ox * sc) + ' ' + (-oy * sc) + ') scale(' + sc + ')">' + up + '</g></g>';
+w += '<line x1="0" y1="320" x2="360" y2="320" stroke="#2a2622" stroke-width="3"/>';
+// تحت: الكحلي، النجوم، ولوح أحمر للفرخة ولوح أخضر للخضار
+var dn = "";
+for (var i = 0; i < 18; i++) dn += '<circle cx="' + ((i * 97) % 640) + '" cy="' + (20 + (i * 53) % 90) + '" r="' + (1.5 + (i % 3)) + '" fill="#fff" opacity=".7"/>';
+dn += boardTop(170, 230, 0.7, { edge: BRED, chick: 1, scr: 0 }, t) + boardTop(470, 230, 0.7, { edge: BGRN, veg: 1, scr: 0 }, t);
+dn += T("فراخ", 170, 380, 34, "#fff", 900) + T("خضار", 470, 380, 34, "#fff", 900);
+dn += check(400, 470, 1);
+var s2 = 0.56;
+w += '<g transform="translate(' + (180 - 320 * s2) + ' 330) scale(' + s2 + ')">' + dn + '</g>';
+document.getElementById("g").innerHTML = w;
+</script></body></html>
