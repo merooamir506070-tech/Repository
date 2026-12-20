@@ -83,7 +83,7 @@ function trail(t, o) {
 // ══ the viper: side view, tail on the left, head to the right. (x, y) = ground under the coil. o: {strike 0..1, tongue, open}
 function snake(x, y, s, t, o) {
   o = o || {}; var k = ease(o.strike || 0), bob = Math.sin(t * 2.2) * 2;
-  var hx = lerp(96, 200, k), hy = lerp(-78 + bob, -18, k);
+  var hx = lerp(96, o.endX || 200, k), hy = lerp(-78 + bob, o.endY == null ? -18 : o.endY, k);
   var P = [[-150, -6], [-110, -12], [-70, -4], [-30, -10], [10, -4], [44, -14], [58, -36], [46, -56], [lerp(62, 120, k), lerp(-74, -40, k) + bob], [hx - 18, hy + 2]];
   var g = "", N = 26;
   for (var i = 0; i < N; i++) { var a = along(P, i / N), b = along(P, (i + 1) / N), w = lerp(6, 22, Math.min(1, i / (N * 0.55))) * (i > N - 4 ? 0.85 : 1);
@@ -224,11 +224,13 @@ function fmtN(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
 var HX = 180, GY = 820;   // hiker on the trail
 // 0: the hiker walks, the viper strikes his ankle, a 60-second stopwatch
 shot(0, camMove([300, 600, 1.05], [330, 620, 1.2]), function (u, d, t) {
-  var hit = 1.5, walk = u < hit ? u : hit, P = u < hit ? lerpPose(POSE.STAND, POSE.WALK, 0.5 + 0.5 * Math.sin(u * 6)) : lerpPose(POSE.WALK, POSE.BACK, ease((u - hit) / 0.4));
+  var hit = 1.5, walk = u < hit ? u : hit, PH0 = lerpPose(POSE.STAND, POSE.WALK, 0.5 + 0.5 * Math.sin(hit * 6)), P = u < hit ? lerpPose(POSE.STAND, POSE.WALK, 0.5 + 0.5 * Math.sin(u * 6)) : lerpPose(PH0, POSE.BACK, ease((u - hit - 0.6) / 0.4));
   var px = HX + 40 * walk, s = trail(t) + person(px, GY - 252, 2.6, P, { who: "hk", worry: u > hit, mouth: u > hit });
-  s += snake(460, GY, 1.3, t, { strike: u < hit - 0.3 ? 0 : u < hit ? (u - (hit - 0.3)) / 0.3 : Math.max(0, 1 - (u - hit) / 0.5), tongue: 1 });
+  var PH = lerpPose(POSE.STAND, POSE.WALK, 0.5 + 0.5 * Math.sin(hit * 6)), akH = jw(HX + 40 * hit, GY - 252, 2.6, PH, "A1"), SX = akH[0] + 268;
+  var sk0 = u < hit - 0.3 ? 0 : u < hit ? (u - (hit - 0.3)) / 0.3 : u < hit + 0.6 ? 1 : Math.max(0, 1 - (u - hit - 0.6) / 0.5);
+  s += flipX(SX, GY, snake(0, 0, 1.3, t, { strike: sk0, tongue: 1, endY: -66 }));
   var ak = jw(px, GY - 252, 2.6, P, "A1");
-  s += op(u > hit ? 1 : 0, impactS(ak[0] + 10, ak[1] - 10, clamp((u - hit) / 0.4)));
+  s += op(u > hit ? 1 : 0, impactS(akH[0] + 4, akH[1] - 70, clamp((u - hit) / 0.4)));
   s += stopwatch(470, 360, 1, t, (u - 2.0) / 0.4, "60s");
   return s;
 });
@@ -244,10 +246,10 @@ shot(1, camPush(320, 560, 1, 1.06), function (u, d, t) {
 // 2: step back, the strike range = half its body length
 shot(2, camMove([290, 640, 1.0], [300, 650, 1.06]), function (u, d, t) {
   var k = ease(u / 1.4), px = 240 - 120 * k, P = lerpPose(POSE.BACK, POSE.STAND, k);
-  var s = trail(t) + person(px, GY - 252, 2.6, P, { who: "hk", worry: 1 }) + snake(440, GY, 1.3, t, { tongue: 1 });
+  var s = trail(t) + person(px, GY - 252, 2.6, P, { who: "hk", worry: 1 }) + flipX(470, GY, snake(0, 0, 1.3, t, { tongue: 1 }));
   var r = ease((u - 1.2) / 0.8);
-  s += op(r, '<path d="M' + f(440 - 195 * 1.3 * 0.5) + ' ' + (GY + 50) + ' H 572" stroke="' + ORANGE + '" stroke-width="4" stroke-dasharray="12 8"/>' + line(440 - 195 * 1.3 * 0.5, GY + 30, 440 - 195 * 1.3 * 0.5, GY + 70, ORANGE, 4));
-  s += op(r, '<path d="M' + f(440 - 195 * 1.3 * 0.5) + ' ' + (GY + 50) + ' A' + f(195 * 1.3 * 0.5) + ' ' + f(195 * 1.3 * 0.5) + ' 0 0 1 572 ' + (GY + 50) + '" stroke="' + ORANGE + '" stroke-width="2" fill="' + ORANGE + '" fill-opacity=".08" transform="translate(0 0)"/>');
+  s += op(r, '<path d="M' + f(345 - 127) + ' ' + (GY + 50) + ' H 345" stroke="' + ORANGE + '" stroke-width="4" stroke-dasharray="12 8"/>' + line(218, GY + 30, 218, GY + 70, ORANGE, 4));
+  s += op(r, '<path d="M218 ' + (GY + 50) + ' A127 127 0 0 1 472 ' + (GY + 50) + '" stroke="' + ORANGE + '" stroke-width="2" fill="' + ORANGE + '" fill-opacity=".08" transform="translate(0 0)"/>');
   s += tag("½ BODY LENGTH", 400, GY + 120, (u - 1.8) / 0.4, ORANGE, 28) + tag("SAFE", 110, 420, (u - 2.6) / 0.4, OLIVE, 30);
   return s;
 });
@@ -257,7 +259,7 @@ shot(3, camMove([350, 640, 1.1], [380, 640, 1.2]), function (u, d, t) {
   var s = trail(t) + person(px, GY - 252, 2.6, P, { who: "hk", worry: u > 1.3, mouth: u > 1.3 });
   var w = jw(px, GY - 252, 2.6, P, "W1"); s += line(w[0], w[1], w[0] + 150 * poke, w[1] + 80 * poke, STICK, 8);
   var sk = u > 1.0 && u < 1.6 ? (u - 1.0) / 0.3 : u >= 1.6 ? Math.max(0, 1 - (u - 1.6) / 0.4) : 0;
-  s += snake(450, GY, 1.3, t, { strike: Math.min(1, sk), tongue: 1 });
+  s += flipX(520, GY, snake(0, 0, 1.3, t, { strike: Math.min(1, sk), tongue: 1, endY: -40 }));
   s += crossMark(480, 330, 1.2, (u - 1.6) / 0.4) + tag("BITTEN TWICE", 470, 440, (u - 1.9) / 0.4, ORANGE, 32);
   return s;
 });
