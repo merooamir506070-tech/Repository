@@ -215,14 +215,11 @@ function ruler(x, yB, h, t) { var s = R(x - 20, yB - h, 40, h, "#f2e2b8", 2.4, 4
 var GROUND = 900;
 function floorBg(t) { return paper() + R(-600, GROUND, 1840, 600, "#e3d6bb", 0) + '<rect x="-600" y="' + GROUND + '" width="1840" height="600" fill="url(#hatch)" opacity=".4"/>' + line(-600, GROUND, 1240, GROUND, INK, 2.6); }
 
-// 0: ليه بتظهر خطوط على جلدك كأنه اتشرخ من جوه؟
-shot(0, camMove([320, 560, 1.0], [320, 540, 1.08]), function (u, d, t) {
-  var k = ease((u - 0.2) / 1.6), s = paper() + skinTop(320, 560, 520, 560, t, { n: 5, k: k, navel: 1, rot: 70 });
-  // صباع ماشي على الخط
-  var px = lerp(160, 470, ease((u - 0.4) / 2.2)), py = 560 + Math.sin(u * 2) * 20;
-  s += op(clamp((u - 0.3) / 0.3), pointer(px, py + 120, 0.9, 0));
-  s += tag("اتشرخ؟", 320, 210, (u - 1.4) / 0.4, ORANGE, 40) + qMark(530, 220, (u - 2.0) / 0.4, t, 0.55);
-  return s;
+// 0: ليه بتظهر خطوط على جلدك كأنه اتشرخ من جوه؟  (صورة المستخدم بأصلها، من غير أي رسم فوقها ولا حركة كاميرا)
+STILL[0] = 1; RAW[0] = 1;
+shot(0, camMove([320, 560, 1.0], [320, 560, 1.0]), function (u, d, t) {
+  var h = 640 * 1672 / 1079;
+  return paper() + '<image href="../img/belly.jpg" x="0" y="' + f(560 - h / 2) + '" width="640" height="' + f(h) + '" preserveAspectRatio="none"/>';
 });
 // 1: علامات التمدد دي بتظهر في البطن والفخاد والجنب والدراع.
 shot(1, camMove([320, 540, 1.0], [320, 520, 1.04]), function (u, d, t) {
