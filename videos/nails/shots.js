@@ -393,7 +393,7 @@ function zizo(x, y, s, t, o) {
 
 // ══ «الأم»: شخصية بنت جديدة من الجنب (وشها لليمين) ══ نفس اختيارات زيزو: o.shout، o.kneel، o.smile، o.hand
 // اوعي تسيبي ضوافر ابنك الرضيع تكبر: مشهد لكل سطر (0 لـ22)، بستايل السكتش. العالم 640×1045، والكاميرا [x, y, zoom] والنص (320, 522).
-// رسمات مشتركة: إيد البيبي من قريب bigHand() (الضوافر بتطول/بتتقص/مبرد/جوانتي)، وش البيبي من قدام faceF()، قطاع الجلد skinSec()، رجل من فوق footTop()، الرحم womb()، والأوضة بالست رقم ٣ mama3() والبيبي الجديد.
+// رسمات مشتركة: إيد البيبي من قريب bigHand() (الضوافر بتطول/بتتقص/مبرد/جوانتي)، وش البيبي من قدام faceF()، قطاع الجلد skinSec()، رجل من فوق footTop()، الرحم womb()، والأوضة بالست الجديدة mama4() والبيبي الجديد.
 
 // ── البيبي الجديد: شعر أشقر فاتح بخصلة ملفوفة فوق، وبيبي مرجاني بياقة كريمي ──
 ONES = "#ec8f7a"; ONESD = "#cf705c"; ONES2 = "#ec8f7a"; ONES2D = "#cf705c"; HAIRB = "#c8914a"; DIAP = "#fbf6ea";
@@ -535,27 +535,60 @@ function eyeSec(t, o) {
   return g;
 }
 
-// ── الرحم وفيه الجنين (نص 0,0) ──
-// o: nails 0..1 (الضوافر بتلمع)، scr 0..1، wk رقم الأسبوع
+// ── الرحم من قدام (قطاع): جدار عضلي، قنوات فالوب ومبايض، عنق الرحم، الكيس والسايل، المشيمة، الحبل السري، والجنين ──
+// o: nails 0..1 (الضوافر بتلمع)، scr 0..1 (خرابيش على خده)
+var MUSW = "#d98c86", MUSWD = "#b86a66", AMNI = "#dcebf0", PLAC = "#a8433f", PLACD = "#7f2e2c", CORD = "#d9b3c4";
+function fetus(t, o) {
+  var g = "", hm = Math.sin(t * 1.6) * 5;
+  // الرجلين (اللي ورا)
+  g += tube([[34, 92], [92, 58], [70, 128]], 26, SKINS) + E(84, 136, 20, 11, SKINS, 2);
+  // الجسم: ضهر مقوّس
+  var B = "M-16 -48 C-86 -34 -112 40 -84 98 C-58 146 16 156 54 120 C80 94 76 52 58 22 C44 -2 26 -22 18 -48 Z";
+  g += shape(B, SKINB, false, 2.6) + '<path d="' + B + '" fill="url(#hatch)" opacity=".35"/>';
+  g += '<path d="M-60 -10 C-88 30 -86 80 -60 112" stroke="' + SKINS + '" stroke-width="3" fill="none"/>';   // العمود الفقري
+  // الرجل اللي قدام
+  g += tube([[30, 100], [100, 74], [84, 140]], 30, SKINB) + E(98, 146, 22, 12, SKINB, 2.2) + '<path d="M112 140 q6 4 4 10 M106 144 q5 4 3 9" stroke="' + SKINS + '" stroke-width="1.6" fill="none"/>';
+  // الراس الكبيرة (وشها لليمين)
+  g += '<path d="M-56 -112 C-60 -178 0 -200 46 -184 C88 -168 104 -128 96 -96 C92 -80 86 -70 78 -62 C70 -50 54 -44 36 -46 C0 -44 -50 -60 -56 -112 Z" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2.8"/>';
+  g += '<path d="M96 -104 q12 6 4 16" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2.2"/>';   // المناخير
+  g += '<path d="M54 -118 q10 7 22 0" stroke="' + INK + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>';   // عين مقفولة
+  g += '<path d="M80 -74 q8 3 14 -2" stroke="' + INK + '" stroke-width="2" fill="none"/>';   // البق
+  g += '<path d="M-6 -118 c-12 2 -14 22 -2 26 c8 2 10 -6 4 -10" fill="' + SKINS + '" stroke="' + INK + '" stroke-width="1.8"/>';   // الودن
+  g += E(60, -88, 14, 9, BLUSH, 0, ' opacity=".5"');
+  if ((o.scr || 0) > 0) g += op(o.scr, '<path d="M50 -100 l22 12 M44 -88 l20 11" stroke="' + BLOOD + '" stroke-width="3" stroke-linecap="round"/>');
+  // الدراع والإيد عند الوش
+  var hx = 66 + hm * 0.6, hy = -40 + hm;
+  g += tube([[6, -26], [50, 14], [hx, hy]], 22, SKINB) + circle(hx, hy, 14, SKINB, false, 2.2);
+  for (var i = 0; i < 4; i++) g += '<path d="M' + f(hx + 4) + ' ' + f(hy - 8 + i * 4) + ' l' + f(14 - i * 2) + ' ' + f(-6 + i * 1) + '" stroke="' + INK + '" stroke-width="5.5" stroke-linecap="round"/><path d="M' + f(hx + 4) + ' ' + f(hy - 8 + i * 4) + ' l' + f(14 - i * 2) + ' ' + f(-6 + i * 1) + '" stroke="' + SKINB + '" stroke-width="3" stroke-linecap="round"/>';
+  if ((o.nails || 0) > 0) g += op(o.nails, '<circle cx="' + f(hx + 18) + '" cy="' + f(hy - 10) + '" r="' + f(20 + 5 * Math.sin(t * 6)) + '" fill="url(#glowO)"/>' + E(hx + 17, hy - 11, 3.4, 2.4, NAIL, 1.2) + E(hx + 16, hy - 6, 3, 2.2, NAIL, 1.2));
+  return g;
+}
 function womb(x, y, s, t, o) {
-  o = o || {}; var g = "", b = Math.sin(t * 1.5) * 4;
-  g += shape("M-200 -60 C-210 -230 210 -230 200 -60 C190 90 90 210 30 230 L30 300 L-30 300 L-30 230 C-90 210 -190 90 -200 -60 Z", "#e7a7a0", true, 3);
-  g += shape("M-170 -60 C-176 -200 176 -200 170 -60 C162 70 80 190 0 200 C-80 190 -162 70 -170 -60 Z", "#f6d9d0", false, 2.4);
-  for (var i = 0; i < 8; i++) { var p = (t * 0.15 + i / 8) % 1; g += op(Math.sin(p * Math.PI) * 0.6, circle(-120 + hash(i) * 240, 150 - p * 300, 4 + hash(i + 3) * 4, "#fff", false, 1)); }
-  // الحبل السري
-  g += tube([[20, 30], [70, 80], [120, 40], [150, -40]], 10, "#c98aa0");
-  var f_ = "";
-  f_ += shape("M-40 -20 C-90 -10 -110 80 -60 130 C-20 160 60 150 70 90 C80 40 40 -10 -40 -20 Z", SKINB, false, 2.6);   // الجسم متكوّر
-  f_ += tube([[40, 120], [80, 150], [60, 180]], 26, SKINB);
-  f_ += circle(0, -90, 72, SKINB, false, 2.8) + '<path d="M30 -100 q10 8 20 0" stroke="' + INK + '" stroke-width="3" fill="none"/>' + E(66, -70, 6, 8, SKINS, 1.6);
-  if ((o.scr || 0) > 0) f_ += op(o.scr, '<path d="M30 -60 l20 14 M24 -48 l18 12" stroke="' + BLOOD + '" stroke-width="3" stroke-linecap="round"/>');
-  var hx = 60 + Math.sin(t * 2) * 8, hy = -40 + Math.cos(t * 2) * 6;
-  f_ += tube([[-10, 10], [30, 20], [hx, hy]], 22, SKINB) + circle(hx, hy, 14, SKINB, false, 2.2);
-  if ((o.nails || 0) > 0) f_ += op(o.nails, '<circle cx="' + f(hx + 10) + '" cy="' + f(hy - 8) + '" r="' + f(16 + 4 * Math.sin(t * 6)) + '" fill="url(#glowO)"/>' + E(hx + 10, hy - 8, 5, 4, NAIL, 1.4));
-  g += G(-10, b, 0.9, f_);
+  o = o || {}; var g = "", b = Math.sin(t * 1.3) * 4;
+  // قنوات فالوب والمبايض
+  var tubeL = [[-196, -176], [-240, -196], [-272, -170], [-282, -120]], tubeR = tubeL.map(function (q) { return [-q[0], q[1]]; });
+  g += tube(tubeL, 16, MUSW) + tube(tubeR, 16, MUSW);
+  for (var k = 0; k < 5; k++) { g += line(-282, -120, -296 + k * 7, -96 + Math.abs(k - 2) * 3, INK, 2) + line(282, -120, 296 - k * 7, -96 + Math.abs(k - 2) * 3, INK, 2); }
+  g += E(-238, -110, 30, 20, "#f1d2c8", 2.4) + E(238, -110, 30, 20, "#f1d2c8", 2.4) + '<path d="M-212 -116 L-196 -150 M212 -116 L196 -150" stroke="' + INK + '" stroke-width="2" stroke-dasharray="4 3"/>';
+  // جدار الرحم + عنق الرحم + المهبل
+  var OUT = "M-215 -150 C-205 -238 205 -238 215 -150 C228 -40 172 104 74 186 C58 198 52 214 50 240 L46 300 L-46 300 L-50 240 C-52 214 -58 198 -74 186 C-172 104 -228 -40 -215 -150 Z";
+  g += R(-36, 296, 72, 70, "#e7b3ad", 2.4, 6) + '<rect x="-36" y="296" width="72" height="70" fill="url(#hatch)" opacity=".4"/>';
+  g += shape(OUT, MUSW, true, 3);
+  for (var i = 0; i < 9; i++) { var a = -2.6 + i * 0.65; g += '<path d="M' + f(Math.cos(a) * 196) + ' ' + f(-60 + Math.sin(a) * 170) + ' q12 10 4 26" stroke="' + MUSWD + '" stroke-width="2" fill="none" opacity=".6"/>'; }
+  g += R(-10, 236, 20, 64, "#f6e3da", 2, 6);   // قناة عنق الرحم
+  // الكيس والسايل
+  var SAC = "M-180 -140 C-170 -204 170 -204 180 -140 C192 -40 140 92 40 164 C20 178 -20 178 -40 164 C-140 92 -192 -40 -180 -140 Z";
+  g += '<path d="' + SAC + '" fill="' + AMNI + '" stroke="' + INK + '" stroke-width="2.4"/>';
+  g += clipD(SAC, (function () { var q = ""; for (var i = 0; i < 10; i++) { var p = (t * 0.12 + i / 10) % 1; q += op(Math.sin(p * Math.PI) * 0.7, circle(-150 + hash(i) * 300, 150 - p * 330, 3 + hash(i + 3) * 4, "#fff", false, 1)); } return q; })());
+  // المشيمة على الجدار فوق يمين
+  g += '<path d="M60 -186 C120 -196 172 -170 182 -120 C160 -132 120 -146 70 -150 C56 -160 52 -176 60 -186 Z" fill="' + PLAC + '" stroke="' + INK + '" stroke-width="2.4"/>';
+  for (var j = 0; j < 4; j++) g += '<path d="M' + (80 + j * 24) + ' ' + (-176 + j * 8) + ' q6 12 -2 22" stroke="' + PLACD + '" stroke-width="2" fill="none"/>';
+  // الحبل السري (ملفوف)
+  var CP = [[110, -150], [130, -100], [96, -60], [120, -10], [80, 30], [30 + 0, 30 + b]];
+  g += tube(CP, 12, CORD) + '<path d="' + smooth(CP) + '" stroke="#b07a93" stroke-width="3" stroke-dasharray="3 7" fill="none"/>';
+  g += G(-40, 0 + b, 0.92, fetus(t, o));
   return G(x, y, s, g);
 }
-
 // ── تقويم صغير (n خانات، marks أرقام الأيام اللي فيها قصافة) ──
 function calGrid(x, y, w, cols, n, marks, k, title, t) {
   k = pop(k); if (k <= 0) return ""; var cw = w / cols, rows = Math.ceil(n / cols), g = card(-w / 2 - 16, -70, w + 32, rows * cw + 90) + R(-w / 2 - 16, -70, w + 32, 50, ORANGE, 2.6, 14) + T(title, 0, -32, 28, "#fff", 900);
@@ -575,6 +608,57 @@ function sideTip(t, pr, clip) {
   g += op(clip, clipper(110, -36, 0.9, Math.abs(Math.sin(t * 4)), 180));
   return g;
 }
+// ── ست جديدة (بدل الست رقم ٣): شعر بوب مموّج نحاسي، حلق دايرة دهبي، بلوفر برقبة عالية لونه برقوقي، بنطلون زيتوني واسع، كوتشي أبيض ──
+var HR4 = "#9a4f2c", HR4D = "#6e3519", SWT = "#8e4a63", SWTD = "#6f3349", TR = "#7d8a55", TRD = "#626e40", SNK = "#f4efe0";
+function mama4(x, y, s, t, o) {
+  o = o || {}; var g = "", b = Math.sin(t * 2.2) * 1.5, pat = o.pat ? -Math.abs(Math.sin(t * 6)) * 12 : 0, sit = o.lap || o.prone, dy = sit ? 90 : 0;
+  if (sit) {
+    g += R(-90, -170, 130, 18, WOOD, 2.2, 3) + R(-90, -440, 18, 290, WOOD, 2.2, 3) + R(-84, -152, 12, 152, WOOD, 2) + R(22, -152, 12, 152, WOOD, 2);
+    g += limb3([[-30, -186], [86, -176], [90, -14]], TRD, 38) + shape("M70 -14 C68 -2 104 0 110 -8 L100 -14 Z", SNK, false, 2);
+    g += limb3([[-20, -180], [96, -170], [102, -14]], TR, 40) + shape("M82 -14 C80 -2 118 0 122 -8 L112 -14 Z", SNK, false, 2);
+  } else {
+    g += shape("M-30 -250 L-36 -14 L-4 -14 L2 -190 Z", TRD, true, 2.4) + shape("M-38 -14 C-40 -2 -6 -2 2 -10 L-4 -14 Z", SNK, false, 2);
+    g += shape("M-16 -250 L30 -250 L36 -14 L2 -14 Z", TR, true, 2.4) + shape("M0 -14 C-2 -2 40 0 44 -8 L36 -14 Z", SNK, false, 2) + line(14, -236, 18, -30, "#2e3850", 1.4, ' opacity=".5"');
+  }
+  var u = "";
+  u += shape("M-26 -400 Q2 -414 30 -400 L36 -240 Q2 -230 -34 -240 Z", SWT, false, 2.4);
+  u += shape("M-30 -404 Q-16 -410 -4 -404 L6 -330 L" + (sit ? "10 -236 Q-14 -228 -40 -236" : "14 -150 Q-14 -142 -46 -152") + " L-38 -300 Z", SWT, true, 2.4);
+  u += shape("M22 -398 Q30 -404 36 -396 L" + (sit ? "40 -240 Q34 -236 26 -238" : "46 -160 Q36 -154 26 -158") + " L22 -300 Z", SWTD, true, 2.2);
+  var back = "", front = "", bb = "";
+  if (o.hold) {
+    back = limb3([[-8, -392], [6, -300], [62, -276]], SWTD, 22) + circle(66, -276, 11, SKINB, false, 1.8);
+    bb = '<g transform="translate(58 -398) scale(0.92) rotate(6)">' + babyF({ burp: o.bburp, cry: o.bcry, sleep: o.bsleep, stain: o.bstain }, t) + '</g>';
+    front = limb3([[14, -392], [48, -318 + pat * 0.4], [86, -346 + pat]], SWT, 22) + '<path d="M84 ' + f(-358 + pat) + ' q16 -2 18 12 q-6 10 -18 6 Z" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2"/>' + (o.pat ? patMarks(112, -354, t, 1) : "");
+  } else if (o.lap) {
+    bb = baby(60, -196, 0.62, SIT, t, { smile: !o.bcry, cry: o.bcry, sleep: o.bburp });
+    back = limb3([[-8, -392], [-30, -300], [34, -266 + pat]], SWTD, 22) + circle(38, -266 + pat, 11, SKINB, false, 1.8);
+    front = limb3([[14, -392], [70, -330], [88, -300]], SWT, 22) + '<path d="M84 -306 q18 -4 22 8 q-8 10 -22 4 Z" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2"/>' + (o.pat ? patMarks(10, -270, t, 1) : "");
+  } else if (o.prone) {
+    bb = baby(60, -206, 0.62, PRONE, t, { smile: 1 });
+    back = limb3([[-8, -392], [-20, -300], [0, -250]], SWTD, 22) + circle(2, -246, 10, SKINB, false, 1.8);
+    front = limb3([[14, -392], [40, -300], [30, -262 + pat]], SWT, 22) + '<path d="M18 ' + f(-268 + pat) + ' q14 -8 26 0 q-4 10 -26 6 Z" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2"/>' + (o.pat ? patMarks(34, -300, t, 1) : "");
+  } else {
+    back = limb3([[-8, -392], [-22, -310], [-14, -236]], SWTD, 22) + circle(-14, -230, 10, SKINB, false, 1.8);
+    front = limb3([[14, -392], [22, -312], [34, -236]], SWT, 22) + circle(36, -230, 11, SKINB, false, 2);
+  }
+  // الراس والشعر: بوب مموّج نحاسي لحد الكتف
+  var h = "";
+  h += '<path d="M-50 -470 C-60 -540 20 -566 50 -520 C64 -498 60 -470 50 -452 L40 -410 C30 -396 10 -398 4 -412 L-34 -404 C-56 -414 -66 -440 -50 -470 Z" fill="' + HR4 + '" stroke="' + INK + '" stroke-width="2.2"/>';
+  h += R(-6, -444, 18, 40, SKINB, 2);
+  h += shape("M10 -514 C36 -516 48 -494 46 -470 C46 -452 36 -436 18 -436 C6 -436 0 -450 0 -470 C0 -494 2 -512 10 -514 Z", SKINB, false, 2.2);
+  h += '<path d="M46 -480 q8 6 2 13" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2"/>';
+  h += '<path d="M-36 -500 C-20 -540 30 -546 48 -510 C30 -520 18 -514 8 -502 C2 -486 -10 -478 -22 -474 Z" fill="' + HR4 + '" stroke="' + INK + '" stroke-width="1.8"/>';
+  h += '<path d="M-44 -470 q10 14 0 28 q-8 14 4 26 M-26 -468 q8 14 0 28 q-6 12 4 22" stroke="' + HR4D + '" stroke-width="2.4" fill="none"/>';
+  h += circle(-2, -466, 8, SKINB, false, 1.8) + '<circle cx="-2" cy="-452" r="7" fill="none" stroke="#d8b04a" stroke-width="2.6"/>';
+  h += '<path d="M-24 -404 C0 -390 30 -392 40 -404 L40 -394 C30 -380 -6 -380 -26 -394 Z" fill="' + SWTD + '" stroke="' + INK + '" stroke-width="2"/>';
+  var bl = Math.abs(Math.sin(t * 0.8)) > 0.97 ? 0.25 : 1;
+  h += E(30, -484, 3.6, 4.4 * bl, INK, 0) + line(22, -498, 40, -500, HR4D, 2.6) + line(32, -489, 38, -492, INK, 1.6);
+  if (o.worry) h += line(20, -500, 36, -494, "#3a2418", 2.6);
+  if (o.smile) h += '<path d="M26 -458 q8 7 15 -1" stroke="#b8434f" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="20" cy="-466" r="7" fill="#f0a58e" opacity=".7"/>';
+  else h += line(27, -456, 37, -457, "#b8434f", 3);
+  g += '<g transform="translate(0 ' + f(dy + b) + ')">' + back + u + h + '</g>' + (sit ? bb : '<g transform="translate(0 ' + f(b) + ')">' + bb + '</g>') + '<g transform="translate(0 ' + f(dy + b) + ')">' + front + '</g>';
+  return '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + f(s) + ')">' + g + '</g>';
+}
 // الأوضة: ورق + أرضية + شباك
 function scene(t) { return room2(t); }
 // بيبي نايم على ضهره على مرتبة (rot لدراعاته)
@@ -585,7 +669,7 @@ function armsPose(P, a) { var Q = {}; for (var j in P) Q[j] = P[j].slice(); for 
 // ════════════════ المشاهد ════════════════
 // 0: اوعي تسيبي ضوافر ابنك الرضيع تكبر… عارفة ليه؟
 shot(0, camMove([320, 600, 1.0], [320, 600, 1.08]), function (u, d, t) {
-  var s = scene(t) + mama3(230, FL2, 1.3, t, { hold: 1, smile: u < 1.2, worry: u >= 1.2 });
+  var s = scene(t) + mama4(230, FL2, 1.3, t, { hold: 1, smile: u < 1.2, worry: u >= 1.2 });
   s += inset(470, 640, 120, bigHand(0, 150, 0.62, t, { len: 0.4 + 0.6 * ease(u / 1.4), sharp: 1, glow: 1 }), (u - 0.2) / 0.4);
   s += crossMark(470, 640, 1.2, (u - 1.5) / 0.35) + tag("اوعي!", 470, 810, (u - 1.4) / 0.4, ORANGE, 40) + qMark(150, 300, (u - 2.0) / 0.4, t, 0.55);
   return s;
@@ -763,14 +847,14 @@ shot(20, camMove([320, 540, 1.0], [320, 520, 1.06]), function (u, d, t) {
 });
 // 21: والغريب إن ضوافر البيبي بتبدأ تتكون وهو لسه في بطن أمه من الأسبوع العاشر تقريبًا.
 shot(21, camMove([320, 580, 1.0], [320, 560, 1.08]), function (u, d, t) {
-  var s = paper() + womb(320, 560, 1.15, t, { nails: ease((u - 2.6) / 0.6) });
-  s += nb("الأسبوع " + ar(Math.min(10, 1 + Math.floor(ease((u - 1.6) / 2.0) * 9.99))), 320, 920, (u - 1.4) / 0.4, 26) + tag("في بطن أمه", 320, 260, (u - 0.6) / 0.4, ORANGE, 32);
+  var s = paper() + womb(320, 540, 1.0, t, { nails: ease((u - 2.6) / 0.6) });
+  s += nb("الأسبوع " + ar(Math.min(10, 1 + Math.floor(ease((u - 1.6) / 2.0) * 9.99))), 320, 960, (u - 1.4) / 0.4, 26) + tag("في بطن أمه", 320, 250, (u - 0.6) / 0.4, ORANGE, 32);
   return s;
 });
 // 22: وفيه بيبيهات بيتولدوا وعلى وشهم خرابيش عملوها بضوافرهم وهما لسه جوه الرحم!
 shot(22, camMove([320, 580, 1.0], [320, 560, 1.06]), function (u, d, t) {
   var k = ease((u - 2.0) / 0.6), s = paper();
-  s += op(1 - k, womb(320, 560, 1.15, t, { scr: ease((u - 0.6) / 0.6), nails: 1 }));
+  s += op(1 - k, womb(320, 540, 1.0, t, { scr: ease((u - 0.6) / 0.6), nails: 1 }));
   s += op(k, faceF(320, 560, 1.2, t, { scr: 1, smile: 1 }) + label(320 + 110 * 1.2, 560 + 40 * 1.2, 520, 330, "خرابيش", ORANGE, ease((u - 2.6) / 0.5), 28));
   s += tag("!", 120, 300, (u - 3.0) / 0.3, ORANGE, 50);
   return s;
