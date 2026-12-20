@@ -430,18 +430,35 @@ function ruler(x, y, w, n, k, lab) {
 // o: mark 0..1 (منطقة الحطة منورة)، rod 0..1 (العود باين تحت الجلد)، xray 0..1، needle 0..1 (الإبرة داخلة)، band 0..1 (لزقة)، cut 0..1 (فتحة وطلوع العود)، pen (إيد بتكتب: علامة الإيد التانية)
 function armBig(x, y, s, t, o) {
   o = o || {}; var g = "", b = Math.sin(t * 1.6) * 2;
-  // الساعد والإيد (طالعين لفوق من الكوع، قبضة مقفولة)
-  g += shape("M176 -40 C184 -140 200 -230 214 -300 L288 -300 C292 -230 296 -140 292 -30 Z", SKINB, false, 3);
-  g += '<path d="M214 -150 q30 8 60 0" stroke="' + SKINS + '" stroke-width="2.2" fill="none" opacity=".7"/>';
-  g += shape("M204 -300 C194 -330 196 -376 214 -392 L294 -392 C312 -376 312 -330 300 -300 Z", SKINB, false, 3);
-  for (var i = 0; i < 4; i++) g += '<path d="M' + (206 + i * 22) + ' -386 q11 -14 22 0" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2.6"/>' + (i ? line(206 + i * 22, -384, 206 + i * 22, -346, SKINS, 2.2) : "");
-  g += shape("M204 -340 C232 -352 272 -350 292 -336 C288 -318 234 -316 206 -322 Z", SKINB, false, 2.6);
-  // الدراع اللي فوق (من الكتف للكوع)
-  var UP = "M-300 -86 C-160 -96 60 -92 200 -70 C270 -60 300 -10 290 40 C280 80 240 92 200 90 C60 96 -160 104 -300 96 Z";
-  g += shape(UP, SKINB, false, 3);
-  g += '<path d="M-200 60 C-100 72 40 72 160 64" stroke="' + SKINS + '" stroke-width="2.6" fill="none" opacity=".8"/>';   // خط العضلة من جوه
-  g += '<path d="M-160 -50 C-60 -60 60 -56 150 -44" stroke="' + SKINS + '" stroke-width="2.2" fill="none" opacity=".6"/>';
-  g += '<path d="M250 20 q16 -10 22 10" stroke="' + SKINS + '" stroke-width="2.6" fill="none"/>';   // الكوع
+  // دراع حقيقي: الدراع اللي فوق + الكوع + الساعد في خط واحد، والكف مفتوح ناحيتنا
+  var ARM = "M-330 -84 C-220 -100 -80 -108 40 -94 C120 -86 168 -78 196 -86 C204 -150 208 -230 222 -300 L288 -304 C298 -220 314 -120 312 -20 C312 40 280 80 230 86 C120 96 -40 108 -200 104 C-260 102 -300 100 -330 98 Z";
+  var PALM = "M220 -302 C206 -336 204 -378 212 -410 L298 -414 C306 -384 304 -340 290 -304 Z";
+  g += '<defs><linearGradient id="armG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8d9c1"/><stop offset=".6" stop-color="#f2c7a6"/><stop offset="1" stop-color="#e2ab8b"/></linearGradient></defs>';
+  // الصوابع (ورا الكف) والإبهام
+  var FG = [[224, -408, 19, 66, -8], [245, -412, 20, 80, -2], [266, -412, 20, 76, 4], [286, -408, 18, 60, 10]], fing = "";
+  FG.forEach(function (q, i) {
+    var w = q[2], h = q[3] + Math.sin(t * 1.4 + i) * 1.5;
+    var d = "M" + f(-w / 2) + " 6 L" + f(-w / 2) + " " + f(-h + w / 2) + " A" + f(w / 2) + " " + f(w / 2) + " 0 0 1 " + f(w / 2) + " " + f(-h + w / 2) + " L" + f(w / 2) + " 6 Z";
+    fing += G(q[0], q[1], 1, '<path d="' + d + '" fill="url(#armG)" stroke="' + INK + '" stroke-width="2.4" stroke-linejoin="round"/>' + '<path d="M' + f(-w * 0.32) + ' ' + f(-h * 0.36) + ' q' + f(w * 0.32) + ' 4 ' + f(w * 0.64) + ' 0 M' + f(-w * 0.32) + ' ' + f(-h * 0.66) + ' q' + f(w * 0.32) + ' 3 ' + f(w * 0.64) + ' 0" stroke="' + SKINS + '" stroke-width="1.8" fill="none"/>' + '<path d="M' + f(-w * 0.3) + ' ' + f(-h + w * 0.9) + ' A' + f(w * 0.3) + ' ' + f(w * 0.3) + ' 0 0 1 ' + f(w * 0.3) + ' ' + f(-h + w * 0.9) + '" stroke="#f7e3d6" stroke-width="2" fill="none"/>', q[4]);
+  });
+  g += fing;
+  g += '<path d="M214 -340 C196 -352 182 -376 176 -404 C174 -416 186 -420 192 -410 C200 -392 210 -378 222 -370 Z" fill="url(#armG)" stroke="' + INK + '" stroke-width="2.4" stroke-linejoin="round"/>';
+  // الدراع
+  g += '<path d="' + ARM + '" fill="url(#armG)" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>';
+  // تظليل ناعم جوه حدود الدراع
+  g += clipD(ARM, '<path d="M-330 104 C-200 112 -40 112 120 100 C220 92 300 70 318 -20" stroke="#c98b6c" stroke-width="34" fill="none" opacity=".35"/>' +
+    '<path d="M318 -20 C318 -120 304 -220 292 -304" stroke="#c98b6c" stroke-width="22" fill="none" opacity=".3"/>' +
+    '<path d="M-300 -76 C-200 -90 -60 -96 60 -82" stroke="#fff" stroke-width="16" fill="none" opacity=".28"/>' +
+    '<path d="M228 -260 C224 -200 226 -130 236 -70" stroke="#fff" stroke-width="10" fill="none" opacity=".25"/>');
+  // الكف
+  g += '<path d="' + PALM + '" fill="url(#armG)" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>';
+  g += '<path d="M222 -380 C246 -372 272 -376 296 -390 M226 -360 C246 -356 262 -350 276 -336 M226 -334 C238 -360 244 -384 252 -404" stroke="' + SKINS + '" stroke-width="2" fill="none"/>';
+  g += '<path d="M226 -308 q30 6 60 -2 M228 -316 q28 5 56 -2" stroke="' + SKINS + '" stroke-width="1.8" fill="none"/>';   // تنيات الرسغ
+  // تفاصيل: تنية الكوع، خط العضلة الداخلي، وعروق خفيفة في الساعد
+  g += '<path d="M200 -72 q22 12 52 2 M206 -58 q18 8 38 2" stroke="' + SKINS + '" stroke-width="2.4" fill="none"/>';
+  g += '<path d="M-220 46 C-80 58 60 54 186 34" stroke="' + SKINS + '" stroke-width="2.2" fill="none" opacity=".7"/>';
+  g += '<path d="M-180 -40 C-60 -52 60 -50 160 -40" stroke="' + SKINS + '" stroke-width="1.8" fill="none" opacity=".45"/>';
+  g += '<path d="M246 -110 C244 -170 250 -230 256 -290 M246 -170 C262 -200 270 -240 272 -290" stroke="#8fa7c4" stroke-width="2.2" fill="none" opacity=".55"/>';
   // الكم
   g += shape("M-360 -110 L-250 -104 C-236 -40 -236 40 -250 112 L-360 118 Z", BLOUSE, true, 2.6) + '<path d="M-252 -104 C-238 -40 -238 40 -252 112" stroke="' + BLOUSED + '" stroke-width="6" fill="none"/>';
   // منطقة الحطة: حوالي تمانية سنتي فوق الكوع من جوه
@@ -643,7 +660,15 @@ function mapFI(x, y, s, k, t) {
 function tapHand(x, y, s, press) { var p = press ? 6 : 0; return G(x, y + p, s, shape("M-10 0 C-14 -4 -14 -10 -10 -14 L-8 -60 C-8 -72 10 -72 10 -60 L10 -30 L40 -26 C56 -24 62 -10 58 10 L50 70 L-20 70 L-40 20 C-46 6 -34 -2 -24 6 Z", SKINB, false, 2.6) + '<path d="M10 -20 L10 0 M30 -22 L30 -2" stroke="' + SKINS + '" stroke-width="2" fill="none"/>'); }
 // أم بترضّع: الست رقم ٢ قاعدة وفي حضنها بيبي
 function nursing(x, y, s, t) {
-  return mama(x, y, s, t, { smile: 1, hand: [60, -150] }) + baby(x + 120 * s, y - 64 * s, 0.5 * s, BACK, t, { sleep: 1 }) + heart(x + 110 * s, y - 300 * s + Math.sin(t * 3) * 6, 1.4 * s, "#c8323a");
+  // الأم قاعدة وشايلة البيبي في حضنها بالعرض: راسه في تنية كوعها ووشه لفوق ناحية وشها، ودراعها لافف تحته
+  var g = mama(0, 0, 1, t, { smile: 1, hand: [92, -170] }), br = Math.sin(t * 2) * 1.5, bb = "";
+  bb += G(114, -198 + br, 1, E(0, 0, 68, 28, ONES, 2.6) + '<ellipse cx="0" cy="0" rx="68" ry="28" fill="url(#hatch)" opacity=".35"/>' + '<path d="M-38 -24 q10 24 0 48" stroke="' + ONESD + '" stroke-width="3" fill="none"/>', 6);
+  bb += E(182, -188 + br, 13, 10, SKINB, 2.2);
+  bb += G(42, -214 + br, 0.6, '<g transform="scale(-1 1)">' + babyHead({ smile: 1 }, t) + '</g>', 30);
+  // دراع الأم اللي قدام لافف تحت البيبي، والكف على ضهره
+  bb += tube([[88, -170], [130, -174], [168, -188]], 22, BLOUSE) + '<path d="M166 -202 q20 -4 24 10 q-8 12 -24 8 Z" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2.2"/>';
+  g += bb;
+  return G(x, y, s, g) + heart(x + 40 * s, y - 380 * s + Math.sin(t * 3) * 6, 1.3 * s, "#c8323a");
 }
 
 // ════════════════ المشاهد ════════════════
@@ -659,7 +684,7 @@ shot(0, camMove([320, 540, 1.0], [320, 520, 1.08]), function (u, d, t) {
 // 1: طب إزاي حتة صغيرة كده تعمل كل ده من غير ما تحسي بيها؟
 shot(1, camMove([320, 560, 1.0], [320, 540, 1.1]), function (u, d, t) {
   var s = paper() + armBig(290, 640, 0.82, t, { rod: 1, mark: 0.5 });
-  s += qMark(470, 420, (u - 0.4) / 0.4, t, 0.9) + qMark(170, 360, (u - 1.2) / 0.4, t, 0.6);
+  s += qMark(460, 600, (u - 0.4) / 0.4, t, 0.9) + qMark(170, 360, (u - 1.2) / 0.4, t, 0.6);
   s += tag("مش حاسة بيها؟", 320, 880, (u - 1.8) / 0.4, ORANGE, 32);
   return s;
 });
