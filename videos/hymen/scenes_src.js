@@ -11,6 +11,7 @@ var HYMP = [324, 830];                                                    // م�
 function pelvisSec(t, o) {
   o = o || {}; var s = "", pulse = 0.55 + 0.45 * Math.sin(t * 4);
   var BODY = "M130 170 C104 360 100 560 150 700 C180 790 250 852 320 862 C400 868 470 842 520 792 C582 720 592 560 562 400 L548 170 Z";
+  s += legsSide(t);
   s += shape(BODY, SKINP, false, 3);
   s += clipD(BODY, '<rect x="0" y="0" width="700" height="1000" fill="url(#hatch)" opacity=".18"/>' + line(100, 170, 600, 170, INK, 2.4, ' stroke-dasharray="10 8"'));
   // مصارين خفيفة فوق
@@ -49,6 +50,18 @@ function pelvisSec(t, o) {
   // ميكروبات بتخبط في المدخل وترجع
   if (o.germ > 0) for (var g = 0; g < 3; g++) { var gp = Math.abs(Math.sin(t * 2 + g * 1.4)); s += op(o.germ, germ(260 + g * 50, 930 - gp * 50, 0.9, t + g, g % 2 ? GERMC2 : GERMC)); }
   return s;
+}
+
+// الرجلين من الجنب (واقفة، الوش ناحية الشمال): رجل بعيدة أغمق ورا، ورجل قريبة قدامها، لحد القدم عند y = 1900
+var SKINL = "#e8bfa6", SKINL2 = "#d9ab90";
+function legsSide(t) {
+  // الرجل: من الفخد (عريض قد الحوض) للركبة للسمانة للقدم، والقدم لقدام (شمال)
+  var leg = "M128 620 C118 820 160 1080 200 1300 C210 1380 214 1520 224 1680 C230 1760 236 1810 240 1850 C200 1856 150 1864 122 1878 C104 1890 112 1914 150 1914 L360 1914 C368 1890 366 1860 352 1830 C350 1760 360 1700 390 1600 C420 1500 430 1430 400 1360 C384 1330 380 1310 384 1290 C430 1100 520 960 548 760 C556 700 560 660 562 620 Z";
+  var g = G(34, 6, 1, shape(leg, SKINL2, true, 2.6));
+  g += shape(leg, SKINL, false, 3) + clipD(leg, '<rect x="0" y="0" width="700" height="2000" fill="url(#hatch)" opacity=".12"/>');
+  g += '<path d="M206 1296 C260 1330 340 1330 400 1296" stroke="' + INK + '" stroke-width="2" fill="none" opacity=".45"/>' + E(214, 1290, 14, 22, "none", 1.8, ' opacity=".45"') + '<path d="M548 840 C520 900 470 920 430 910" stroke="' + INK + '" stroke-width="2" fill="none" opacity=".45"/>';
+  g += '<path d="M236 1850 C250 1880 300 1890 360 1880" stroke="' + INK + '" stroke-width="2" fill="none" opacity=".4"/>';
+  return g;
 }
 
 function germ(x, y, s, t, col) { var g = E(0, 0, 14, 9, col || GERMC, 2); for (var i = 0; i < 6; i++) { var a = i / 6 * 6.283 + Math.sin(t * 3) * 0.2; g += line(Math.cos(a) * 14, Math.sin(a) * 9, Math.cos(a) * 20, Math.sin(a) * 14, INK, 1.4); } g += circle(-4, -2, 2.4, INK, false, 0) + circle(4, -2, 2.4, INK, false, 0); return G(x, y, s, g, Math.sin(t * 2) * 20); }
@@ -129,7 +142,7 @@ shot(1, camMove([320, 540, 1.0], [320, 530, 1.06]), function (u, d, t) {
   return s;
 });
 // 2: بص، الجهاز التناسلي للست من جوه فيه الرحم، ونازل منه لبرّه قناة اسمها المهبل.
-shot(2, camMove([320, 530, 1.08], [320, 545, 1.15]), function (u, d, t) {
+shot(2, function (u, d) { var k = ease((u - 0.6) / 2.2); return [320, lerp(1040, 545, k), lerp(0.5, 1.15, k)]; }, function (u, d, t) {
   var s = paper() + op(ease(u / 0.8), pelvisSec(t, { hl: u > 4.2 ? "vag" : u > 2.2 ? "ut" : "" }));
   s += label(300, 480, 200, 300, "الرحم", OLIVE, ease((u - 2.4) / 0.5), 30);
   s += label(352, 720, 220, 930, "المهبل", BLUE, ease((u - 4.4) / 0.5), 30);
