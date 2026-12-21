@@ -4,7 +4,7 @@
 // ══════════════ ألوان ══════════════
 var MUS = "#d98a86", MUSD = "#b9625e", LINE = "#f2b8b0", AMN = "#d9eef3", PLAC = "#a8484a", FET = "#f3c9ae", FETD = "#dba489", SECT = "#f6dccb", SECTD = "#eec5ae";
 var BLAD = "#f3dc8c", STOMC = "#e7a98f", GUT = "#eab79a", GUTD = "#c98f72", LUNG = "#f0b8b8", HEARTC = "#c94a48", RECT = "#c99a7a", PLUG = "#e9d77a", BUG = "#6f9f5a";
-var HIJ_ = "#9b86b8", HIJD_ = "#7d6a99", CARDG = "#8fa47e", CARDGD = "#71865f", TOPC = "#f1e6d0", JEANS = "#4a5873", JEANSD = "#3a4660";
+var HIJ_ = "#9b86b8", HIJD_ = "#7d6a99", CARDG = "#ad6068", CARDGD = "#8f4a52", TOPC = "#cf7f86", JEANS = "#cbb38c", JEANSD = "#ab9370";
 
 // مكان الست في العالم: العانة عند (BX, BY)
 var BX = 300, BY = 760, BS = 1.0;
@@ -131,7 +131,7 @@ function momSec(x, y, s, o) {
   // السُرّة
   var nv = navelPt(o, B); out += '<path d="M' + f(nv[0] + 2) + ' ' + f(nv[1] - 7) + ' q-8 7 0 14" stroke="' + INK + '" stroke-width="2.4" fill="none"/>';
   // الراس بالحجاب
-  out += headH(o);
+  out += headHair(o);
   // الدراع اللي قدام
   if (o.hand) { var hx = B.Bx - 6, hy = B.Bcy - 30; out += op(o.hand, limb3([[-70, -548], [-58, -390], [hx - 40, hy + 10]], CARDG, 32) + E(hx - 30, hy + 8, 22, 16, SKINB, 2.4)); }
   if (o.oxy) { var OP = [[-10, -700], [-30, -620], [-60, -500], [-70, -360], [-40, -220], uPt(U, 0, -U.ry)]; out += op(o.oxy, flow(OP, t, 7, "#9fc7e6", 0.5, 7, 1, BLUE)) + op(o.oxy * (0.4 + 0.3 * Math.sin(t * 5)), circle(-14, -705, 14, "#9fc7e6", false, 2)); }
@@ -180,3 +180,28 @@ function sweden(x, y, s) { return G(x, y, s, shape("M-10 -150 L20 -170 L40 -130 
 function flagSE(x, y, s, t) { var w = 4 * Math.sin(t * 4); return G(x, y, s, R(-4, -10, 8, 200, WOODC, 2, 2) + '<path d="M4 -10 Q50 ' + f(-18 + w) + ' 104 -10 L104 60 Q50 ' + f(52 + w) + ' 4 60 Z" fill="#3b6fb0" stroke="' + INK + '" stroke-width="2.4"/>' + R(34, -14, 16, 78, "#f2c94c", 0) + R(4, 17, 100, 16, "#f2c94c", 0)); }
 function weekNb(n, x, y, k) { return nb("الأسبوع " + ar(n), x, y, k, 24); }
 
+
+// الست رقم ٢: شعر طويل مفرود بني غامق نازل على ضهرها، وغُرة على جنب، وخصلة قدام الودن، وحلق لولي
+var HR2 = "#2b1d16", HR2L = "#4a3226";
+function headHair(o) {
+  var t = o.t || 0, s = "", sw = Math.sin(t * 1.4) * 3;
+  // الشعر اللي ورا (نازل لنص الضهر)
+  s += '<path d="M6 -752 C-40 -792 -118 -770 -132 -700 C-142 -640 -138 -560 ' + f(-134 + sw) + ' -470 C' + f(-120 + sw) + ' -456 -86 -456 -70 -468 C-78 -540 -70 -600 -40 -640 Z" fill="' + HR2 + '" stroke="' + INK + '" stroke-width="2.6"/>';
+  for (var i = 0; i < 4; i++) s += '<path d="M' + (-100 + i * 12) + ' -690 C' + (-112 + i * 12) + ' -620 ' + f(-114 + i * 12 + sw) + ' -540 ' + f(-110 + i * 12 + sw) + ' -480" stroke="' + HR2L + '" stroke-width="2" fill="none"/>';
+  // الرقبة
+  s += shape("M-50 -646 L-46 -600 L-4 -600 L4 -652 Z", SKINB, false, 2.2);
+  // الجمجمة والوش
+  s += E(-28, -700, 64, 58, SKINB, 2.4);
+  s += '<path d="M8 -746 C40 -744 52 -716 50 -700 L62 -680 C64 -674 58 -672 52 -672 C54 -660 50 -652 44 -650 C40 -640 32 -630 14 -630 C0 -640 -6 -680 8 -746 Z" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2.4"/>';
+  var bl = (t % 3.2) < 0.12 ? 0.2 : 1;
+  s += '<ellipse cx="34" cy="-704" rx="3.5" ry="' + f(4.5 * bl) + '" fill="' + INK + '"/><path d="M26 -718 q8 -4 16 0" stroke="' + INK + '" stroke-width="2.4" fill="none"/>';
+  s += '<path d="M40 -652 q5 2 8 -1" stroke="#b5524f" stroke-width="2.6" fill="none" stroke-linecap="round"/>' + circle(22, -682, 8, "#f0a08e", false, 0);
+  // الودن والحلق
+  s += E(-16, -690, 9, 13, SKINB, 2) + circle(-16, -672, 4, "#f6f1e6", false, 1.4);
+  // فوق الراس + الغرة على جنب
+  s += '<path d="M-90 -700 C-96 -760 -30 -786 14 -760 C40 -746 50 -730 46 -716 C30 -734 10 -736 -2 -726 C-20 -744 -60 -736 -74 -700 Z" fill="' + HR2 + '" stroke="' + INK + '" stroke-width="2.4"/>';
+  s += '<path d="M14 -760 C40 -748 52 -730 44 -712 C34 -726 20 -732 4 -730 Z" fill="' + HR2 + '" stroke="' + INK + '" stroke-width="2"/>';
+  // خصلة قدام الودن
+  s += '<path d="M-4 -726 C-8 -700 -6 -670 -2 -646" stroke="' + INK + '" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-4 -726 C-8 -700 -6 -670 -2 -646" stroke="' + HR2 + '" stroke-width="4" fill="none" stroke-linecap="round"/>';
+  return s;
+}

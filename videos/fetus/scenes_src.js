@@ -47,7 +47,7 @@ function sideSleeper(x, y, s, t, o) {
   g += pillow(-120, -40, 80, 50, -20, PILLB);
   g += G(60, -40, br, shape("M-90 50 C-100 -30 -40 -90 30 -96 C110 -100 170 -60 170 -10 C170 30 140 50 100 50 Z", CARDG, true, 2.6));   // الجسم
   g += G(10, 10, br, E(0, 0, 90, 66, TOPC, 2.6) + '<path d="M-60 10 q60 30 120 0" stroke="' + INK + '" stroke-width="1.6" fill="none" opacity=".4"/>');   // البطن
-  g += E(240, -64, 50, 46, HIJ_, 2.8) + shape("M262 -96 C292 -90 300 -62 292 -40 C284 -26 266 -26 258 -40 Z", SKINB, false, 2.2) + '<path d="M272 -68 q8 -2 12 2" stroke="' + INK + '" stroke-width="2.4" fill="none"/>';   // الراس بالحجاب عيونها مقفولة
+  g += '<path d="M200 -100 C160 -110 120 -60 60 -40 C100 -30 160 -20 210 -30 Z" fill="#2b1d16" stroke="' + INK + '" stroke-width="2.4"/>' + E(240, -64, 46, 42, SKINB, 2.6) + '<path d="M196 -64 C190 -110 250 -120 280 -98 C262 -96 240 -92 230 -80 C222 -90 206 -84 196 -64 Z" fill="#2b1d16" stroke="' + INK + '" stroke-width="2.2"/>' + circle(226, -52, 4, "#f6f1e6", false, 1.4) + shape("M262 -96 C292 -90 300 -62 292 -40 C284 -26 266 -26 258 -40 Z", SKINB, false, 2.2) + '<path d="M272 -68 q8 -2 12 2" stroke="' + INK + '" stroke-width="2.4" fill="none"/>';   // الراس بالحجاب عيونها مقفولة
   g += R(-310, -6, 140, 30, "#efe4cc", 2.4, 8);
   g += zzz(300, -110, t, o.z == null ? 1 : o.z, BLUE);
   return G(x, y, s, g);
