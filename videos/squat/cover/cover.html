@@ -1,0 +1,43 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- استايل ٢ «قبل وبعد»: فوق كريمي (قاعد على الإفرنجي وبيزق، والثنية مقفولة)، تحت كحلي (الكرسي الصغير تحت رجليه، والثنية مفتوحة)، وبوكس برتقالي في النص فيه السؤال. -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#24304a}
+svg{position:absolute;inset:0}
+.lab{position:absolute;font:900 22px "Noto Sans Arabic";padding:0 12px 4px;border-radius:20px;border:2px solid #2a2622}
+.l1{top:16px;right:14px;background:#f8f2e4;color:#2a2622;box-shadow:3px 3px 0 #2a2622}
+.l2{bottom:16px;left:14px;background:#24304a;color:#fff;border-color:#fff}
+.q{position:absolute;left:0;right:0;top:296px;text-align:center}
+.q span{display:inline-block;background:#c4532c;color:#fff;font:900 20px/1.5 "Noto Sans Arabic";padding:2px 14px 5px;border-radius:6px;border:3px solid #fff;white-space:nowrap;box-shadow:0 3px 0 #2a2622}
+</style></head><body><div class="c" id="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+</defs><g id="g"></g></svg>
+<div class="lab l1">بيزق ✗</div>
+<div class="lab l2">بالكرسي ✓</div>
+<div class="q"><span>الإفرنجي ولا البلدي… مين الأحسن؟</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:24},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 2.4, w = "";
+// فوق: قاعد على الإفرنجي وبيزق، وكارت فيه القطاع بالثنية المقفولة (٨٥°) و✗
+var up = bath(t, { win: 0 }) + toiletW(170, FY) + man(172, HIPW, PSTRAIN, {}) + sweat(250, 560, t, 1) + strainLines(232, 578, t, 1);
+up += card(330, 500, 290, 370, "#f8f2e4") + clipR(334, 504, 282, 362, pelSec(478, 680, 0.48, t, { ang: 85, arc: 1, push: 1, stool: 0.62 }));
+up += nb("٨٥°", 475, 830, 1, 26) + crossMark(570, 560, 0.8, 1);
+var sc = 0.56, ox = 0, oy = 400;
+w += '<clipPath id="ct"><rect x="0" y="0" width="360" height="320"/></clipPath><g clip-path="url(#ct)"><g transform="translate(' + (-ox * sc) + ' ' + (-oy * sc) + ') scale(' + sc + ')">' + up + '</g></g>';
+w += '<line x1="0" y1="320" x2="360" y2="320" stroke="#2a2622" stroke-width="3"/>';
+// تحت: الكحلي، النجوم، الإفرنجي بالكرسي الصغير وهو مايل لقدام، وكارت القطاع بالثنية المفتوحة (١٢٠°) و✓
+var dn = "";
+for (var i = 0; i < 18; i++) dn += '<circle cx="' + ((i * 97) % 640) + '" cy="' + (1000 + (i * 53) % 90) + '" r="' + (1.5 + (i % 3)) + '" fill="#fff" opacity=".7"/>';
+dn += '<path d="M-100 ' + FY + ' H740" stroke="#fff" stroke-width="3" opacity=".6"/>';
+dn += toiletW(170, FY) + stoolBox(300, FY, 1) + man(172, HIPW, PLEAN, {});
+dn += card(330, 520, 290, 380, "#f8f2e4") + clipR(334, 524, 282, 372, pelSec(478, 690, 0.5, t, { ang: 120, relax: 1, arc: 1, stool: 0.82 }));
+dn += nb("١٢٠°", 475, 870, 1, 26) + check(575, 575, 0.8);
+var s2 = 0.56;
+w += '<g transform="translate(0 ' + (600 - 930 * s2) + ') scale(' + s2 + ')">' + dn + '</g>';
+document.getElementById("g").innerHTML = w;
+</script></body></html>
