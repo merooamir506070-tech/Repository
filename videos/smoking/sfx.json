@@ -1,1 +1,27 @@
-[]
+[
+ {"line": 0, "at": 1.5, "fx": "clank", "gain": 0.5},
+ {"line": 0, "at": 2.6, "fx": "pop", "gain": 0.5},
+ {"line": 2, "at": 0.4, "fx": "beep", "gain": 0.3},
+ {"line": 3, "at": 0.6, "fx": "hum", "gain": 0.3},
+ {"line": 4, "at": 0.3, "fx": "tick", "gain": 0.4},
+ {"line": 4, "at": 3.2, "fx": "chime", "gain": 0.5},
+ {"line": 5, "at": 0.8, "fx": "whoosh", "gain": 0.4},
+ {"line": 6, "at": 1.8, "fx": "spark", "gain": 0.4},
+ {"line": 8, "at": 2.6, "fx": "chime", "gain": 0.5},
+ {"line": 9, "at": 2.6, "fx": "pop", "gain": 0.5},
+ {"line": 10, "at": 1.9, "fx": "pop", "gain": 0.5},
+ {"line": 11, "at": 3.0, "fx": "chime", "gain": 0.5},
+ {"line": 13, "at": 0.5, "fx": "thud", "gain": 0.4},
+ {"line": 14, "at": 1.4, "fx": "wind", "gain": 0.3},
+ {"line": 15, "at": 0.3, "fx": "steam", "gain": 0.3},
+ {"line": 16, "at": 2.8, "fx": "thud", "gain": 0.4},
+ {"line": 17, "at": 1.8, "fx": "chime", "gain": 0.5},
+ {"line": 18, "at": 1.6, "fx": "wind", "gain": 0.3},
+ {"line": 19, "at": 2.2, "fx": "pop", "gain": 0.5},
+ {"line": 20, "at": 2.2, "fx": "pop", "gain": 0.5},
+ {"line": 21, "at": 1.0, "fx": "pop", "gain": 0.5},
+ {"line": 22, "at": 1.3, "fx": "chime", "gain": 0.5},
+ {"line": 23, "at": 1.6, "fx": "spark", "gain": 0.4},
+ {"line": 24, "at": 0.9, "fx": "pop", "gain": 0.5},
+ {"line": 24, "at": 1.9, "fx": "ping", "gain": 0.6}
+]
