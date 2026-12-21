@@ -69,7 +69,7 @@ function veinBody(k, t) { var w = lerp(14, 4, k), col = k > 0.5 ? "#7a4a8a" : "#
 // ══════════════ المشاهد ══════════════
 var MO = function (t, o) { o = o || {}; o.g = o.g == null ? GG : o.g; o.t = t; return o; };
 // 0: ست حامل إيدها على بطنها، وقلبين وعلامة استفهام، والبطن بتبقى شفافة
-shot(0, camMove([320, 520, 1.0], [320, 520, 1.06]), function (u, d, t) {
+shot(0, camMove([320, 500, 0.92], [320, 505, 0.96]), function (u, d, t) {
   var xr = ease((u - 1.6) / 0.9), s = paper() + momSec(BX, BY, BS, MO(t, { xr: xr, hand: 1 - xr }));
   s += op(1 - xr, heart(470, 230, 1.1 + 0.08 * Math.sin(t * 5), "#e0424b") + heart(520, 200, 0.7, "#e0424b"));
   s += qMark(500, 330, (u - 0.6) / 0.4, t, 0.8);
@@ -227,7 +227,7 @@ shot(19, camMove([320, 560, 1.0], [320, 560, 1.06]), function (u, d, t) {
   return s;
 });
 // 20: مش فاهم… بس بيحفظ صوت أمه
-shot(20, camMove([320, 420, 1.0], [S().c[0], S().c[1] - 120, 1.1]), function (u, d, t) {
+shot(20, camMove([320, 500, 0.94], [S().c[0], S().c[1] - 120, 1.1]), function (u, d, t) {
   var I = S(), s = paper() + momSec(BX, BY, BS, MO(t, { dim: 0.3 })), mo = wp(50, -652);
   s += notes([[mo[0] + 20, mo[1]], [mo[0] + 80, mo[1] + 160], [I.c[0] + 60, I.c[1] - 100], [I.c[0] + 10, I.c[1]]], t, ease((u - 1.6) / 0.5), 5, BLUE);
   s += op(1 - ease((u - 1.6) / 0.3), qMark(I.c[0] - 160, I.c[1] - 60, (u - 0.3) / 0.4, t, 0.5));
@@ -235,9 +235,9 @@ shot(20, camMove([320, 420, 1.0], [S().c[0], S().c[1] - 120, 1.1]), function (u,
   return s;
 });
 // 21: تجربة ١٩٨٦: الأمهات قروا قصة بصوت عالي
-shot(21, camMove([320, 520, 1.0], [330, 450, 1.1]), function (u, d, t) {
+shot(21, camMove([320, 500, 0.92], [325, 505, 0.96]), function (u, d, t) {
   var s = paper() + momSec(BX, BY, BS, MO(t, { xr: 0 })), mo = wp(56, -652);
-  s += book(BX + 150, BY - 560, 0.9, t) + notes([[mo[0] + 10, mo[1] - 10], [mo[0] + 120, mo[1] - 120], [mo[0] + 230, mo[1] - 140]], t, ease((u - 1.6) / 0.4), 4, OLIVE);
+  s += book(BX + 150, BY - 540, 0.9, t) + notes([[mo[0] + 10, mo[1] - 10], [mo[0] + 120, mo[1] - 120], [mo[0] + 230, mo[1] - 140]], t, ease((u - 1.6) / 0.4), 4, OLIVE);
   s += nb("١٩٨٦", 160, 200, (u - 0.2) / 0.4, 30) + tag("قصة", 500, 260, (u - 1.8) / 0.4, ORANGE, 22);
   return s;
 });
