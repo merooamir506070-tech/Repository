@@ -814,9 +814,17 @@ shot(18, camMove([320, 560, 1.0], [300, 560, 1.15]), function (u, d, t) {
   s += op(ease((u - 3.0) / 0.4), arrow(LX - 160, LY - 200, LX - 160, LY - 60, ORANGE, 7, 1) + arrow(LX - 60, LY - 200, LX - 60, LY - 60, ORANGE, 7, 1));
   return s;
 });
+// ست نايمة على جنبها الشمال، متشافة من فوق: نفس momSec لابسة، بس متقلوبة بمصفوفة (x,y)←(y,x)، فالراس شمال والبطن لتحت، والرجلين متنية ومخدة بين الركب
+function sideLying(X, Y, sc, t) {
+  var o = MO(t, { xr: 0, hand: 1 }), br = 1 + 0.01 * Math.sin(t * 1.6);
+  var legs = function (dx, dy, col, dark) { return limb3([[-40 + dx, 190 + dy], [170 + dx, 320 + dy]], col, 92) + limb3([[170 + dx, 320 + dy], [70 + dx, 500 + dy]], col, 62) + G(64 + dx, 540 + dy, 1, E(0, 0, 26, 40, SKINB, 2.4), -20); };
+  var body = legs(-26, -16, TROUSD) + G(170, 330, 1, pillow(0, 0, 150, 70, 40, PILLB)) + clipD("M-400 -900 L400 -900 L400 230 L-400 230 Z", momSec(0, 0, 1, o)) + E(-50, 200, 92, 70, TROUS, 0) + legs(0, 0, TROUS);
+  return '<g transform="matrix(0 ' + f(sc * br) + ' ' + f(sc) + ' 0 ' + f(X) + ' ' + f(Y) + ')">' + body + '</g>';
+}
+function bedTop(t) { return paper() + R(20, 400, 600, 330, "#e9dcc2", 3, 18) + '<rect x="20" y="400" width="600" height="330" fill="url(#hatch)" opacity=".2"/>' + R(30, 410, 130, 310, "#f8f2e4", 2.6, 26) + R(380, 400, 240, 330, "#9fb7c9", 2.6, 0) + line(380, 400, 380, 730, INK, 3); }
 // 19: النوم على الجنب أريح وأأمن
 shot(19, camMove([320, 560, 1.0], [320, 560, 1.06]), function (u, d, t) {
-  var s = paper() + sideSleeper(320, 600, 1.0, t) + check(500, 300, (u - 0.8) / 0.4) + tag("على الجنب", 230, 300, (u - 0.4) / 0.4, OLIVE, 24);
+  var s = bedTop(t) + sideLying(345, 575, 0.38, t) + zzz(110, 420, t, 1, BLUE) + check(520, 280, (u - 0.8) / 0.4) + tag("على الجنب", 240, 280, (u - 0.4) / 0.4, OLIVE, 24);
   s += pbub(320, 860, (u - 1.2) / 0.4, card(-150, -50, 300, 100) + tube([[-110, 0], [-40, -6], [40, 6], [110, 0]], 12, "#4a78c4") + flow([[-110, 0], [-40, -6], [40, 6], [110, 0]], t, 5, "#cfe0f6", 0.5, 4));
   return s;
 });
