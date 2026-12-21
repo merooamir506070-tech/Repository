@@ -2,7 +2,7 @@
 const { chromium } = require('playwright');
 (async () => {
   const p0 = parseFloat(process.argv[2] || '0.7'), only = process.argv[3] ? process.argv[3].split(',').map(Number) : null;
-  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 2 });
+  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 3 });
   await p.goto('file://' + __dirname + '/build/index.html'); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(800);
   const L = await p.evaluate(() => window.TIMING.lines.map(l => [l.start, l.end]));
   require('fs').mkdirSync(__dirname + '/build/stills', { recursive: true });

@@ -69,7 +69,7 @@ function veinBody(k, t) { var w = lerp(14, 4, k), col = k > 0.5 ? "#7a4a8a" : "#
 // ══════════════ المشاهد ══════════════
 var MO = function (t, o) { o = o || {}; o.g = o.g == null ? GG : o.g; o.t = t; return o; };
 // 0: ست حامل إيدها على بطنها، وقلبين وعلامة استفهام، والبطن بتبقى شفافة
-shot(0, camMove([320, 520, 1.0], [320, 560, 1.1]), function (u, d, t) {
+shot(0, camMove([320, 520, 1.0], [320, 520, 1.06]), function (u, d, t) {
   var xr = ease((u - 1.6) / 0.9), s = paper() + momSec(BX, BY, BS, MO(t, { xr: xr, hand: 1 - xr }));
   s += op(1 - xr, heart(470, 230, 1.1 + 0.08 * Math.sin(t * 5), "#e0424b") + heart(520, 200, 0.7, "#e0424b"));
   s += qMark(500, 330, (u - 0.6) / 0.4, t, 0.8);
@@ -214,7 +214,7 @@ shot(18, camMove([320, 560, 1.0], [300, 560, 1.15]), function (u, d, t) {
 });
 // ست نايمة على جنبها الشمال، متشافة من فوق: نفس momSec لابسة، بس متقلوبة بمصفوفة (x,y)←(y,x)، فالراس شمال والبطن لتحت، والرجلين متنية ومخدة بين الركب
 function sideLying(X, Y, sc, t) {
-  var o = MO(t, { xr: 0, hand: 1 }), br = 1 + 0.01 * Math.sin(t * 1.6);
+  var o = MO(t, { xr: 0, hand: 1, sleep: 1 }), br = 1 + 0.01 * Math.sin(t * 1.6);
   var legs = function (dx, dy, col, dark) { return limb3([[-40 + dx, 190 + dy], [170 + dx, 320 + dy]], col, 92) + limb3([[170 + dx, 320 + dy], [70 + dx, 500 + dy]], col, 62) + G(64 + dx, 540 + dy, 1, E(0, 0, 26, 40, SKINB, 2.4), -20); };
   var body = legs(-26, -16, TROUSD) + G(170, 330, 1, pillow(0, 0, 150, 70, 40, PILLB)) + clipD("M-400 -900 L400 -900 L400 230 L-400 230 Z", momSec(0, 0, 1, o)) + E(-50, 200, 92, 70, TROUS, 0) + legs(0, 0, TROUS);
   return '<g transform="matrix(0 ' + f(sc * br) + ' ' + f(sc) + ' 0 ' + f(X) + ' ' + f(Y) + ')">' + body + '</g>';

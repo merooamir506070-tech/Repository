@@ -579,25 +579,25 @@ function weekNb(n, x, y, k) { return nb("الأسبوع " + ar(n), x, y, k, 24);
 // الست رقم ٢: شعر طويل مفرود بني غامق نازل على ضهرها، وغُرة على جنب، وخصلة قدام الودن، وحلق لولي
 var HR2 = "#2b1d16", HR2L = "#4a3226";
 function headHair(o) {
-  var t = o.t || 0, s = "", sw = Math.sin(t * 1.4) * 3;
-  // الشعر اللي ورا (نازل لنص الضهر)
-  s += '<path d="M6 -752 C-40 -792 -118 -770 -132 -700 C-142 -640 -138 -560 ' + f(-134 + sw) + ' -470 C' + f(-120 + sw) + ' -456 -86 -456 -70 -468 C-78 -540 -70 -600 -40 -640 Z" fill="' + HR2 + '" stroke="' + INK + '" stroke-width="2.6"/>';
-  for (var i = 0; i < 4; i++) s += '<path d="M' + (-100 + i * 12) + ' -690 C' + (-112 + i * 12) + ' -620 ' + f(-114 + i * 12 + sw) + ' -540 ' + f(-110 + i * 12 + sw) + ' -480" stroke="' + HR2L + '" stroke-width="2" fill="none"/>';
+  var t = o.t || 0, s = "", sw = Math.sin(t * 1.4) * 3, bl = (t % 3.2) < 0.12 ? 0.15 : 1;
+  // الشعر اللي ورا (نازل لنص الضهر، ورا الرقبة)
+  s += '<path d="M-4 -780 C-64 -792 -108 -748 -106 -690 C-104 -620 ' + f(-112 + sw) + ' -540 ' + f(-114 + sw) + ' -468 C' + f(-98 + sw) + ' -458 -72 -458 -58 -468 C-62 -540 -58 -610 -40 -650 Z" fill="' + HR2 + '" stroke="' + INK + '" stroke-width="2.6"/>';
+  for (var i = 0; i < 4; i++) s += '<path d="M' + (-92 + i * 9) + ' -700 C' + (-96 + i * 9) + ' -630 ' + f(-100 + i * 10 + sw) + ' -550 ' + f(-100 + i * 10 + sw) + ' -480" stroke="' + HR2L + '" stroke-width="2" fill="none"/>';
   // الرقبة
-  s += shape("M-50 -646 L-46 -600 L-4 -600 L4 -652 Z", SKINB, false, 2.2);
-  // الجمجمة والوش
-  s += E(-28, -700, 64, 58, SKINB, 2.4);
-  s += '<path d="M8 -746 C40 -744 52 -716 50 -700 L62 -680 C64 -674 58 -672 52 -672 C54 -660 50 -652 44 -650 C40 -640 32 -630 14 -630 C0 -640 -6 -680 8 -746 Z" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2.4"/>';
-  var bl = (t % 3.2) < 0.12 ? 0.2 : 1;
-  s += '<ellipse cx="34" cy="-704" rx="3.5" ry="' + f(4.5 * bl) + '" fill="' + INK + '"/><path d="M26 -718 q8 -4 16 0" stroke="' + INK + '" stroke-width="2.4" fill="none"/>';
-  s += '<path d="M40 -652 q5 2 8 -1" stroke="#b5524f" stroke-width="2.6" fill="none" stroke-linecap="round"/>' + circle(22, -682, 8, "#f0a08e", false, 0);
+  s += shape("M-40 -668 C-42 -650 -46 -632 -48 -620 L-4 -620 C-2 -634 0 -646 4 -654 Z", SKINB, false, 2.2) + '<path d="M-30 -640 q10 6 24 0" stroke="' + SKINS + '" stroke-width="2" fill="none"/>';
+  // الراس والوش في شكل واحد (بروفايل لليمين)
+  s += '<path d="M-2 -772 C24 -768 40 -748 42 -724 C43 -714 44 -708 50 -698 L58 -684 C60 -680 56 -676 50 -676 C52 -671 51 -667 48 -665 C52 -661 51 -657 47 -655 C47 -647 41 -640 32 -638 C14 -636 -2 -646 -14 -660 C-40 -652 -72 -668 -80 -700 C-90 -742 -50 -776 -2 -772 Z" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2.6"/>';
+  // العين والحاجب والخد والبق
+  if (o.sleep) s += '<path d="M24 -706 Q31 -700 38 -706" stroke="' + INK + '" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M26 -702 l-3 4 M31 -700 l0 5 M36 -702 l3 4" stroke="' + INK + '" stroke-width="1.4"/>';
+  else s += '<path d="M24 -708 Q31 -713 37 -707" stroke="' + INK + '" stroke-width="2.2" fill="none"/>' + '<ellipse cx="31" cy="-705" rx="3.4" ry="' + f(4.2 * bl) + '" fill="' + INK + '"/>';
+  s += '<path d="M20 -721 q10 -6 20 -1" stroke="' + HR2 + '" stroke-width="3.2" fill="none" stroke-linecap="round"/>';
+  s += circle(18, -680, 8, "#f0a08e", false, 0) + '<path d="M43 -660 q4 2 6 -1" stroke="#b5524f" stroke-width="2.6" fill="none" stroke-linecap="round"/>' + '<path d="M50 -686 q-4 3 -8 2" stroke="' + SKINS + '" stroke-width="2" fill="none"/>';
   // الودن والحلق
-  s += E(-16, -690, 9, 13, SKINB, 2) + circle(-16, -672, 4, "#f6f1e6", false, 1.4);
-  // فوق الراس + الغرة على جنب
-  s += '<path d="M-90 -700 C-96 -760 -30 -786 14 -760 C40 -746 50 -730 46 -716 C30 -734 10 -736 -2 -726 C-20 -744 -60 -736 -74 -700 Z" fill="' + HR2 + '" stroke="' + INK + '" stroke-width="2.4"/>';
-  s += '<path d="M14 -760 C40 -748 52 -730 44 -712 C34 -726 20 -732 4 -730 Z" fill="' + HR2 + '" stroke="' + INK + '" stroke-width="2"/>';
-  // خصلة قدام الودن
-  s += '<path d="M-4 -726 C-8 -700 -6 -670 -2 -646" stroke="' + INK + '" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-4 -726 C-8 -700 -6 -670 -2 -646" stroke="' + HR2 + '" stroke-width="4" fill="none" stroke-linecap="round"/>';
+  s += E(-22, -700, 8, 12, SKINB, 2) + '<path d="M-24 -706 q4 4 0 10" stroke="' + SKINS + '" stroke-width="1.6" fill="none"/>' + circle(-22, -685, 3.6, "#f6f1e6", false, 1.4);
+  // فوق الراس (الشعر) + غرة على جنب + خصلة قدام الودن
+  s += '<path d="M28 -752 C10 -792 -72 -792 -94 -722 C-100 -694 -88 -672 -74 -664 C-66 -690 -48 -706 -34 -712 C-24 -732 -8 -744 8 -746 C18 -747 24 -749 28 -752 Z" fill="' + HR2 + '" stroke="' + INK + '" stroke-width="2.4"/>';
+  s += '<path d="M-14 -772 C18 -776 44 -760 44 -734 C34 -748 14 -752 -4 -748 Z" fill="' + HR2 + '" stroke="' + INK + '" stroke-width="2"/>';
+  s += '<path d="M-10 -742 C-14 -712 -12 -690 -8 -668" stroke="' + HR2 + '" stroke-width="4" fill="none" stroke-linecap="round"/>';
   return s;
 }
 // الجنين أثناء الجماع: مشهد لكل سطر (0 لـ23)، بستايل السكتش. العالم 640×1045، والكاميرا [x, y, zoom] والنص (320, 522).
@@ -671,7 +671,7 @@ function veinBody(k, t) { var w = lerp(14, 4, k), col = k > 0.5 ? "#7a4a8a" : "#
 // ══════════════ المشاهد ══════════════
 var MO = function (t, o) { o = o || {}; o.g = o.g == null ? GG : o.g; o.t = t; return o; };
 // 0: ست حامل إيدها على بطنها، وقلبين وعلامة استفهام، والبطن بتبقى شفافة
-shot(0, camMove([320, 520, 1.0], [320, 560, 1.1]), function (u, d, t) {
+shot(0, camMove([320, 520, 1.0], [320, 520, 1.06]), function (u, d, t) {
   var xr = ease((u - 1.6) / 0.9), s = paper() + momSec(BX, BY, BS, MO(t, { xr: xr, hand: 1 - xr }));
   s += op(1 - xr, heart(470, 230, 1.1 + 0.08 * Math.sin(t * 5), "#e0424b") + heart(520, 200, 0.7, "#e0424b"));
   s += qMark(500, 330, (u - 0.6) / 0.4, t, 0.8);
@@ -816,7 +816,7 @@ shot(18, camMove([320, 560, 1.0], [300, 560, 1.15]), function (u, d, t) {
 });
 // ست نايمة على جنبها الشمال، متشافة من فوق: نفس momSec لابسة، بس متقلوبة بمصفوفة (x,y)←(y,x)، فالراس شمال والبطن لتحت، والرجلين متنية ومخدة بين الركب
 function sideLying(X, Y, sc, t) {
-  var o = MO(t, { xr: 0, hand: 1 }), br = 1 + 0.01 * Math.sin(t * 1.6);
+  var o = MO(t, { xr: 0, hand: 1, sleep: 1 }), br = 1 + 0.01 * Math.sin(t * 1.6);
   var legs = function (dx, dy, col, dark) { return limb3([[-40 + dx, 190 + dy], [170 + dx, 320 + dy]], col, 92) + limb3([[170 + dx, 320 + dy], [70 + dx, 500 + dy]], col, 62) + G(64 + dx, 540 + dy, 1, E(0, 0, 26, 40, SKINB, 2.4), -20); };
   var body = legs(-26, -16, TROUSD) + G(170, 330, 1, pillow(0, 0, 150, 70, 40, PILLB)) + clipD("M-400 -900 L400 -900 L400 230 L-400 230 Z", momSec(0, 0, 1, o)) + E(-50, 200, 92, 70, TROUS, 0) + legs(0, 0, TROUS);
   return '<g transform="matrix(0 ' + f(sc * br) + ' ' + f(sc) + ' 0 ' + f(X) + ' ' + f(Y) + ')">' + body + '</g>';
