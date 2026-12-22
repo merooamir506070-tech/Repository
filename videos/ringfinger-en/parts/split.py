@@ -1,5 +1,5 @@
 # يلزق أجزاء الصوت ويعمل build/voice.wav وbuild/timing.js من parts/align.json (وقت كل كلمة)
-import os,sys,json
+import os,sys,json;sys.dont_write_bytecode=True
 D=os.path.dirname(os.path.abspath(__file__))+"/.."
 sys.path.insert(0,os.path.abspath(D+"/../../.claude/skills/eh-elhekaya-animation/engine"))
 import video as V
