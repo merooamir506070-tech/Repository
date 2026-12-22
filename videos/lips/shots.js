@@ -575,7 +575,9 @@ function lipsF(x, y, s, o) {
     var out_ = Math.min(1, Math.min(lk, 1 - lk) * 8), tx, ty;
     if (lk < 0.5) { tx = lerp(-42, 42, lk * 2); ty = -20 - 7 * (1 - Math.pow(tx / 42, 2)) - dy * 0.6; } else { tx = lerp(42, -42, (lk - 0.5) * 2); ty = 27 + 8 * (1 - Math.pow(tx / 42, 2)) + dy * 0.6; }
     var bx = tx * 0.35, by = 4, ex = lerp(bx, tx, out_), ey = lerp(by, ty, out_), d = "M" + f(bx) + " " + by + " Q" + f(lerp(bx, ex, 0.7)) + " " + f(lerp(by, ey, 0.3)) + " " + f(ex) + " " + f(ey);
-    g += pth(d, INK, 27 + w * 2) + pth(d, "#e58a8f", 27) + pth(d, "#c9666d", w) + circle(ex - 5, ey - 5, 2.6, "#fbe3e2", false, 0);
+    // اللسان طالع من خط البق: الجزء اللي جوه البق بيتقص
+    var tw = 36, up_ = lk < 0.5, my = up_ ? 5 + dy * 0.5 : 3 - dy * 0.5, cl_ = up_ ? "M-90 -120 H90 V" + f(my) + " H-90 Z" : "M-90 " + f(my) + " H90 V140 H-90 Z", ang = Math.atan2(ey - by, ex - bx);
+    g += clipD(cl_, pth(d, INK, tw + w * 2) + pth(d, "#e58a8f", tw) + pth("M" + f(bx) + " " + by + " L" + f(lerp(bx, ex, 0.7)) + " " + f(lerp(by, ey, 0.7)), "#c9666d", w) + pth("M" + f(ex + Math.cos(ang - 1.1) * 11) + " " + f(ey + Math.sin(ang - 1.1) * 11) + " L" + f(ex + Math.cos(ang - 0.3) * 12) + " " + f(ey + Math.sin(ang - 0.3) * 12), "#fbe3e2", w * 1.5)) + pth("M" + f(bx - tw / 2 - w) + " " + f(my) + " H" + f(bx + tw / 2 + w), INK, w);
   }
   return G(x, y, s, g);
 }
