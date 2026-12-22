@@ -1,0 +1,39 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- استايل ٢: فوق الإيد على الترابيزة والبنصر متسمّر، تحت كحلي نفس الإيد من جوه والوصلات ماسكة وتر البنصر. -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#24304a}
+svg{position:absolute;inset:0}
+.lab{position:absolute;font:900 22px "Noto Sans Arabic";padding:0 12px 4px;border-radius:20px;border:2px solid #2a2622}
+.l1{top:16px;right:14px;background:#f8f2e4;color:#2a2622;box-shadow:3px 3px 0 #2a2622}
+.l2{bottom:16px;left:14px;background:#24304a;color:#fff;border-color:#fff}
+.q{position:absolute;left:0;right:0;top:296px;text-align:center}
+.q span{display:inline-block;background:#c4532c;color:#fff;font:900 20px/1.5 "Noto Sans Arabic";padding:2px 14px 5px;border-radius:6px;border:3px solid #fff;white-space:nowrap;box-shadow:0 3px 0 #2a2622}
+</style></head><body><div class="c" id="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+</defs><g id="g"></g></svg>
+<div class="lab l1">البنصر لازق!</div>
+<div class="lab l2">السر من جوه</div>
+<div class="q"><span>ارفع البنصر لوحده… هتقدر؟</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:23},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 2.4, w = "";
+w += '<clipPath id="ct"><rect x="0" y="0" width="360" height="320"/></clipPath><clipPath id="cb"><rect x="0" y="320" width="360" height="320"/></clipPath>';
+// فوق: الإيد على الترابيزة، الوسطاني متني، والبنصر متسمّر وبيترعش
+var X = 158, Y = 318, k = 0.7, a = tipOf(X, Y, k, 2, 0.32), b = tipOf(X, Y, k, 2, 0.72), r = tipOf(X, Y, k, 2, 1);
+var up = '<rect width="360" height="320" fill="#f6e7c8"/><rect width="360" height="320" fill="url(#hatch)" opacity=".5"/>' + '<circle cx="' + b[0] + '" cy="' + (b[1] + 10) + '" r="110" fill="url(#glowW)"/>' + dhand(X, Y, k, { t: t, table: 1, sleeve: 1, e: [1, 0, 1, 1], hot: 2 });
+up += G(0, 0, 1, G(a[0], a[1], 0.62, nail(0, 0, 1, t)) + G(b[0], b[1], 0.62, nail(0, 0, 1, t)));
+up += '<path d="M' + (r[0] - 20) + ' ' + (r[1] + 6) + ' q-7 12 -2 24 M' + (r[0] + 20) + ' ' + (r[1] + 6) + ' q7 12 1 24" stroke="#c4532c" stroke-width="4" fill="none" stroke-linecap="round"/>' + G(306, 122, 0.72, crossMark(0, 0, 1, 1));
+w += '<g clip-path="url(#ct)">' + up + '</g><line x1="0" y1="320" x2="360" y2="320" stroke="#2a2622" stroke-width="3"/>';
+// تحت: الكحلي، والإيد من جوه بالأوتار والوصلات البرتقالي
+var dn = "", Y2 = 640, X2 = 226, k2 = 0.7;
+for (var i = 0; i < 26; i++) dn += '<circle cx="' + ((i * 97) % 360) + '" cy="' + (350 + (i * 53) % 270) + '" r="' + (0.8 + (i % 3) * 0.6) + '" fill="#fff" opacity=".65"/>';
+dn += '<circle cx="' + (X2 + 16) + '" cy="' + (Y2 - 100) + '" r="150" fill="url(#glowW)" opacity=".5"/>' + dhand(X2, Y2, k2, { t: t, xr: 1, md: 1, jn: 1, jh: 1, e: [1, 1, 1, 1], hot: 2, gl: [0, 0, 1, 0] }) + ring(X2 + 16, Y2 - 99, 44, t, 1);
+w += '<g clip-path="url(#cb)">' + dn + '</g>';
+document.getElementById("g").innerHTML = w;
+</script></body></html>
