@@ -455,9 +455,38 @@ function flame(x, y, s, t) { var w = Math.sin(t * 9) * 5; return G(x, y, s, shap
 function pillPack(x, y, s, n) { var g = card(-120, -90, 240, 180, "#e6edf2"); for (var i = 0; i < 21; i++) { var px = -93 + (i % 7) * 31, py = -46 + Math.floor(i / 7) * 46; g += circle(px, py, 12, i < n ? "#b9c4cc" : "#f3a9b8", false, 2) + (i < n ? line(px - 6, py - 6, px + 6, py + 6, INK, 2) : ""); } return G(x, y, s, g); }
 
 // ══ المشاهد ═════════════════════════════════════════════════
+// الست رقم ٢ من قدام: واقفة بتفكر، إيد على دقنها والتانية ساندة الكوع. الأصل عند الرجلين
+function womanF(x, y, s, t) {
+  var b = Math.sin(t * 2.2) * 1.5, tilt = Math.sin(t * 1.1) * 3, sw = Math.sin(t * 1.6) * 3, lx = Math.sin(t * 1.3) * 3.5, bl = (t % 3.1) < 0.12 ? 0.12 : 1, g = "", h = "", u = "";
+  var limb = function (P, col) { var d = poly(P); return '<path d="' + d + '" stroke="' + INK + '" stroke-width="31" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="' + d + '" stroke="' + col + '" stroke-width="25" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'; };
+  // رجلين ببنطلون واسع
+  g += E(-30, -7, 21, 10, SKINB, 2.2) + E(30, -7, 21, 10, SKINB, 2.2);
+  g += shape("M-48 -312 L48 -312 C54 -220 58 -110 60 -12 L6 -12 L0 -232 L-6 -12 L-60 -12 C-58 -110 -54 -220 -48 -312 Z", TROUS, true, 2.6) + line(-32, -280, -36, -30, INK, 1.4, ' opacity=".4"') + line(32, -280, 36, -30, INK, 1.4, ' opacity=".4"');
+  // الشعر اللي ورا
+  u += '<path d="M-46 -556 C-62 -500 ' + f(-66 + sw) + ' -420 ' + f(-58 + sw) + ' -352 L' + f(58 + sw) + ' -352 C' + f(66 + sw) + ' -420 62 -500 46 -556 Z" fill="' + HAIRS + '" stroke="' + INK + '" stroke-width="2.2"/>';
+  // الرقبة والبلوزة
+  u += R(-13, -508, 26, 48, SKINS, 2.2, 6);
+  u += shape("M-20 -470 C-38 -464 -58 -456 -62 -438 L-50 -384 L-54 -296 Q0 -282 54 -296 L50 -384 L62 -438 C58 -456 38 -464 20 -470 L0 -440 Z", BLOUSE, true, 2.6);
+  u += shape("M-17 -472 L0 -442 L17 -472 C8 -464 -8 -464 -17 -472 Z", SKINB, false, 1.8) + '<path d="M-52 -318 Q0 -304 52 -318" stroke="' + INK + '" stroke-width="1.8" fill="none"/>';
+  // الراس
+  h += circle(-41, 2, 8, SKINB, false, 2) + circle(41, 2, 8, SKINB, false, 2) + circle(-42, 13, 3.6, "#f4efe0", false, 1.2) + circle(42, 13, 3.6, "#f4efe0", false, 1.2);
+  h += shape("M-41 -14 C-42 28 -22 54 0 55 C22 54 42 28 41 -14 C38 -52 -38 -52 -41 -14 Z", SKINB, false, 2.6);
+  h += '<ellipse cx="-25" cy="20" rx="8" ry="5" fill="#f0a58e" opacity=".7"/><ellipse cx="25" cy="20" rx="8" ry="5" fill="#f0a58e" opacity=".7"/>';
+  [-17, 17].forEach(function (e) { h += E(e, 2, 9, 7.5 * bl, "#fff", 1.8); if (bl === 1) h += circle(e + lx, 1, 4.4, "#3a2418", false, 0) + circle(e + lx + 1.4, -0.6, 1.4, "#fff", false, 0); h += line(e - 9, -2, e + 9, -2, INK, 2.4); });
+  h += line(-27, -14, -10, -20, HAIRS, 3.4) + line(27, -14, 10, -20, HAIRS, 3.4);
+  h += '<path d="M-1 6 q-5 12 3 13" stroke="' + SKINS + '" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M-9 35 q9 -6 18 0" stroke="#b8434f" stroke-width="3.6" fill="none" stroke-linecap="round"/>';
+  // الشعر من فوق: فرق على الجنب وخصل على الجنبين
+  h += '<path d="M0 -62 C-46 -66 -54 -18 -48 40 C-47 62 -50 84 -52 100 L-36 100 C-34 60 -40 20 -34 -8 C-28 -26 -16 -34 -8 -46 C8 -28 30 -26 35 -6 C40 20 34 60 36 100 L52 100 C50 84 47 62 48 40 C54 -18 46 -66 0 -62 Z" fill="' + HAIRS + '" stroke="' + INK + '" stroke-width="2"/>';
+  h += '<path d="M-8 -46 C10 -40 34 -34 41 -4 M-44 -10 C-46 20 -42 60 -44 94 M44 -4 C46 20 42 60 44 94" stroke="' + HAIRS2 + '" stroke-width="1.8" fill="none"/>';
+  // الدراع الساند تحت، وبعده الراس، وبعده الإيد اللي على الدقن
+  u += limb([[-52, -436], [-66, -366], [36, -352]], BLOUSED) + circle(46, -351, 12, SKINB, false, 2.2);
+  u += G(0, -548, 1, h, tilt);
+  u += limb([[52, -436], [68, -362], [26, -462]], BLOUSE) + shape("M14 -466 C6 -478 4 -490 12 -494 C18 -500 32 -498 36 -486 C38 -474 34 -464 26 -460 Z", SKINB, false, 2.2) + line(13, -484, 24, -486, INK, 1.4) + line(12, -477, 24, -478, INK, 1.4);
+  return G(x, y, s, g + '<g transform="translate(0 ' + f(b) + ')">' + u + '</g>');
+}
 // 0: الست محتارة وحواليها نقط بألوان مختلفة
 shot(0, camMove([320, 600, 1.0], [320, 590, 1.07]), function (u, d, t) {
-  var s = room(t) + stand(190, t, { worry: 1, hand: [38, -488] });
+  var s = room(t) + womanF(165, FL, 1.03, t);
   var L = [["white", 330, 330], ["froth", 350, 560], ["brown", 500, 610], ["grey", 370, 780], ["clear", 530, 810]];
   for (var i = 0; i < L.length; i++) s += pbub(L[i][1] + 10, L[i][2] + Math.sin(t * 1.8 + i) * 12, (u - 0.2 - i * 0.18) / 0.35, dropS(0, 0, 1.5, LK[L[i][0]]));
   return s + qMark(510, 390, (u - 1.9) / 0.35, t, 1.1);
