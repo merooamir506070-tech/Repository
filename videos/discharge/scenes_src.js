@@ -88,9 +88,10 @@ function flame(x, y, s, t) { var w = Math.sin(t * 9) * 5; return G(x, y, s, shap
 function pillPack(x, y, s, n) { var g = card(-120, -90, 240, 180, "#e6edf2"); for (var i = 0; i < 21; i++) { var px = -93 + (i % 7) * 31, py = -46 + Math.floor(i / 7) * 46; g += circle(px, py, 12, i < n ? "#b9c4cc" : "#f3a9b8", false, 2) + (i < n ? line(px - 6, py - 6, px + 6, py + 6, INK, 2) : ""); } return G(x, y, s, g); }
 
 // ══ المشاهد ═════════════════════════════════════════════════
-// الست رقم ٢ من قدام: واقفة بتفكر، إيد على دقنها والتانية ساندة الكوع. الأصل عند الرجلين
-function womanF(x, y, s, t) {
-  var b = Math.sin(t * 2.2) * 1.5, tilt = Math.sin(t * 1.1) * 3, sw = Math.sin(t * 1.6) * 3, lx = Math.sin(t * 1.3) * 3.5, bl = (t % 3.1) < 0.12 ? 0.12 : 1, g = "", h = "", u = "";
+// الست رقم ٢ من قدام. الأصل عند الرجلين. من غير خيارات: بتفكر، إيد على دقنها والتانية ساندة الكوع
+// o.l / o.r: [كوع، إيد] للدراع الشمال واليمين (على الشاشة)، o.smile مبسوطة، o.calm عادية، o.preg حامل، o.coat بالطو دكتورة، o.look اتجاه العين
+function womanF(x, y, s, t, o) {
+  o = o || {}; var b = Math.sin(t * 2.2) * 1.5, tilt = Math.sin(t * 1.1) * 3, sw = Math.sin(t * 1.6) * 3, lx = o.look == null ? Math.sin(t * 1.3) * 3.5 : o.look * 3.5 + Math.sin(t * 1.3), bl = (t % 3.1) < 0.12 ? 0.12 : 1, g = "", h = "", u = "";
   var limb = function (P, col) { var d = poly(P); return '<path d="' + d + '" stroke="' + INK + '" stroke-width="31" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="' + d + '" stroke="' + col + '" stroke-width="25" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'; };
   // رجلين ببنطلون واسع
   g += E(-30, -7, 21, 10, SKINB, 2.2) + E(30, -7, 21, 10, SKINB, 2.2);
@@ -101,20 +102,24 @@ function womanF(x, y, s, t) {
   u += R(-13, -508, 26, 48, SKINS, 2.2, 6);
   u += shape("M-20 -470 C-38 -464 -58 -456 -62 -438 L-50 -384 L-54 -296 Q0 -282 54 -296 L50 -384 L62 -438 C58 -456 38 -464 20 -470 L0 -440 Z", BLOUSE, true, 2.6);
   u += shape("M-17 -472 L0 -442 L17 -472 C8 -464 -8 -464 -17 -472 Z", SKINB, false, 1.8) + '<path d="M-52 -318 Q0 -304 52 -318" stroke="' + INK + '" stroke-width="1.8" fill="none"/>';
+  if (o.preg) u += E(0, -346, 60, 54, BLOUSE, 2.6) + '<path d="M-34 -314 Q0 -296 34 -314" stroke="' + INK + '" stroke-width="1.6" fill="none" opacity=".6"/>';
+  if (o.coat) u += shape("M-54 -300 L54 -300 L62 -150 L-62 -150 Z", "#f7f7f2", true, 2.6) + line(0, -440, 0, -152, INK, 1.8) + circle(8, -380, 3, INK, false, 0) + circle(8, -330, 3, INK, false, 0) + R(-44, -270, 28, 32, "none", 1.6, 3) + R(16, -270, 28, 32, "none", 1.6, 3) + '<path d="M-24 -466 C-30 -410 0 -396 0 -396 C0 -396 30 -410 24 -466 M0 -396 L0 -376" stroke="#3b3f46" stroke-width="4.5" fill="none"/>' + circle(0, -368, 9, METAL, false, 2.2);
   // الراس
   h += circle(-41, 2, 8, SKINB, false, 2) + circle(41, 2, 8, SKINB, false, 2) + circle(-42, 13, 3.6, "#f4efe0", false, 1.2) + circle(42, 13, 3.6, "#f4efe0", false, 1.2);
   h += shape("M-41 -14 C-42 28 -22 54 0 55 C22 54 42 28 41 -14 C38 -52 -38 -52 -41 -14 Z", SKINB, false, 2.6);
   h += '<ellipse cx="-25" cy="20" rx="8" ry="5" fill="#f0a58e" opacity=".7"/><ellipse cx="25" cy="20" rx="8" ry="5" fill="#f0a58e" opacity=".7"/>';
   [-17, 17].forEach(function (e) { h += E(e, 2, 9, 7.5 * bl, "#fff", 1.8); if (bl === 1) h += circle(e + lx, 1, 4.4, "#3a2418", false, 0) + circle(e + lx + 1.4, -0.6, 1.4, "#fff", false, 0); h += line(e - 9, -2, e + 9, -2, INK, 2.4); });
-  h += line(-27, -14, -10, -20, HAIRS, 3.4) + line(27, -14, 10, -20, HAIRS, 3.4);
-  h += '<path d="M-1 6 q-5 12 3 13" stroke="' + SKINS + '" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M-9 35 q9 -6 18 0" stroke="#b8434f" stroke-width="3.6" fill="none" stroke-linecap="round"/>';
+  h += o.smile || o.calm ? '<path d="M-27 -15 q9 -8 18 -2 M27 -15 q-9 -8 -18 -2" stroke="' + HAIRS + '" stroke-width="3.2" fill="none" stroke-linecap="round"/>' : line(-27, -14, -10, -20, HAIRS, 3.4) + line(27, -14, 10, -20, HAIRS, 3.4);
+  h += '<path d="M-1 6 q-5 12 3 13" stroke="' + SKINS + '" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="' + (o.smile ? "M-13 31 q13 13 26 0" : o.calm ? "M-9 34 q9 3 18 0" : "M-9 35 q9 -6 18 0") + '" stroke="#b8434f" stroke-width="3.6" fill="none" stroke-linecap="round"/>';
   // الشعر من فوق: فرق على الجنب وخصل على الجنبين
   h += '<path d="M0 -62 C-46 -66 -54 -18 -48 40 C-47 62 -50 84 -52 100 L-36 100 C-34 60 -40 20 -34 -8 C-28 -26 -16 -34 -8 -46 C8 -28 30 -26 35 -6 C40 20 34 60 36 100 L52 100 C50 84 47 62 48 40 C54 -18 46 -66 0 -62 Z" fill="' + HAIRS + '" stroke="' + INK + '" stroke-width="2"/>';
   h += '<path d="M-8 -46 C10 -40 34 -34 41 -4 M-44 -10 C-46 20 -42 60 -44 94 M44 -4 C46 20 42 60 44 94" stroke="' + HAIRS2 + '" stroke-width="1.8" fill="none"/>';
   // الدراع الساند تحت، وبعده الراس، وبعده الإيد اللي على الدقن
-  u += limb([[-52, -436], [-66, -366], [36, -352]], BLOUSED) + circle(46, -351, 12, SKINB, false, 2.2);
+  var LA = o.l || [[-66, -366], [36, -352]];
+  u += limb([[-52, -436], LA[0], LA[1]], o.l ? BLOUSE : BLOUSED) + circle(LA[1][0], LA[1][1], 12, SKINB, false, 2.2);
   u += G(0, -548, 1, h, tilt);
-  u += limb([[52, -436], [68, -362], [26, -462]], BLOUSE) + shape("M14 -466 C6 -478 4 -490 12 -494 C18 -500 32 -498 36 -486 C38 -474 34 -464 26 -460 Z", SKINB, false, 2.2) + line(13, -484, 24, -486, INK, 1.4) + line(12, -477, 24, -478, INK, 1.4);
+  if (o.r) u += limb([[52, -436], o.r[0], o.r[1]], BLOUSE) + circle(o.r[1][0], o.r[1][1], 12, SKINB, false, 2.2);
+  else u += limb([[52, -436], [68, -362], [26, -462]], BLOUSE) + shape("M14 -466 C6 -478 4 -490 12 -494 C18 -500 32 -498 36 -486 C38 -474 34 -464 26 -460 Z", SKINB, false, 2.2) + line(13, -484, 24, -486, INK, 1.4) + line(12, -477, 24, -478, INK, 1.4);
   return G(x, y, s, g + '<g transform="translate(0 ' + f(b) + ')">' + u + '</g>');
 }
 // 0: الست محتارة وحواليها نقط بألوان مختلفة
@@ -133,7 +138,7 @@ shot(1, camMove([320, 580, 1.0], [320, 580, 1.05]), function (u, d, t) {
 });
 // 2: اطمني
 shot(2, camMove([320, 600, 1.0], [320, 600, 1.06]), function (u, d, t) {
-  var s = room(t) + stand(210, t, { smile: 1, hand: [30, -400] });
+  var s = room(t) + womanF(165, FL, 1.03, t, { smile: 1, l: [[-78, -368], [-6, -398]], r: [[68, -366], [60, -298]] });
   s += pbub(470, 620, (u - 1.2) / 0.35, dropS(0, 0, 3.4, LK.white)) + check(520, 700, (u - 2.4) / 0.35);
   for (var i = 0; i < 3; i++) { var q = wrap(t * 0.4 + i / 3, 0, 1); s += op(Math.sin(q * 3.14), heart(330 + i * 26, 470 - q * 110, 0.6, "#e07a8a")); }
   return s + tag("طبيعية جدًا", 460, 830, (u - 2.6) / 0.3, OLIVE, 32);
@@ -180,7 +185,7 @@ shot(8, camMove([320, 590, 1.0], [320, 590, 1.05]), function (u, d, t) {
 });
 // 9: الحمل
 shot(9, camMove([320, 600, 1.0], [320, 600, 1.06]), function (u, d, t) {
-  var s = room(t) + stand(200, t, { preg: 1, smile: 1, hand: [58, -312] });
+  var s = room(t) + womanF(165, FL, 1.03, t, { smile: 1, preg: 1, l: [[-80, -372], [-26, -384]], r: [[80, -362], [28, -312]] });
   for (var i = 0; i < 4; i++) s += pbub(420 + (i % 2) * 110, 780 - Math.floor(i / 2) * 130 + Math.sin(t * 2 + i) * 6, (u - 0.8 - i * 0.35) / 0.3, dropS(0, 0, 1.5, LK.white));
   s += op(ease((u - 1.6) / 0.3), arrow(350, 840, 350, 610, ORANGE, 9, ease((u - 1.6) / 0.6)));
   return s + tag("ممكن تزيد", 450, 540, (u - 1.9) / 0.3, ORANGE, 28) + check(480, 900, (u - 2.8) / 0.3);
@@ -244,7 +249,7 @@ shot(17, camMove([320, 590, 1.0], [320, 590, 1.05]), function (u, d, t) {
 });
 // 18: الزوج يتعالج معاها
 shot(18, camMove([320, 610, 1.0], [320, 600, 1.05]), function (u, d, t) {
-  var s = room(t) + stand(150, t, { hand: [88, -330] }) + flip(490, zizo(490, FL, 1.15, t, { hand: [85, -300] }));
+  var s = room(t) + womanF(125, FL, 1.03, t, { calm: 1, look: 1, l: [[-68, -366], [-60, -298]], r: [[72, -364], [92, -334]] }) + flip(490, zizo(490, FL, 1.15, t, { hand: [85, -300] }));
   s += G(254, 560, 0.85, rx(0, 0, (u - 1.4) / 0.35, "ليها")) + G(386, 560, 0.85, rx(0, 0, (u - 1.7) / 0.35, "ليه"));
   return s + tag("في نفس الوقت", 320, 320, (u - 2.0) / 0.3, ORANGE, 32);
 });
@@ -279,10 +284,10 @@ shot(22, camMove([320, 590, 1.0], [320, 590, 1.05]), function (u, d, t) {
   return s;
 });
 // دكتورة: شعر بني فاتح وبالطو أبيض طويل وسماعة
-function docW(x, t) { var h1 = HAIRS, h2 = HAIRS2; HAIRS = "#8a5230"; HAIRS2 = "#6b3d22"; var m = mamaV(x, t, { coat: 1, smile: 1, hand: [78, -330] }); HAIRS = h1; HAIRS2 = h2; return m + G(x, FL, WS, shape("M-42 -282 L42 -284 L50 -120 L-50 -120 Z", "#f7f7f2", true, 2.4) + line(20, -282, 24, -122, INK, 1.6) + '<path d="M-2 -444 C2 -400 28 -400 30 -438 M16 -408 L18 -376" stroke="#3b3f46" stroke-width="4" fill="none"/>' + circle(18, -370, 7, METAL, false, 2)); }
+function docW(x, t) { var c = [HAIRS, HAIRS2, BLOUSE, BLOUSED]; HAIRS = "#8a5230"; HAIRS2 = "#6b3d22"; BLOUSE = "#f7f7f2"; BLOUSED = "#d9d9d2"; var m = womanF(x, FL, 1.0, t, { smile: 1, coat: 1, look: -1, l: [[-74, -368], [-96, -338]], r: [[68, -366], [60, -298]] }); HAIRS = c[0]; HAIRS2 = c[1]; BLOUSE = c[2]; BLOUSED = c[3]; return m; }
 // 23: روحي للدكتورة
 shot(23, camMove([320, 610, 1.0], [320, 600, 1.05]), function (u, d, t) {
-  var s = room(t) + stand(110, t, { worry: 1, hand: [60, -210] }) + flip(530, docW(530, t)), L = ["اللون اتغير", "الريحة اتغيرت", "حكة", "دم في غير ميعاده"], A = [0.9, 1.6, 2.7, 3.3];
+  var s = room(t) + womanF(110, FL, 0.95, t, { look: 1, l: [[-66, -366], [-10, -338]], r: [[70, -366], [12, -332]] }) + docW(542, t), L = ["اللون اتغير", "الريحة اتغيرت", "حكة", "دم في غير ميعاده"], A = [0.9, 1.6, 2.7, 3.3];
   s += pbub(320, 560, (u - 0.5) / 0.35, card(-118, -170, 236, 340, "#fff") + R(-40, -186, 80, 30, METAL, 2.4, 6));
   for (var i = 0; i < 4; i++) { var k = ease((u - A[i]) / 0.3); s += op(k, T(L[i], 306, 458 + i * 72, 21, INK, 800) + circle(415, 450 + i * 72, 11, BEAM, false, 2)); }
   return s + tag("الدكتورة", 530, 300, (u - 0.2) / 0.3, BLUE, 26);
@@ -292,13 +297,13 @@ shot(24, camMove([320, 590, 1.0], [320, 590, 1.05]), function (u, d, t) {
   var s = paper();
   s += pbub(120, 520, (u - 0.4) / 0.35, card(-95, -190, 190, 380) + thermoM(0, 50, 1, 0.55 + 0.35 * ease((u - 0.6) / 0.8), BEAM) + T("سخونية", 0, 160, 30, INK, 900));
   s += pbub(320, 520, (u - 1.2) / 0.35, card(-95, -190, 190, 380) + shape("M-52 -150 C-44 -90 -66 -20 -70 70 L70 70 C66 -20 44 -90 52 -150 Z", SKINB, true, 2.6) + line(0, -14, 0, -4, INK, 3) + painI(0, 20, 0.8, t) + T("وجع بطن", 0, 160, 30, INK, 900));
-  s += pbub(520, 520, (u - 2.3) / 0.35, card(-95, -190, 190, 380) + G(-14, 100, 0.42, mama(0, 0, 1, t, { stand: 1, preg: 1, worry: 1, hand: [58, -312] })) + dropS(48, -20 + 6 * Math.sin(t * 4), 0.7, "#c8545a") + dropS(48, 50 + 6 * Math.sin(t * 4 + 1), 0.7, "#8fc3e6") + T("حمل ودم أو مية", 0, 160, 21, INK, 900));
+  s += pbub(520, 520, (u - 2.3) / 0.35, card(-95, -190, 190, 380) + G(-28, 112, 0.42, womanF(0, 0, 1, t, { preg: 1, l: [[-80, -372], [-26, -384]], r: [[80, -362], [28, -312]] })) + dropS(48, -20 + 6 * Math.sin(t * 4), 0.7, "#c8545a") + dropS(48, 50 + 6 * Math.sin(t * 4 + 1), 0.7, "#8fc3e6") + T("حمل ودم أو مية", 0, 160, 21, INK, 900));
   return s + pbub(320, 850, (u - 4.2) / 0.3, G(0, 0, 1 + 0.04 * Math.sin(t * 8), card(-190, -58, 380, 116, "#f6c9bd") + T("في نفس اليوم", 0, 18, 48, BEAM, 900)));
 });
 // 25: بقعة باهتة على الهدوم الغامقة
 shot(25, camMove([320, 590, 1.0], [340, 580, 1.08]), function (u, d, t) {
   var s = paper() + R(-600, FL, 1840, 600, "#dcc9a6", 0, 0) + line(-600, FL, 1240, FL, INK, 2.6) + rope(320) + panty(440, 404, 1.6, NAVY, ease((u - 1.0) / 0.8), t);
-  s += stand(140, t, { smile: u > 3.2 ? 1 : 0, worry: u > 3.2 ? 0 : 1, hand: [100, -300] });
+  s += womanF(130, FL, 1.03, t, { smile: u > 3.2 ? 1 : 0, look: 1, l: [[-68, -366], [-60, -298]], r: [[96, -412], [122, -486]] });
   s += ring(440, 450, 62, t, ease((u - 1.6) / 0.6));
   return s + tag("بقعة باهتة", 450, 620, (u - 1.7) / 0.3, ORANGE, 30) + tag("  متتخضيش  ", 450, 730, (u - 3.4) / 0.3, OLIVE, 36);
 });
