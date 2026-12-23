@@ -792,34 +792,102 @@ shot(12, camMove([320, 600, 1.06], [320, 590, 1.0]), function (u, d, t) {
   }
   return s;
 });
-// 13: السقف اتقفل والأنف أرفع
-shot(13, camMove([320, 520, 1.4], [320, 560, 1.08]), function (u, d, t) {
-  var n = K(u, 0.2, 0.8), s = bgP() + noseF({ gap: 0.25 * (1 - n), nar: lerp(0.8, 1, n), x: 1 - K(u, 1.5, .7) * .75 }, t);
-  s += op(K(u, 1.4, .4), dash("M274 400 C262 470 258 530 258 580 M366 400 C378 470 382 530 382 580", ORANGE, 4));
-  return s + check(500, 560, (u - 1.2) / 0.4) + tag("أرفع", 160, 560, (u - 1.6) / 0.4, OLIVE, 34) + (u > .9 && u < 2 ? sparkle(320, 460, t, 1 - K(u, 1.6, .4), 6, 90) : "");
-});
-// 14: الأرنبة
-shot(14, camMove([320, 640, 1.7], [320, 650, 2.0]), function (u, d, t) {
-  var tp = K(u, 2.5, 1.0), su = K(u, 3.9, 1.0), s = bgP() + noseF({ nar: 1, mark: u > 1.6, tip: tp, sut: su, tm: su }, t);
-  if (u < 1.6) s += ring(320, 672, 92, t, K(u, .3, .6)) + tag("الأرنبة", 320, 800, (u - 0.6) / 0.4, ORANGE, 24);
-  if (u > 1.6 && u < 2.7) { var q = K(u, 1.7, .8); s += scalpel(lerp(332, 392, q), lerp(644, 654, q), 30, .6); }
-  if (u > 3.7) { var a = u * 7; s += stroke("M" + f(338 + 18 * Math.cos(a)) + " " + f(668 + 12 * Math.sin(a)) + " q26 -14 34 14", INK, 4) + tag("غرز", 320, 800, (u - 3.9) / 0.4, BLUE, 24); }
-  else if (u > 2.4) s += tag("شريط صغير", 320, 800, (u - 2.4) / 0.4, OLIVE, 22);
+// 13: السقف اتقفل، وبعدين قبل وبعد
+function noseCard(x, y, w, h, nar, t, o) {   // كارت: الأنف من قدام من غير هيكل، مقرّبة، وخطين بيوروا العرض
+  var S = 1.3, cx = x + w / 2, W1 = (58 - 18 * nar) * S, bx = "M" + x + " " + y + " h" + w + " v" + h + " h" + (-w) + " Z", c = o.col;
+  return R(x + 6, y + 6, w, h, INK, 0, 10) + clipD(bx, G(cx - 320 * S, y + h * .5 - 575 * S, S, noseF({ nar: nar, x: 0, tm: o.tm || 0 }, t))) + R(x, y, w, h, "none", 3.4, 10)
+    + dash("M" + f(cx - W1) + " " + (y + 60) + " V" + (y + h * .5 + 6) + " M" + f(cx + W1) + " " + (y + 60) + " V" + (y + h * .5 + 6), c, 5, "11 8")
+    + arrow(cx - 4, y + 100, cx - W1 + 2, y + 100, c, 7) + arrow(cx + 4, y + 100, cx + W1 - 2, y + 100, c, 7) + tag(o.text, cx, y + h + 48, 1, c, 32);
+}
+shot(13, camMove([320, 600, 1.0], [320, 600, 1.03]), function (u, d, t) {
+  var s = bgP(), v = K(u, 1.15, .3), a = "", k = K(u, 0, .5);
+  if (v < 1) {
+    a = dash("M" + f(320 - 242) + " 860 L252 520 Q300 448 320 448 Q340 448 388 520 L" + f(320 + 242) + " 860", ORANGE, 5, "14 10") + roofSec({ off: 1, flat: 1, low: 1, cl: 1 }, t);
+    a += ring(320, 650, 60, t, k) + tag("السقف اتقفل", 320, 330, (u - .1) / .3, OLIVE, 36) + check(500, 470, (u - .4) / .3);
+    s += op(1 - v, a);
+  }
+  if (v > 0) s += op(v, noseCard(335, 360, 270, 450, -.6, t, { col: ORANGE, text: "قبل" }) + op(K(u, 1.4, .3), noseCard(35, 360, 270, 450, 1.1, t, { col: OLIVE, text: "بعد: أرفع", tm: 1 })) + op(K(u, 1.6, .2), arrow(350, 585, 288, 585, INK, 12)));
   return s;
 });
-// 15: القاعدة
-shot(15, camMove([320, 600, 1.0], [320, 620, 1.12]), function (u, d, t) {
-  var k = K(u, 1.6, 0.9), w = 1 - K(u, 2.6, 0.9), s = baseV({ w: w, wedge: k }, t);
-  if (u < 1.5) s += op(K(u, .3, .3), arrow(220, 290, 110, 290, ORANGE, 8) + arrow(420, 290, 530, 290, ORANGE, 8) + tag("واسعة", 320, 290, (u - .3) / .4, ORANGE, 30));
-  if (u > 2.6) s += op(K(u, 2.6, .3) * (1 - K(u, 3.9, .3)), arrow(60, 640, 128, 640, BLUE, 9) + arrow(580, 640, 512, 640, BLUE, 9));
-  return s + callT(320 + lerp(150, 200, w) - 6, 742, 415, 870, "مستخبي في الثنية", OLIVE, (u - 3.7) / 0.6, 26);
+// 14: الأرنبة لوحدها كبيرة. o: strip الشريط بيطلع، mark الشريط متلوّن، cut خط القص، su الغرز بتلمّ
+function tipV(o, t) {
+  var su = o.su || 0, st = o.strip || 0, g = "", nw = lerp(1, .84, su), gp = lerp(24, 4, su);
+  function X(q, v) { return 320 + q * v * nw; }
+  function skin(n) { function x(v) { return f(320 + v * n); } return "M" + x(-120) + " 440 C" + x(-126) + " 560 " + x(-180) + " 580 " + x(-240) + " 680 C" + x(-290) + " 770 " + x(-270) + " 880 " + x(-190) + " 880 C" + x(-130) + " 880 " + x(-80) + " 905 320 910 C" + x(80) + " 905 " + x(130) + " 880 " + x(190) + " 880 C" + x(270) + " 880 " + x(290) + " 770 " + x(240) + " 680 C" + x(180) + " 580 " + x(126) + " 560 " + x(120) + " 440"; }
+  g += '<path d="' + skin(nw) + '" fill="' + SKINF + '" stroke="none"/>' + stroke(skin(nw), INK, 3.6);
+  if (su > 0) g += op(su, dash(skin(1), ORANGE, 5, "14 10"));
+  [-1, 1].forEach(function (q) {
+    function P(a) { return a.map(function (z) { return [X(q, z[0]), z[1]]; }); }
+    g += E(X(q, 122), 846, 58, 20, "#6b3a30", 2.6);
+    var T0 = P([[gp, 612], [62, 578], [122, 592], [176, 640], [208, 716]]), C = P([[gp, 660], [62, 626], [114, 640], [158, 684], [184, 748]]), In = P([[142, 762], [118, 712], [88, 688], [62, 706], [56, 750], [56, 866], [gp, 866]]);
+    g += '<path d="' + smooth(C) + " " + smooth(In.slice(0, 5)).replace("M", "L") + " L" + f(In[5][0]) + " 866 L" + f(In[6][0]) + ' 866 Z" fill="' + CG + '" stroke="' + INK + '" stroke-width="3.4" stroke-linejoin="round"/>';
+    if (st < 1) g += G(q * st * 70, -st * 150, 1, op(1 - Math.max(0, st - .7) / .3, '<path d="' + smooth(T0) + " " + smooth(C.slice().reverse()).replace("M", "L") + ' Z" fill="' + (o.mark ? "#f0a07c" : CG) + '" stroke="' + INK + '" stroke-width="3.4" stroke-linejoin="round"/>'));
+    if (o.cut && st < .3) g += dash(smooth(partPts(C, o.cut)), ORANGE, 7, "13 8");
+  });
+  if (su > 0) [676, 716, 756].forEach(function (y, i) { var k = clamp((o.sk || 0) * 3 - i); if (k > 0) g += stroke("M" + f(320 - 34 * k) + " " + (y - 5) + " L" + f(320 + 34 * k) + " " + (y + 5), "#2b4f8a", 7) + (k > .9 ? circle(320, y, 6, "#2b4f8a", false, 0) : ""); });
+  return g;
+}
+shot(14, camMove([320, 600, 1.0], [320, 600, 1.04]), function (u, d, t) {
+  var c = K(u, 1.7, .7), st = K(u, 2.5, .8), sk = K(u, 3.8, 1.0), su = K(u, 3.7, 1.1), s = bgP();
+  s += inset(165, 335, 112, G(-208, -400, .65, noseF({ nar: 1, x: 0 }, t)) + ring(0, 48, 48, t, 1), 1) + stroke("M272 385 C312 392 326 404 330 424", INK, 3) + arrow(329, 408, 331, 434, INK, 4);
+  s += tipV({ mark: u > 1.5, cut: c, strip: st, su: su, sk: sk }, t);
+  if (u < 1.6) s += tag("الأرنبة", 440, 320, (u - .4) / .35, ORANGE, 34) + op(1 - K(u, 1.4, .2), callT(442, 640, 535, 520, "غضروف", OLIVE, (u - .8) / .4, 26));
+  else if (u < 3.6) { s += tag("١. يشيل شريط", 445, 320, (u - 1.6) / .35, ORANGE, 30); if (u < 2.7) s += op(1 - K(u, 2.45, .2), scalpel(lerp(344, 504, c), lerp(656, 748, c * c), 32, 1)); }
+  else { s += tag("٢. يلمّها بغرز", 445, 320, (u - 3.6) / .35, BLUE, 30); s += op(K(u, 3.7, .3), arrow(30, 730, lerp(66, 92, su), 730, BLUE, 12) + arrow(610, 730, lerp(574, 548, su), 730, BLUE, 12)); }
+  return s;
 });
-// 16: شال زيادة: الأنف تضعف والنفس يضيق
-shot(16, camMove([320, 580, 1.15], [320, 600, 1.3]), function (u, d, t) {
-  var p = K(u, 1.6, 0.9), s = bgP() + noseF({ nar: 1, pin: p, tm: 1, tip: 1, sut: 1, eye: 1 }, t);
-  [-1, 1].forEach(function (q) { var P = [[320 + q * 34, 860], [320 + q * 30, 740], [320 + q * 27, 640], [320 + q * 22, 540], [320 + q * 16, 450]]; s += op(.9, flow(P, t, Math.round(lerp(9, 6, p)), "#4f9bd0", lerp(.7, .22, p), lerp(8, 6, p), lerp(1, .55, p))); });
-  s += op(p, arrow(190, 570, 262, 570, ORANGE, 8) + arrow(450, 570, 378, 570, ORANGE, 8));
-  return s + warnSign(320, 262, clamp(pop((u - 1.9) / .4)) * 1.1, t) + tag("النفس يضيق", 320, 900, (u - 2.6) / 0.4, ORANGE, 28);
+// 15: القاعدة من تحت. o: w الاتساع (1 واسعة)، mark الحتة متحددة، rem بتتشال، close الفراغ بيتقفل، st الغرز
+function baseN(o, t) {
+  var w = o.w, W0 = lerp(172, 226, w), g = "", rem = o.rem || 0, cl = o.close || 0;
+  function out(W) { function x(v) { return f(320 + v); } return "M320 400 C376 400 410 440 432 500 C452 556 " + x(W + 4) + " 600 " + x(W + 8) + " 690 C" + x(W + 8) + " 770 " + x(W - 34) + " 806 " + x(W - 72) + " 794 C404 786 364 806 320 808 C276 806 236 786 " + x(72 - W) + " 794 C" + x(34 - W) + " 806 " + x(-W - 8) + " 770 " + x(-W - 8) + " 690 C" + x(-W - 4) + " 600 188 556 208 500 C230 440 264 400 320 400 Z"; }
+  g += '<path d="M-600 800 C0 780 200 800 320 808 C440 800 640 780 1240 800 L1240 1800 L-600 1800 Z" fill="' + SKIND + '" opacity=".35"/>' + stroke("M298 826 C294 860 290 880 284 900 M342 826 C346 860 350 880 356 900", SKIND, 6);
+  g += '<path d="M130 968 C206 930 274 912 320 932 C366 912 434 930 510 968 C434 1016 206 1016 130 968 Z" fill="#c4535a" stroke="' + INK + '" stroke-width="3"/>' + stroke("M130 968 C224 972 416 972 510 968", INK, 3);
+  g += shape(out(W0), "#f0c6a6", false, 3.8);
+  if (o.ghost) g += op(o.ghost, dash(out(226), ORANGE, 5, "14 10"));
+  [-1, 1].forEach(function (q) { function X(v) { return f(320 + q * v); } var e = W0 - 44;
+    var N = "M" + X(36) + " 640 C" + X(40) + " 560 " + X(e * .6) + " 540 " + X(e - 22) + " 610 C" + X(e + 12) + " 680 " + X(e + 2) + " 752 " + X(e - 44) + " 756 C" + X(60) + " 762 " + X(34) + " 730 " + X(36) + " 640 Z";
+    g += shape(N, "#6b3a30", false, 3.4) + clipD(N, '<path d="' + N + '" fill="none" stroke="#a8604f" stroke-width="24"/>');
+    // الحتة من القاعدة: بين الفتحة والثنية
+    var a = W0 - 92, h = 58 * (1 - cl), D = "M" + X(a) + " 750 L" + X(a + h) + " 724 L" + X(a + 22 + h * 1.15) + " 776 L" + X(a + 18) + " 802 Z";
+    if (rem > 0 && cl < 1) g += shape(D, "#a8453c", false, 3);
+    if (o.mark && rem < 1) g += G(q * rem * 60, rem * 130, 1, op(o.mark * (1 - Math.max(0, rem - .6) / .4), shape(D, "#f29a6e", true, 3.4) + dash(D, ORANGE, 5, "9 6")));
+    if (o.st) { var P = [[a - 4, 756], [a + 10, 786], [a + 34, 800], [a + 62, 790], [a + 84, 762]].map(function (z) { return [320 + q * z[0], z[1]]; }); g += stroke(smooth(partPts(P, o.st)), "#b3241e", 6); P.slice(1, 4).forEach(function (z, i) { if (o.st * 4 > i + 1) g += line(z[0] - q * 6, z[1] - 14, z[0] + q * 6, z[1] + 14, "#2b4f8a", 5); }); }
+  });
+  return g;
+}
+shot(15, camMove([320, 610, 1.0], [320, 610, 1.03]), function (u, d, t) {
+  var m = K(u, 1.5, .3), rem = K(u, 2.1, .7), cl = K(u, 2.8, .7), st = K(u, 3.5, .7), b = 4 * Math.sin(t * 5), s = R(-600, -600, 1840, 2400, SKINF, 0) + '<rect x="-600" y="-600" width="1840" height="2400" fill="url(#hatch)" opacity=".12"/>';
+  s += baseN({ w: 1 - cl, mark: m, rem: rem, close: cl, st: st, ghost: K(u, 3.0, .4) }, t);
+  // فوق: من فين بنبص
+  s += inset(135, 320, 92, G(-215, -300, .46, noseSec({ x: 0, h: 1, tp: 1 }, t)) + arrow(42, 78, 14, 28 + b, ORANGE, 8), 1) + tag("من تحت", 135, 440, (u - .1) / .3, INK, 22);
+  if (u < 1.5) s += tag("فتحات واسعة", 445, 320, (u - .3) / .35, ORANGE, 30) + op(K(u, .4, .3), arrow(316, 860, 96 - b, 860, ORANGE, 9) + arrow(324, 860, 544 + b, 860, ORANGE, 9));
+  else if (u < 2.8) s += tag("١. يشيل حتة صغيرة", 445, 320, (u - 1.5) / .3, ORANGE, 26) + op(K(u, 1.6, .2) * (1 - K(u, 2.3, .2)), scalpel(502, 744, 40, .95) + scalpel(138, 744, -40, .95));
+  else if (u < 3.6) s += tag("٢. يقفل مكانها", 445, 320, (u - 2.8) / .3, BLUE, 28) + op(K(u, 2.8, .2), arrow(18, 680, lerp(72, 118, cl), 680, BLUE, 12) + arrow(622, 680, lerp(568, 522, cl), 680, BLUE, 12));
+  else s += tag("الجرح في الثنية", 445, 320, (u - 3.6) / .3, OLIVE, 28) + ring(436, 788, 54, t, K(u, 3.8, .3)) + ring(204, 788, 54, t, K(u, 3.8, .3));
+  return s;
+});
+// 16: مقارنة: جدار سليم ونفس واسع، وجدار ضعيف داخل لجوه ونفس ضيق
+function airCard(x, p, t, o) {
+  var y = 360, w = 270, h = 450, cx = x + w / 2, bx = "M" + x + " " + y + " h" + w + " v" + h + " h" + (-w) + " Z", g = "", wb = Math.sin(t * 7) * 2.5 * p, th = lerp(20, 7, p), pn = p * 34 + wb;
+  g += R(x, y, w, h, "#f3e7d2", 0);
+  g += shape("M" + (cx - 62) + " 340 C" + f(cx - 66) + " 470 " + f(cx - 84 + pn) + " 520 " + f(cx - 90 + pn) + " 600 C" + f(cx - 96 + pn * .6) + " 650 " + (cx - 122) + " 670 " + (cx - 120) + " 716 C" + (cx - 116) + " 768 " + (cx - 50) + " 764 " + cx + " 770 C" + (cx + 50) + " 764 " + (cx + 116) + " 768 " + (cx + 120) + " 716 C" + (cx + 122) + " 670 " + f(cx + 96 - pn * .6) + " 650 " + f(cx + 90 - pn) + " 600 C" + f(cx + 84 - pn) + " 520 " + f(cx + 66) + " 470 " + (cx + 62) + " 340 Z", SKINF, false, 3.6);
+  [-1, 1].forEach(function (q) { function X(v) { return f(cx + q * v); }
+    // ممر الهوا
+    g += '<path d="M' + X(10) + ' 340 L' + X(42) + ' 340 C' + X(44) + ' 470 ' + X(56 - pn) + ' 530 ' + X(62 - pn) + ' 600 C' + X(64 - pn * .6) + ' 650 ' + X(92) + ' 690 ' + X(86) + ' 764 L' + X(22) + ' 768 C' + X(20) + ' 700 ' + X(10) + ' 640 ' + X(10) + ' 340 Z" fill="' + (p > .5 ? "#e7b7a4" : "#cfe6f2") + '" stroke="' + INK + '" stroke-width="2.6"/>';
+    // الجدار الغضروف
+    var a = [[47, 470], [60 - pn, 535], [67 - pn, 600], [78 - pn * .5, 660], [95, 706]].map(function (z) { return [cx + q * (z[0] + th / 2), z[1]]; }); g += stroke(smooth(a), INK, th + 6) + stroke(smooth(a), p > .5 ? "#d9c98f" : CG, th);
+    var m = 36 - pn * .72, P = [[cx + q * 54, 850], [cx + q * 52, 740], [cx + q * lerp(38, 24, p), 660], [cx + q * m, 600], [cx + q * lerp(32, 18, p), 530], [cx + q * 26, 440], [cx + q * 26, 330]];
+    g += flow(P, t, Math.round(lerp(11, 4, p)), "#2f86c4", lerp(.7, .2, p), lerp(10, 5, p), lerp(1, .8, p));
+  });
+  g += R(cx - 7, 330, 14, 436, CG, 2.6, 4);
+  return R(x + 6, y + 6, w, h, INK, 0, 10) + clipD(bx, g) + R(x, y, w, h, "none", 3.4, 10) + (p > 0 ? op(p, arrow(x + 4, 600, cx - 74 + pn, 600, ORANGE, 11) + arrow(x + w - 4, 600, cx + 74 - pn, 600, ORANGE, 11)) : "") + tag(o.text, cx, y + h + 48, o.k, o.col, o.sz || 28);
+}
+shot(16, camMove([320, 600, 1.0], [320, 600, 1.03]), function (u, d, t) {
+  var p = K(u, 1.5, .8), s = bgP();
+  s += airCard(335, 0, t, { text: "نفس مرتاح", col: OLIVE, k: (u - .2) / .3 }) + tag("شال بالمظبوط", 470, 310, u / .3, OLIVE, 25) + check(588, 368, (u - .4) / .3);
+  s += op(K(u, .5, .3), airCard(35, p, t, { text: "النفس يضيق", col: ORANGE, k: (u - 2.7) / .3 })) + tag("شال زيادة", 170, 310, (u - .7) / .3, ORANGE, 28) + crossMark(62, 372, .9, (u - 1.9) / .3);
+  s += op(K(u, 1.9, .2), callT(204, 545, 236, 432, "جدار ضعيف", ORANGE, (u - 1.9) / .4, 21));
+  return s;
 });
 // 17: الجلد يرجع، غرز، وجبيرة
 shot(17, camMove([380, 560, 1.12], [370, 570, 1.02]), function (u, d, t) {
