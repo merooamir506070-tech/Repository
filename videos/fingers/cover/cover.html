@@ -1,0 +1,33 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- استايل ١ «ورق كريمي»: ورق كريمي بمربعات خفيفة، رسمة الفيديو في النص، العنوان فوق (سطر غامق + سطر في بوكس برتقالي مايل)، وكبسولة تحت. -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#ede4cf}
+svg{position:absolute;inset:0}
+.t{position:absolute;left:0;right:0;top:46px;text-align:center}
+.l1{font:900 34px/1.25 "Noto Sans Arabic";color:#2a2622}
+.l2{display:inline-block;margin-top:8px;padding:0 16px 6px;background:#c4532c;color:#fff;font:900 34px/1.35 "Noto Sans Arabic";transform:rotate(-2deg);border:2.5px solid #2a2622;box-shadow:4px 4px 0 #2a2622}
+.sub{position:absolute;left:0;right:0;bottom:46px;text-align:center}.sub span{display:inline-block;background:#f8f2e4;color:#2a2622;border:2px solid #2a2622;border-radius:30px;padding:2px 18px 6px;font:800 20px "Noto Sans Arabic";box-shadow:3px 3px 0 #2a2622}
+</style></head><body><div class="c" id="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+</defs><g id="g"></g></svg>
+<div class="t"><div class="l1">تقدر تفصل</div><div class="l2">صباعين عن بعض؟</div></div>
+<div class="sub"><span>حركة ممكن تلخبط مخك!</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:24},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 1.2, w = '<rect x="0" y="0" width="360" height="640" fill="url(#grid)"/>';
+// كارت بإطار فيه إيد التحدي: السبابة بعيدة عن الوسطى، والبنصر والخنصر مقفولين بقفل
+var CX = 30, CY = 176, CW = 300, CH = 350, HX = 184, HY = 474, HS = 0.68, A = [-13, -12, -4, 25];
+var m = tipP(HX, HY, HS, 2, A[2], 1.1), x = tipP(HX, HY, HS, 3, A[3], 1.1), k = tipP(HX, HY, HS, 0, A[0], 0.45);
+var inner = R(CX, CY, CW, CH, "#f8f2e4", 0) + '<circle cx="185" cy="320" r="200" fill="url(#glowW)"/>' + ph(HX, HY, HS, { t: 0.3, a: A, sleeve: 1, sleeveY: -80, tint: [CO, CO, CB, CB] }) +
+  G(m[0], m[1], 0.62, curv(34, 2, -58, 12, 20, ORANGE, 1)) + G(x[0], x[1], 0.62, curv(-52, -14, 46, 34, 20, ORANGE, 1)) + G(k[0] + 16, k[1] + 4, 0.72, lock(0, 0, 1, 0));
+w += R(CX + 6, CY + 6, CW, CH, INK, 0, 12) + clipD("M" + (CX + 12) + " " + CY + " h" + (CW - 24) + " q12 0 12 12 v" + (CH - 24) + " q0 12 -12 12 h" + (24 - CW) + " q-12 0 -12 -12 v" + (24 - CH) + " q0 -12 12 -12 Z", inner) + R(CX, CY, CW, CH, "none", 2.4, 12);
+// بادج: المخ متلخبط
+w += G(72, 474, 0.92, circle(3, 4, 52, INK, false, 0) + circle(0, 0, 52, "#e6efe9", false, 2.6) + G(-3, 12, 0.225, shape(BRAINP, BRN, false, 9) + clipD(BRAINP, GYR.map(function (d) { return '<path d="' + d + '" stroke="' + BRND + '" stroke-width="8" fill="none" stroke-linecap="round"/>'; }).join("")) + shape("M60 44 C100 30 152 46 148 76 C142 108 84 110 64 88 C54 74 52 54 60 44 Z", "#dc9f8f", false, 8)) + G(22, -24, 0.34, circle(0, 0, 50, ORANGE, false, 7) + T("؟", 0, 28, 84, "#fff", 900)));
+document.getElementById("g").innerHTML = w;
+</script></body></html>
