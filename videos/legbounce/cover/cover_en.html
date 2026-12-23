@@ -1,0 +1,51 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- Foreign cover style, leg bouncing topic -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#f7f3ea}
+svg{position:absolute;inset:0}
+.pill{position:absolute;left:22px;top:30px;padding:4px 12px;border-radius:20px;background:#d93a2b;color:#fff;font:900 13px/1.3 "Noto Sans Arabic",sans-serif;letter-spacing:2px;border:2px solid #111;box-shadow:2px 2px 0 #111}
+.t{position:absolute;left:20px;right:16px;top:64px;white-space:nowrap;font:900 42px/1.02 "Noto Sans Arabic",sans-serif;color:#111;text-transform:uppercase;letter-spacing:-1px}
+.t .big{font-size:64px}
+.t .hl{display:inline-block;line-height:.9;background:linear-gradient(transparent 30%,#ffd23f 30%,#ffd23f 92%,transparent 92%);padding:0 6px;margin-left:-6px}
+.s{position:absolute;left:22px;right:20px;top:190px;font:700 16px/1.3 "Noto Sans Arabic",sans-serif;color:#3a3530}
+.dn{position:absolute;left:0;right:0;top:512px;text-align:center;font:900 15px "Noto Sans Arabic",sans-serif;letter-spacing:3px;color:#d93a2b}
+</style></head><body><div class="c">
+<svg viewBox="0 0 360 640"><defs><pattern id="ht" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.4" fill="#2a2622" opacity=".09"/></pattern>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowR" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff4a3a" stop-opacity=".8"/><stop offset="1" stop-color="#ff4a3a" stop-opacity="0"/></radialGradient>
+<filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4"/></filter>
+</defs><rect width="360" height="640" fill="url(#ht)"/><g id="g"></g></svg>
+<div class="pill">BODY SCIENCE</div>
+<div class="t">Why your leg<br><span class="big hl">bounces</span></div>
+<div class="s">What's really happening inside your leg when you sit too long</div>
+<div class="dn">YOUR BLOOD FLOW</div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:24},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 2.2, w = "", RED = "#d93a2b", s = 0.33, X0 = 58, Y0 = 193;
+w += '<ellipse cx="180" cy="388" rx="176" ry="112" fill="#ffd23f" opacity=".38"/>';
+var up = rig(SH0, SB, 19), dn = rig(SH0, SB, 0), O = { sw: 8, pants: "#3f4a63", t: t, c: 1 }, c = up.sp(-62, 235), LR = 178;
+// ظل مكان الرجل وهي نازلة، والرجل مرفوعة، وعدسة أشعة على السمانة
+var g = '<g opacity=".28">' + leg(dn, { sw: 8, pants: "#3f4a63" }) + '</g>' + leg(up, O);
+g += circle(c[0], c[1], LR, "#fffaf0", false, 6) + '<clipPath id="ln"><circle cx="' + f(c[0]) + '" cy="' + f(c[1]) + '" r="' + LR + '"/></clipPath><g clip-path="url(#ln)">' + leg(up, { x: 1, sw: 8, c: 1, glow: 0.9, t: t, ph: 0.02, pa: 0.03, open: 1 }) + '</g>' + '<circle cx="' + f(c[0]) + '" cy="' + f(c[1]) + '" r="' + LR + '" fill="none" stroke="#111" stroke-width="18"/><circle cx="' + f(c[0]) + '" cy="' + f(c[1]) + '" r="' + LR + '" fill="none" stroke="#fff" stroke-width="6"/>';
+w += '<g transform="translate(' + X0 + ' ' + Y0 + ') scale(' + s + ')">' + g + '</g>';
+var k = up.sp(60, -60), kx = X0 + k[0] * s, ky = Y0 + k[1] * s, h = up.fp(-240, 0), hx = X0 + h[0] * s;
+for (var i = 0; i < 4; i++) { var a = -0.95 + i * 0.42; w += line(kx + 6 + Math.cos(a) * 14, ky + 8 + Math.sin(a) * 14, kx + 6 + Math.cos(a) * 32, ky + 8 + Math.sin(a) * 32, RED, 4.5); }
+w += arrow(286, 398, 286, 334, RED, 9, 1) + arrow(314, 344, 314, 408, RED, 9, 1);
+w += G(318, 284, 0.52, circle(0, 0, 50, "#fff", false, 5) + T("?", 0, 30, 84, RED, 900), 10);
+w += '<path d="M24 532 H72 M288 532 H336" stroke="' + RED + '" stroke-width="2.4"/>';
+// ٣ أيقونات: قاعد ساكن ✗، بيهز ✓، بيمشي ✓
+function ico(kind) {
+  if (kind === 2) { var a = gait(0.08, 0), b = gait(0.58, 0), H = [0, -178]; return G(-6, 13, 0.063, body({ who: "man", H: H, B: a.B, fi: a.fi, B2: b.B, fi2: b.fi, hand: [-170, -160], hand2: [270, -220], mouth: "smile", t: 0.4 })); }
+  return G(-11, -4, 0.079, chair() + body({ who: "man", H: SH0, B: SB, fi: kind ? 20 : 0, B2: [610, FL], hand: [110, 170], ha: 20, t: 0.4, mouth: kind ? "smile" : "sad" })) + (kind ? P_("M26 10 q8 4 10 12 M26 0 q17 4 20 20", RED, 4) : "");
+}
+[[70, "STILL", 0], [180, "BOUNCE", 1], [290, "WALK", 1]].forEach(function (q, i) {
+  w += G(q[0], 578, 0.44, circle(0, 0, 70, "#fff", false, 4) + clipD("M-68 0 A68 68 0 0 1 68 0 A68 68 0 0 1 -68 0 Z", R(-90, i === 2 ? 72 : 72, 180, 30, "#c08f5c", 3) + ico(i)) + '<circle r="70" fill="none" stroke="' + INK + '" stroke-width="4"/>' + (q[2] ? G(54, -46, 0.62, check(0, 0, 1)) : G(54, -46, 1, circle(0, 0, 28, "#fff", false, 3) + crossMark(0, 0, 0.5, 1))));
+  w += T(q[1], q[0], 630, 12, "#111", 900);
+});
+document.getElementById("g").innerHTML = w;
+</script></body></html>
