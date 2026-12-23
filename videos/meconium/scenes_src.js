@@ -1,57 +1,109 @@
 // ══ المشاهد ══
 var TX = [0, 0];
-// 0
-shot(0, camMove([320, 540, 1], [325, 560, 1.06]), function (u, d, t) {
-  var s = room2(t) + mama(200, 950, 1.36, t, { stand: 1, preg: 1, smile: 1, hand: [100, -330 + 5 * Math.sin(t * 2)] }); 
-  s += inset(476, 690, 146, '<rect x="-160" y="-160" width="320" height="320" fill="' + WALL + '"/>' + wombMini(0, 0, .38, t, { mec: .7, gutGlow: .5 + .4 * Math.sin(t * 5), bits: 6 }), (u - .35) / .4);
-  return s + qMark(470, 330, (u - .9) / .4, t, 1.15);
-});
-// 1: أيوه، بس ماسكه
-shot(1, camMove([320, 550, 1.0], [320, 540, 1.06]), function (u, d, t) {
-  var s = paper() + womb(t, { mec: .75, gutGlow: u > 1.7 ? .6 : 0 }), a = W([-26, 160]), k = pop((u - 2.2) / .4);
-  s += tag("أيوه ممكن", 320, 240, (u - .55) / .35 * (u > 1.6 ? 0 : 1), OLIVE, 46);
-  if (k > 0) s += G(a[0], a[1] - 22, k, stk("M-15 -6 V-22 C-15 -44 15 -44 15 -22 V-6", INK, 12) + stk("M-15 -6 V-22 C-15 -44 15 -44 15 -22 V-6", "#c9ccd2", 7) + R(-26, -8, 52, 40, "#e0b04a", 2.8, 7) + circle(0, 9, 5, INK) + line(0, 9, 0, 20, INK, 4), 4 * Math.sin(t * 6));
-  return s + tag("ماسكه", 142, 330, (u - 2.35) / .35, ORANGE, 34);
-});
-// 2: لسه ما أكلش
-shot(2, camMove([320, 550, 1.0], [320, 550, 1.04]), function (u, d, t) {
-  var s = paper() + womb(t, { mec: .75, gutGlow: .6 + .3 * Math.sin(t * 5) }), b = W([0, 80]);
-  s += qMark(b[0] - 4, b[1] - 6, (u - .3) / .4, t, .8);
-  s += pbub(506, 945, (u - 1.55) / .4, circle(0, 0, 100, BONE, false, 3.4) + circle(0, 0, 66, "#e6dfca", true, 2) + stk("M-40 -20 A44 44 0 0 1 -6 -44", "#fff", 6) + G(-132, 0, 1, stk("M0 -80 V80", INK, 11) + stk("M0 -80 V80", "#b9bcc0", 6) + stk("M-13 -86 V-50 Q0 -36 13 -50 V-86 M0 -86 V-44", INK, 6)) + T("فاضي", 0, 14, 36, ORANGE, 900));
+// ── جوه الرحم من قريب (المشاهد 0–6): بطانة وردي، مشيمة كبيرة، حبل سري مجدول، والبيبي قاعد وراسه لفوق ──
+var UX = 262, UY = 640, US = 1.36, PUF = "#6f8438", PUFD = "#55682a", PEE = "#efce74";
+function U(p) { return [UX + US * p[0], UY + US * p[1]]; }
+function UP(P) { return P.map(U); }
+function raw(x, y, s, inner) { return '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + s.toFixed(4) + ')">' + inner + '</g>'; }
+// سحابة ملمومة (عقي أو بول)
+function puff(x, y, s, k, col, dk, t) {
+  k = clamp(k); if (k <= .01) return ""; var P = [[0, 0, 50], [-48, 12, 36], [46, 16, 38], [-22, -38, 34], [28, -36, 36], [-14, 40, 38], [30, 44, 32]], a = "", b = "", c = "";
+  P.forEach(function (q, i) { var w = 1 + .06 * Math.sin(t * 2.2 + i), x1 = q[0] * k, y1 = q[1] * k, r = q[2] * k * w; a += '<circle cx="' + f(x1) + '" cy="' + f(y1) + '" r="' + f(r + 3.2) + '" fill="' + INK + '"/>'; b += '<circle cx="' + f(x1) + '" cy="' + f(y1) + '" r="' + f(r) + '" fill="' + col + '"/>'; });
+  c = stk("M-30 26 q14 16 34 6 M14 -24 q18 -4 24 14 M-44 -6 q4 -16 18 -18", dk, 5);
+  return raw(x, y, s, a + b + raw(0, 0, k, c));
+}
+// حبل سري مجدول: شرايط أحمر وأزرق على أبيض
+function cordT(P, w, t) {
+  P = crPts(P, 12); var d = poly(P), s = stk(d, INK, w + 5) + stk(d, "#f3e6e2", w), n = Math.round(w > 25 ? 40 : 34);
+  for (var i = 0; i < n; i++) { var p = (i + .5) / n, q = along(P, p), q2 = along(P, Math.min(1, p + .01)), a = Math.atan2(q2[1] - q[1], q2[0] - q[0]), nx = -Math.sin(a), ny = Math.cos(a), h = w * .36, l = w * .34; s += stk("M" + f(q[0] + nx * h - Math.cos(a) * l) + " " + f(q[1] + ny * h - Math.sin(a) * l) + " L" + f(q[0] - nx * h + Math.cos(a) * l) + " " + f(q[1] - ny * h + Math.sin(a) * l), i % 2 ? "#4f77b8" : "#c4414a", w * .3); }
   return s;
+}
+// o.tint لون فوق الخلفية، o.tk قوته، o.water مية زرقا (0..1)، وباقي o بتاع fetus
+function inside(t, o) {
+  o = o || {}; var s = R(-600, -600, 1840, 2400, "#cc6470", 0), i;
+  [[-40, 500, 120, 620, 60, 800, 260, 1080], [700, 60, 560, 300, 640, 480, 600, 700], [420, -20, 440, 200, 560, 330, 700, 380], [20, 980, 220, 940, 420, 1000, 700, 900], [-30, 300, 60, 420, 20, 600, 80, 760]].forEach(function (v) { s += stk("M" + v[0] + " " + v[1] + " C" + v.slice(2).join(" "), "#a94656", 20, ' opacity=".55"') + stk("M" + v[0] + " " + v[1] + " C" + v.slice(2).join(" "), "#dd8088", 5, ' opacity=".35"'); });
+  s += '<ellipse cx="330" cy="560" rx="330" ry="430" fill="#e58a8c" opacity=".45"/><ellipse cx="330" cy="560" rx="220" ry="300" fill="#f0a6a0" opacity=".35"/><rect x="-600" y="-600" width="1840" height="2400" fill="url(#hatch)" opacity=".45"/>';
+  if (o.tk) s += '<rect x="-600" y="-600" width="1840" height="2400" fill="' + o.tint + '" opacity="' + f(o.tk) + '"/>';
+  if (o.water) { s += '<rect x="-600" y="-600" width="1840" height="2400" fill="#bfe3ee" opacity="' + f(.8 * o.water) + '"/>'; for (i = 0; i < 9; i++) s += op(.8 * o.water, stk("M" + f(-40 + hash(i) * 500 + 18 * Math.sin(t + i)) + " " + f(330 + i * 82) + " q28 -16 56 0 t56 0 t56 0", "#fff", 5)); }
+  // المشيمة: قرص كبير بفصوص وعروق
+  var px = 176, py = 214 + 3 * Math.sin(t * 1.2), lob = "", vs = "";
+  for (i = 0; i < 17; i++) { var a = i < 11 ? i / 11 * 6.283 : (i - 11) / 6 * 6.283 + .4, rr = i < 11 ? 138 : 72, lr = i < 11 ? 33 : 30; lob += circle(px + rr * Math.cos(a), py + rr * Math.sin(a), lr + 1.2 * Math.sin(t * 2.4 + i), i % 2 ? "#a83643" : "#97303d", false, 2) + stk("M" + f(px + rr * Math.cos(a) - lr * .4) + " " + f(py + rr * Math.sin(a) - lr * .45) + " q8 -8 18 -6", "#d8707a", 4, ' opacity=".7"'); }
+  for (i = 0; i < 8; i++) { var b = i / 8 * 6.283 + .2, c = i % 2 ? "#c4414a" : "#4f77b8"; vs += stk("M" + px + " " + f(py) + " q" + f(60 * Math.cos(b + .5)) + " " + f(60 * Math.sin(b + .5)) + " " + f(128 * Math.cos(b)) + " " + f(128 * Math.sin(b)), INK, 12) + stk("M" + px + " " + f(py) + " q" + f(60 * Math.cos(b + .5)) + " " + f(60 * Math.sin(b + .5)) + " " + f(128 * Math.cos(b)) + " " + f(128 * Math.sin(b)), c, 7.5); }
+  s += circle(px, py, 182, "#7d2431", true, 4) + lob + vs;
+  for (i = 0; i < 16; i++) s += circle(wrap(hash(i + 2) * 640 + 18 * Math.sin(t * .6 + i), 0, 640), wrap(hash(i + 31) * 900 + t * 8, 60, 1040), 2.5 + hash(i) * 3, "#fbeee4", false, .8);
+  var bob = 6 * Math.sin(t * 1.2), nv = U([82, 44]);
+  var CP = [[px, py], [330, 256], [470, 310 + 5 * Math.sin(t)], [560, 440 + 5 * Math.cos(t * 1.1)], [556, 590], [478, 676], [nv[0], nv[1] + bob]];
+  if (o.behind) s += o.behind;
+  s += cordT(CP, 27, t) + '<g transform="translate(0 ' + f(bob) + ')">' + raw(UX, UY, US, fetus(t, o)) + (o.over || "") + '</g>';
+  return s;
+}
+// حاجات عايمة داخلة على البق: نقط مية، شعر، خلايا
+function bitAt(x, y, kind, s, a) { return kind === 0 ? raw(x, y, s, circle(0, 0, 11, "#8fd0ea", false, 2.4) + stk("M-5 -3 q2 -4 6 -4", "#fff", 2.6)) : kind === 1 ? '<g transform="translate(' + f(x) + ' ' + f(y) + ') rotate(' + f(a) + ') scale(' + s.toFixed(3) + ')">' + stk("M-26 0 q9 -13 18 0 t18 0 t16 -4", INK, 7) + stk("M-26 0 q9 -13 18 0 t18 0 t16 -4", "#a8763f", 4) + '</g>' : '<g transform="translate(' + f(x) + ' ' + f(y) + ') rotate(' + f(a) + ') scale(' + s.toFixed(3) + ')">' + shape("M-14 -4 L-5 -13 L10 -10 L15 3 L4 13 L-10 10 Z", "#fbe0c4", false, 2.4) + circle(0, 0, 3.4, "#b56a4a", false, 1) + '</g>'; }
+var LEAD = [[700, 610], [600, 540], [500, 480]];
+function stream(t, n, kinds, sp, k) { var P = LEAD.concat([U([106, -105])]), s = ""; for (var i = 0; i < n; i++) { var p = (t * sp + i / n) % 1, q = along(P, p), kd = kinds[i % kinds.length], w = (1 - p) * 34 * Math.sin(i * 2.4 + t); s += op(clamp(k) * clamp((1 - p) * 8), bitAt(q[0], q[1] + w, kd, lerp(1.25, .55, p), i * 40 + t * 40)); } return s; }
+
+// 0: شباك في بطن الأم، والكاميرا بتدخل منه
+var W0 = [296, 432];
+shot(0, function (u, d) { var k = ease((u - .45) / 1.75); return [lerp(320, W0[0], k), lerp(545, W0[1] + 4, k), Math.exp(lerp(0, Math.log(4.3), k))]; }, function (u, d, t) {
+  var k = ease((u - .45) / 1.75), s = room2(t) + mama(192, 950, 1.5, t, { stand: 1, preg: 4.4, smile: 1, hand: [-6, -274] });
+  var b = Math.sin(t * 2.2) * 2.2, ov = function (rx, ry) { return "M" + f(W0[0] - rx) + " " + W0[1] + " a" + f(rx) + " " + f(ry) + " 0 1 0 " + f(2 * rx) + " 0 a" + f(rx) + " " + f(ry) + " 0 1 0 " + f(-2 * rx) + " 0 Z"; }, w = '<path d="' + ov(69, 84) + '" fill="#f4cf8a" stroke="' + INK + '" stroke-width="1.6"/><path d="' + ov(65, 80) + '" fill="' + WALL + '" stroke="' + INK + '" stroke-width="1.2"/>';
+  var inr = '<rect x="200" y="280" width="240" height="280" fill="#cc6470"/><ellipse cx="' + W0[0] + '" cy="' + W0[1] + '" rx="50" ry="70" fill="#f0a6a0" opacity=".5"/>';
+  inr += raw(W0[0], W0[1], .178, G(-320, -560, 1, shape("M180 150 C250 110 390 110 460 150 C440 200 200 200 180 150 Z", "#97303d", true, 6) + cordT([[330, 170], [470, 230], [540, 380], [520, 500], [404, 494]], 24, t)
+    + puff(170, 330, 1.25, K(u, .7, 1.2), PUF, PUFD, t) + puff(250, 235, .7, K(u, 1.0, 1.1), PUF, PUFD, t + 2) + '<g transform="translate(' + BX0 + ' ' + f(BY0 + 4 * Math.sin(t * 1.4)) + ') scale(' + BSC + ' ' + (-BSC) + ')">' + fetus(t, { org: 0, wide: 1 }) + '</g>'));
+  s += '<g transform="translate(0 ' + f(b) + ')">' + w + clipD(ov(59, 74), inr) + '<path d="' + ov(59, 74) + '" fill="none" stroke="' + INK + '" stroke-width="1.8"/></g>';
+  return s + scr([W0[0], W0[1] + 4, 4.3], op(clamp((k - .8) * 5), qMark(530, 300, (u - 1.95) / .35, t, 1.25)));
 });
-// 3: السائل الأمنيوسي
-shot(3, camMove([320, 560, 1.22], [320, 545, 1.0]), function (u, d, t) {
-  var s = paper() + womb(t, { org: 0, bits: 26 }), k = K(u, 1.7, .5);
-  s += op(k, stk(CAV, BLUE, 7, ' stroke-dasharray="16 14" stroke-dashoffset="' + f(-t * 40) + '"'));
-  return s + tag("السائل الأمنيوسي", 320, 925, (u - 1.9) / .4, BLUE, 38) + tag("مية", 130, 640, (u - .9) / .4, BLUE, 30);
+// 1: أيوه ممكن (سحابة خضرا)… بس في الطبيعي ماسكه (جسمه شفاف والقفل)
+shot(1, function (u, d) { var k = ease((u - 1.6) / 1.2); return [lerp(320, 285, k), lerp(545, 650, k), lerp(1, 1.3, k)]; }, function (u, d, t) {
+  var h = K(u, 1.65, .5), gone = 1 - h, an = U([-34, 168]), g = K(u, .35, 1.1) * gone;
+  var s = inside(t, { org: h, xr: h, mec: h * .95, gutGlow: h * .5, wide: gone > .5 ? 1 : 0, shock: g, tint: "#7c7a35", tk: .4 * g, behind: puff(an[0] - 40, an[1] + 44, 1.35, g, PUF, PUFD, t) + puff(an[0] + 74, an[1] + 80, .75, K(u, .7, .9) * gone, PUF, PUFD, t + 1) });
+  s += tag("أيوه ممكن", 455, 960, u < 1.65 ? (u - .5) / .35 : 0, OLIVE, 44);
+  var a = U([-26, 164]), k = pop((u - 2.25) / .4), by = 6 * Math.sin(t * 1.2);
+  if (k > 0) s += '<g transform="translate(' + f(a[0]) + ' ' + f(a[1] + 24 + by) + ') rotate(' + f(4 * Math.sin(t * 6)) + ') scale(' + k.toFixed(3) + ')">' + stk("M-15 -6 V-22 C-15 -44 15 -44 15 -22 V-6", INK, 12) + stk("M-15 -6 V-22 C-15 -44 15 -44 15 -22 V-6", "#c9ccd2", 7) + R(-26, -8, 52, 40, "#e0b04a", 2.8, 7) + circle(0, 9, 5, INK) + line(0, 9, 0, 20, INK, 4) + '</g>';
+  return s + tag("ماسكه", 400, 985, (u - 2.35) / .35, ORANGE, 36);
 });
-// 4: بيبلع
-var C4 = [392, 600, 1.62];
+// 2: جاي منين؟ الأمعاء مليانة، ومفيش أكل
+shot(2, camMove([300, 560, 1.05], [285, 640, 1.42]), function (u, d, t) {
+  var s = inside(t, { xr: 1, mec: .95, gutGlow: .6 + .35 * Math.sin(t * 5) }), c = U([0, 82]);
+  s += '<ellipse cx="' + f(c[0]) + '" cy="' + f(c[1] + 6 * Math.sin(t * 1.2)) + '" rx="' + f(116 + 4 * Math.sin(t * 4)) + '" ry="96" fill="none" stroke="' + ORANGE + '" stroke-width="8" stroke-dasharray="20 14" stroke-dashoffset="' + f(-t * 40) + '" opacity="' + f(K(u, .3, .4)) + '"/>';
+  s += op(1, "");
+  return s + scr([285, 640, 1.42], qMark(110, 900, (u - .9) / .4, t, 1.2) + pbub(500, 905, (u - 1.75) / .4, circle(0, 0, 98, BONE, false, 3.4) + circle(0, 0, 64, "#e6dfca", true, 2) + stk("M-40 -20 A44 44 0 0 1 -6 -44", "#fff", 6) + T("فاضي", 0, 14, 36, ORANGE, 900)));
+});
+// 3: كيس مليان مية
+shot(3, camMove([300, 600, 1.3], [320, 540, 1.0]), function (u, d, t) {
+  var w = K(u, .7, .9), s = inside(t, { org: 0, water: w });
+  for (var i = 0; i < 12; i++) { var p = (t * .16 + hash(i)) % 1; s += op(w * (1 - p * .5), circle(40 + hash(i + 5) * 560 + 10 * Math.sin(t * 2 + i), 1040 - p * 900, 5 + hash(i + 9) * 9, "#e3f4f8", false, 2)); }
+  return s + tag("السائل الأمنيوسي", 330, 985, (u - 1.9) / .4, BLUE, 40);
+});
+// 4: بيبلع نقط المية
+var C4 = [370, 560, 1.42];
 shot(4, hold(C4), function (u, d, t) {
-  var m = Math.max(0, Math.sin(t * 5)), s = paper() + womb(t, { open: m, stoF: K(u, .9, 1.4), bits: 10 }), k = K(u, .5, .3);
-  s += op(k, flow([[590, 640], [540, 700], [490, 700]].concat([W(MOUTH)]), t, 8, "#6fb4d2", .55, 7));
-  s += '<g transform="translate(0 ' + f(5 * Math.sin(t * 1.1)) + ')">' + op(k, flow(WP(ESOB), t, 9, "#6fb4d2", .4, 4.6)) + '</g>';
+  var m = Math.max(0, Math.sin(t * 6)), k = K(u, .5, .3), s = inside(t, { xr: 1, open: m, stoF: 0, over: op(k, flow(UP(ESOB), t, 8, "#8fd0ea", .5, 6)) + stoU(K(u, 1.0, 1.4), t) });
+  s += stream(t, 9, [0], .5, k);
   var lv = K(u, 1.3, 1.5), q = pop((u - 1.0) / .4);
-  var cup = G(505, 860, q * .92, shape("M-74 -130 L-62 96 Q0 108 62 96 L74 -130 Z", "#f4f8f8", false, 3.4) + clipD("M-72 -130 L-60 94 Q0 106 60 94 L72 -130 Z", R(-90, 96 - 150 * lv + 3 * Math.sin(t * 4), 180, 170, "#8fc3d8", 2)) + [0, 1, 2, 3].map(function (i) { return line(-66 + i * 2, -50 + i * 38, -36, -50 + i * 38, INK, 2.4); }).join("") + stk("M72 -90 C120 -90 116 30 66 40", INK, 13) + stk("M72 -90 C120 -90 116 30 66 40", "#e8efef", 8));
-  return s + scr(C4, cup + tag("أكتر من نص لتر كل يوم", 350, 1005, (u - 2.0) / .4, ORANGE, 34));
+  var cup = '<g transform="translate(505 820) scale(' + (q * .92).toFixed(3) + ')">' + shape("M-74 -130 L-62 96 Q0 108 62 96 L74 -130 Z", "#f4f8f8", false, 3.4) + clipD("M-72 -130 L-60 94 Q0 106 60 94 L72 -130 Z", R(-90, 96 - 150 * lv + 3 * Math.sin(t * 4), 180, 170, "#8fc3d8", 2)) + [0, 1, 2, 3].map(function (i) { return line(-66 + i * 2, -50 + i * 38, -36, -50 + i * 38, INK, 2.4); }).join("") + stk("M72 -90 C120 -90 116 30 66 40", INK, 13) + stk("M72 -90 C120 -90 116 30 66 40", "#e8efef", 8) + '</g>';
+  return s + scr(C4, cup + tag("أكتر من نص لتر كل يوم", 350, 990, (u - 2.0) / .4, ORANGE, 34));
 });
-// 5: الدورة: امتصاص، بول، رجوع
-shot(5, camMove([320, 550, 1.0], [320, 550, 1.05]), function (u, d, t) {
-  var by = 5 * Math.sin(t * 1.1), s = paper() + womb(t, { kid: 1, stoF: .9, open: Math.max(0, Math.sin(t * 5)), bits: 8 }), g = "";
-  g += flow([[560, 640], [500, 690], W(MOUTH)], t, 5, "#6fb4d2", .6, 8) + flow(WP(ESOB), t, 8, "#6fb4d2", .5, 5);
-  g += op(K(u, .5, .4), flow(WP([[20, 40], [-10, 60], [-40, 50], [-60, 30]]), t, 6, "#3f8fb5", .7, 6));
-  g += op(K(u, 1.9, .4), flow(WP([[-54, 32], [-30, 60], [20, 90], [60, 102]]), t, 7, "#e0b030", .7, 5) + flow([W([62, 108]), [430, 370], [440, 300], [380, 250], [260, 250], [150, 330], [110, 480]], t, 12, "#ecc85a", .35, 8));
-  s += '<g transform="translate(0 ' + f(by) + ')">' + g + '</g>';
-  s += tag("١ يبلع", 500, 770, (u - .1) / .35, BLUE, 30) + tag("٢ يمتص", 130, 560, (u - .8) / .35, BLUE, 30) + tag("٣ بول", 440, 262, (u - 2.1) / .35, "#a8780c", 30) + tag("٤ يرجع للكيس", 160, 330, (u - 3.3) / .35, OLIVE, 28);
-  return s;
+// مية في المعدة (المعدة هنا راسها لفوق)
+function stoU(k, t) { if (k <= 0) return ""; var y = lerp(54, 20, clamp(k)); return raw(UX, UY, US, clipD(STO, R(-40, y + 1.5 * Math.sin(t * 5), 110, 60, "#8fc3d8", 1.6)) + '<path d="' + STO + '" fill="none" stroke="' + INK + '" stroke-width="2.2"/>'); }
+// 5: يمتصها، ينزّلها بول، ترجع للكيس ويشربها تاني
+shot(5, camMove([340, 600, 1.12], [335, 590, 1.04]), function (u, d, t) {
+  var pk = K(u, 1.9, .6), g = U([92, 112]), over = stoU(1, t) + op(K(u, .3, .3), flow(UP([[20, 40], [-10, 60], [-36, 52], [-58, 32]]), t, 6, "#5db4d8", .8, 7)) + op(pk, flow(UP([[-54, 32], [-30, 60], [20, 90], [60, 102]]), t, 7, "#e0b030", .8, 6));
+  var s = inside(t, { xr: 1, kid: 1, stoF: 0, open: u > 3.2 ? Math.max(0, Math.sin(t * 6)) : 0, over: over });
+  s += puff(g[0] + 118, g[1] - 14, .85, K(u, 2.1, .8), PEE, "#c99f35", t) + puff(g[0] + 178, g[1] + 78, .45, K(u, 2.4, .7), PEE, "#c99f35", t + 1);
+  for (var i = 0; i < 4; i++) { var p = (t * .9 + i / 4) % 1; s += op(pk * (1 - p), circle(lerp(g[0], g[0] + 80, p), lerp(g[1], g[1] - 14, p), 8, PEE, false, 2)); }
+  // سهم راجع للبق
+  var A = crPts([[g[0] + 160, g[1] - 84], [600, 640], [596, 540], [540, 480], [U([126, -106])[0], U([126, -106])[1]]], 12), k = K(u, 3.0, .8);
+  if (k > 0) { var Q = partP(A, k), e = Q[40], e0 = Q[36], a = Math.atan2(e[1] - e0[1], e[0] - e0[0]) * 57.3; s += stk(smooth(Q), INK, 21) + stk(smooth(Q), "#fff", 14) + '<g transform="translate(' + f(e[0]) + ' ' + f(e[1]) + ') rotate(' + f(a) + ')">' + shape("M-12 -27 L30 0 L-12 27 Z", "#fff", false, 3.4) + '</g>' + op(clamp(k * 3 - 2), flow(A, t, 5, PEE, .5, 8)); }
+  return s + tag("بيمتصها", 335, 985, u < 1.95 ? (u - .7) / .35 : 0, BLUE, 32) + tag("بول", 520, 960, (u - 2.3) / .35, "#a8780c", 34) + tag("وترجع تاني", 240, 1000, (u - 3.4) / .35, OLIVE, 34);
 });
-// 6: اللي عايم بيفضل في الأمعاء
-var C6 = [300, 460, 2.0], BITC = ["#e6c9a0", "#a9793f", "#f3e6c4", "#c9b04a"];
-function bitsIn(u, t, n) { var s = "", P = WP(BOWEL); for (var i = 0; i < n; i++) { var e = .1 + .88 * (1 - i / n), p = Math.min(e, Math.max(0, (u - .2 - (n - i) * 0 - hash(i) * 1.1) * .75)); if (p <= 0) continue; var q = along(P, p); s += circle(q[0] + 3 * Math.sin(i * 3), q[1] + 3 * Math.cos(i * 2) + 5 * Math.sin(t * 1.1), 5.4, BITC[i % 4], false, 1.4); } return s; }
+// 6: المية بتروح، والشعر والخلايا بيفضلوا في الأمعاء
+var C6 = [345, 620, 1.36];
 shot(6, hold(C6), function (u, d, t) {
-  var s = paper() + womb(t, { stoF: .8, gutGlow: .3 * K(u, 1.4, .5), bits: 18 }) + bitsIn(u, t, 34);
-  return s + scr(C6, tag("الأمعاء", 470, 200, (u - 1.5) / .4, OLIVE, 40));
+  var P = UP(BOWEL), n = 26, g = flow(UP(ESOB), t, 6, "#e6c9a0", .6, 5);
+  for (var i = 0; i < n; i++) { var e = .08 + .9 * (1 - i / n), p = Math.min(e, Math.max(0, (u - .3 - hash(i) * .9) * .85)); if (p <= 0) continue; var q = along(P, p); g += bitAt(q[0] + 4 * Math.sin(i * 3), q[1] + 4 * Math.cos(i * 2), 1 + i % 2, .5, i * 50); }
+  var s = inside(t, { xr: 1, open: Math.max(0, Math.sin(t * 6)), gutGlow: .5 * K(u, 1.3, .5), over: g }) + stream(t, 12, [0, 1, 2, 1], .45, 1);
+  return s + scr(C6, tag("بيفضل في الأمعاء", 360, 990, (u - 1.4) / .4, OLIVE, 38));
 });
 // 7: مكونات العقي تحت العدسة
 shot(7, camMove([320, 540, 1.0], [320, 540, 1.05]), function (u, d, t) {
