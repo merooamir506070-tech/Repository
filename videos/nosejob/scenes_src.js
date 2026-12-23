@@ -218,17 +218,59 @@ shot(10, camMove([400, 520, 1.25], [430, 550, 1.35]), function (u, d, t) {
   else { var q = K(u, 3.6, 1.2), a = lerp(S[2][0], S[4][0], q), b = lerp(S[2][1], S[4][1], q); s += shape(G ? "M" + f(S[2][0] + 14 + q * 30) + " " + f(S[2][1] - 20 - q * 30) + " q40 40 56 80 q-6 6 -14 4 q-20 -44 -50 -72 Z" : "", CG, true, 2.4) + scalpel(a, b, 40, 0.9); }
   return s + tag("مبرد", 270, 330, u < 3.4 ? (u - 1.0) / 0.4 : 0, BLUE, 30) + tag("مشرط", 270, 330, (u - 3.6) / 0.4, OLIVE, 30);
 });
-// 11: السقف مفتوح
-shot(11, camMove([320, 520, 1.25], [320, 500, 1.5]), function (u, d, t) {
-  var g = K(u, 0.8, 0.9), s = bgP() + noseF({ gap: g }, t), b = 6 * Math.sin(t * 5);
-  s += op(K(u, 1.7, .4), arrow(300, 380, 246 - b, 380, ORANGE, 7) + arrow(340, 380, 394 + b, 380, ORANGE, 7));
-  return s + callT(332, 470, 420, 775, "سقف مفتوح", ORANGE, (u - 1.9) / 0.6, 24);
+// 11: السقف مفتوح. قطاع عرضي في الأنف زي بيت بسقف: الجنبين عضم، والقمة هي البروز. o: cut خط القص، off القمة بتتشال (0..1)، flat الجلد نزل، low قطع قاعدة الجنبين، cl الجنبين بيقرّبوا
+function roofSec(o, t) {
+  var g = "", off = o.off || 0, fl = o.flat || 0, CYT = 650, W = function (y) { return (y - 500) * 0.52; };   // نص عرض الجدار من بره عند y
+  var B = 900, TH = 46, sk = 34, cl = o.cl || 0, dT = 21 * cl, dB = 26 * cl, YC = 862;
+  // الجلد من بره: مثلث، وبعد الشيل بينزل ويتفرد
+  var ty = lerp(448, CYT - 40, fl), hw = lerp(14, W(CYT) + 22, fl) - 42 * cl;
+  g += shape("M40 960 C90 950 " + f(320 - W(B) - 70) + " 930 " + f(320 - W(B) - sk + dB) + " 860 L" + f(320 - lerp(W(520), W(CYT), fl) - sk + dT) + " " + f(lerp(520, CYT, fl)) + " Q" + f(320 - hw) + " " + f(ty) + " 320 " + f(ty) + " Q" + f(320 + hw) + " " + f(ty) + " " + f(320 + lerp(W(520), W(CYT), fl) + sk - dT) + " " + f(lerp(520, CYT, fl)) + " L" + f(320 + W(B) + sk - dB) + " 860 C" + f(320 + W(B) + 70) + " 930 550 950 600 960 L600 1010 L40 1010 Z", SKINF, true, 3.2);
+  // تجويف الأنف
+  g += '<path d="M' + f(320 - W(B)) + ' ' + B + ' L' + f(320 - W(YC) + dB) + ' ' + YC + ' L' + f(320 - W(CYT) + dT) + ' ' + CYT + ' L' + f(320 + W(CYT) - dT) + ' ' + CYT + ' L' + f(320 + W(YC) - dB) + ' ' + YC + ' L' + f(320 + W(B)) + ' ' + B + ' Z" fill="#7a3f36" stroke="none"/>';
+  g += shape("M309 " + (CYT + 4) + " H331 V" + B + " H309 Z", CG, true, 2.6);
+  [-1, 1].forEach(function (q) { function X(v) { return f(320 + q * v); } if (!o.low) { g += shape("M" + X(W(CYT)) + " " + CYT + " L" + X(W(B)) + " " + B + " L" + X(W(B) - TH) + " " + B + " L" + X(W(CYT) - TH) + " " + CYT + " Z", BN, true, 3.2); return; }
+    g += shape("M" + X(W(YC)) + " " + YC + " L" + X(W(B)) + " " + B + " L" + X(W(B) - TH) + " " + B + " L" + X(W(YC) - TH) + " " + YC + " Z", BN, true, 3.2);
+    g += shape("M" + X(W(CYT) - dT) + " " + CYT + " L" + X(W(YC) - dB) + " " + YC + " L" + X(W(YC) - TH - dB) + " " + YC + " L" + X(W(CYT) - TH - dT) + " " + CYT + " Z", BN, true, 3.2);
+    g += line(320 + q * (W(YC) + 16), YC, 320 + q * (W(YC) + 16 - (TH + 32) * o.low), YC, ORANGE, 8); });
+  // القمة (البروز): بتطلع لفوق وتميل
+  if (off < 1) {
+    var cap = shape("M320 500 L" + f(320 + W(CYT)) + " " + CYT + " L" + f(320 - W(CYT)) + " " + CYT + " Z", o.hot ? "#f0a07c" : BN, true, 3.2) + '<path d="M320 590 L' + f(320 + W(CYT) - TH) + ' ' + CYT + ' L' + f(320 - W(CYT) + TH) + ' ' + CYT + ' Z" fill="#7a3f36" stroke="' + INK + '" stroke-width="2"/>';
+    g += '<g transform="translate(' + f(off * 190) + ' ' + f(-off * 190) + ') rotate(' + f(off * 28) + ' 320 600)">' + op(1 - Math.max(0, off - .75) * 4, cap) + '</g>';
+  }
+  if (o.cut) g += dash("M" + f(320 - 190) + " " + CYT + " L" + f(320 - 190 + 380 * o.cut) + " " + CYT, ORANGE, 7, "16 10");
+  return g;
+}
+shot(11, camMove([320, 580, 1.0], [320, 600, 1.06]), function (u, d, t) {
+  var c = K(u, .15, .5), of = K(u, .8, .9), fl = K(u, 1.45, .5), b = 5 * Math.sin(t * 5), s = bgP();
+  // فوق: الأنف من الجنب، والخط البرتقالي هو مكان القطاع
+  s += inset(175, 340, 118, G(-222, -268, .56, noseSec({ h: of, tp: 0, hs: fl, eye: 0 }, t)) + dash("M-46 28 L62 -58", ORANGE, 6, "11 7"), 1);
+  s += stroke("M285 395 C330 400 345 412 350 " + f(438), INK, 3) + arrow(349, 420, 351, 446, INK, 4) + op(1 - K(u, 1.2, .3), tag("لو بصّينا جواها", 440, 330, u / .3, INK, 24));
+  s += roofSec({ cut: c * (1 - K(u, 1.5, .3)), off: of, flat: fl, hot: 1 }, t);
+  s += op(1 - K(u, .9, .3), tag("البروز", 505, 560, (u - .1) / .3, ORANGE, 28));
+  s += callT(222, 780, 128, 700, "عضم", BLUE, (u - .3) / .5, 26) + callT(418, 780, 520, 700, "عضم", BLUE, (u - .3) / .5, 26);
+  // بعد الشيل: السقف مفتوح وعريض
+  if (u > 1.8) {
+    var k = K(u, 1.8, .4);
+    s += op(k, '<ellipse cx="320" cy="650" rx="' + f(62 + b) + '" ry="22" fill="none" stroke="' + ORANGE + '" stroke-width="6"/>' + line(242, 560, 242, 640, ORANGE, 3, ' stroke-dasharray="7 6"') + line(398, 560, 398, 640, ORANGE, 3, ' stroke-dasharray="7 6"') + arrow(316, 575, 244, 575, ORANGE, 7) + arrow(324, 575, 396, 575, ORANGE, 7));
+    s += tag("السقف مفتوح", 440, 330, (u - 1.9) / .35, ORANGE, 32) + tag("وعريض", 440, 500, (u - 2.8) / .35, ORANGE, 28);
+  }
+  return s;
 });
 // 12: قطع في الجنبين وتقريبهم
-shot(12, camMove([320, 500, 1.45], [320, 500, 1.55]), function (u, d, t) {
-  var c = K(u, 0.7, 1.2), n = K(u, 2.4, 0.9), s = bgP() + noseF({ gap: 1 - n * 0.75, nar: n * 0.8, cut: c }, t);
-  if (u < 2.3) s += callT(376, 470, 455, 330, "قطع دقيق", ORANGE, (u - 0.9) / 0.6, 22);
-  s += op(K(u, 2.2, .3), arrow(170, 470, lerp(190, 236, n), 470, BLUE, 9) + arrow(470, 470, lerp(450, 404, n), 470, BLUE, 9));
+shot(12, camMove([320, 600, 1.06], [320, 590, 1.0]), function (u, d, t) {
+  var c = K(u, .5, 1.1), k = K(u, 2.3, .9), b = 5 * Math.sin(t * 6), s = bgP();
+  // فوق: نفس الحركة على الوش من قدام
+  s += inset(175, 340, 118, G(-224, -345, .7, noseF({ gap: 1 - k * .9, nar: k, cut: c }, t)), 1);
+  s += stroke("M285 395 C330 400 345 412 350 438", INK, 3) + arrow(349, 420, 351, 446, INK, 4);
+  s += roofSec({ off: 1, flat: 1, low: Math.max(.01, c), cl: k }, t);
+  if (u < 2.3) {
+    s += op(1 - K(u, 2.0, .3), tag("١. قطع دقيق", 450, 330, (u - .5) / .35, ORANGE, 30) + ring(508, 862, 46, t, K(u, .8, .4)) + ring(132, 862, 46, t, K(u, .8, .4)));
+    s += op(K(u, .3, .3) * (1 - K(u, 2.0, .3)), scalpel(320 + 204 - 78 * c, 858, 38, .95) + scalpel(320 - 204 + 78 * c, 858, -38, .95));
+  } else {
+    s += tag("٢. يقرّبهم", 450, 330, (u - 2.3) / .35, BLUE, 32);
+    s += op(K(u, 2.25, .3), arrow(62 + b, 730, lerp(140, 172, k) + b, 730, BLUE, 13) + arrow(578 - b, 730, lerp(500, 468, k) - b, 730, BLUE, 13));
+    s += op(K(u, 3.1, .3), tag("السقف بيتقفل", 440, 520, (u - 3.1) / .35, OLIVE, 26) + arrow(385, 552, 332, 600, OLIVE, 6));
+  }
   return s;
 });
 // 13: السقف اتقفل والأنف أرفع
