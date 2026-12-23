@@ -542,6 +542,10 @@ function mama(x, y, s, t, o) {
   body += leg([[-4, -296], [-10, -220], [40, -180]], BLOUSED, 22) + circle(46, -178, 10, SKINB, false, 1.8);
   // البلوزة
   body += shape("M-30 -300 Q0 -322 32 -300 L42 -140 Q2 -126 -42 -136 Z", BLOUSE, true, 2.4) + (o.preg ? shape("M30 -272 C" + f(110 + 14 * o.preg) + " -262 " + f(126 + 16 * o.preg) + " -160 40 -142 Z", BLOUSE, true, 2.4) + '<path d="M36 -258 C96 -248 108 -190 64 -160" stroke="' + BLOUSED + '" stroke-width="2" fill="none" opacity=".7"/>' : "") + '<path d="M-40 -164 Q0 -154 41 -166" stroke="' + INK + '" stroke-width="2" fill="none"/>';
+  if (o.belly) {   // بطن مدوّرة: صدر خفيف فوق، وبعدين انحناءة كبيرة بترجع تحت ناحية الورك
+    var bp = "M31 -300 C50 -293 58 -272 58 -256 C104 -258 150 -228 152 -184 C154 -138 112 -110 70 -112 C52 -113 40 -120 34 -130";
+    body += '<path d="' + bp + ' L6 -136 L6 -290 Z" fill="' + BLOUSE + '"/><path d="' + bp + ' L6 -136 L6 -290 Z" fill="url(#hatch)" opacity=".5"/><path d="' + bp + '" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M57 -256 C46 -252 36 -254 28 -260" fill="none" stroke="' + BLOUSED + '" stroke-width="2.4" stroke-linecap="round"/><path d="M-42 -136 Q-4 -126 34 -130" fill="none" stroke="' + INK + '" stroke-width="2.4"/>';
+  }
   body += '<path d="M-6 -304 L4 -280 L14 -304" stroke="' + INK + '" stroke-width="1.8" fill="none"/>';
   // الرقبة والراس
   body += R(-7, -340, 16, 30, SKINB, 2) + circle(6, -378, 36, SKINB, false, 2.4) + '<path d="M40 -382 q10 9 0 17" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2.2"/>';
@@ -549,8 +553,8 @@ function mama(x, y, s, t, o) {
   body += '<path d="M-32 -372 C-40 -420 20 -432 44 -394 C30 -404 12 -406 0 -398 C-8 -380 -10 -360 -12 -300 L-24 -300 C-28 -330 -30 -352 -32 -372 Z" fill="' + HAIRS + '" stroke="' + INK + '" stroke-width="1.8"/>';
   body += '<path d="M-4 -396 C-10 -370 -12 -340 -14 -306" stroke="' + HAIRS2 + '" stroke-width="1.6" fill="none"/>';
   body += circle(-4, -352, 3.5, "#f4efe0", false, 1.2);   // حلق لولي صغير
-  body += circle(24, -384, 4, INK, false, 0) + line(24, -388, 34, -392, INK, 2) + line(14, -398, 32, -400, HAIRS, 2.6);
-  if (o.smile) body += '<path d="M22 -360 q8 7 15 -1" stroke="#b8434f" stroke-width="3" fill="none" stroke-linecap="round"/>' + circle(18, -366, 7, "#f0a58e", false, 0).replace("<circle", '<circle opacity=".7"');
+  body += circle(24, -384, 4, INK, false, 0) + (o.smile ? '<path d="M19 -389 q6 -5 13 0" stroke="' + INK + '" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M15 -399 q9 -7 18 -1" stroke="' + HAIRS + '" stroke-width="2.4" fill="none" stroke-linecap="round"/>' + circle(25.5, -385.5, 1.3, "#fff", false, 0) : line(24, -388, 34, -392, INK, 2) + line(14, -398, 32, -400, HAIRS, 2.6));
+  if (o.smile) body += '<path d="M22 -360 q8 7 15 -1" stroke="#b8434f" stroke-width="3" fill="none" stroke-linecap="round"/>' + '<circle cx="14" cy="-366" r="7" fill="#f0a58e" opacity=".6"/>';
   else body += line(24, -358, 35, -359, "#b8434f", 3);
   // الدراع اللي قدام: من الكتف لـo.hand
   var H = o.hand || [70, -200], sx = 8, sy = -294, hx = H[0], hy = H[1] + by - 60 + up, L1 = 82, dx = hx - sx, dy = hy - sy, dd = Math.max(1, Math.hypot(dx, dy)), mx = (sx + hx) / 2, my = (sy + hy) / 2, off = Math.sqrt(Math.max(0, L1 * L1 - dd * dd / 4)), ex = mx - dy / dd * off, ey = my + dx / dd * off;
@@ -712,15 +716,15 @@ var LEAD = [[700, 610], [600, 540], [500, 480]];
 function stream(t, n, kinds, sp, k) { var P = LEAD.concat([U([106, -105])]), s = ""; for (var i = 0; i < n; i++) { var p = (t * sp + i / n) % 1, q = along(P, p), kd = kinds[i % kinds.length], w = (1 - p) * 34 * Math.sin(i * 2.4 + t); s += op(clamp(k) * clamp((1 - p) * 8), bitAt(q[0], q[1] + w, kd, lerp(1.25, .55, p), i * 40 + t * 40)); } return s; }
 
 // 0: شباك في بطن الأم، والكاميرا بتدخل منه
-var W0 = [296, 432];
-shot(0, function (u, d) { var k = ease((u - .45) / 1.75); return [lerp(320, W0[0], k), lerp(545, W0[1] + 4, k), Math.exp(lerp(0, Math.log(4.3), k))]; }, function (u, d, t) {
-  var k = ease((u - .45) / 1.75), s = room2(t) + mama(192, 950, 1.5, t, { stand: 1, preg: 4.4, smile: 1, hand: [-6, -274] });
-  var b = Math.sin(t * 2.2) * 2.2, ov = function (rx, ry) { return "M" + f(W0[0] - rx) + " " + W0[1] + " a" + f(rx) + " " + f(ry) + " 0 1 0 " + f(2 * rx) + " 0 a" + f(rx) + " " + f(ry) + " 0 1 0 " + f(-2 * rx) + " 0 Z"; }, w = '<path d="' + ov(69, 84) + '" fill="#f4cf8a" stroke="' + INK + '" stroke-width="1.6"/><path d="' + ov(65, 80) + '" fill="' + WALL + '" stroke="' + INK + '" stroke-width="1.2"/>';
+var W0 = [296, 432], M0 = [178, 1519, 2.4], WM = [M0[0] + 93 * M0[2], M0[1] - 325 * M0[2]], WK = 1.76, Z0 = 2.44;
+shot(0, function (u, d) { var k = ease((u - .45) / 1.75); return [lerp(320, WM[0], k), lerp(545, WM[1] + 4, k), Math.exp(lerp(0, Math.log(Z0), k))]; }, function (u, d, t) {
+  var k = ease((u - .45) / 1.75), s = paper() + R(440, 230, 260, 300, "#dfe9ee", 3, 4) + line(570, 230, 570, 530, INK, 2.4) + line(440, 380, 700, 380, INK, 2.4) + R(424, 530, 292, 24, WOOD, 2.6) + mama(M0[0], M0[1], M0[2], t, { stand: 1, belly: 1, smile: 1, hand: [22, -276] });
+  var b = Math.sin(t * 2.2) * 3.6, ov = function (rx, ry) { return "M" + f(W0[0] - rx) + " " + W0[1] + " a" + f(rx) + " " + f(ry) + " 0 1 0 " + f(2 * rx) + " 0 a" + f(rx) + " " + f(ry) + " 0 1 0 " + f(-2 * rx) + " 0 Z"; }, w = '<path d="' + ov(69, 84) + '" fill="#f4cf8a" stroke="' + INK + '" stroke-width="1.6"/><path d="' + ov(65, 80) + '" fill="' + WALL + '" stroke="' + INK + '" stroke-width="1.2"/>';
   var inr = '<rect x="200" y="280" width="240" height="280" fill="#cc6470"/><ellipse cx="' + W0[0] + '" cy="' + W0[1] + '" rx="50" ry="70" fill="#f0a6a0" opacity=".5"/>';
   inr += raw(W0[0], W0[1], .178, G(-320, -560, 1, shape("M180 150 C250 110 390 110 460 150 C440 200 200 200 180 150 Z", "#97303d", true, 6) + cordT([[330, 170], [470, 230], [540, 380], [520, 500], [404, 494]], 24, t)
     + puff(170, 330, 1.25, K(u, .7, 1.2), PUF, PUFD, t) + puff(250, 235, .7, K(u, 1.0, 1.1), PUF, PUFD, t + 2) + '<g transform="translate(' + BX0 + ' ' + f(BY0 + 4 * Math.sin(t * 1.4)) + ') scale(' + BSC + ' ' + (-BSC) + ')">' + fetus(t, { org: 0, wide: 1 }) + '</g>'));
-  s += '<g transform="translate(0 ' + f(b) + ')">' + w + clipD(ov(59, 74), inr) + '<path d="' + ov(59, 74) + '" fill="none" stroke="' + INK + '" stroke-width="1.8"/></g>';
-  return s + scr([W0[0], W0[1] + 4, 4.3], op(clamp((k - .8) * 5), qMark(530, 300, (u - 1.95) / .35, t, 1.25)));
+  s += '<g transform="translate(' + f(WM[0] - W0[0] * WK) + ' ' + f(WM[1] - W0[1] * WK + b) + ') scale(' + WK + ')">' + w + clipD(ov(59, 74), inr) + '<path d="' + ov(59, 74) + '" fill="none" stroke="' + INK + '" stroke-width="1.8"/></g>';
+  return s + scr([WM[0], WM[1] + 4, Z0], op(clamp((k - .8) * 5), qMark(530, 300, (u - 1.95) / .35, t, 1.25)));
 });
 // 1: أيوه ممكن (سحابة خضرا)… بس في الطبيعي ماسكه (جسمه شفاف والقفل)
 shot(1, function (u, d) { var k = ease((u - 1.6) / 1.2); return [lerp(320, 285, k), lerp(545, 650, k), lerp(1, 1.3, k)]; }, function (u, d, t) {

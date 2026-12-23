@@ -21,6 +21,10 @@ function mama(x, y, s, t, o) {
   body += leg([[-4, -296], [-10, -220], [40, -180]], BLOUSED, 22) + circle(46, -178, 10, SKINB, false, 1.8);
   // البلوزة
   body += shape("M-30 -300 Q0 -322 32 -300 L42 -140 Q2 -126 -42 -136 Z", BLOUSE, true, 2.4) + (o.preg ? shape("M30 -272 C" + f(110 + 14 * o.preg) + " -262 " + f(126 + 16 * o.preg) + " -160 40 -142 Z", BLOUSE, true, 2.4) + '<path d="M36 -258 C96 -248 108 -190 64 -160" stroke="' + BLOUSED + '" stroke-width="2" fill="none" opacity=".7"/>' : "") + '<path d="M-40 -164 Q0 -154 41 -166" stroke="' + INK + '" stroke-width="2" fill="none"/>';
+  if (o.belly) {   // بطن مدوّرة: صدر خفيف فوق، وبعدين انحناءة كبيرة بترجع تحت ناحية الورك
+    var bp = "M31 -300 C50 -293 58 -272 58 -256 C104 -258 150 -228 152 -184 C154 -138 112 -110 70 -112 C52 -113 40 -120 34 -130";
+    body += '<path d="' + bp + ' L6 -136 L6 -290 Z" fill="' + BLOUSE + '"/><path d="' + bp + ' L6 -136 L6 -290 Z" fill="url(#hatch)" opacity=".5"/><path d="' + bp + '" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M57 -256 C46 -252 36 -254 28 -260" fill="none" stroke="' + BLOUSED + '" stroke-width="2.4" stroke-linecap="round"/><path d="M-42 -136 Q-4 -126 34 -130" fill="none" stroke="' + INK + '" stroke-width="2.4"/>';
+  }
   body += '<path d="M-6 -304 L4 -280 L14 -304" stroke="' + INK + '" stroke-width="1.8" fill="none"/>';
   // الرقبة والراس
   body += R(-7, -340, 16, 30, SKINB, 2) + circle(6, -378, 36, SKINB, false, 2.4) + '<path d="M40 -382 q10 9 0 17" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2.2"/>';
@@ -28,8 +32,8 @@ function mama(x, y, s, t, o) {
   body += '<path d="M-32 -372 C-40 -420 20 -432 44 -394 C30 -404 12 -406 0 -398 C-8 -380 -10 -360 -12 -300 L-24 -300 C-28 -330 -30 -352 -32 -372 Z" fill="' + HAIRS + '" stroke="' + INK + '" stroke-width="1.8"/>';
   body += '<path d="M-4 -396 C-10 -370 -12 -340 -14 -306" stroke="' + HAIRS2 + '" stroke-width="1.6" fill="none"/>';
   body += circle(-4, -352, 3.5, "#f4efe0", false, 1.2);   // حلق لولي صغير
-  body += circle(24, -384, 4, INK, false, 0) + line(24, -388, 34, -392, INK, 2) + line(14, -398, 32, -400, HAIRS, 2.6);
-  if (o.smile) body += '<path d="M22 -360 q8 7 15 -1" stroke="#b8434f" stroke-width="3" fill="none" stroke-linecap="round"/>' + circle(18, -366, 7, "#f0a58e", false, 0).replace("<circle", '<circle opacity=".7"');
+  body += circle(24, -384, 4, INK, false, 0) + (o.smile ? '<path d="M19 -389 q6 -5 13 0" stroke="' + INK + '" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M15 -399 q9 -7 18 -1" stroke="' + HAIRS + '" stroke-width="2.4" fill="none" stroke-linecap="round"/>' + circle(25.5, -385.5, 1.3, "#fff", false, 0) : line(24, -388, 34, -392, INK, 2) + line(14, -398, 32, -400, HAIRS, 2.6));
+  if (o.smile) body += '<path d="M22 -360 q8 7 15 -1" stroke="#b8434f" stroke-width="3" fill="none" stroke-linecap="round"/>' + '<circle cx="14" cy="-366" r="7" fill="#f0a58e" opacity=".6"/>';
   else body += line(24, -358, 35, -359, "#b8434f", 3);
   // الدراع اللي قدام: من الكتف لـo.hand
   var H = o.hand || [70, -200], sx = 8, sy = -294, hx = H[0], hy = H[1] + by - 60 + up, L1 = 82, dx = hx - sx, dy = hy - sy, dd = Math.max(1, Math.hypot(dx, dy)), mx = (sx + hx) / 2, my = (sy + hy) / 2, off = Math.sqrt(Math.max(0, L1 * L1 - dd * dd / 4)), ex = mx - dy / dd * off, ey = my + dx / dd * off;
