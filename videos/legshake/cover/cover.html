@@ -1,0 +1,43 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- استايل ٢ «قبل وبعد»: فوق كريمي (قاعد ثابت والدم متجمع)، تحت كحلي (رجله بتتهز والمضخة شغالة)، وبوكس برتقالي في النص فيه السؤال. -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#24304a}
+svg{position:absolute;inset:0}
+.lab{position:absolute;font:900 22px "Noto Sans Arabic";padding:0 12px 4px;border-radius:20px;border:2px solid #2a2622}
+.l1{top:10px;left:273px;transform:translateX(-50%);white-space:nowrap;background:#f8f2e4;color:#2a2622;box-shadow:3px 3px 0 #2a2622}
+.l2{bottom:10px;left:273px;transform:translateX(-50%);white-space:nowrap;background:#24304a;color:#fff;border-color:#fff}
+.q{position:absolute;left:0;right:0;top:294px;text-align:center}
+.q span{display:inline-block;background:#c4532c;color:#fff;font:900 25px/1.45 "Noto Sans Arabic";padding:2px 14px 5px;border-radius:6px;border:3px solid #fff;white-space:nowrap;box-shadow:0 3px 0 #2a2622}
+</style></head><body><div class="c" id="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+</defs><g id="g"></g></svg>
+<div class="lab l1">قاعد ثابت</div>
+<div class="lab l2">لما تتهز</div>
+<div class="q"><span>ليه رجلك بتتهز لوحدها؟</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:24},(_, i)=>({start:i*4,end:i*4+3,w:Array(20).fill(i*4)}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 2.4, w = "";
+function chairF(c, cd) { return shape("M-170 250 V-190 Q-170 -250 -110 -250 H110 Q170 -250 170 -190 V250 Z", c, false, 6) + R(-160, 90, 320, 160, cd, 6, 16) + shape("M-214 260 V-20 Q-214 -62 -176 -62 Q-136 -62 -136 -20 V260 Z", c, false, 6) + shape("M214 260 V-20 Q214 -62 176 -62 Q136 -62 136 -20 V260 Z", c, false, 6); }
+function legCardC(x, y, wd, h, sc, ly, o, fill) { return R(x + 4, y + 5, wd, h, INK, 0, 12) + R(x, y, wd, h, fill, 2.4, 12) + clipD("M" + (x + 2) + " " + (y + 2) + " h" + (wd - 4) + " v" + (h - 4) + " h" + (4 - wd) + " Z", G(x + wd / 2, ly, sc, legB(o))); }
+function clipBox(y, h, inner) { return clipD("M0 " + y + " H360 V" + (y + h) + " H0 Z", inner); }
+// فوق: قاعد ثابت، السمانة باهتة والدم متجمع
+var up = '<rect width="360" height="320" fill="#f6e7c8"/><rect width="360" height="320" fill="url(#hatch)" opacity=".5"/><rect y="262" width="360" height="60" fill="#d9bf92"/><path d="M0 262 H360" stroke="#2a2622" stroke-width="2.5"/>';
+up += G(100, 152, 0.32, chairF("#a8b3bf", "#8d99a8") + man({ t: t, look: [0, 0.4], sleepy: 0.75, mouth: "sad", xr: 1, calf: 0, grey: 0.9, pool: 1 }));
+up += legCardC(204, 30, 138, 252, 0.4, -30, { t: t, grey: 1, pool: 1, c: 0, ph: 0.02 }, "#fbf5e6");
+up += [0, 1].map(function (i) { return P_("M222 " + (206 + i * 16) + " l9 10 l9 -10", "#2b4a73", 5); }).join("") + G(206, 92, 0.42, circle(0, 0, 52, "#f8f2e4", false, 6) + '<path d="M-22 -22 L22 22 M22 -22 L-22 22" stroke="#c4532c" stroke-width="15" stroke-linecap="round"/>');
+w += clipBox(0, 320, up) + '<path d="M0 320 H360" stroke="#2a2622" stroke-width="3"/>';
+// تحت: بتتهز، السمانة منوّرة والدم طالع
+var dn = "", i; for (i = 0; i < 22; i++) dn += '<circle cx="' + ((i * 97) % 360) + '" cy="' + (350 + (i * 53) % 210) + '" r="' + (0.8 + (i % 3) * 0.5) + '" fill="#fff" opacity=".65"/>';
+dn += '<rect y="578" width="360" height="70" fill="#1a2338"/><path d="M0 578 H360" stroke="#fff" stroke-width="2" opacity=".5"/>';
+dn += '<circle cx="100" cy="480" r="150" fill="url(#glowW)" opacity=".28"/>' + G(100, 492, 0.32, chairF("#7d8fa6", "#65778f") + man({ t: t, k: 1, look: [0.7, 0.9], raise: 1, mouth: "o", xr: 1, calf: 1, tilt: 4 }) + G(-88, -100 + 200, 1, P_("M250 -20 q24 30 6 66 M280 -40 q40 50 12 106", "#ff8a3a", 13)));
+dn += legCardC(204, 354, 138, 256, 0.4, 268, { t: t, c: 1, ph: 0.02, pa: 0.1 }, "#fbf5e6");
+dn += P_("M210 438 h16 m-7 -7 l7 7 l-7 7 M336 438 h-16 m7 -7 l-7 7 l7 7", ORANGE, 5) + [0, 1].map(function (i) { return P_("M222 " + (560 + i * 14) + " l9 -10 l9 10", "#2f5f94", 5); }).join("") + G(206, 378, 0.46, check(0, 0, 1));
+w += clipBox(321, 320, dn);
+document.getElementById("g").innerHTML = w;
+</script></body></html>
