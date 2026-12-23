@@ -9,7 +9,7 @@ function raw(x, y, s, inner) { return '<g transform="translate(' + f(x) + ' ' + 
 function puff(x, y, s, k, col, dk, t) {
   k = clamp(k); if (k <= .01) return ""; var P = [[0, 0, 50], [-48, 12, 36], [46, 16, 38], [-22, -38, 34], [28, -36, 36], [-14, 40, 38], [30, 44, 32]], a = "", b = "", c = "";
   P.forEach(function (q, i) { var w = 1 + .06 * Math.sin(t * 2.2 + i), x1 = q[0] * k, y1 = q[1] * k, r = q[2] * k * w; a += '<circle cx="' + f(x1) + '" cy="' + f(y1) + '" r="' + f(r + 3.2) + '" fill="' + INK + '"/>'; b += '<circle cx="' + f(x1) + '" cy="' + f(y1) + '" r="' + f(r) + '" fill="' + col + '"/>'; });
-  c = stk("M-30 26 q14 16 34 6 M14 -24 q18 -4 24 14 M-44 -6 q4 -16 18 -18", dk, 5);
+  c = stk("M-70 22 q6 20 26 22 M-6 -58 q-22 -10 -34 8 M34 40 q20 4 28 -12 M-8 14 q16 6 26 -8", dk, 5);
   return raw(x, y, s, a + b + raw(0, 0, k, c));
 }
 // حبل سري مجدول: شرايط أحمر وأزرق على أبيض
