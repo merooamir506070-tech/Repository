@@ -252,7 +252,7 @@ var FULL = [250, 130, 0.5], LEGC = [320, 522, 1];
 shot(0, CM([250, 130, 0.5], [170, 190, 0.6], 0.6, 2.4), function (u, d, t) { var k = bn(t) * S(u, 0.5, 0.9); return atDesk(t, k, { gx: -0.2 }) + tapM(k); });
 shot(1, CM([170, 190, 0.6], [260, 110, 0.5], 0, 1.2), function (u, d, t) {
   var k = bn(t); return atDesk(t, k, { gy: 0.9, brow: 1, mouth: "o", tilt: 12 }) + tapM(k) + Z(0.5, qm(262, -330, u - W(1, 6), t, 0.8))
-    + P_("M660 " + f(300) + " V130", ORANGE, 12) + arrow(660, 230, 660, 110 - k * 20, ORANGE, 12, S(u, W(1, 11), W(1, 11) + 0.3)) + arrow(730, 110, 730, 250 + k * 20, BLUE, 12, S(u, W(1, 13), W(1, 13) + 0.3));
+    + arrow(660, 300, 660, 110 - k * 20, ORANGE, 12, S(u, W(1, 11), W(1, 11) + 0.3)) + arrow(730, 110, 730, 250 + k * 20, BLUE, 12, S(u, W(1, 13), W(1, 13) + 0.3));
 });
 shot(2, CM([260, 160, 0.52], [320, 522, 1], 0.2, 1.9), function (u, d, t) { var k = bn(t), x = S(u, 0.8, 1.7); return atDesk(t, k, { gy: 0.9, near: { x: x, c: k, ph: t * 0.12, pa: t * 0.2 } }) + (x > 0 ? "" : tapM(k)) + ring(300, 560, 250, t, S(u, 1.2, 2.0)); });
 shot(3, camPush(20, -90, 0.43, 0.46), function (u, d, t) {
