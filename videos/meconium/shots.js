@@ -527,8 +527,16 @@ function mama(x, y, s, t, o) {
   var up = 0;
   if (o.belly) {   // حامل: رجلين مليانين تحت التونيك
     up = 200;
+    if (o.walk != null) {   // مشي: رجل قدام ورجل ورا، والركبة بتتني والرجل بتترفع وهي رايحة لقدام
+      [[24, o.walk + Math.PI, TROUSD], [-4, o.walk, TROUS]].forEach(function (q) {
+        var fw = Math.sin(q[1]), lf = Math.max(0, Math.cos(q[1])), fx = q[0] + fw * 50, fy = -14 - lf * 16, kx = q[0] + fw * 24 + 6 + lf * 16, ky = -128 - lf * 6;
+        g += '<g transform="translate(' + f(fx) + ' ' + f(fy) + ') rotate(' + f(lf * 14 - Math.max(0, fw) * 8) + ')">' + shape("M-18 -10 L10 -12 C20 -6 34 -4 36 6 Q36 12 28 12 L-16 12 Q-22 2 -18 -10 Z", "#5b4636", false, 2.4) + '</g>';
+        g += shape("M" + f(q[0] - 30) + " -290 L" + f(q[0] + 26) + " -290 Q" + f(kx + 24) + " " + f(ky - 50) + " " + f(kx + 19) + " " + f(ky) + " L" + f(fx + 15) + " " + f(fy - 6) + " L" + f(fx - 19) + " " + f(fy - 6) + " L" + f(kx - 20) + " " + f(ky) + " Q" + f(q[0] - 32) + " " + f(ky - 70) + " " + f(q[0] - 30) + " -290 Z", q[2], true, 2.4);
+      });
+    } else {
     g += shape("M0 -300 L52 -300 C56 -210 50 -110 46 -12 L8 -12 C10 -110 0 -200 0 -300 Z", TROUSD, true, 2.4) + E(32, -8, 24, 9, SKINB, 2);
     g += shape("M-48 -300 L26 -300 C26 -210 18 -110 14 -12 L-26 -12 C-30 -110 -50 -200 -48 -300 Z", TROUS, true, 2.4) + E(0, -8, 24, 9, SKINB, 2) + '<path d="M2 -284 C4 -200 0 -100 -4 -30" fill="none" stroke="' + INK + '" stroke-width="1.4" opacity=".4"/>';
+    }
   } else if (o.stand) {   // واقفة: رجلين مفرودين ببنطلون واسع، والجسم كله بيطلع لفوق
     up = 200;
     var w = o.walk != null ? Math.sin(o.walk) * 44 : 0, lf = function (q) { return o.walk != null ? Math.max(0, Math.sin(o.walk * q)) * 10 : 0; };   // مشي: رجل قدام ورجل ورا، والرجل اللي بتتنقل بتترفع
@@ -557,8 +565,9 @@ function mama(x, y, s, t, o) {
   body += '<path d="M-32 -372 C-40 -420 20 -432 44 -394 C30 -404 12 -406 0 -398 C-8 -380 -10 -360 -12 -300 L-24 -300 C-28 -330 -30 -352 -32 -372 Z" fill="' + HAIRS + '" stroke="' + INK + '" stroke-width="1.8"/>';
   body += '<path d="M-4 -396 C-10 -370 -12 -340 -14 -306" stroke="' + HAIRS2 + '" stroke-width="1.6" fill="none"/>';
   body += circle(-4, -352, 3.5, "#f4efe0", false, 1.2);   // حلق لولي صغير
-  body += circle(24, -384, 4, INK, false, 0) + (o.smile ? '<path d="M19 -389 q6 -5 13 0" stroke="' + INK + '" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M15 -399 q9 -7 18 -1" stroke="' + HAIRS + '" stroke-width="2.4" fill="none" stroke-linecap="round"/>' + circle(25.5, -385.5, 1.3, "#fff", false, 0) : line(24, -388, 34, -392, INK, 2) + line(14, -398, 32, -400, HAIRS, 2.6));
+  body += circle(24, -384, 4, INK, false, 0) + (o.smile ? '<path d="M19 -389 q6 -5 13 0" stroke="' + INK + '" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M15 -399 q9 -7 18 -1" stroke="' + HAIRS + '" stroke-width="2.4" fill="none" stroke-linecap="round"/>' + circle(25.5, -385.5, 1.3, "#fff", false, 0) : o.belly ? '<path d="M19 -389 q6 -4 12 0" stroke="' + INK + '" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M14 -394 Q22 -396 31 -403" stroke="' + HAIRS + '" stroke-width="2.4" fill="none" stroke-linecap="round"/>' + circle(25.5, -385.5, 1.3, "#fff", false, 0) : line(24, -388, 34, -392, INK, 2) + line(14, -398, 32, -400, HAIRS, 2.6));
   if (o.smile) body += '<path d="M22 -360 q8 7 15 -1" stroke="#b8434f" stroke-width="3" fill="none" stroke-linecap="round"/>' + '<circle cx="14" cy="-366" r="7" fill="#f0a58e" opacity=".6"/>';
+  else if (o.belly) body += '<path d="M25 -355 q5 -5 10 -2" stroke="#b8434f" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="14" cy="-366" r="6" fill="#f0a58e" opacity=".5"/>';
   else body += line(24, -358, 35, -359, "#b8434f", 3);
   // الدراع اللي قدام: من الكتف لـo.hand
   if (o.belly) {   // دراع نازل والكف ساند على البطن من فوق
@@ -914,7 +923,7 @@ shot(20, camMove([320, 540, 1.0], [340, 550, 1.05]), function (u, d, t) {
   for (i = 0; i < 6; i++) s += R(420 + (i % 3) * 78, 450 + Math.floor(i / 3) * 110, 60, 76, hash(i + Math.floor(t * .7)) > .4 ? "#f6dc8a" : "#bcd3da", 2.4, 4);
   s += R(440, 700, 170, 200, "#bfe0e6", 3.2, 4) + line(525, 700, 525, 900, INK, 3) + G(525, 672, 1, R(-9, -24, 18, 48, "#d23b34", 1.6) + R(-24, -9, 48, 18, "#d23b34", 0) );
   s += person(x - 78, 900 - 92 * 2.55 - 10, 2.55, { tr: -88, th1: 90 + w * 22, sh1: 96 + w * 14, th2: 90 - w * 22, sh2: 96 - w * 14, ua1: 96, fa1: 92, ua2: 40, fa2: 20, hd: 0 }, { who: "hus" }) + G(x - 84, 800, 1, R(-34, 0, 68, 56, "#c98a4a", 2.8, 8) + stk("M-16 0 C-16 -26 16 -26 16 0", INK, 5));
-  s += mama(x + 62, 916 + Math.abs(w) * 4, .86, t, { stand: 1, preg: 1, hand: [100, -330] });
+  s += mama(x + 66, 908 - Math.abs(Math.cos(t * 6)) * 5, .9, t, { stand: 1, belly: 1, walk: t * 6 });
   s += pbub(118, 260, (u - .55) / .4, card(-80, -90, 160, 180) + dropS(0, 10, 2, "#8da04a")) + pbub(300, 260, (u - 1.05) / .4, card(-80, -90, 160, 180) + dropS(0, 10, 2, "#8f6b38"));
   return s + tag("على طول!", 320, 1000, (u - 2.4) / .35, ORANGE, 40);
 });
