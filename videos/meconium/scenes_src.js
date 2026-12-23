@@ -43,9 +43,9 @@ var LEAD = [[700, 610], [600, 540], [500, 480]];
 function stream(t, n, kinds, sp, k) { var P = LEAD.concat([U([106, -105])]), s = ""; for (var i = 0; i < n; i++) { var p = (t * sp + i / n) % 1, q = along(P, p), kd = kinds[i % kinds.length], w = (1 - p) * 34 * Math.sin(i * 2.4 + t); s += op(clamp(k) * clamp((1 - p) * 8), bitAt(q[0], q[1] + w, kd, lerp(1.25, .55, p), i * 40 + t * 40)); } return s; }
 
 // 0: شباك في بطن الأم، والكاميرا بتدخل منه
-var W0 = [296, 432], M0 = [178, 1519, 2.4], WM = [M0[0] + 93 * M0[2], M0[1] - 325 * M0[2]], WK = 1.76, Z0 = 2.44;
+var W0 = [296, 432], M0 = [222, 1562, 2.6], WM = [M0[0] + 74 * M0[2], M0[1] - 317 * M0[2]], WK = 1.6, Z0 = 2.7;
 shot(0, function (u, d) { var k = ease((u - .45) / 1.75); return [lerp(320, WM[0], k), lerp(545, WM[1] + 4, k), Math.exp(lerp(0, Math.log(Z0), k))]; }, function (u, d, t) {
-  var k = ease((u - .45) / 1.75), s = paper() + R(440, 230, 260, 300, "#dfe9ee", 3, 4) + line(570, 230, 570, 530, INK, 2.4) + line(440, 380, 700, 380, INK, 2.4) + R(424, 530, 292, 24, WOOD, 2.6) + mama(M0[0], M0[1], M0[2], t, { stand: 1, belly: 1, smile: 1, hand: [22, -276] });
+  var k = ease((u - .45) / 1.75), s = paper() + R(446, 200, 260, 270, "#dfe9ee", 3, 4) + line(576, 200, 576, 470, INK, 2.4) + line(446, 335, 706, 335, INK, 2.4) + R(430, 470, 292, 24, WOOD, 2.6) + mama(M0[0], M0[1], M0[2], t, { stand: 1, belly: 1, smile: 1, hand: [22, -276] });
   var b = Math.sin(t * 2.2) * 3.6, ov = function (rx, ry) { return "M" + f(W0[0] - rx) + " " + W0[1] + " a" + f(rx) + " " + f(ry) + " 0 1 0 " + f(2 * rx) + " 0 a" + f(rx) + " " + f(ry) + " 0 1 0 " + f(-2 * rx) + " 0 Z"; }, w = '<path d="' + ov(69, 84) + '" fill="#f4cf8a" stroke="' + INK + '" stroke-width="1.6"/><path d="' + ov(65, 80) + '" fill="' + WALL + '" stroke="' + INK + '" stroke-width="1.2"/>';
   var inr = '<rect x="200" y="280" width="240" height="280" fill="#cc6470"/><ellipse cx="' + W0[0] + '" cy="' + W0[1] + '" rx="50" ry="70" fill="#f0a6a0" opacity=".5"/>';
   inr += raw(W0[0], W0[1], .178, G(-320, -560, 1, shape("M180 150 C250 110 390 110 460 150 C440 200 200 200 180 150 Z", "#97303d", true, 6) + cordT([[330, 170], [470, 230], [540, 380], [520, 500], [404, 494]], 24, t)
