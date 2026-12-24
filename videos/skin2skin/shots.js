@@ -292,7 +292,7 @@ shot(17, camPush(320, 520, 1, 1.05), function (u, d, t) {
   var k = ease((u - W(17, 2)) / 1.5), x = lerp(130, 520, k), y0 = 420, y = lerp(500, 800, k);
   var s = full("#e9e2cf") + full("url(#grid)") + pth("M80 130 V880 H600", INK, 6) + pth("M66 156 L80 128 L94 156 M574 866 L602 880 L574 894", INK, 6) + T("Happier marriage", 340, 940, 36, ORANGE, 900) + sg(48, 500, 1, T("Brain alarm", 0, 0, 34, HOT, 900), -90);
   s += pth("M130 500 L520 800", "#cfc4ac", 9, ' stroke-dasharray="4 18"') + pth("M130 500 L" + f(x) + " " + f(y), HOT, 10) + circle(x, y, 17, "#ffd23f", false, 4);
-  s += sg(lerp(210, 330, k), 250, .78, bust2(t, k)) + (k > .15 ? heart(lerp(210, 330, k), 140 - 6 * Math.sin(t * 5), .9 + k * .5, HOT) : "") + brain(lerp(240, 500, k), y - 130, .62, t, { alarm: 1 - k, calm: k });
+  s += sg(450, 250, .7, bust2(t, k)) + (k > .15 ? heart(450, 140 - 6 * Math.sin(t * 5), .9 + k * .5, HOT) : "") + brain(lerp(240, 500, k), y - 98, .62, t, { alarm: 1 - k, calm: k });
   return s + tag("Calmer brain", 250, 800, u - W(17, 6), OLIVE, 38);
 });
 function bust2(t, k) { var c = "M-190 -150 H190 V170 H-190 Z"; return clipD(c, bust("m", lerp(-104, -76, k), 0, .82, t, { top: "#8a5a6a", tilt: 8 * k, m: k > .3 ? "smile" : "flat", look: 1 }) + bust("f", lerp(100, 72, k), 12, .78, t, { top: TEAL, tilt: -8 * k, m: k > .3 ? "smile" : "flat", look: -1 })); }
@@ -308,9 +308,9 @@ function eeg(x, y, t, tx, ty) { var s = ""; [[-34, -52], [0, -58], [34, -52]].fo
 function monitor(x, y, w, h, t, o) { var P = [], Q = []; for (var i = 0; i <= 30; i++) { P.push([x - w / 2 + 14 + i * (w - 28) / 30, y - h * .16 + Math.sin(i * .9 - t * 6) * h * .1]); Q.push([x - w / 2 + 14 + i * (w - 28) / 30, y + h * .2 + Math.sin(i * .6 - t * 5 + 1) * h * .12]); } return R(x - w / 2, y - h / 2, w, h, SCREEN, 5, 10) + pth(poly(P), ECG, 4) + pth(poly(Q), "#7ecbe0", 4); }
 shot(19, camPush(320, 540, 1, 1.03), function (u, d, t) {
   var b = u - W(19, 5), s = floorT(), k = ease((b + .1) / .5);
-  var one = clipD("M-20 40 H660 V540 H-20 Z", sg(60, -10, .82, floorT() + bed(t, {}) + eeg(232, 356, t, 90, 90) + eeg(424, 366, t, 540, 90)) + monitor(320, 98, 210, 92, t));
+  var one = clipD("M-20 -40 H660 V" + f(lerp(1200, 540, k)) + " H-20 Z", (k < 1 ? floorT() : "") + sg(lerp(0, 60, k), lerp(70, -10, k), lerp(1, .82, k), floorT() + bed(t, {}) + eeg(232, 356, t, 90, 90) + eeg(424, 366, t, 540, 90)) + monitor(320, lerp(130, 98, k), 210, 92, t));
   var two = clipD("M-20 552 H660 V1080 H-20 Z", full("#c79a68") + [["m", 160], ["f", 480]].map(function (q) { return sg(q[1] - 320 * .8, 560, .8, bed(t, { who: q[0], w: 350, col: q[0] === "m" ? DUV : "#b57a72", cold: q[0] === "m" ? DUVD : "#8f5850" }) + eeg(320, q[0] === "m" ? 356 : 366, t, 320, 90)); }).join("") + monitor(160, 600, 150, 70, t) + monitor(480, 600, 150, 70, t + 1));
-  return s + one + fade(k, two) + '<rect x="-20" y="538" width="680" height="14" fill="' + INK + '"/>' + (k < 1 ? fade(1 - k, '<rect x="-20" y="552" width="680" height="600" fill="#a97f52"/>') : "") + tag("Together", 320, 480, u - W(19, 4), ORANGE, 44) + tag("Apart", 320, 950, u - W(19, 8), BLUE, 44);
+  return s + (k < 1 ? fade(k * 3, two) + one : one + two) + '<rect x="-20" y="' + f(lerp(1200, 538, k)) + '" width="680" height="14" fill="' + INK + '"/>' + tag("Together", 320, lerp(760, 480, k), u - W(19, 4), ORANGE, 44) + tag("Apart", 320, 950, u - W(19, 8), BLUE, 44);
 });
 function dreamC(x, y, s, inner, k) { k = pop(k); return k <= 0 ? "" : sg(x, y, s * k, shape("M-150 50 C-220 50 -220 -40 -150 -46 C-150 -120 -40 -140 0 -96 C50 -140 150 -110 146 -44 C216 -36 210 54 146 52 C120 96 40 96 10 66 C-30 100 -120 96 -150 50 Z", "#fdfaf0", false, 4.4) + inner); }
 shot(20, camPush(320, 500, 1, 1.05), function (u, d, t) {

@@ -1,4 +1,4 @@
-// إخراج سريع: بيصوّر الفريمات على 4 أجزاء مع بعض وبعدين يلزقهم ويركّب الصوت (نفس إعدادات engine/render.js). node render_par.js
+// إخراج سريع: بيصوّر الفريمات على 4 أجزاء مع بعض وبعدين يلزقهم ويركّب الصوت (نفس إعدادات engine/render.js). node render_par.js [أجزاء بس، زي 2,3]
 const { chromium } = require('playwright'), { spawn, execFileSync } = require('child_process'), fs = require('fs');
 const B = __dirname + '/build/', FPS = 30, TAIL = 1.5, W = 4;
 async function seg(k, a, b, end) {
@@ -11,7 +11,7 @@ async function seg(k, a, b, end) {
 }
 (async () => {
   const dur = JSON.parse(fs.readFileSync(B + 'timing.js', 'utf8').split('=').slice(1).join('=').trim().replace(/;$/, '')).duration, end = dur + TAIL, N = Math.ceil(end * FPS);
-  await Promise.all([...Array(W).keys()].map(k => seg(k, Math.floor(N * k / W), Math.floor(N * (k + 1) / W))));
+  await Promise.all([...Array(W).keys()].filter(k => !process.argv[2] || process.argv[2].split(',').includes('' + k)).map(k => seg(k, Math.floor(N * k / W), Math.floor(N * (k + 1) / W))));
   fs.writeFileSync(B + 'segs.txt', [...Array(W).keys()].map(k => `file 'seg${k}.mp4'`).join('\n'));
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', B + 'segs.txt', '-i', B + 'mix.wav', '-map', '0:v', '-map', '1:a', '-t', '' + N / FPS, '-c:v', 'copy', '-af', `apad,afade=t=out:st=${end - 0.8}:d=0.8,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=0.7:level=false`, '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', B + 'video.mp4'], { stdio: 'inherit' });
   console.log('done', N);
