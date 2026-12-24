@@ -1,0 +1,34 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- غلاف استايل ٢ (قبل/بعد): فوق كريمي «النهارده ✗» مدياله ضهرها في السرير، تحت كحلي «بعد كام يوم ✓» لفت ومسكت إيده، وبوكس برتقالي في النص. -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#24304a}
+svg{position:absolute;inset:0}
+.lt{position:absolute;top:16px;right:16px;font:900 26px/1.3 "Noto Sans Arabic";color:#2a2622;background:#f8f2e4;border:2.4px solid #2a2622;border-radius:24px;padding:0 14px 4px}
+.lb{position:absolute;bottom:18px;left:16px;font:900 26px/1.3 "Noto Sans Arabic";color:#fff;background:#24304a;border:2.4px solid #fff;border-radius:24px;padding:0 14px 4px}
+.mid{position:absolute;top:296px;left:0;right:0;text-align:center}.mid span{display:inline-block;background:#c4532c;color:#fff;font:900 22px/1.4 "Noto Sans Arabic";white-space:nowrap;padding:2px 12px 6px;border-radius:6px;border:3px solid #fff;box-shadow:3px 4px 0 #2a2622}
+</style></head><body><div class="c">
+<svg viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+<clipPath id="ct"><rect x="0" y="0" width="360" height="320"/></clipPath><clipPath id="cb"><rect x="0" y="320" width="360" height="320"/></clipPath>
+</defs><g id="g"></g></svg>
+<div class="lt">النهارده ✗</div>
+<div class="lb">بعد كام يوم ✓</div>
+<div class="mid"><span>ليه مراتك بتتغير في كام يوم؟</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:22},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 1.3, up = "", dn = "", HS = 4.6, mx = 482, hy = 772;
+function Z(y, g) { return '<g transform="scale(.5625) translate(0 ' + y + ')">' + g + '</g>'; }
+function pair(hand, q, o) { var P = reach(pose("STAND", { hd: 3 }), [-(hand[0] + 12 - mx) / HS, (hand[1] - hy) / HS]); return person(mx, hy, HS, P, { who: "hub", flip: 1 }) + '<g transform="translate(172 1130) scale(' + q + ' 1)">' + w3(0, 0, 1.52, t, o) + '</g>'; }
+// فوق: كريمي، مدياله ضهرها وهو مستغرب
+up += Z(-150, bedTop(t, pair([400, 610], -1, { shut: 1, worry: 1, hand: [46, -372] })).split("#b99a6c").join("#f6e7c8") + qMark(345, 390, 1, t, 0.95));
+// تحت: كحلي بالليل، لفت ناحيته ومسكت إيده
+var B = bedTop(t, pair([338, 602], 1, { smile: 1, hand: [(328 - 172) / 1.52, (608 - 1130) / 1.52] }) );
+B = B.split("#b99a6c").join("#24304a").replace('fill="#f4efe0"', 'fill="#33456b"').split("#dfe9ee").join("#9fb4d0");
+dn += Z(320 / .5625 - 232, B + '<circle cx="325" cy="420" r="105" fill="url(#glowW)" opacity=".5"/>' + heart(325, 415, 2.7, HRT) + heart(372, 340, 1.2, HRT) + heart(288, 330, 0.9, HRT) + heart(335, 520, 0.9, HRT));
+document.getElementById("g").innerHTML = '<g clip-path="url(#ct)">' + up + '</g><g clip-path="url(#cb)">' + dn + '</g><path d="M0 320 H360" stroke="#fff" stroke-width="3"/>';
+</script></body></html>
