@@ -127,13 +127,27 @@ function sea(t, o) {
 function wave(y, t, col, a, ph) { var d = "M-600 " + f(y); for (var x = -600; x < 1240; x += 60) d += " q15 " + f(-a) + " 30 0 q15 " + f(a) + " 30 0"; return '<g transform="translate(' + f(Math.sin(t * 1.3 + ph) * 24) + ' ' + f(Math.sin(t * 1.9 + ph) * 5) + ')">' + '<path d="' + d + ' V1700 H-600 Z" fill="' + col + '" stroke="' + INK + '" stroke-width="2.4"/></g>'; }
 
 // ════════════════ المشاهد ════════════════
-// 0: تحت الدش، بيفتح الساقع ويتنفض
-shot(0, camMove([320, 522, 1.0], [320, 560, 1.12]), function (u, d, t) {
-  var k = ease((u - 0.9) / 0.35), P = lerpPose(P_STAND, P_FLINCH, k), s = bathC(t);
-  s += dude(300, HIPY + 6, MS, P, t, { shake: k, wet: k, mouth: k > 0.5 ? "teeth" : 0, eyes: k > 0.5 ? 0 : 1 }) + op(ease((u - 0.4) / 0.3), rain(t));
-  s += op(k, flake(120, 330, 1.1, t * 20) + flake(180, 480, 0.7, -t * 26) + flake(450, 400, 0.8, t * 24));
-  s += tag("ساقعة!", 135, 215, (u - 1.1) / 0.4, COLD, 28) + qMark(130, 700, (u - 2.6) / 0.4, t);
-  return s;
+// 0 (الهوك): ممدودين ونازلين، الميه الساقعة تنزل، ينكمشوا فجأة، وتحتهم الراجل بيتنفض
+var HIT = 1.8;   // لحظة الانكماش (مع كلمة «بتنكمش»)
+function tilesBg(col) { var s = R(-600, -600, 1840, 2200, col, 0), i; for (i = -10; i < 22; i++) s += line(i * 58, -600, i * 58, 1600, TILEB, 1.6) + line(-600, i * 58, 1240, i * 58, TILEB, 1.6); return s; }
+shot(0, camMove([320, 668, 1.26], [320, 690, 1.18]), function (u, d, t) {
+  var v = u - HIT, k = ease(v / 0.32), spring = v > 0.2 ? Math.sin((v - 0.2) * 22) * Math.exp(-(v - 0.2) * 5) * 0.14 : 0, wet = clamp((u - 0.55) / 0.25), i;
+  var c = v < 0 ? -1 + 0.07 * Math.sin(u * 5) : lerp(-1, 1, k) - spring, g = sacG(c), sh = v > 0 ? Math.exp(-v * 5) * 11 : 0;
+  var s = sac(t, { c: c, bone: 0, warm: 0.25 * (1 - k), bg: tilesBg("#cfe6ef") });
+  // خط منقّط مكان ما كانوا
+  var g0 = sacG(-1), gh = clamp((v - 0.2) / 0.25) * (1 - clamp((u - 2.95) / 0.25));
+  s += op(gh, '<path d="' + sacPath(g0.w, g0.H, 0) + '" fill="none" stroke="' + INK + '" stroke-width="4" stroke-dasharray="13 10"/>');
+  s += op(gh, arrow(320, 905, 320, YT + g.H + 22, ORANGE, 12, clamp((v - 0.2) / 0.3)));
+  // الميه الساقعة
+  for (i = 0; i < 34; i++) { var p = wrap(t * 1.7 + hash(i), 0, 1), x = 50 + hash(i + 60) * 540, y = 230 + p * 900; s += op(wet * 0.85, line(x, y, x, y + 38, i % 3 ? COLD : "#fff", 5, ' stroke-linecap="round"')); }
+  s += op(k * 0.06, R(-600, -600, 1840, 2200, "#5aa6dc", 0));
+  // خبطة الانكماش
+  if (v > 0 && v < 0.6) for (i = 0; i < 14; i++) { var a = i / 14 * 6.283, r0 = 235 + v * 170; s += op(1 - v / 0.6, line(320 + Math.cos(a) * r0, 590 + Math.sin(a) * r0, 320 + Math.cos(a) * (r0 + 52), 590 + Math.sin(a) * (r0 + 52), ORANGE, 9, ' stroke-linecap="round"')); }
+  s += op(k, flake(112, 420, 1.3, t * 24) + flake(530, 450, 1.1, -t * 24) + flake(98, 760, 0.9, -t * 20) + flake(545, 780, 1.0, t * 20));
+  // الراجل بيتنفض تحت الدش
+  s += winC(320, 890, 142, (u - 3.0) / 0.35, R(-150, -150, 300, 300, TILEA, 0) + dude(0, 168, 2.35, P_FLINCH, t, { shake: 1, wet: 1, mouth: "teeth", eyes: 0 }) + [-90, -50, -14, 24, 62, 100].map(function (x, j) { var q = wrap(t * 1.6 + hash(j), 0, 1); return line(x, -150 + q * 290, x, -122 + q * 290, COLD, 4); }).join(""));
+  s += pbub(505, 905, (u - 3.35) / 0.35, G(0, 0, 0.85, qMark(0, 0, 1, t)));
+  return '<g transform="translate(' + f(Math.sin(t * 70) * sh) + ' ' + f(Math.cos(t * 83) * sh) + ')">' + s + '</g>';
 });
 // 1: ثواني في البحر… اتشدت لفوق
 shot(1, camMove([320, 522, 1.0], [320, 540, 1.05]), function (u, d, t) {
