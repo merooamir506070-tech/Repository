@@ -1,3 +1,4 @@
+var SWT = "#4f8a68", SWTD = "#3d6e52", KHA = "#b89c6c", KHAD = "#977e54", HAIRN = "#7a4a2a";
 
 // ══ زيزو بشكل فيديو الإغماء (videos/faint): هيكل بمفاصل وراس حقيقية من الجنب، وشه لليمين ══
 var FSHIRT = "#3f8f8a", FPANTS = "#6b5a45", COAT = "#f6f3ea";
@@ -72,6 +73,10 @@ function headR(o, rot) {   // راس حقيقية من الجنب، الوش ن�
   g += o.mouth ? '<path d="M11 7 q1.5 1 2.6 0" stroke="' + INK + '" stroke-width="1.1" fill="#7a3a33"/>' : '<path d="M10.5 7 q1.6 0.5 3 -0.2" stroke="#9a5a4a" stroke-width="1.1" fill="none"/>';
   if (fik) g += '<path d="M-11 -2 C-13 -10 -8 -18 1 -18 C6 -19 11 -16 13 -11 L10 -12 L11 -9 L7 -11 L6 -8 L3 -12 L1 -8 L-2 -12 L-3 -7 L-6 -10 L-6 -4 L-9 -7 Z" fill="' + HAIRC + '" stroke="' + INK + '" stroke-width="1.2" stroke-linejoin="round"/>' +
     '<circle cx="9.5" cy="-3" r="3.6" fill="none" stroke="' + INK + '" stroke-width="1.2"/><path d="M6 -3.3 L-2 -2" stroke="' + INK + '" stroke-width="1"/><path d="M-7 -9 L0 -3" stroke="' + ORANGE + '" stroke-width="2.2" stroke-linecap="round"/><path d="M-7 -9 l-1.4 -1.2" stroke="' + INK + '" stroke-width="2.2" stroke-linecap="round"/>';
+  else if (o.who === "sn") {   // شعر بني مرفوع لقدام ودقن خفيفة
+    g += '<path d="M-1 9.4 C3 12.8 9 13 12.8 9.4 L13.2 7.6 C10 9.4 5 9.6 1.6 6.6 C0.6 5.6 0.4 7.6 -1 9.4 Z" fill="' + HAIRN + '" opacity=".35"/>';
+    g += '<path d="M-10.6 4 C-14 -4 -12 -14 -3 -18 C2 -22 12 -23 17 -17 C19 -13 16 -10 12.6 -9.4 C8 -9 4 -10.6 1 -8 C-1 -6 -2.6 -5 -3.4 -2.4 C-5 -2 -6 1 -6.6 4 C-8 5.4 -10 5.4 -10.6 4 Z" fill="' + HAIRN + '" stroke="' + INK + '" stroke-width="1.2" stroke-linejoin="round"/><path d="M-6 -11 C0 -17 8 -18 14 -15 M-8 -5 C-5 -11 1 -14 9 -13" stroke="#4e2c17" stroke-width="1" fill="none"/>';
+  }
   else if (o.who === "nw") {   // شعر كيرلي قصير ودقن خفيفة وشنب
     [[-10, -2], [-10.5, -7.5], [-7.5, -12.5], [-3, -16], [2, -17.5], [7, -16.5], [11, -13]].forEach(function (c) { g += circle(c[0], c[1], 4.4, HAIRC, false, 0.9); });
     g += '<path d="M-1.5 8.5 C2 12.5 8 13.6 12.6 9.6 L13.4 6.2 C11 9.6 6 10.6 2.2 8.4 C1 9 -0.4 8.8 -1.5 8.5 Z" fill="' + HAIRC + '" opacity=".9"/>' + '<path d="M10.6 5.3 q1.8 -1.1 3 0.2" stroke="' + HAIRC + '" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
@@ -80,12 +85,12 @@ function headR(o, rot) {   // راس حقيقية من الجنب، الوش ن�
   return '<g transform="rotate(' + f(rot) + ')">' + g + '</g>';
 }
 function person(x, y, s, P, o) {
-  o = o || {}; if (!o.who) o.who = "nw"; var nw = o.who === "nw"; if (nw) { o.belt = 0; o.collar = 0; }
-  var J = joints(P), fik = o.who === "fikri", sh = o.coat ? COAT : (fik ? FSHIRT : nw ? "#a8434f" : SHIRT), pa = fik ? FPANTS : nw ? "#7d8590" : PANTS, skin = o.pale ? "#ead6c6" : SKINB, g = "";
-  var shD = o.coat ? "#dcd8cc" : (fik ? "#357a75" : nw ? "#86333d" : "#44698c"), paD = fik ? "#5a4b3a" : nw ? "#636a74" : "#333e4e";
+  o = o || {}; if (!o.who) o.who = "nw"; var nw = o.who === "nw"; var sn = o.who === "sn"; if (nw) o.belt = 0; if (nw || sn) o.collar = 0;
+  var J = joints(P), fik = o.who === "fikri", sh = o.coat ? COAT : (fik ? FSHIRT : sn ? SWT : nw ? "#a8434f" : SHIRT), pa = fik ? FPANTS : sn ? KHA : nw ? "#7d8590" : PANTS, skin = o.pale ? "#ead6c6" : SKINB, g = "";
+  var shD = o.coat ? "#dcd8cc" : (fik ? "#357a75" : sn ? SWTD : nw ? "#86333d" : "#44698c"), paD = fik ? "#5a4b3a" : sn ? KHAD : nw ? "#636a74" : "#333e4e";
   // دراع ورجل بعيدين (لون أغمق شوية)
   g += limb2(J.S, J.E2, J.W2, 10, 8.5, 7, shD) + handR(J.W2, P.fa2, o.pale ? "#dcc6b6" : "#e6b896");
-  g += limb2(J.H, J.K2, J.A2, 18, 13, 9, paD) + shoeR(J.A2, P.sh2 - 90);
+  g += limb2(J.H, J.K2, J.A2, 18, 13, 9, paD) + shoeR(J.A2, P.sh2 - 90, sn ? "#e4ddcb" : null);
   // الجسم: من الحوض للكتف، ضهر وصدر
   var ax = dir(P.tr), fw = dir(P.tr + 90), at = function (u, v) { return [J.H[0] + ax[0] * u + fw[0] * v, J.H[1] + ax[1] * u + fw[1] * v]; };
   var BK = [[0, -12], [12, -12], [24, -10], [40, -13], [52, -13], [60, -10]], FR = [[63, 9], [56, 13], [44, 14.5], [30, 12], [16, 11.5], [4, 12], [-3, 8]];
@@ -98,7 +103,8 @@ function person(x, y, s, P, o) {
   if (o.belt !== 0) g += '<path d="M' + f(at(8, -12.6)[0]) + ' ' + f(at(8, -12.6)[1]) + ' L' + f(at(8, 12.2)[0]) + ' ' + f(at(8, 12.2)[1]) + '" stroke="#3a2a20" stroke-width="3.4"/>' + R(at(8, 9)[0] - 2.5, at(8, 9)[1] - 2.5, 5, 5, "#c9b27a", 1);
   else g += '<path d="M' + f(at(9, 4)[0]) + ' ' + f(at(9, 4)[1]) + ' l' + f(fw[0] * 10 + ax[0] * 6) + ' ' + f(fw[1] * 10 + ax[1] * 6) + '" stroke="#3a2a20" stroke-width="3" stroke-linecap="round"/>';
   // زراير وياقة
-  if (!o.coat && !nw) for (var b = 0; b < 4; b++) g += circle(at(20 + b * 10, 11.5)[0], at(20 + b * 10, 11.5)[1], 1, INK, false, 0);
+  if (sn) g += '<path d="M' + f(at(41, -12.4)[0]) + " " + f(at(41, -12.4)[1]) + " L" + f(at(41, 14)[0]) + " " + f(at(41, 14)[1]) + '" stroke="#f1e6c8" stroke-width="6"/>';
+  if (!o.coat && !nw && !sn) for (var b = 0; b < 4; b++) g += circle(at(20 + b * 10, 11.5)[0], at(20 + b * 10, 11.5)[1], 1, INK, false, 0);
   var c1 = at(60, 8), c2 = at(54, 13), c3 = at(62, 2);
   g += o.collar === 0 ? '<path d="M' + f(c1[0]) + ' ' + f(c1[1]) + ' L' + f(c2[0]) + ' ' + f(c2[1]) + '" stroke="' + INK + '" stroke-width="1.4" fill="none"/>' : '<path d="M' + f(c3[0]) + ' ' + f(c3[1]) + ' L' + f(c2[0]) + ' ' + f(c2[1]) + ' L' + f(c1[0]) + ' ' + f(c1[1]) + ' Z" fill="' + shD + '" stroke="' + INK + '" stroke-width="1.4"/>';
   if (o.coat) { var s1 = at(58, 4), s2 = at(40, 12), s3 = at(28, 13); g += '<path d="M' + f(s1[0]) + ' ' + f(s1[1]) + ' Q' + f(s2[0]) + ' ' + f(s2[1]) + ' ' + f(s3[0]) + ' ' + f(s3[1]) + '" stroke="#444" stroke-width="2.2" fill="none"/>' + circle(s3[0], s3[1], 3.4, "#999", false, 1.2) + R(at(42, 6)[0] - 4, at(42, 6)[1] - 2, 8, 6, "#5b7fa3", 1); }
@@ -107,7 +113,7 @@ function person(x, y, s, P, o) {
   g += '<path d="' + taperPath(n0, n1, 11, 9.5) + '" fill="' + skin + '" stroke="' + INK + '" stroke-width="1.6"/>';
   g += G(J.C[0], J.C[1], 1, headR(o, P.tr + 90 + P.hd));
   // رجل قريبة ودراع قريب
-  g += limb2(J.H, J.K1, J.A1, 19, 13.5, 9.5, pa) + shoeR(J.A1, P.sh1 - 90);
+  g += limb2(J.H, J.K1, J.A1, 19, 13.5, 9.5, pa) + shoeR(J.A1, P.sh1 - 90, sn ? "#f7f2e4" : null);
   g += limb2(J.S, J.E1, J.W1, 10.5, 9, 7.2, sh) + handR(J.W1, P.fa1, skin);
   return '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + f(s * (o.flip ? -1 : 1)) + ' ' + f(s) + ')">' + g + '</g>';
 }
