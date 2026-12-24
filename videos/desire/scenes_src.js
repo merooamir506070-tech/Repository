@@ -1,5 +1,5 @@
 // «ليه مراتك ممكن ترفضك النهارده»: مشهد لكل سطر (0 لـ21)، بستايل السكتش. العالم 640×1045، والنص (320, 522).
-// الست رقم ٢ = mama()، والزوج = person() who "hub". سطور الهرمونات كلها على رسمة واحدة: chart().
+// الست رقم ٣ = w3()، والزوج = person() who "hub". سطور الهرمونات كلها على رسمة واحدة: chart().
 var FY = 930, SKINB = "#e9b896", ES = "#d9642f", PR = "#3f74a8", HRT = "#c8474f", WALL = "#e9dfc6", WS = 1.28, MS2 = 3.9, HIP = 571;
 function K(u, a, d) { return ease((u - a) / (d || 0.6)); }
 function stroke(d, col, w, ex) { return '<path d="' + d + '" stroke="' + col + '" stroke-width="' + w + '" fill="none" stroke-linecap="round" stroke-linejoin="round"' + (ex || "") + '/>'; }
@@ -10,7 +10,40 @@ function reach(P, Tg) { var J = joints(P), S = J.S, dx = Tg[0] - S[0], dy = Tg[1
 // الزوج عند x، وشه شمال لو flip، وإيده عند نقطة W في العالم
 function man(x, t, o) { o = o || {}; var fl = o.flip === false ? 1 : -1, P = pose("STAND", { hd: (o.hd || 0) + 2 * Math.sin(t * 1.7) }); if (o.to) P = reach(P, [(o.to[0] - x) / MS2 * fl, (o.to[1] - HIP) / MS2]); return person(x, HIP, MS2, P, { who: "hub", flip: fl < 0, eyes: o.eyes, mouth: o.mouth }); }
 // الست واقفة عند x، والإيد عند نقطة في العالم
-function wife(x, t, o) { o = o || {}; var q = { stand: 1 }, k; for (k in o) q[k] = o[k]; var m = o.flip ? -1 : 1; if (o.to) q.hand = [(o.to[0] - x) / WS * m, (o.to[1] - 945) / WS]; var g = mama(x, 945, WS, t, q); return o.flip ? flip(x, g) : g; }
+function wife(x, t, o) { o = o || {}; var q = { stand: 1 }, k; for (k in o) q[k] = o[k]; var m = o.flip ? -1 : 1; if (o.to) q.hand = [(o.to[0] - x) / WS * m, (o.to[1] - 945) / WS]; var g = w3(x, 945, WS, t, q); return o.flip ? flip(x, g) : g; }
+// ══ الست رقم ٣ ══ o: smile, worry, shut, yawn, kneel (متربعة على الكنبة)، hand مكان إيدها (إحداثيات محلية)
+var HR4 = "#9a4f2c", HR4D = "#6e3519", SWT = "#8e4a63", SWTD = "#6f3349", TR = "#7d8a55", TRD = "#626e40", SNK = "#f4efe0";
+function w3(x, y, s, t, o) {
+  o = o || {}; var g = "", b = Math.sin(t * 2.2) * 1.5, dy = o.kneel ? 182 : 0;
+  if (o.kneel) g += limb3([[-6, -66], [92, -30], [-30, -16]], TRD, 40) + E(-44, -12, 22, 11, SNK, 2) + limb3([[0, -60], [100, -26], [-20, -14]], TR, 40) + E(-34, -10, 22, 11, SNK, 2) + line(30, -50, 90, -30, INK, 1.4, ' opacity=".4"');
+  else {
+    g += shape("M-30 -250 L-36 -14 L-4 -14 L2 -190 Z", TRD, true, 2.4) + shape("M-38 -14 C-40 -2 -6 -2 2 -10 L-4 -14 Z", SNK, false, 2);
+    g += shape("M-16 -250 L30 -250 L36 -14 L2 -14 Z", TR, true, 2.4) + shape("M0 -14 C-2 -2 40 0 44 -8 L36 -14 Z", SNK, false, 2) + line(14, -236, 18, -30, INK, 1.4, ' opacity=".4"');
+  }
+  var u = limb3([[-6, -388], [-18, -310], [o.kneel ? 24 : -4, -240]], SWTD, 22) + circle(o.kneel ? 30 : -2, -234, 10, SKINB, false, 1.8);
+  u += shape("M-28 -400 Q2 -414 32 -400 L42 -226 Q2 -212 -42 -222 Z", SWT, true, 2.4) + stroke("M-41 -238 Q2 -228 41 -242", INK, 1.8);
+  // الراس والشعر: بوب مموّج نحاسي لحد الكتف
+  var h = "";
+  h += '<path d="M-50 -470 C-60 -540 20 -566 50 -520 C64 -498 60 -470 50 -452 L40 -410 C30 -396 10 -398 4 -412 L-34 -404 C-56 -414 -66 -440 -50 -470 Z" fill="' + HR4 + '" stroke="' + INK + '" stroke-width="2.2"/>';
+  h += R(-6, -444, 18, 40, SKINB, 2);
+  h += shape("M10 -514 C36 -516 48 -494 46 -470 C46 -452 36 -436 18 -436 C6 -436 0 -450 0 -470 C0 -494 2 -512 10 -514 Z", SKINB, false, 2.2);
+  h += '<path d="M46 -480 q8 6 2 13" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2"/>';
+  h += '<path d="M-36 -500 C-20 -540 30 -546 48 -510 C30 -520 18 -514 8 -502 C2 -486 -10 -478 -22 -474 Z" fill="' + HR4 + '" stroke="' + INK + '" stroke-width="1.8"/>';
+  h += '<path d="M-44 -470 q10 14 0 28 q-8 14 4 26 M-26 -468 q8 14 0 28 q-6 12 4 22" stroke="' + HR4D + '" stroke-width="2.4" fill="none"/>';
+  h += circle(-2, -466, 8, SKINB, false, 1.8) + '<circle cx="-2" cy="-452" r="7" fill="none" stroke="#d8b04a" stroke-width="2.6"/>';
+  h += '<path d="M-24 -404 C0 -390 30 -392 40 -404 L40 -394 C30 -380 -6 -380 -26 -394 Z" fill="' + SWTD + '" stroke="' + INK + '" stroke-width="2"/>';
+  var bl = Math.abs(Math.sin(t * 0.8)) > 0.97 ? 0.25 : 1;
+  h += (o.shut ? stroke("M23 -485 q7 6 14 0", INK, 2.6) : '<ellipse cx="30" cy="-484" rx="3.6" ry="' + f(4.4 * bl) + '" fill="' + INK + '"/>' + line(32, -489, 38, -492, INK, 1.6)) + (o.worry ? "" : line(22, -498, 40, -500, HR4D, 2.6));
+  if (o.worry) h += line(20, -500, 36, -494, "#3a2418", 2.6);
+  if (o.yawn) h += E(33, -456, 6, 4 + 5 * o.yawn, "#7a3a30", 1.8);
+  else if (o.worry) h += stroke("M26 -453 q6 -7 13 -1", "#b8434f", 3);
+  else if (o.smile) h += '<path d="M26 -458 q8 7 15 -1" stroke="#b8434f" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="20" cy="-466" r="7" fill="#f0a58e" opacity=".7"/>';
+  else h += line(27, -456, 37, -457, "#b8434f", 3);
+  var H = o.hand || [36, -226], sx = 12, sy = -386, hx = H[0], hy = H[1] - dy, L1 = 84, dx = hx - sx, dz = hy - sy, dd = Math.max(1, Math.hypot(dx, dz)), of = Math.sqrt(Math.max(0, L1 * L1 - dd * dd / 4)), ex = (sx + hx) / 2 - dz / dd * of, ey = (sy + hy) / 2 + dx / dd * of;
+  if (ey < (sy + hy) / 2) { ex = (sx + hx) / 2 + dz / dd * of; ey = (sy + hy) / 2 - dx / dd * of; }
+  u += h + limb3([[sx, sy], [ex, ey], [hx, hy]], SWT, 22) + circle(hx, hy, 11, SKINB, false, 2);
+  return '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + f(s) + ')">' + g + '<g transform="translate(0 ' + f(dy + b) + ')">' + u + '</g></g>';
+}
 function calen(x, y, s, txt, t, fl) { var g = R(-62, -58, 124, 132, "#f8f2e4", 3, 8) + R(-62, -58, 124, 34, ORANGE, 3, 8) + circle(-30, -58, 6, INK, false, 0) + circle(30, -58, 6, INK, false, 0) + T(txt, 0, 44, 58, INK, 900); if (fl != null) g += '<g transform="translate(0 -24) scale(1 ' + f(Math.cos(fl * Math.PI)) + ')">' + R(-58, 0, 116, 94, "#fffaf0", 2.2, 3) + '</g>'; return G(x, y, s, g); }
 function sofa(x, y) { return R(x - 220, y - 250, 440, 190, "#7d9a96", 3, 34) + R(x - 220, y - 250, 440, 190, "url(#hatch)", 0, 34) + R(x - 235, y - 112, 470, 82, "#92ada8", 3, 20) + R(x - 262, y - 180, 62, 156, "#6d8985", 3, 24) + R(x + 200, y - 180, 62, 156, "#6d8985", 3, 24) + R(x - 220, y - 26, 20, 28, WOOD, 2.4) + R(x + 200, y - 26, 20, 28, WOOD, 2.4); }
 function plant(x, y, t) { var g = ""; for (var i = -2; i <= 2; i++) g += '<g transform="rotate(' + f(i * 22 + 3 * Math.sin(t * 1.5 + i)) + ')">' + shape("M0 0 C-22 -50 -16 -100 0 -130 C16 -100 22 -50 0 0 Z", OLIVE, true, 2.4) + '</g>'; return G(x, y - 76, 1, g) + shape("M" + (x - 38) + " " + (y - 80) + " H" + (x + 38) + " L" + (x + 28) + " " + y + " H" + (x - 28) + " Z", "#b9773f", true, 2.6); }
@@ -39,7 +72,7 @@ function curve(C, a, b, col, t, fade) {
   if (b <= a) return ""; var P = [], i, n = 70; for (i = 0; i <= n; i++) { var d = lerp(a, b, i / n); P.push([cx(d), cy(C, d) + 2.5 * Math.sin(t * 3 + d * 0.9)]); }
   var L_ = poly(P); return '<path d="' + L_ + ' L' + f(cx(b)) + ' ' + Y0 + ' L' + f(cx(a)) + ' ' + Y0 + ' Z" fill="' + col + '" opacity="' + (fade ? .06 : .2) + '"/>' + (fade ? stroke(L_, col, 4, ' opacity=".35" stroke-dasharray="4 12"') : stroke(L_, INK, 13) + stroke(L_, col, 8));
 }
-function bust(x, y, r, t, o) { var s = r / 62; return circle(x, y, r + 5, INK, false, 0) + clipD("M" + (x - r) + " " + y + " a" + r + " " + r + " 0 1 0 " + 2 * r + " 0 a" + r + " " + r + " 0 1 0 " + -2 * r + " 0 Z", R(x - r, y - r, 2 * r, 2 * r, "#dfe6dc", 0) + (o.back || "") + mama(x - 6 * s, y + 508 * s, s, t, { stand: 1, smile: o.smile, worry: o.worry, shut: o.shut, hand: [30, -330] })) + '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="none" stroke="' + INK + '" stroke-width="4"/>'; }
+function bust(x, y, r, t, o) { var s = r / 62; return circle(x, y, r + 5, INK, false, 0) + clipD("M" + (x - r) + " " + y + " a" + r + " " + r + " 0 1 0 " + 2 * r + " 0 a" + r + " " + r + " 0 1 0 " + -2 * r + " 0 Z", R(x - r, y - r, 2 * r, 2 * r, "#dfe6dc", 0) + (o.back || "") + w3(x - 6 * s, y + 480 * s, s, t, { stand: 1, smile: o.smile, worry: o.worry, shut: o.shut, hand: [30, -330] })) + '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="none" stroke="' + INK + '" stroke-width="4"/>'; }
 function meter(x, y, w, k, t) { k = clamp(k); var b = 1 + 0.07 * Math.sin(t * (3 + 5 * k)); return T("الرغبة", x + w / 2, y - 46, 30, INK, 900, "middle") + R(x, y - 14, w, 34, "#efe6d2", 3, 17) + (k > .03 ? R(x, y - 14, Math.max(34, w * k), 34, HRT, 3, 17) : "") + heart(x + Math.max(20, w * k), y + 5, (1.1 + 0.5 * k) * b, HRT); }
 // o: d اليوم الحالي، eTo/pTo لحد فين مرسوم، mode 'all' مرسوم كله، desire، face
 function chart(t, o) {
@@ -79,7 +112,7 @@ shot(1, camMove([320, 530, 1.02], [320, 480, 1.14]), function (u, d, t) {
 // 2: الدورة، ٢٨ يوم
 shot(2, camMove([320, 520, .96], [320, 520, 1.04]), function (u, d, t) {
   var s = paper(), n = clamp((u - .3) / (d * .72)) * 28, i; s += circle(320, 510, 292, "#f8f2e4", false, 3) + circle(320, 510, 222, "#e6e3cf", true, 3);
-  s += clipD("M98 510 a222 222 0 1 0 444 0 a222 222 0 1 0 -444 0 Z", mama(300, 940, 1.12, t, { stand: 1, smile: 1, hand: [58, -330] }));
+  s += clipD("M98 510 a222 222 0 1 0 444 0 a222 222 0 1 0 -444 0 Z", w3(300, 940, 1.12, t, { stand: 1, smile: 1, hand: [58, -330] }));
   s += '<circle cx="320" cy="510" r="222" fill="none" stroke="' + INK + '" stroke-width="3"/>';
   for (i = 0; i < 28; i++) { var a = -Math.PI / 2 + i / 28 * 6.2832, on = i < n; s += circle(320 + 257 * Math.cos(a), 510 + 257 * Math.sin(a), on ? 25 : 21, on ? (i < 5 ? "#c8474f" : i > 10 && i < 15 ? "#e9a23b" : "#8fa8a0") : "#efe6d2", false, 2.4) + T(ar(i + 1), 320 + 257 * Math.cos(a), 519 + 257 * Math.sin(a), 24, on ? "#fff" : "#8b8274", 800); }
   return s + tag("حوالي ٢٨ يوم", 320, 900, (u - d * .55) / .4, ORANGE, 44) + tag("دورة الشهر", 320, 140, (u - .5) / .4, INK, 36);
@@ -109,7 +142,7 @@ shot(6, camMove([320, 522, .94], [320, 522, .975]), function (u, d, t) {
 // 7: مغص وصداع وتعب
 shot(7, camMove([320, 560, 1.0], [320, 600, 1.1]), function (u, d, t) {
   var s = roomW(WALL, t) + frameP(130, 280) + bulb(480, 210, .9) + sofa(320, FY + 10), sx = 285, sy = 838, S = 1.38;
-  s += pillow(215, 760, 150, 70, -62, "#d9b34a") + mama(sx, sy, S, t, { worry: 1, shut: 1, hand: [44, -100] });
+  s += pillow(215, 760, 150, 70, -62, "#d9b34a") + w3(sx, sy, S, t, { kneel: 1, worry: 1, shut: 1, hand: [44, -100] });
   var bx = sx + 48 * S, by = sy - 92 * S; s += G(bx, by, 1.15, R(-10, -56, 20, 18, "#8c3a34", 2.4, 4) + R(-36, -42, 72, 88, HRT, 3, 18) + line(-20, -22, 20, -22, "#8c3a34", 3) + line(-20, 0, 20, 0, "#8c3a34", 3) + line(-20, 22, 20, 22, "#8c3a34", 3)) + circle(bx - 34, by + 8, 14, SKINB, false, 2.4);
   s += op(K(u, .9, .3), flash(bx + 78, by - 8, 1, t, 20) + flash(bx + 66, by + 62, .8, t, 60)) + op(K(u, 1.4, .3), flash(sx + 80, sy - 500, 1.0, t, 25) + flash(sx - 78, sy - 480, .9, t, -25));
   s += tag("مغص", 520, 600, (u - .9) / .3, HRT, 34) + tag("صداع", 480, 345, (u - 1.4) / .3, HRT, 34) + tag("تعب", 135, 520, (u - 1.9) / .3, HRT, 34);
@@ -137,7 +170,7 @@ shot(10, camMove([320, 540, 1.0], [320, 500, 1.1]), function (u, d, t) {
 });
 // 11: دراسة ٦٨ ست و٢٤٪
 shot(11, camMove([320, 530, .95], [320, 530, .975]), function (u, d, t) {
-  var s = paper() + card(30, 120, 580, 270), i, C = ["#cf7f86", "#7d9a96", "#d9b34a", "#8d7aa8"]; for (i = 0; i < 68; i++) { var x = 70 + (i % 17) * 31.2, y = 165 + Math.floor(i / 17) * 52; s += op(K(u, .2 + i * .014, .15), G(x, y + 2 * Math.sin(t * 3 + i), 1, shape("M-11 30 L-5 8 H5 L11 30 Z", C[(i * 7) % 4], false, 1.6) + circle(0, 0, 9, SKINB, false, 1.6) + '<path d="M-9 2 C-12 -14 12 -14 9 2 C6 -6 -6 -6 -9 2 Z" fill="#2b1d16"/>')); }
+  var s = paper() + card(30, 120, 580, 270), i, C = ["#8e4a63", "#7d9a96", "#d9b34a", "#8d7aa8"]; for (i = 0; i < 68; i++) { var x = 70 + (i % 17) * 31.2, y = 165 + Math.floor(i / 17) * 52; s += op(K(u, .2 + i * .014, .15), G(x, y + 2 * Math.sin(t * 3 + i), 1, shape("M-11 30 L-5 8 H5 L11 30 Z", C[(i * 7) % 4], false, 1.6) + circle(0, 0, 9, SKINB, false, 1.6) + '<path d="M-9 2 C-12 -14 12 -14 9 2 C6 -6 -6 -6 -9 2 Z" fill="#2b1d16"/>')); }
   s += tag("٦٨ ست", 320, 395, (u - .9) / .35, INK, 38);
   var k = K(u, 1.7, .9), B = 940, h = 270; s += line(70, B, 570, B, INK, 4) + R(120, B - h * k, 140, h * k, "#a9a294", 3.4, 4) + R(380, B - h * 1.24 * k, 140, h * 1.24 * k, HRT, 3.4, 4) + '<rect x="380" y="' + f(B - h * 1.24 * k) + '" width="140" height="' + f(h * 1.24 * k) + '" fill="url(#hatchW)"/>';
   s += line(110, B - h * k, 530, B - h * k, INK, 2.6, ' stroke-dasharray="8 8"') + T("باقي الأيام", 190, B + 42, 32, INK, 900) + T("قرب التبويض", 450, B + 42, 32, HRT, 900) + heart(450, B - 130, 2.2 * (1 + .08 * Math.sin(t * 6)) * Math.max(.01, k), "#f8dcd6");
@@ -167,20 +200,20 @@ shot(14, camMove([320, 522, .94], [320, 522, .975]), function (u, d, t) {
 shot(15, camMove([320, 520, 1.0], [320, 510, 1.05]), function (u, d, t) {
   var s = paper() + R(-600, -600, 920, 2400, "#f3d9b4", 0) + R(320, -600, 920, 2400, "#c9d8e4", 0) + hatchBox(.12), j, i;
   for (j = 0; j < 2; j++) { var P = [], x0 = j ? 320 : -80; for (i = 0; i <= 24; i++) P.push([x0 + i * (400 / 24), (j ? 800 : 520) + (j ? 12 : 46) * Math.sin(i * .5 + t * 2.4)]); s += '<path d="' + poly(P) + ' L' + (x0 + 400) + ' 1500 L' + x0 + ' 1500 Z" fill="' + (j ? PR : ES) + '" opacity=".45"/>' + stroke(poly(P), j ? PR : ES, 6); }
-  s += mama(150, 1010, 1.3, t, { stand: 1, smile: 1, hand: [62, -400] }) + flip(490, mama(490, 1010, 1.3, t, { stand: 1, shut: 1, hand: [34, -330] })) + line(320, -100, 320, 1200, INK, 5);
+  s += w3(150, 1010, 1.3, t, { stand: 1, smile: 1, hand: [62, -400] }) + flip(490, w3(490, 1010, 1.3, t, { stand: 1, shut: 1, hand: [34, -330] })) + line(320, -100, 320, 1200, INK, 5);
   s += tag("من أسبوع", 160, 150, (u - 2.9) / .35, ES, 36) + tag("النهارده", 480, 150, (u - 2.2) / .35, PR, 36);
   return s + '<circle cx="320" cy="430" r="120" fill="url(#glowW)"/>' + heart(320, 432, 3.4 * (1 + .07 * Math.sin(t * 5)) * Math.max(.01, pop((u - .9) / .4)), HRT) + tag("نفس الحب", 320, 560, (u - 1.2) / .35, HRT, 34);
 });
 // 16: كل ست مختلفة
 shot(16, camMove([320, 522, .94], [320, 522, .975]), function (u, d, t) {
-  var s = roomW(WALL, t), W = [[110, "#cf7f86", 1.0, .5], [320, "#8fa47e", .35, .9], [528, "#d9a43a", 1.3, .3]], i, j;
-  s += mama3(300, 945, 1.1, t, { smile: 1 }) + mama(90, 945, 1.1, t, { stand: 1, smile: 1, hand: [40, -330] }) + mom(495, 945, 1.1, t, { smile: 1 });
+  var s = roomW(WALL, t), W = [[110, "#8e4a63", 1.0, .5], [320, "#8fa47e", .35, .9], [528, "#d9a43a", 1.3, .3]], i, j;
+  s += mama3(300, 945, 1.1, t, { smile: 1 }) + w3(90, 945, 1.1, t, { stand: 1, smile: 1, hand: [40, -330] }) + mom(495, 945, 1.1, t, { smile: 1 });
   for (i = 0; i < 3; i++) { var P = [], w = W[i]; for (j = 0; j <= 30; j++) P.push([-72 + j * 4.8, -36 * w[2] * Math.sin(j * .21 * (1 + w[3]) + i * 1.4 + t * 1.6) * (.5 + .5 * Math.sin(j * .1 + i))]); s += pbub(w[0], 225 + (i === 1 ? -20 : 0), (u - 1.5 - i * .3) / .35, R(-90, -66, 180, 132, "#f8f2e4", 3, 14) + line(-76, 46, 76, 46, INK, 2.4) + stroke(poly(P), INK, 10) + stroke(poly(P), w[1], 6)); }
   return s + tag("كل ست مختلفة", 320, 90, (u - 2.4) / .35, ORANGE, 38);
 });
 // 17: التعب وقلة النوم والزعل
 function plates(t) { var g = ""; for (var i = 0; i < 5; i++) g += E(Math.sin(i * 2 + t * .8) * 3, 44 - i * 15, 56 - i * 3, 12, i % 2 ? "#dfe9ee" : "#f8f2e4", 2.6); return g + shape("M-26 -34 H22 L16 -66 H-20 Z", "#d9b34a", true, 2.6) + stroke("M22 -58 q20 2 0 18", INK, 4); }
-function backs(t) { var one = function (c, hc) { return shape("M-8 60 C-10 16 4 -4 26 -4 C46 0 48 30 46 60 Z", c, true, 2.6) + circle(28, -30, 22, SKINB, false, 2.6) + '<path d="M8 -26 C2 -58 42 -62 48 -36 C36 -44 22 -42 14 -26 Z" fill="' + hc + '" stroke="' + INK + '" stroke-width="2"/>' + stroke("M40 -14 q-5 -5 -9 0", "#b8434f", 2.6); }; return G(14, 0, 1, one("#4f7f6b", "#3b271c")) + '<g transform="translate(-14 0) scale(-1 1)">' + one("#cf7f86", "#2b1d16") + '</g>' + flash(0, -54, .7, t); }
+function backs(t) { var one = function (c, hc) { return shape("M-8 60 C-10 16 4 -4 26 -4 C46 0 48 30 46 60 Z", c, true, 2.6) + circle(28, -30, 22, SKINB, false, 2.6) + '<path d="M8 -26 C2 -58 42 -62 48 -36 C36 -44 22 -42 14 -26 Z" fill="' + hc + '" stroke="' + INK + '" stroke-width="2"/>' + stroke("M40 -14 q-5 -5 -9 0", "#b8434f", 2.6); }; return G(14, 0, 1, one("#4f7f6b", "#3b271c")) + '<g transform="translate(-14 0) scale(-1 1)">' + one(SWT, HR4) + '</g>' + flash(0, -54, .7, t); }
 shot(17, camMove([320, 522, .94], [320, 522, .975]), function (u, d, t) {
   var A = [.15, .9, 1.7], s = paper(), k = K(u, 2.9, .5), C = [["التعب", ORANGE], ["قلة النوم", BLUE], ["الزعل", HRT]], i;
   for (i = 0; i < 3; i++) { var x = 115 + i * 205, kk = (u - A[i]) / .35; s += pbub(x, 300, kk, card(-92, -130, 184, 270) + T(C[i][0], 0, 118, 36, C[i][1], 900) + G(0, -12, 1.15, i === 0 ? plates(t) : i === 1 ? circle(0, 0, 58, "#2f3b57", false, 3) + shape("M10 -36 A38 38 0 1 0 34 18 A30 30 0 1 1 10 -36 Z", "#f2d98a", false, 2.4) + star(-26 + 0, -26, 7, "#fff", t * 20) + zzz(40, -60, t, 1, INK) : backs(t))); s += stroke("M" + x + " 446 C" + x + " 540 320 520 320 " + f(600), C[i][1], 6, ' stroke-dasharray="14 12" stroke-dashoffset="' + f(-t * 60) + '" opacity="' + f(clamp(kk)) + '"'); }
@@ -205,8 +238,8 @@ shot(19, camMove([320, 530, 1.0], [330, 510, 1.07]), function (u, d, t) {
 // الست نايمة على السرير: راسها على المخدة شمال، ومتغطية
 function bed(x, y, s, t) { var b = 5 * Math.sin(t * 1.6), g = R(-300, -215, 26, 235, WOOD, 3, 6) + R(270, -110, 24, 130, WOOD, 3, 6) + R(-280, -70, 560, 66, "#b98f5e", 3, 6) + R(-276, -112, 550, 50, "#f8f2e4", 3, 16);
   g += shape("M-262 -112 C-272 -160 -240 -172 -190 -168 C-130 -168 -108 -150 -112 -112 Z", "#dfe9ee", true, 3);
-  g += '<path d="M-172 -196 C-222 -204 -238 -160 -230 -120 C-222 -92 -180 -88 -150 -100 L-140 -140 Z" fill="' + HAIRS + '" stroke="' + INK + '" stroke-width="2.6"/>' + stroke("M-216 -168 C-222 -140 -212 -116 -190 -106 M-200 -180 C-206 -150 -196 -126 -176 -112", HAIRS2, 2);
-  g += circle(-156, -156, 37, SKINB, false, 3) + '<path d="M-190 -146 C-196 -190 -150 -206 -124 -178 C-146 -184 -168 -176 -172 -146 Z" fill="' + HAIRS + '" stroke="' + INK + '" stroke-width="2.2"/>' + stroke("M-150 -154 q7 6 14 0 M-133 -157 q6 5 11 -1", INK, 2.8) + stroke("M-145 -136 q9 7 17 -1", "#b8434f", 3.4) + '<circle cx="-154" cy="-142" r="7" fill="#f0a58e" opacity=".7"/>';
+  g += '<path d="M-172 -196 C-222 -204 -238 -160 -230 -120 C-222 -92 -180 -88 -150 -100 L-140 -140 Z" fill="' + HR4 + '" stroke="' + INK + '" stroke-width="2.6"/>' + stroke("M-216 -168 C-222 -140 -212 -116 -190 -106 M-200 -180 C-206 -150 -196 -126 -176 -112", HR4D, 2);
+  g += circle(-156, -156, 37, SKINB, false, 3) + '<path d="M-190 -146 C-196 -190 -150 -206 -124 -178 C-146 -184 -168 -176 -172 -146 Z" fill="' + HR4 + '" stroke="' + INK + '" stroke-width="2.2"/>' + stroke("M-150 -154 q7 6 14 0 M-133 -157 q6 5 11 -1", INK, 2.8) + stroke("M-145 -136 q9 7 17 -1", "#b8434f", 3.4) + '<circle cx="-154" cy="-142" r="7" fill="#f0a58e" opacity=".7"/>';
   g += shape("M-128 -112 C-122 -150 -80 " + f(-172 - b) + " -20 " + f(-170 - b) + " C80 " + f(-168 - b) + " 180 -166 240 -146 C272 -138 276 -90 274 -40 H-120 C-132 -60 -132 -90 -128 -112 Z", "#8d7aa8", true, 3) + stroke("M-124 -100 C-112 -130 -76 " + f(-150 - b) + " -30 " + f(-150 - b), "#f8f2e4", 9) + stroke("M20 " + f(-150 - b) + " C40 -110 36 -80 24 -48 M140 -148 C156 -110 150 -80 140 -48", INK, 2, ' opacity=".4"') + R(-290, -6, 20, 26, WOOD, 2.4) + R(268, -6, 20, 26, WOOD, 2.4);
   return G(x, y, s, g); }
 // 20: ساعة نوم زيادة = ١٤٪
