@@ -1013,7 +1013,7 @@ shot(21, camMove([320, 560, 1.0], [320, 540, 1.05]), function (u, d, t) {
   P.tr = lerp(-86, -72, k); P.th1 = 2; P.sh1 = 88; P.th2 = 6; P.sh2 = 92; P.ua2 = 74; P.fa2 = 16; P.hd = -6; var W = lerpPose(P, P, 0); W.hd = lerp(12, -4, sy);
   var hy = cy - 92, zx = 124, wx = 516; P = armTo(P, S, zx, cy - 22, lerp(260, 318, k), hy + lerp(30, 0, k), 1, 1); var mir = 2 * wx - lerp(380, 322, k); W = armTo(W, S, wx, cy - 22, mir, hy, 1, 1);
   s += chair(zx - 8, cy, 1.12) + flip(wx, chair(wx - 8, cy, 1.12)) + glowAt(320, hy, 80 + 6 * Math.sin(t * 5), k) + person(wx, cy - 22, S, W, { who: "wife", flip: 1, eyes: sy > 0.5 ? 1 : 0 }) + person(zx, cy - 22, S, P, { who: "zizo" });
-  s += op(ease((u - 2.0) / 0.3) * (1 - 0.7 * sy), G(432, 505 + Math.sin(t * 9) * 4, 0.9, shape("M10 -44 L-24 6 L-2 6 L-12 44 L26 -10 L2 -10 Z", "#d8504a", false, 3)));
+  s += op(ease((u - 2.0) / 0.3) * (1 - 0.7 * sy), G(335, 490 + Math.sin(t * 9) * 4, 0.9, shape("M10 -44 L-24 6 L-2 6 L-12 44 L26 -10 L2 -10 Z", "#d8504a", false, 3)));
   s += op(ease((u - 3.4) / 0.4), card(60, 120, 520, 250) + heart(104, 200, 0.8 + 0.12 * Math.max(0, Math.sin(t * 5.6)), HIMC) + heart(104, 300, 0.8 + 0.12 * Math.max(0, Math.sin(t * 5.6 + 2 * (1 - sy))), HERC) + ecgP(140, 205, 410, t, HIMC, 0) + ecgP(140, 310, 410, t, HERC, 0.43 * (1 - sy)));
   return s + tag("مع بعض", 320, 430, (u - 5.4) / 0.4, OLIVE, 32);
 });
