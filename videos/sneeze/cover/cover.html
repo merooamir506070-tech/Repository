@@ -1,0 +1,43 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- استايل ٢ «قبل وبعد»: فوق كريمي (بيكتم العطسة والضغط محبوس)، تحت كحلي (بيعطس في كوعه والهوا خارج)، وبوكس برتقالي في النص. -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#24304a}
+svg{position:absolute;inset:0}
+.lab{position:absolute;font:900 22px "Noto Sans Arabic";padding:0 12px 4px;border-radius:20px;border:2px solid #2a2622}
+.l1{top:16px;right:14px;background:#f8f2e4;color:#2a2622;box-shadow:3px 3px 0 #2a2622}
+.l2{bottom:16px;left:14px;background:#24304a;color:#fff;border-color:#fff}
+.q{position:absolute;left:0;right:0;top:293px;text-align:center}
+.q span{display:inline-block;background:#c4532c;color:#fff;font:900 26px/1.5 "Noto Sans Arabic";padding:2px 14px 5px;border-radius:6px;border:3px solid #fff;white-space:nowrap;box-shadow:0 3px 0 #2a2622}
+</style></head><body><div class="c" id="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+</defs><g id="g"></g></svg>
+<div class="lab l1">بيكتمها ✗</div>
+<div class="lab l2">في كوعه ✓</div>
+<div class="q"><span>أوعى تكتم العطسة تاني!</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:24},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 2.4, w = "";
+function clipR(x, y, ww, h, inner) { return clipD("M" + x + " " + y + " h" + ww + " v" + h + " h" + (-ww) + " Z", inner); }
+// فوق: قافل مناخيره وبوقه، والكارت فيه الهوا محبوس والضغط ×٢٠
+var P = toNose(POSE.STAND, 1), up = '<rect width="360" height="320" fill="#f6e7c8"/><rect width="360" height="320" fill="url(#hatch)" opacity=".5"/>';
+up += pain(96, 118, 58, 0.15, 0.85) + person(84, 300, 2.35, P, { who: "sn", eyes: 0 });
+up += card(180, 66, 166, 216, "#f8f2e4") + clipR(182, 68, 162, 212, sec({ x: 254, y: 156, s: 0.31, pinch: { at: "soft", k: 1 } }, t) + onH(hotAir(0.17, 1, 40)));
+up += nb("×٢٠", 306, 254, 1, 19) + crossMark(158, 60, 0.62, 1);
+w += clipR(0, 0, 360, 320, up) + '<line x1="0" y1="320" x2="360" y2="320" stroke="#2a2622" stroke-width="3"/>';
+// تحت: بيعطس في كوعه، والكارت فيه الهوا خارج بالتراب والميكروبات
+var dn = "";
+for (var i = 0; i < 22; i++) dn += '<circle cx="' + ((i * 97) % 360) + '" cy="' + (346 + (i * 53) % 280) + '" r="' + (1 + (i % 3) * 0.6) + '" fill="#fff" opacity=".6"/>';
+dn += person(58, 604, 2.35, POSE.ELB, { who: "sn", eyes: 0 });
+dn += card(180, 352, 166, 238, "#f8f2e4");
+var h2 = sec({ x: 246, y: 450, s: 0.31 }, t) + onH(airOut(0.1, 1, 200)), n = SP(214, 74);
+[[14, 14, 0], [24, 32, 1], [4, 34, 1], [16, 54, 0], [30, 62, 1], [2, 66, 0]].forEach(function (q) { h2 += q[2] ? germ(n[0] + q[0], n[1] + q[1], 5, t, VIR) : circle(n[0] + q[0], n[1] + q[1], 4.5, "#a58a5e", false, 1.2); });
+dn += clipR(182, 354, 162, 234, h2 + spray(n[0], n[1], 50, 90, 1, t, 16)) + G(324, 374, 0.42, check(0, 0, 1));
+w += dn;
+document.getElementById("g").innerHTML = w;
+</script></body></html>
