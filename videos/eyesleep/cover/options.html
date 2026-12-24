@@ -1,0 +1,46 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- استايل ١ «ورق كريمي»: ورق كريمي بمربعات خفيفة، رسمة الفيديو في النص، العنوان فوق (سطر غامق + سطر في بوكس برتقالي مايل)، وكبسولة تحت. -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#ede4cf}
+svg{position:absolute;inset:0}
+.t{position:absolute;left:0;right:0;top:46px;text-align:center}
+.l1{font:900 38px/1.25 "Noto Sans Arabic";color:#2a2622}
+.l2{display:inline-block;margin-top:8px;padding:0 16px 6px;background:#c4532c;color:#fff;font:900 29px/1.35 "Noto Sans Arabic";transform:rotate(-2deg);border:2.5px solid #2a2622;box-shadow:4px 4px 0 #2a2622}
+.sub{position:absolute;left:0;right:0;bottom:46px;text-align:center}.sub span{display:inline-block;background:#f8f2e4;color:#2a2622;border:2px solid #2a2622;border-radius:30px;padding:2px 18px 6px;font:800 18px "Noto Sans Arabic";box-shadow:3px 3px 0 #2a2622}
+</style></head><body><div class="c" id="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+</defs><g id="g"></g></svg>
+<div class="t"><div class="l1">مش عارف تنام؟</div><div class="l2">جرّب حركة العين دي!</div></div>
+<div class="sub"><span>عينك بتعملها لوحدها وإنت بتنعس!</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:24},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 1.2, w = '<rect x="0" y="0" width="360" height="640" fill="url(#grid)"/>', CX = 30, CY = 180, CW = 300, CH = 346;
+var V = location.hash.slice(1) || "A", TX = { A: ["مش عارف تنام؟", "جرّب حركة العين دي!", "حركة بسيطة قبل النوم!"], B: ["مش عارف تنام؟", "حرّك عينك كده!", "ببطء… ومن غير شد!"], C: ["مش عارف تنام؟", "عينك ممكن تساعدك!", "جرّبها الليلة دي!"] }[V];
+TX[0] && [".l1", ".l2", ".sub span"].forEach(function (q, i) { document.querySelector(q).textContent = TX[i]; });
+function put(x, y, k, d) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')">' + d + '</g>'; }
+function clipB(x, wd, d) { return clipD("M" + x + " " + CY + " h" + wd + " v" + CH + " h" + (-wd) + " Z", d); }
+var inner, over = "";
+if (V === "A") {   // السرير كله، واليراعة بترسم القوس فوق راسه
+  var arc = "M112 560 C112 300 468 300 468 520";
+  inner = put(180 - 290 * 0.57, 180 - 268 * 0.57, 0.57, frontBed(t, { face: { lid: 1, gx: 0.95, gy: -0.3, mouth: "smile" } }) + P_(arc, INK, 13, ' opacity=".5"') + P_(arc, "#ffe27a", 8, ' stroke-dasharray="4 19"') + fly(466, 505, 1.2, 0.1) + zzz(130, 410, 1.9, 1, "#cfe0ff"));
+}
+if (V === "B") {   // العينين قريبين جداً مع سهم الحركة
+  inner = put(24, 180, 0.487, pillowFace(t, { lid: 1, gx: 0.95, gy: 0, mouth: "smile" }, 1.62, 330));
+  over = arrow(92, 500, 268, 500, ORANGE, 11) + put(284, 252, 0.6, fly(0, 0, 1, 0.1));
+}
+if (V === "C") {   // نص صاحي ونص نايم
+  var f1 = pillowFace(t, { lid: 0.12, gx: 0.2, gy: 0.1, mouth: "flat", brow: 0.8 }, 1.02, 430), f2 = pillowFace(t, { lid: 1, gx: 0.6, gy: 0, mouth: "smile" }, 1.02, 430);
+  inner = clipB(30, 150, put(24.2, 180, 0.487, f1)) + clipB(180, 150, put(24.2, 180, 0.487, f2)) + line(180, CY, 180, CY + CH, INK, 6) + line(180, CY, 180, CY + CH, "#f8f2e4", 2.8);
+  inner += tag("صاحي", 88, 498, 1, ORANGE, 18) + tag("نايم", 268, 498, 1, BLUE, 18);
+  var N = [], q; for (q = 0; q < 46; q++) { var a = q * 2.05, rr = 13 + 13 * hash(q); N.push([72 + Math.cos(a) * rr * 1.3, 222 + Math.sin(a) * rr]); }
+  over = P_(smooth(N), "#f0805c", 2.6) + put(292, 238, 0.5, fly(0, 0, 1, 0.1)) + zzz(206, 252, 1.2, 1, "#cfe0ff");
+}
+w += R(CX + 6, CY + 6, CW, CH, INK, 0, 12) + clipD("M42 180 H318 Q330 180 330 192 V514 Q330 526 318 526 H42 Q30 526 30 514 V192 Q30 180 42 180 Z", inner + over) + R(CX, CY, CW, CH, "none", 2.4, 12);
+document.getElementById("g").innerHTML = w;
+</script></body></html>
