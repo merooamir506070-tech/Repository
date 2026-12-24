@@ -1,0 +1,34 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- استايل ١ «ورق كريمي»: ورق كريمي بمربعات خفيفة، رسمة الفيديو في النص، العنوان فوق (سطر غامق + سطر في بوكس برتقالي مايل)، وكبسولة تحت. -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#ede4cf}
+svg{position:absolute;inset:0}
+.t{position:absolute;left:0;right:0;top:46px;text-align:center}
+.l1{font:900 30px/1.25 "Noto Sans Arabic";color:#2a2622}
+.l2{display:inline-block;margin-top:8px;padding:0 16px 6px;background:#c4532c;color:#fff;font:900 36px/1.35 "Noto Sans Arabic";transform:rotate(-2deg);border:2.5px solid #2a2622;box-shadow:4px 4px 0 #2a2622}
+.sub{position:absolute;left:0;right:0;bottom:46px;text-align:center}.sub span{display:inline-block;background:#f8f2e4;color:#2a2622;border:2px solid #2a2622;border-radius:30px;padding:2px 18px 6px;font:800 20px "Noto Sans Arabic";box-shadow:3px 3px 0 #2a2622}
+</style></head><body><div class="c" id="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+</defs><g id="g"></g></svg>
+<div class="t"><div class="l1">هل النوم من غير هدوم</div><div class="l2">مفيد لجسمك؟</div></div>
+<div class="sub"><span>السر في لمسة الجلد!</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:24},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 1.2, w = '<rect x="0" y="0" width="360" height="640" fill="url(#grid)"/>';
+// كارت بإطار: السرير من فوق والزوجين متغطيين لحد الرقبة، ونور عند التلامس
+var CX = 30, CY = 176, CW = 300, CH = 350, S = 0.6;
+var sec = bedTop(t, { warm: 1 }) + zzz(100, 260, 0.9, 1, "#5f9ccf");
+var box = "M" + (CX + 12) + " " + CY + " h" + (CW - 24) + " q12 0 12 12 v" + (CH - 24) + " q0 12 -12 12 h" + (24 - CW) + " q-12 0 -12 -12 v" + (24 - CH) + " q0 -12 12 -12 Z";
+w += R(CX + 6, CY + 6, CW, CH, INK, 0, 12) + clipD(box, G(180 - 320 * S, CY - 100 * S, S, sec)) + R(CX, CY, CW, CH, "none", 2.4, 12);
+// بادج: صباع على الجلد والأعصاب منوّرة، وخط منقط من مكان التلامس
+w += '<path d="M181 350 C185 370 194 382 204 392" stroke="' + ORANGE + '" stroke-width="4" stroke-dasharray="8 6" fill="none" stroke-linecap="round"/>';
+var BR = 68, bs = 0.24, bi = G(-340 * bs, -(SY + 20) * bs, bs, skinT(t, { nerve: 1, fire: 1, noVes: 1 }) + glowAt(330, SY + 10, 120, 1) + finger(330, SY + 34, 42));
+w += G(246, 446, 1, circle(4, 5, BR, INK, false, 0) + clipD("M-68 0 A68 68 0 1 0 68 0 A68 68 0 1 0 -68 0 Z", bi) + '<circle r="68" fill="none" stroke="' + INK + '" stroke-width="3"/>') + tag("أعصاب اللمس", 110, 484, 1, ORANGE, 14);
+document.getElementById("g").innerHTML = w;
+</script></body></html>
