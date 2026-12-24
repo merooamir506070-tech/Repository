@@ -612,17 +612,25 @@ function chart(t, o) {
 function names(k1, k2) { return tag("الإستروجين", 180, 170, k1, ES, 32) + tag("البروجسترون", 450, 170, k2, PR, 32); }
 
 // ══════════════ المشاهد ══════════════
-// 0: النهارده بترفض، وبعد كام يوم هي اللي بتقرّب
-shot(0, camMove([320, 530, 1.0], [325, 545, 1.06]), function (u, d, t) {
-  var M = d * 0.43, k = K(u, M, 0.55), dy = Math.max(0, Math.min(3.99, (u - M + .3) / .2)), s = roomW(WALL, t) + frameP(545, 250) + plant(30, FY + 4, t);
-  s += calen(320, 260, 1.25, ar(4 + Math.floor(dy)), t, k > 0 && k < 1 ? (dy % 1) : null);
-  if (u < M + .25) {
-    var bx = 370 + 12 * Math.sin(t * 2), fl = G(bx - 6, 520, 1, stroke("M0 40 C4 10 -2 -10 0 -40", "#5d7a45", 6) + shape("M0 -10 C16 -18 22 -8 24 0 C12 4 4 0 0 -4 Z", OLIVE, false, 2) + circle(0, -52, 19, HRT, false, 2.6) + stroke("M-8 -54 q8 -10 14 0 q-4 10 -12 6", INK, 2.2));
-    s += man(478, t, { to: [bx + 4, 545], hd: 4 }) + fl + wife(190, t, { flip: 1, worry: 1, shut: 1, hand: [44, -400] }) + tag("النهارده", 320, 145, (u - .2) / .3, "#6b6258", 32);
-  } else {
-    var h = K(u, M + .3, .6), H = [lerp(290, 336, h), 585];
-    s += wife(195, t, { smile: 1, to: H }) + man(478, t, { to: [H[0] + 12, 588], mouth: 1 }) + rise(330, 480, 70, 210, t, 6) + tag("بعد كام يوم", 320, 145, (u - M - .2) / .3, HRT, 32);
-  }
+// 0: في السرير (منظور من فوق): النهارده مدياله ضهرها، وبعد كام يوم هي اللي بتلف وتمسك إيده
+function bedTop(t, mid, warm) {
+  var s = R(-600, -600, 1840, 2400, "#b99a6c", 0) + hatchBox(.2), i, b = 4 * Math.sin(t * 1.6);
+  s += R(8, 150, 624, 96, "#8a5f3a", 4, 26) + R(26, 168, 588, 60, "#a37547", 2.4, 16) + R(22, 232, 596, 1100, "#f4efe0", 4, 18);
+  s += [170, 470].map(function (x) { return R(x - 136, 262, 272, 250, "#dfe9ee", 3.4, 46) + stroke("M" + (x - 104) + " 300 q20 14 14 40 M" + (x + 104) + " 300 q-20 14 -14 40 M" + (x - 104) + " 478 q22 -10 18 -34", "#a9bcc6", 3); }).join("") + mid;
+  s += '<path d="M14 ' + f(664 + b) + ' C120 ' + f(636 - b) + ' 220 ' + f(652 + b) + ' 320 ' + f(676 - b) + ' C430 ' + f(650 + b) + ' 530 ' + f(640 - b) + ' 626 ' + f(664 + b) + ' L640 1400 L0 1400 Z" fill="#8d7aa8" stroke="' + INK + '" stroke-width="4"/>';
+  s += '<path d="M14 ' + f(664 + b) + ' C120 ' + f(636 - b) + ' 220 ' + f(652 + b) + ' 320 ' + f(676 - b) + ' C430 ' + f(650 + b) + ' 530 ' + f(640 - b) + ' 626 ' + f(664 + b) + ' L630 724 C520 700 430 712 320 738 C220 712 120 698 10 724 Z" fill="#f8f2e4" stroke="' + INK + '" stroke-width="3"/>';
+  for (i = 0; i < 9; i++) s += heart(70 + (i % 3) * 250 + (Math.floor(i / 3) % 2) * -40 + 20, 800 + Math.floor(i / 3) * 95, .8, "#a493bd");
+  return s + stroke("M150 750 C190 860 170 960 200 1060 M470 750 C440 860 470 960 440 1060 M320 745 C316 860 326 960 320 1080", INK, 2.4, ' opacity=".35"');
+}
+shot(0, camMove([320, 522, .96], [320, 510, 1.0]), function (u, d, t) {
+  var M = d * 0.43, k = K(u, M + .1, .5), dy = Math.max(0, Math.min(3.99, (u - M + .3) / .2)), q = lerp(-1, 1, k), h = K(u, M + .45, .5), HS = 4.6, mx = 482, hy = 772, br = 2 * Math.sin(t * 1.6);
+  if (Math.abs(q) < .08) q = q < 0 ? -.08 : .08;
+  var wx = 172, hand = [lerp(400, 338, h), lerp(610, 602, h)], P = pose("STAND", { hd: 2 + 2 * Math.sin(t * 1.5) }); P = reach(P, [-(hand[0] + 12 - mx) / HS, (hand[1] - hy) / HS]);
+  var W = w3(0, 0, 1.52, t, { shut: k < .5, worry: k < .5, smile: k >= .5, hand: k < .5 ? [46, -372] : [lerp(60, (hand[0] - 10 - wx) / 1.52, h), lerp(-340, (hand[1] + 6 - 1130) / 1.52, h)] });
+  var s = bedTop(t, person(mx, hy + br, HS, P, { who: "hub", flip: 1 }) + '<g transform="translate(' + wx + ' 1130) scale(' + f(q) + ' 1)">' + W + '</g>');
+  s += dimR(lerp(.24, .0, k)) + calen(320, 178, 1.0, ar(4 + Math.floor(dy)), t, k > 0 && k < 1 ? (dy % 1) : null);
+  if (u < M + .1) s += tag("النهارده", 320, 62, (u - .2) / .3, "#6b6258", 34) + qMark(560, 300, (u - .6) / .3, t, .6);
+  else s += tag("بعد كام يوم", 320, 62, (u - M - .1) / .3, HRT, 34) + op(h, rise(328, 560, 46, 230, t, 6));
   return s;
 });
 // 1: إيه اللي اتغير؟
