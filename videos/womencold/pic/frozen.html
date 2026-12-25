@@ -1,0 +1,53 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- صورة: زيزو والست رقم ٢ وإيديها ورجليها مجمّدة -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#ede4cf}
+svg{position:absolute;inset:0}
+.t{position:absolute;left:0;right:0;top:46px;text-align:center}
+.l1{font:900 38px/1.25 "Noto Sans Arabic";color:#2a2622}
+.l2{display:inline-block;margin-top:8px;padding:0 16px 6px;background:#c4532c;color:#fff;font:900 33px/1.35 "Noto Sans Arabic";transform:rotate(-2deg);border:2.5px solid #2a2622;box-shadow:4px 4px 0 #2a2622}
+.sub{position:absolute;left:0;right:0;bottom:46px;text-align:center}.sub span{display:inline-block;background:#f8f2e4;color:#2a2622;border:2px solid #2a2622;border-radius:30px;padding:2px 18px 6px;font:800 18px "Noto Sans Arabic";box-shadow:3px 3px 0 #2a2622}
+</style></head><body><div class="c" id="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+</defs><g id="g"></g></svg>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:24},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 1.2, FLR = 900, mx = 160, wx = 446, y0 = 412, S = 1.1;
+function ice(x, y, w, h, seed) {   // مكعب تلج شفاف حوالين الإيد أو الرجل، بدوالّي تلج ولمعة
+  var a = w / 2, b = h / 2, d = "M" + (-a + 8) + " " + (-b) + " L" + (a * 0.3) + " " + (-b - 7) + " L" + (a - 4) + " " + (-b + 6) + " L" + a + " " + (b * 0.5) + " L" + (a - 9) + " " + b + " L" + (-a + 6) + " " + (b + 3) + " L" + (-a) + " " + (-b * 0.2) + " Z";
+  var g = '<path d="' + d + '" fill="#bfe2f5" fill-opacity=".62" stroke="#3f77a3" stroke-width="3.4" stroke-linejoin="round"/>';
+  g += P_("M" + (-a + 11) + " " + (-b + 12) + " L" + (-a + 9) + " " + (b * 0.3), "#fff", 6) + P_("M" + (-a + 24) + " " + (-b + 10) + " l-1 14", "#fff", 5) + P_("M" + (a * 0.3) + " " + (-b - 5) + " L" + (a * 0.12) + " " + (-b * 0.3) + " L" + (a - 6) + " " + (b * 0.1) + " M" + (a * 0.12) + " " + (-b * 0.3) + " L" + (-a * 0.2) + " " + (b - 6), "#7db4d6", 2.4);
+  return G(x, y, 1, g);
+}
+function icicles(x, y, w, n, L) { var s = ""; for (var i = 0; i < n; i++) { var q = w / n, X = x - w / 2 + i * q, l = L * (0.55 + 0.6 * hash(i + n)); s += '<path d="M' + f(X) + ' ' + y + ' L' + f(X + q) + ' ' + y + ' L' + f(X + q * 0.5) + ' ' + f(y + l) + ' Z" fill="#d9eefa" stroke="#3f77a3" stroke-width="2.6" stroke-linejoin="round"/>'; } return s; }
+var w = R(-20, -20, 700, 1200, NW, 0); for (var i = 0; i < 6; i++) w += line(40 + i * 120, 0, 40 + i * 120, FLR, "#fff", 2, ' opacity=".06"');
+w += windowN(205, 60, 230, 160, t).split('fill="#1d2540" stroke="' + INK + '" stroke-width="2"').join('fill="#1d2540"') + R(-20, FLR, 700, 300, NF, 0) + '<rect x="-20" y="' + FLR + '" width="700" height="300" fill="url(#hatch)" opacity=".5"/>' + line(-20, FLR, 680, FLR, INK, 3.4);
+w += E(mx - 4, 984, 122, 26, "#c98a4e", 2.6) + E(wx, 992, 160, 38, "#a9cfe4", 2.8) + E(wx - 30, 984, 90, 14, "#d6ecf7", 0.1);
+w += '<ellipse cx="' + mx + '" cy="560" rx="200" ry="400" fill="url(#glowO)" opacity=".75"/>';
+w += fig(mx, y0, S, "M", t, { bare: 1, armF: 1, arms: [[[92, 104], [96, 200]], [[88, 96], [20, -8]]], face: { mood: "tired", lid: 0, gx: 1 } });
+w += heatW(150, 268, 1.25, 1, 3, "#ff9a5a", 34);
+// الست: إيديها ورجليها زرقا وجوه التلج
+var HB = [[82, 98], [104, 168]], save = SKINB;
+var wom = fig(wx, y0, S, "W", t, { arms: [HB, HB], hand: "#7fb4d8", footC: "#7fb4d8", face: { mood: "cold", lid: 0, gx: -0.5 } });
+w += wom;
+[-1, 1].forEach(function (d) {
+  var hx = wx + d * 104 * S, hy = y0 + 180 * S, fx = wx + d * 31 * S, fy = y0 + 492 * S;
+  // صوابع زرقا وصقيع على الكم
+  w += [-9, -3, 3, 9].map(function (q) { return P_("M" + f(hx + q * 1.3) + " " + f(hy + 8) + " v20", INK, 11) + P_("M" + f(hx + q * 1.3) + " " + f(hy + 8) + " v20", "#7fb4d8", 7); }).join("");
+  w += shape("M" + f(hx - 24 - d * 6) + " " + f(hy - 44) + " l10 -12 l8 10 l10 -13 l9 12 l10 -9 l4 34 h-52 Z", "#e4f3fb", false, 2.4);
+  w += ice(hx, hy + 4, 76, 80) + icicles(hx, hy + 43, 58, 4, 40);
+  w += shape("M" + f(fx - 38) + " " + f(fy - 40) + " l13 -16 l11 13 l13 -19 l12 18 l13 -12 l12 16 v18 h-74 Z", "#e4f3fb", false, 2.4);
+  w += ice(fx + d * 9, fy + 2, 80, 84) + flake(fx + d * 28, fy - 14, 9, "#fff", d);
+  w += flake(hx + d * 20, hy - 12, 9, "#fff", d);
+});
+[[300, 300, 15], [584, 330, 17], [344, 470, 12], [586, 480, 13], [566, 190, 14], [572, 780, 15], [330, 830, 13], [330, 720, 11], [580, 880, 12], [520, 120, 10]].forEach(function (q, i) { w += flake(q[0], q[1], q[2], "#dcefff", i * 0.7); });
+[-1, 1].forEach(function (d) { [0, 1].forEach(function (i) { w += P_("M" + (wx + d * (92 + i * 16)) + " " + (y0 - 20 - i * 6) + " q" + d * 10 + " 14 0 28 q" + -d * 10 + " 14 0 28", "#cfe8f8", 4.5); }); });
+w = '<g transform="scale(.5625)">' + w + '</g><path d="M0 0 H360 V640 H0 Z M22 16 Q16 16 16 22 V618 Q16 624 22 624 H338 Q344 624 344 618 V22 Q344 16 338 16 Z" fill="#ede4cf" fill-rule="evenodd"/><rect x="16" y="16" width="328" height="608" rx="6" fill="none" stroke="#2a2622" stroke-width="2.4"/>';
+document.getElementById("g").innerHTML = w;
+</script></body></html>
