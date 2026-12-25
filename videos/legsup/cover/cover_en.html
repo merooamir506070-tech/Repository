@@ -29,7 +29,7 @@ svg{position:absolute;inset:0}
 var t = 2.2, w = "", hx = 284, hy = 456, S = 0.7;
 w += '<ellipse cx="176" cy="372" rx="172" ry="126" fill="#ffd23f" opacity=".42"/>';
 w += R(316, 214, 60, 276, "#d9c5a0", 2.6) + '<rect x="316" y="214" width="60" height="276" fill="url(#hatch)"/>' + '<path d="M0 490 H360" stroke="#2a2622" stroke-width="3"/>' + R(20, 482, 294, 8, "#7fa3a0", 2, 4) + R(38, 462, 60, 20, "#fffdf5", 2, 9);
-w += woman(hx, hy, S, { rot: -90, leg: -180, split: 3, arm: [-34, 34], armF: [-34, 34], eyes: "closed" }, t);
+w += woman(hx, hy, S, { rot: -90, leg: -180, split: 3, arm: [14, 12], armF: [6, 4], eyes: "closed" }, t);
 var P = veinPath(-180, -90), d = smooth(P);
 w += G(hx, hy, S, '<path d="' + d + '" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" opacity=".9"/><path d="' + d + '" fill="none" stroke="#2f7fd0" stroke-width="14" stroke-linecap="round"/>' + flow(P, t, 11, "#fff", 0.3, 4) + '<g transform="rotate(-90) translate(12 -138) scale(1.0)">' + circle(0, 3, 43, "#fff", false, 2.4) + heartA(0) + '</g>');
 w += G(212, 262, 0.62, bigDown(0, 0, 200, "#2f7fd0", 1, 0, 42));
