@@ -176,7 +176,7 @@ shot(6, camPush(320, 522, 1.0, 1.05), function (u, d, t) {
     for (var i = 0; i < 6; i++) walk += G(wrap(i * 180 - t * 170, -160, 920), 968, 0.7, shape("M-60 0 C-70 -50 -30 -80 0 -70 C30 -90 76 -50 60 0 Z", OLIVE, true, 2.6));
     walk += '<ellipse cx="300" cy="975" rx="' + f(120 - 14 * Math.abs(w)) + '" ry="12" fill="#2a2622" opacity=".25"/>' + woman(300, 470 - 18 * (1 - Math.abs(w)), 1.2, { leg: w * 20, split: w * 40, rot: 3, arm: [-w * 26, 24], armF: [w * 26, 24] }, t);
     for (var j = 0; j < 3; j++) { var q = wrap(t * 0.35 + j / 3, 0, 1); walk += op(Math.sin(q * Math.PI), G([110, 480, 545][j] + Math.sin(t * 2 + j) * 24, 860 - q * 330, 1.1, shape("M0 40 C-24 10 -20 -40 6 -66 C26 -34 20 14 0 40 Z", "#fdfaf0", false, 2.4) + line(0, 56, 5, -46, INK, 2), 24 + Math.sin(t * 2 + j) * 16)); }
-    walk += sparkle(300, 790, t, kk(u, 1.9, 2.3), 6, 190) + tag("lighter legs", 498, 330, u - 2.2, OLIVE, 28);
+    walk += sparkle(300, 790, t, kk(u, 1.9, 2.3), 6, 190) + tag("lighter legs", 484, 330, u - 2.2, OLIVE, 26);
     s += '<g transform="translate(' + f((1 - k) * 760) + ' 0)">' + walk + (k < 1 ? '<path d="M-60 -600 V1500" stroke="' + INK + '" stroke-width="5"/>' : "") + '</g>';
   }
   return s;
