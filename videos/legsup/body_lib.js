@@ -6,17 +6,17 @@ var SKN = "#e2ad8c", SKD = "#c98d6c", TEE = "#e07a5a", LEG = "#3f5573", HAIRW = 
 var kk = function (u, a, b) { return ease((u - a) / (b - a)); };
 function rotP(a, p) { a = a * Math.PI / 180; var c = Math.cos(a), s = Math.sin(a); return [p[0] * c - p[1] * s, p[0] * s + p[1] * c]; }
 function legD(p) {   // رجل كاملة من الجنب، الحوض (0,0) والقدم تحت باصة +x. p = تورّم الكاحل
-  var a = 14 + p * 13, b = -17 - p * 11, i = p * 7;
-  return "M34 -14 C38 60 32 130 24 182 C27 210 " + f(24 + i) + " 290 " + f(a) + " 350 C" + f(a + 3) + " 364 " + f(34 + i) + " " + f(374 - i) + " 58 " + f(386 - i) + " C76 392 82 400 78 407 C76 412 68 412 60 412 L-14 412 C-32 412 " + f(-31 - i) + " 392 " + f(b) + " 362 C" + f(b - 4) + " 326 -38 292 -36 250 C-35 215 -23 202 -23 182 C-28 130 -46 60 -44 -8 Z";
+  var a = 12 + p * 11, b = -14 - p * 10, i = p * 6;   // الطول 338: نص طول الجسم تقريبًا
+  return "M34 -14 C37 50 30 105 22 148 C24 172 " + f(20 + i) + " 236 " + f(a) + " 288 C" + f(a + 2) + " 300 " + f(27 + i) + " " + f(309 - i) + " 43 " + f(317 - i) + " C56 322 61 328 58 333 C56 338 50 338 45 338 L-10 338 C-24 338 " + f(-23 - i) + " 322 " + f(b) + " 298 C" + f(b - 3) + " 268 -32 240 -30 205 C-29 176 -21 166 -21 148 C-26 105 -44 50 -44 -4 C-44 -34 34 -40 34 -14 Z";
 }
 var TORSO = "M30 -196 C46 -184 53 -160 47 -138 C37 -112 28 -86 33 -48 C38 -24 37 -4 34 18 C10 28 -26 28 -46 10 C-52 -14 -38 -50 -27 -80 C-33 -114 -42 -156 -24 -198 C-8 -208 14 -206 30 -196 Z";
-var VL = [[-3, 392], [-7, 340], [-10, 270], [-3, 190], [-4, 100], [-3, 14]], VT = [[-3, -30], [0, -80], [8, -128]];
+var VL = [[-2, 322], [-4, 284], [-8, 220], [-2, 152], [-4, 80], [-3, 14]], VT = [[-3, -30], [0, -80], [8, -128]];
 function veinPath(leg, rot) { return VL.map(function (q) { return rotP(leg, q); }).concat(VT.map(function (q) { return rotP(rot, q); })); }
 function legG(rot, o, far) {
   var d = legD(o.puff || 0), x = o.x || 0, sk = mixC(far ? SKD : SKN, GHOST, x * 0.9), lg = mixC(far ? "#33465f" : LEG, "#dfd3c4", x * 0.9), s = '<path d="' + d + '" fill="' + sk + '" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>';
-  s += clipD(d, '<rect x="-80" y="-40" width="180" height="336" fill="' + lg + '"/><path d="M-60 296 H60" stroke="' + INK + '" stroke-width="2.4"/><rect x="-80" y="-40" width="180" height="336" fill="url(#hatch)" opacity="' + (1 - x) + '"/>'
-    + (o.pool > 0 ? '<rect x="-60" y="' + f(412 - 250 * o.pool) + '" width="160" height="260" fill="' + FLU + '" opacity=".72"/><path d="M-60 ' + f(412 - 250 * o.pool) + ' q15 -8 30 0 t30 0 t30 0 t30 0" fill="none" stroke="' + BLUE + '" stroke-width="2"/>' : ""));
-  s += '<path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/><path d="M70 400 q-6 1 -8 6 M4 372 a7 7 0 1 0 1 0" fill="none" stroke="' + INK + '" stroke-width="1.6" opacity=".6"/>';
+  s += clipD(d, '<rect x="-80" y="-50" width="180" height="293" fill="' + lg + '"/><path d="M-60 243 H60" stroke="' + INK + '" stroke-width="2.4"/><rect x="-80" y="-50" width="180" height="293" fill="url(#hatch)" opacity="' + (1 - x) + '"/>'
+    + (o.pool > 0 ? '<rect x="-60" y="' + f(338 - 205 * o.pool) + '" width="160" height="260" fill="' + FLU + '" opacity=".72"/><path d="M-60 ' + f(338 - 205 * o.pool) + ' q15 -8 30 0 t30 0 t30 0 t30 0" fill="none" stroke="' + BLUE + '" stroke-width="2"/>' : ""));
+  s += '<path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/><path d="M52 327 q-5 1 -6 5 M2 304 a5 5 0 1 0 1 0" fill="none" stroke="' + INK + '" stroke-width="1.6" opacity=".6"/>';
   return '<g transform="rotate(' + f(rot) + ')">' + s + '</g>';
 }
 function headS(o, t) {   // راس من الجنب باصة +x، الرقبة عند (0,0)
@@ -40,8 +40,8 @@ function woman(hx, hy, s, o, t) {
   g += legG(leg - sp, o, true);
   var arm = function (far) { var k = far ? -1 : 1, A = far && o.armF ? o.armF : a, c = mixC(far ? SKD : SKN, GHOST, x * 0.7);
     return '<g transform="translate(2 -178) rotate(' + f(A[0]) + ')"><g transform="translate(0 96) rotate(' + f(-A[1]) + ')">' + shape("M-13 -6 C-14 30 -10 60 -9 84 C-12 98 -8 114 2 114 C10 114 13 100 10 84 C13 50 14 20 13 -6 Z", c, false, 2.4) + '</g>' + shape("M-15 -8 C-20 30 -16 70 -13 100 C-6 108 8 108 13 98 C18 60 20 20 15 -8 Z", c, false, 2.4) + shape("M-20 -10 C-24 14 -22 34 -20 48 L20 48 C23 30 22 6 18 -10 C8 -20 -10 -20 -20 -10 Z", far ? mixC("#c4664a", "#f4d6c3", x) : tee, !x, 2.4) + '</g>'; };
-  var up = arm(true) + '<g transform="translate(2 -200)">' + headS(o, t) + '</g>' + G(0, 0, 1 + br * 0.004, shape(TORSO, tee, x < 0.5, 2.6));
-  g += '<g transform="rotate(' + f(rot) + ')">' + up + '</g>' + legG(leg, o, false) + '<g transform="rotate(' + f(rot) + ')"><path d="M-44 4 C-20 18 10 18 34 6 L34 -8 C10 4 -20 4 -47 -8 Z" fill="' + mixC(LEG, "#dfd3c4", x * 0.9) + '" stroke="' + INK + '" stroke-width="2"/></g>';
+  var up = arm(true) + '<g transform="translate(2 -200)">' + headS(o, t) + '</g>' + G(0, 0, 1 + br * 0.004, shape(TORSO, tee, x < 0.5, 2.6) + clipD(TORSO, '<path d="M-70 -34 C-30 -22 10 -22 60 -36 V60 H-70 Z" fill="' + mixC(LEG, '#dfd3c4', x * 0.9) + '" stroke="' + INK + '" stroke-width="2.4"/>') + '<path d="' + TORSO + '" fill="none" stroke="' + INK + '" stroke-width="2.6"/>');
+  g += '<g transform="rotate(' + f(rot) + ')">' + up + '</g>' + legG(leg, o, false);
   if (x > 0) {
     var P = veinPath(leg, rot), d = smooth(P), vw = o.vw || 9;
     g += op(x, '<g transform="rotate(' + f(rot) + ')"><path d="M4 -176 C-20 -176 -30 -130 -22 -106 C-10 -100 2 -108 4 -120 Z M12 -176 C30 -172 38 -140 34 -112 C24 -106 14 -112 12 -122 Z" fill="#eeb9b0" stroke="' + INK + '" stroke-width="1.6" opacity=".8"/></g><path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="' + (vw + 3) + '" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="' + VEIN + '" stroke-width="' + vw + '" stroke-linecap="round"/>' + (o.flow ? flow(o.rev ? P.slice().reverse() : P, t, 13, "#dcebf7", o.flow, 4) : "") + '<g transform="rotate(' + f(rot) + ') translate(12 -138)">' + heartA(beat(t)) + '</g>');
@@ -57,7 +57,7 @@ function room(t, o) {   // أوضة: الحيطة اليمين قطاع
   s += '<rect x="-600" y="850" width="1840" height="900" fill="#c69a6b"/>'; for (var j = 0; j < 5; j++) s += '<path d="M-600 ' + (850 + j * 48) + ' H1240" stroke="#9a6f45" stroke-width="2"/>';
   s += '<path d="M-600 850 H1240" stroke="' + INK + '" stroke-width="3"/>';
   s += '<g transform="translate(' + f(o.wx || 0) + ' 0)">' + R(590, -600, 700, 1450, "#d9c5a0", 3) + '<rect x="590" y="-600" width="700" height="1450" fill="url(#hatch)"/>' + R(576, 826, 14, 24, "#f8f2e4", 2) + '</g>';
-  if (o.mat) s += R(60, 838, 516, 14, "#7fa3a0", 2.4, 6) + R(150, 806, 110, 34, "#f3ead6", 2.4, 14);
+  if (o.mat) s += R(60, 838, 516, 14, "#7fa3a0", 2.4, 6) + R(100, 806, 120, 34, "#f3ead6", 2.4, 14);
   return s;
 }
 function clock5(x, y, r, k, w, t) { return pbub(x, y, k, circle(0, 0, r, "#fbf7ea", false, 5) + (function () { var s = "", a = w * 30 * Math.PI / 180; if (w > 0.02) s += '<path d="M0 0 V' + -(r - 14) + ' A' + (r - 14) + ' ' + (r - 14) + ' 0 0 1 ' + f(Math.sin(a) * (r - 14)) + ' ' + f(-Math.cos(a) * (r - 14)) + ' Z" fill="' + ORANGE + '" opacity=".75"/>'; for (var i = 0; i < 12; i++) { var q = i * Math.PI / 6; s += line(Math.sin(q) * (r - 12), -Math.cos(q) * (r - 12), Math.sin(q) * (r - 4), -Math.cos(q) * (r - 4), INK, i % 3 ? 2 : 4); } return s + line(0, 0, Math.sin(a) * (r - 24), -Math.cos(a) * (r - 24), INK, 5) + circle(0, 0, 6, INK); })()); }

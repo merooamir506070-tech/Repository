@@ -38,17 +38,17 @@ var SKN = "#e2ad8c", SKD = "#c98d6c", TEE = "#e07a5a", LEG = "#3f5573", HAIRW = 
 var kk = function (u, a, b) { return ease((u - a) / (b - a)); };
 function rotP(a, p) { a = a * Math.PI / 180; var c = Math.cos(a), s = Math.sin(a); return [p[0] * c - p[1] * s, p[0] * s + p[1] * c]; }
 function legD(p) {   // رجل كاملة من الجنب، الحوض (0,0) والقدم تحت باصة +x. p = تورّم الكاحل
-  var a = 14 + p * 13, b = -17 - p * 11, i = p * 7;
-  return "M34 -14 C38 60 32 130 24 182 C27 210 " + f(24 + i) + " 290 " + f(a) + " 350 C" + f(a + 3) + " 364 " + f(34 + i) + " " + f(374 - i) + " 58 " + f(386 - i) + " C76 392 82 400 78 407 C76 412 68 412 60 412 L-14 412 C-32 412 " + f(-31 - i) + " 392 " + f(b) + " 362 C" + f(b - 4) + " 326 -38 292 -36 250 C-35 215 -23 202 -23 182 C-28 130 -46 60 -44 -8 Z";
+  var a = 12 + p * 11, b = -14 - p * 10, i = p * 6;   // الطول 338: نص طول الجسم تقريبًا
+  return "M34 -14 C37 50 30 105 22 148 C24 172 " + f(20 + i) + " 236 " + f(a) + " 288 C" + f(a + 2) + " 300 " + f(27 + i) + " " + f(309 - i) + " 43 " + f(317 - i) + " C56 322 61 328 58 333 C56 338 50 338 45 338 L-10 338 C-24 338 " + f(-23 - i) + " 322 " + f(b) + " 298 C" + f(b - 3) + " 268 -32 240 -30 205 C-29 176 -21 166 -21 148 C-26 105 -44 50 -44 -4 C-44 -34 34 -40 34 -14 Z";
 }
 var TORSO = "M30 -196 C46 -184 53 -160 47 -138 C37 -112 28 -86 33 -48 C38 -24 37 -4 34 18 C10 28 -26 28 -46 10 C-52 -14 -38 -50 -27 -80 C-33 -114 -42 -156 -24 -198 C-8 -208 14 -206 30 -196 Z";
-var VL = [[-3, 392], [-7, 340], [-10, 270], [-3, 190], [-4, 100], [-3, 14]], VT = [[-3, -30], [0, -80], [8, -128]];
+var VL = [[-2, 322], [-4, 284], [-8, 220], [-2, 152], [-4, 80], [-3, 14]], VT = [[-3, -30], [0, -80], [8, -128]];
 function veinPath(leg, rot) { return VL.map(function (q) { return rotP(leg, q); }).concat(VT.map(function (q) { return rotP(rot, q); })); }
 function legG(rot, o, far) {
   var d = legD(o.puff || 0), x = o.x || 0, sk = mixC(far ? SKD : SKN, GHOST, x * 0.9), lg = mixC(far ? "#33465f" : LEG, "#dfd3c4", x * 0.9), s = '<path d="' + d + '" fill="' + sk + '" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>';
-  s += clipD(d, '<rect x="-80" y="-40" width="180" height="336" fill="' + lg + '"/><path d="M-60 296 H60" stroke="' + INK + '" stroke-width="2.4"/><rect x="-80" y="-40" width="180" height="336" fill="url(#hatch)" opacity="' + (1 - x) + '"/>'
-    + (o.pool > 0 ? '<rect x="-60" y="' + f(412 - 250 * o.pool) + '" width="160" height="260" fill="' + FLU + '" opacity=".72"/><path d="M-60 ' + f(412 - 250 * o.pool) + ' q15 -8 30 0 t30 0 t30 0 t30 0" fill="none" stroke="' + BLUE + '" stroke-width="2"/>' : ""));
-  s += '<path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/><path d="M70 400 q-6 1 -8 6 M4 372 a7 7 0 1 0 1 0" fill="none" stroke="' + INK + '" stroke-width="1.6" opacity=".6"/>';
+  s += clipD(d, '<rect x="-80" y="-50" width="180" height="293" fill="' + lg + '"/><path d="M-60 243 H60" stroke="' + INK + '" stroke-width="2.4"/><rect x="-80" y="-50" width="180" height="293" fill="url(#hatch)" opacity="' + (1 - x) + '"/>'
+    + (o.pool > 0 ? '<rect x="-60" y="' + f(338 - 205 * o.pool) + '" width="160" height="260" fill="' + FLU + '" opacity=".72"/><path d="M-60 ' + f(338 - 205 * o.pool) + ' q15 -8 30 0 t30 0 t30 0 t30 0" fill="none" stroke="' + BLUE + '" stroke-width="2"/>' : ""));
+  s += '<path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/><path d="M52 327 q-5 1 -6 5 M2 304 a5 5 0 1 0 1 0" fill="none" stroke="' + INK + '" stroke-width="1.6" opacity=".6"/>';
   return '<g transform="rotate(' + f(rot) + ')">' + s + '</g>';
 }
 function headS(o, t) {   // راس من الجنب باصة +x، الرقبة عند (0,0)
@@ -72,8 +72,8 @@ function woman(hx, hy, s, o, t) {
   g += legG(leg - sp, o, true);
   var arm = function (far) { var k = far ? -1 : 1, A = far && o.armF ? o.armF : a, c = mixC(far ? SKD : SKN, GHOST, x * 0.7);
     return '<g transform="translate(2 -178) rotate(' + f(A[0]) + ')"><g transform="translate(0 96) rotate(' + f(-A[1]) + ')">' + shape("M-13 -6 C-14 30 -10 60 -9 84 C-12 98 -8 114 2 114 C10 114 13 100 10 84 C13 50 14 20 13 -6 Z", c, false, 2.4) + '</g>' + shape("M-15 -8 C-20 30 -16 70 -13 100 C-6 108 8 108 13 98 C18 60 20 20 15 -8 Z", c, false, 2.4) + shape("M-20 -10 C-24 14 -22 34 -20 48 L20 48 C23 30 22 6 18 -10 C8 -20 -10 -20 -20 -10 Z", far ? mixC("#c4664a", "#f4d6c3", x) : tee, !x, 2.4) + '</g>'; };
-  var up = arm(true) + '<g transform="translate(2 -200)">' + headS(o, t) + '</g>' + G(0, 0, 1 + br * 0.004, shape(TORSO, tee, x < 0.5, 2.6));
-  g += '<g transform="rotate(' + f(rot) + ')">' + up + '</g>' + legG(leg, o, false) + '<g transform="rotate(' + f(rot) + ')"><path d="M-44 4 C-20 18 10 18 34 6 L34 -8 C10 4 -20 4 -47 -8 Z" fill="' + mixC(LEG, "#dfd3c4", x * 0.9) + '" stroke="' + INK + '" stroke-width="2"/></g>';
+  var up = arm(true) + '<g transform="translate(2 -200)">' + headS(o, t) + '</g>' + G(0, 0, 1 + br * 0.004, shape(TORSO, tee, x < 0.5, 2.6) + clipD(TORSO, '<path d="M-70 -34 C-30 -22 10 -22 60 -36 V60 H-70 Z" fill="' + mixC(LEG, '#dfd3c4', x * 0.9) + '" stroke="' + INK + '" stroke-width="2.4"/>') + '<path d="' + TORSO + '" fill="none" stroke="' + INK + '" stroke-width="2.6"/>');
+  g += '<g transform="rotate(' + f(rot) + ')">' + up + '</g>' + legG(leg, o, false);
   if (x > 0) {
     var P = veinPath(leg, rot), d = smooth(P), vw = o.vw || 9;
     g += op(x, '<g transform="rotate(' + f(rot) + ')"><path d="M4 -176 C-20 -176 -30 -130 -22 -106 C-10 -100 2 -108 4 -120 Z M12 -176 C30 -172 38 -140 34 -112 C24 -106 14 -112 12 -122 Z" fill="#eeb9b0" stroke="' + INK + '" stroke-width="1.6" opacity=".8"/></g><path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="' + (vw + 3) + '" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="' + VEIN + '" stroke-width="' + vw + '" stroke-linecap="round"/>' + (o.flow ? flow(o.rev ? P.slice().reverse() : P, t, 13, "#dcebf7", o.flow, 4) : "") + '<g transform="rotate(' + f(rot) + ') translate(12 -138)">' + heartA(beat(t)) + '</g>');
@@ -89,18 +89,18 @@ function room(t, o) {   // أوضة: الحيطة اليمين قطاع
   s += '<rect x="-600" y="850" width="1840" height="900" fill="#c69a6b"/>'; for (var j = 0; j < 5; j++) s += '<path d="M-600 ' + (850 + j * 48) + ' H1240" stroke="#9a6f45" stroke-width="2"/>';
   s += '<path d="M-600 850 H1240" stroke="' + INK + '" stroke-width="3"/>';
   s += '<g transform="translate(' + f(o.wx || 0) + ' 0)">' + R(590, -600, 700, 1450, "#d9c5a0", 3) + '<rect x="590" y="-600" width="700" height="1450" fill="url(#hatch)"/>' + R(576, 826, 14, 24, "#f8f2e4", 2) + '</g>';
-  if (o.mat) s += R(60, 838, 516, 14, "#7fa3a0", 2.4, 6) + R(150, 806, 110, 34, "#f3ead6", 2.4, 14);
+  if (o.mat) s += R(60, 838, 516, 14, "#7fa3a0", 2.4, 6) + R(100, 806, 120, 34, "#f3ead6", 2.4, 14);
   return s;
 }
 function clock5(x, y, r, k, w, t) { return pbub(x, y, k, circle(0, 0, r, "#fbf7ea", false, 5) + (function () { var s = "", a = w * 30 * Math.PI / 180; if (w > 0.02) s += '<path d="M0 0 V' + -(r - 14) + ' A' + (r - 14) + ' ' + (r - 14) + ' 0 0 1 ' + f(Math.sin(a) * (r - 14)) + ' ' + f(-Math.cos(a) * (r - 14)) + ' Z" fill="' + ORANGE + '" opacity=".75"/>'; for (var i = 0; i < 12; i++) { var q = i * Math.PI / 6; s += line(Math.sin(q) * (r - 12), -Math.cos(q) * (r - 12), Math.sin(q) * (r - 4), -Math.cos(q) * (r - 4), INK, i % 3 ? 2 : 4); } return s + line(0, 0, Math.sin(a) * (r - 24), -Math.cos(a) * (r - 24), INK, 5) + circle(0, 0, 6, INK); })()); }
 function bigDown(x, y, len, col, k, t, w) { if (k <= 0) return ""; w = w || 30; var o = ((t * 60) % 40); var h = lerp(w * 1.7, len, k); return op(k * 4, G(x, y + 8 * Math.sin(t * 5), 1, shape("M" + -w / 2 + " 0 H" + w / 2 + " V" + f(h - w * 1.3) + " H" + w * 1.1 + " L0 " + f(h) + " L" + -w * 1.1 + " " + f(h - w * 1.3) + " H" + -w / 2 + " Z", col, true, 3))); }
 function nbL(txt, x, y, k, sz) { k = pop(k); if (k <= 0) return ""; sz *= 1.45; var w = txt.length * sz * 0.56 + 28; return G(x, y, k, '<rect x="' + f(-w / 2) + '" y="' + f(-sz * 0.95) + '" width="' + f(w) + '" height="' + f(sz * 1.6) + '" rx="5" fill="' + INK + '"/>' + T(txt, 0, sz * 0.2, sz, "#fff", 800)); }
 function labL(px, py, lx, ly, txt, col, k, sz) { if (k <= 0) return ""; sz *= 1.45; var L = lx < px; return line(px, py, lerp(px, lx, clamp(k * 1.6)), lerp(py, ly, clamp(k * 1.6)), INK, 2.2) + circle(px, py, 6, col) + op((k - 0.5) * 3, T(txt, lx + (L ? -10 : 10), ly + sz * 0.35, sz, col, 900, L ? "end" : "start")); }
-var WALLP = [538, 800, 1.2];   // مكان الحوض في وضع الرجل على الحيطة
+var WALLP = [530, 788, 1.3];   // مكان الحوض في وضع الرجل على الحيطة
 // 0: What happens if you put your legs up a wall for five minutes every day?
 shot(0, camPush(320, 522, 1.0, 1.05), function (u, d, t) {
-  var k = kk(u, 0.35, 1.55), s = room(t, { mat: 1 }) + plant(60, 850, 0.9, t);
-  s += woman(lerp(490, WALLP[0], k), WALLP[1], 1.2, { rot: -90, leg: lerp(-218, -180, k) + (k >= 1 ? Math.sin(t * 2) * 0.6 : 0), split: lerp(9, 3, k), arm: [-20, -4], armF: [-14, 0] }, t);
+  var k = kk(u, 0.35, 1.55), s = room(t, { mat: 1 }) + plant(36, 850, 0.85, t);
+  s += woman(lerp(490, WALLP[0], k), WALLP[1], 1.3, { rot: -90, leg: lerp(-218, -180, k) + (k >= 1 ? Math.sin(t * 2) * 0.6 : 0), split: lerp(9, 3, k), arm: [-20, -4], armF: [-14, 0] }, t);
   s += clock5(326, 345, 90, (u - 1.75) / 1, kk(u, 2.1, 2.9), t) + nbL("5 min", 326, 478, u - 2.24, 27);
   "MTWTFSS".split("").forEach(function (c, i) { s += pbub(92 + i * 70, 190, u - 2.62 - i * 0.07, R(-30, -38, 60, 76, "#f8f2e4", 2.6, 8) + R(-30, -38, 60, 26, ORANGE, 2.6, 8) + T(c, 0, -18, 20, "#fff", 900) + '<path d="M-13 14 L-3 24 L15 2" stroke="' + OLIVE + '" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'); });
   return s;
@@ -109,39 +109,39 @@ shot(0, camPush(320, 522, 1.0, 1.05), function (u, d, t) {
 shot(1, camPush(320, 522, 1.0, 1.06), function (u, d, t) {
   var a = -Math.PI * (1 - clamp(u / 1.3) * 0.98), pl = kk(u, 1.5, 3.1), s = paper() + '<rect x="-600" y="968" width="1840" height="600" fill="#d8c39c"/><path d="M-600 968 H1240" stroke="' + INK + '" stroke-width="3"/>';
   s += '<path d="M70 330 A250 240 0 0 1 570 330" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-dasharray="4 12"/>' + sunS(320 + Math.cos(a) * 250, 330 + Math.sin(a) * 240, 30, t);
-  s += woman(320, 472, 1.2, { x: kk(u, 0.1, 0.7), puff: pl, pool: pl * 0.9, arm: [6, 12], armF: [-6, 10], flow: u > 1.5 ? 0.3 : 0, rev: 1, sad: 1, vw: 10 }, t);
+  s += woman(320, 529, 1.3, { x: kk(u, 0.1, 0.7), puff: pl, pool: pl * 0.9, arm: [6, 12], armF: [-6, 10], flow: u > 1.5 ? 0.3 : 0, rev: 1, sad: 1, vw: 10 }, t);
   var g = kk(u, 0.85, 1.4); s += bigDown(110, 430, 330, ORANGE, g, t, 40) + bigDown(530, 430, 330, ORANGE, g, t + 0.5, 40) + tag("gravity", 122, 385, u - 0.95, ORANGE, 32);
   s += labL(338, 880, 455, 850, "fluid", BLUE, kk(u, 2.15, 2.7), 22);
-  s += op(pl, ring(336, 925, 78, t, kk(u, 2.6, 3.1)));
+  s += op(pl, ring(342, 928, 66, t, kk(u, 2.6, 3.1)));
   return s;
 });
 // 2: But flip your legs up, and gravity starts working for you.
 shot(2, camPush(320, 522, 1.0, 1.05), function (u, d, t) {
   var k = kk(u, 0.12, 1.05), s = room(t, { bare: 1, mat: k > 0.9, wx: 200 * (1 - kk(u, 0.62, 0.95)) });
-  s += woman(lerp(300, WALLP[0], kk(u, 0.35, 1.2)), lerp(472, WALLP[1], k * k), 1.2, { x: 1, rot: lerp(0, -90, k), leg: lerp(0, -180, k), split: 3 * k, puff: 1 - 0.3 * k, pool: 0.9 * (1 - kk(u, 0.7, 1.8)), arm: [lerp(6, -20, k), lerp(12, -4, k)], armF: [-14, 0], flow: u > 1.1 ? 0.36 : 0, vw: 11 }, t);
+  s += woman(lerp(300, WALLP[0], kk(u, 0.35, 1.2)), lerp(529, WALLP[1], k * k), 1.3, { x: 1, rot: lerp(0, -90, k), leg: lerp(0, -180, k), split: 3 * k, puff: 1 - 0.3 * k, pool: 0.9 * (1 - kk(u, 0.7, 1.8)), arm: [lerp(6, -20, k), lerp(12, -4, k)], armF: [-14, 0], flow: u > 1.1 ? 0.36 : 0, vw: 11 }, t);
   var g = kk(u, 1.3, 1.8); s += bigDown(380, 330, 360, OLIVE, g, t, 46) + tag("gravity", 215, 420, u - 1.36, OLIVE, 34) + check(215, 540, u - 2.1);
   return s;
 });
 // 3: Blood flows easily through your veins, back to your heart.
 shot(3, camMove([400, 470, 1.12], [330, 600, 1.12]), function (u, d, t) {
   var s = room(t, { bare: 1, mat: 1 });
-  s += woman(WALLP[0], WALLP[1], 1.2, { x: 1, rot: -90, leg: -180, split: 3, puff: 0.7, arm: [-20, -4], armF: [-14, 0], flow: 0.45, vw: 14, eyes: "closed" }, t);
+  s += woman(WALLP[0], WALLP[1], 1.3, { x: 1, rot: -90, leg: -180, split: 3, puff: 0.7, arm: [-20, -4], armF: [-14, 0], flow: 0.45, vw: 14, eyes: "closed" }, t);
   // قطاع الوريد: صمامات بتفتح لتحت وكرات الدم نازلة
   var v = '<rect x="-160" y="-160" width="320" height="320" fill="#f1cdb8"/><rect x="-62" y="-170" width="124" height="340" fill="#6f9cc6" stroke="' + INK + '" stroke-width="3"/><rect x="-74" y="-170" width="13" height="340" fill="' + VEIN + '" stroke="' + INK + '" stroke-width="2"/><rect x="61" y="-170" width="13" height="340" fill="' + VEIN + '" stroke="' + INK + '" stroke-width="2"/>';
   for (var i = 0; i < 16; i++) { var p = wrap(t * 0.75 + i / 16, 0, 1); v += G((hash(i) - 0.5) * 62, -190 + p * 380, 1, E(0, 0, 15, 10, "#a33a44", 2) + '<ellipse rx="7" ry="4" fill="#7f2530" opacity=".6"/>', hash(i + 5) * 180 + t * 60); }
   [-70, 70].forEach(function (y) { var w = Math.sin(t * 6 + y) * 4; [-1, 1].forEach(function (q) { v += '<path d="M' + q * 61 + ' ' + (y - 24) + ' C' + q * 50 + ' ' + y + ' ' + f(q * (43 + w)) + ' ' + (y + 20) + ' ' + f(q * (42 + w)) + ' ' + (y + 42) + ' C' + q * 56 + ' ' + (y + 24) + ' ' + q * 60 + ' ' + (y + 6) + ' ' + q * 61 + ' ' + y + ' Z" fill="#dbe8f2" stroke="' + INK + '" stroke-width="2.4"/>'; }); });
   s += op(kk(u, 0.75, 1.1), line(350, 430, 536, 500, INK, 2.4) + circle(536, 500, 7, ORANGE)) + inset(215, 420, 140, v, u - 0.7) + nbL("vein", 215, 588, u - 1.26, 24);
-  s += ring(704 - 332, 783, 62, t, kk(u, 2.2, 2.8)) + op(kk(u, 1.9, 2.3), arrow(495, 735, 430, 762, ORANGE, 8, kk(u, 1.9, 2.4)));
+  s += ring(351, 772, 62, t, kk(u, 2.2, 2.8)) + op(kk(u, 1.9, 2.3), arrow(490, 722, 415, 750, ORANGE, 8, kk(u, 1.9, 2.4)));
   return s;
 });
 // 4: Extra fluid drains away, so puffy ankles can go down.
 shot(4, camPush(320, 522, 1.0, 1.06), function (u, d, t) {
-  var p = 1 - kk(u, 0.8, 2.9), S = 3, s = paper(), dr = legD(1);
-  var oy = 330 + 412 * S;   // القدم فوق
+  var p = 1 - kk(u, 0.8, 2.9), S = 3.4, s = paper(), dr = legD(1);
+  var oy = 330 + 338 * S;   // القدم فوق
   s += '<rect x="520" y="-600" width="800" height="2200" fill="#d9c5a0" stroke="' + INK + '" stroke-width="3"/><rect x="520" y="-600" width="800" height="2200" fill="url(#hatch)"/>';
   s += '<g transform="translate(400 ' + oy + ') scale(' + S + ')">' + legG(180, { puff: p }, false);
-  var inn = '<rect x="-80" y="0" width="200" height="420" fill="' + FLU + '" opacity="' + f(0.75 * p) + '"/>';
-  for (var i = 0; i < 20; i++) { var q = wrap(t * 0.55 + i / 20, 0, 1), yy = 400 - q * 190; inn += '<g opacity="' + (Math.sin(q * Math.PI) * (0.35 + 0.65 * Math.max(p, 0.15))).toFixed(2) + '" transform="translate(' + f(lerp(-20, 22, hash(i)) + (q < 0.2 ? 10 : 0)) + ' ' + f(yy) + ') rotate(180) scale(.17)"><path d="M0 -34 C14 -12 22 0 22 12 A22 22 0 0 1 -22 12 C-22 0 -14 -12 0 -34 Z" fill="#4f93cc" stroke="' + INK + '" stroke-width="6"/></g>'; }
+  var inn = '<rect x="-80" y="0" width="200" height="345" fill="' + FLU + '" opacity="' + f(0.75 * p) + '"/>';
+  for (var i = 0; i < 20; i++) { var q = wrap(t * 0.55 + i / 20, 0, 1), yy = 328 - q * 165; inn += '<g opacity="' + (Math.sin(q * Math.PI) * (0.35 + 0.65 * Math.max(p, 0.15))).toFixed(2) + '" transform="translate(' + f(lerp(-20, 22, hash(i)) + (q < 0.2 ? 10 : 0)) + ' ' + f(yy) + ') rotate(180) scale(.17)"><path d="M0 -34 C14 -12 22 0 22 12 A22 22 0 0 1 -22 12 C-22 0 -14 -12 0 -34 Z" fill="#4f93cc" stroke="' + INK + '" stroke-width="6"/></g>'; }
   s += '<g transform="rotate(180)">' + clipD(legD(p), inn) + op(1 - p, '<path d="' + dr + '" fill="none" stroke="' + ORANGE + '" stroke-width="1.6" stroke-dasharray="6 5" opacity=".9"/>') + '</g></g>';
   s += labL(385, 640, 225, 700, "fluid", BLUE, kk(u, 0.3, 0.9), 26) + bigDown(140, 760, 150, BLUE, kk(u, 0.7, 1.2), t, 34);
   s += u < 2.45 ? tag("puffy", 150, 230, u - 0.1, ORANGE, 38) : tag("less swelling", 185, 230, u - 2.45, OLIVE, 32);
@@ -174,7 +174,7 @@ shot(6, camPush(320, 522, 1.0, 1.05), function (u, d, t) {
   if (k > 0) {
     var w = Math.sin(t * 5.2), walk = '<rect x="-600" y="-600" width="1840" height="2000" fill="#cfe2ea"/>' + sunS(520, 180, 34, t) + '<path d="M-600 760 C-200 660 100 700 320 730 S800 660 1240 740 V1500 H-600 Z" fill="#a9b878" stroke="' + INK + '" stroke-width="2.4"/><rect x="-600" y="962" width="1840" height="600" fill="#e3d3ae"/><path d="M-600 962 H1240" stroke="' + INK + '" stroke-width="3"/>';
     for (var i = 0; i < 6; i++) walk += G(wrap(i * 180 - t * 170, -160, 920), 968, 0.7, shape("M-60 0 C-70 -50 -30 -80 0 -70 C30 -90 76 -50 60 0 Z", OLIVE, true, 2.6));
-    walk += '<ellipse cx="300" cy="975" rx="' + f(120 - 14 * Math.abs(w)) + '" ry="12" fill="#2a2622" opacity=".25"/>' + woman(300, 470 - 18 * (1 - Math.abs(w)), 1.2, { leg: w * 20, split: w * 40, rot: 3, arm: [-w * 26, 24], armF: [w * 26, 24] }, t);
+    walk += '<ellipse cx="300" cy="975" rx="' + f(120 - 14 * Math.abs(w)) + '" ry="12" fill="#2a2622" opacity=".25"/>' + woman(300, 532 - 16 * (1 - Math.abs(w)), 1.3, { leg: w * 20, split: w * 40, rot: 3, arm: [-w * 26, 24], armF: [w * 26, 24] }, t);
     for (var j = 0; j < 3; j++) { var q = wrap(t * 0.35 + j / 3, 0, 1); walk += op(Math.sin(q * Math.PI), G([110, 480, 545][j] + Math.sin(t * 2 + j) * 24, 860 - q * 330, 1.1, shape("M0 40 C-24 10 -20 -40 6 -66 C26 -34 20 14 0 40 Z", "#fdfaf0", false, 2.4) + line(0, 56, 5, -46, INK, 2), 24 + Math.sin(t * 2 + j) * 16)); }
     walk += sparkle(300, 790, t, kk(u, 1.9, 2.3), 6, 190) + tag("lighter legs", 484, 330, u - 2.2, OLIVE, 26);
     s += '<g transform="translate(' + f((1 - k) * 760) + ' 0)">' + walk + (k < 1 ? '<path d="M-60 -600 V1500" stroke="' + INK + '" stroke-width="5"/>' : "") + '</g>';
