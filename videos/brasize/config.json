@@ -1,0 +1,87 @@
+{
+ "style": "custom",
+ "title": "",
+ "sub": "",
+ "brand": "",
+ "music": true,
+ "keywords": {
+  "0": {
+   "wrong": "o"
+  },
+  "1": {
+   "eight": "o"
+  },
+  "2": {
+   "fits": "g"
+  },
+  "3": {
+   "measuring": "g",
+   "minute.": "o"
+  },
+  "4": {
+   "ribs,": "b",
+   "under": "b"
+  },
+  "5": {
+   "level": "b",
+   "snug,": "o"
+  },
+  "6": {
+   "thirty-four": "b",
+   "band": "b"
+  },
+  "7": {
+   "odd": "o",
+   "even": "g"
+  },
+  "8": {
+   "fullest": "o"
+  },
+  "9": {
+   "loose.": "g",
+   "never": "o"
+  },
+  "10": {
+   "thirty-seven": "o"
+  },
+  "11": {
+   "subtract": "o"
+  },
+  "12": {
+   "inch": "b",
+   "letter.": "o"
+  },
+  "14": {
+   "34C.": "o"
+  },
+  "15": {
+   "D": "o"
+  },
+  "16": {
+   "32D": "o",
+   "34C.": "o"
+  },
+  "17": {
+   "sister": "o"
+  },
+  "18": {
+   "up": "b",
+   "down": "o"
+  },
+  "19": {
+   "three": "o"
+  },
+  "20": {
+   "level": "b"
+  },
+  "21": {
+   "smooth,": "g"
+  },
+  "22": {
+   "straps": "b"
+  },
+  "23": {
+   "loosest": "o"
+  }
+ }
+}
