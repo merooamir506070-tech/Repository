@@ -1,0 +1,40 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- غلاف استايل ٢: فوق كريمي الأم زعلانة والجنين ساكن، تحت كحلي الأم فرحانة والجنين بيحرك دراعاته -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#24304a}
+svg{position:absolute;inset:0}
+.lt{position:absolute;top:16px;right:16px;font:900 26px/1.3 "Noto Sans Arabic";color:#2a2622;background:#f8f2e4;border:2.4px solid #2a2622;border-radius:24px;padding:0 14px 4px}
+.lb{position:absolute;bottom:18px;left:16px;font:900 26px/1.3 "Noto Sans Arabic";color:#fff;background:#24304a;border:2.4px solid #fff;border-radius:24px;padding:0 14px 4px}
+.mid{position:absolute;top:296px;left:0;right:0;text-align:center}.mid span{display:inline-block;background:#c4532c;color:#fff;font:900 24px/1.4 "Noto Sans Arabic";padding:2px 16px 6px;border-radius:6px;border:3px solid #fff;box-shadow:3px 4px 0 #2a2622}
+</style></head><body><div class="c">
+<svg viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+<clipPath id="ct"><rect x="0" y="0" width="360" height="320"/></clipPath><clipPath id="cb"><rect x="0" y="320" width="360" height="320"/></clipPath>
+</defs><g id="g"></g></svg>
+<div class="lt">وهي زعلانة</div>
+<div class="lb">وهي فرحانة</div>
+<div class="mid"><span>زعل الأم بيوصل للجنين؟</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:24},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 1.7, up = "", dn = "", i;
+function womb(x, y, r, col, o, tt) { return inset(x, y, r, 1, R(-r, -r, 2 * r, 2 * r, WOMB, 0) + G(-r * 0.12, -r * 0.38, r / 205, fetN(tt || t, o)), col); }
+up += '<rect width="360" height="320" fill="#f6e7c8"/><rect width="360" height="320" fill="url(#hatch)" opacity=".5"/>';
+up += gcloud(100, 46, 0.52, t, "#77828d"); for (i = 0; i < 9; i++) up += line(68 + i * 11, 76 + hash(i) * 20, 65 + i * 11, 88 + hash(i) * 20, "#6f93ad", 2.4);
+up += sitP(112, 190, 0.95, t, { sad: 1, tears: 1, hands: "wipe" });
+up += P_("M150 262 Q172 252 186 236", ORANGE, 3.4, ' stroke-dasharray="6 5"') + womb(262, 184, 82, "#c4532c", { arm: 0, mood: "sad" });
+up += G(330, 112, 0.42, qMark(0, 0, 1, 0, 1));
+dn += '<rect y="320" width="360" height="320" fill="#24304a"/><rect y="320" width="360" height="320" fill="url(#hatchW)" opacity=".35"/>';
+for (i = 0; i < 16; i++) dn += dotC(hash(i) * 360, 345 + hash(i + 9) * 280, 1 + hash(i + 3) * 1.6, "#fff3c8");
+dn += '<circle cx="252" cy="490" r="150" fill="url(#glowW)" opacity=".4"/>';
+dn += sitP(256, 498, 0.95, t, { hands: "belly" });
+dn += womb(96, 474, 82, "#8fb35a", { arm: 1, mood: "smile" }, 0.916);
+dn += P_("M140 446 q9 9 8 21 M150 438 q13 12 11 29", ORANGE, 3.6);
+[[176, 392, 0.62], [28, 392, 0.5], [186, 552, 0.5], [334, 420, 0.55]].forEach(function (h) { dn += heart(h[0], h[1], h[2], "#e2483e"); });
+dn += star(40, 546, 12, "#f4c542", 0) + star(170, 440, 11, "#f4c542", 0);
+document.getElementById("g").innerHTML = '<g clip-path="url(#ct)">' + up + '</g><g clip-path="url(#cb)">' + dn + '</g><path d="M0 320 H360" stroke="#fff" stroke-width="3"/>';
+</script></body></html>
