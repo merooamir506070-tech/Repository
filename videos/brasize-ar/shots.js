@@ -1306,7 +1306,7 @@ shot(21, camPush(320, 522, 1.0, 1.02), function (u, d, t) {
 });
 // 22: منديلين وشريط ستان
 shot(22, camPush(320, 522, 1.0, 1.03), function (u, d, t) {
-  var g = cloth("#cbb084"), a = nk(u, 22, "منديلين"), r = sg(u, cue(22, "وشريط") - 0.1, cue(22, "ستان") + 0.3), s0 = sg(u, 0.2, 1.4) * (1 - sg(u, cue(22, "اتعملت") - 0.2, cue(22, "اتعملت") + 0.2)), i;
+  var g = cloth("#cbb084"), a = nk(u, 22, "منديلين"), r = sg(u, cue(22, "وشريط") - 0.1, cue(22, "ستان") + 0.3), s0 = sg(u, 0.2, 1.4) * (1 - sg(u, cue(22, "منديلين") - 0.3, cue(22, "منديلين") + 0.05)), i;
   if (s0 > 0) g += op(s0, fbra(320, 540, 1.15, BR, BRD, 1, Math.sin(t * 1.5) * 2) + tag("من أوائل الحمالات", 320, 260, (u - 0.5) / 0.3, INK, 40));
   var hk = function (x, k, s) { if (k <= 0) return ""; k = pop(k); var h = R(-118, -118, 236, 236, "#fffaf0", 4, 4) + '<rect x="-104" y="-104" width="208" height="208" fill="none" stroke="#7d9bb5" stroke-width="5"/><rect x="-92" y="-92" width="184" height="184" fill="none" stroke="#7d9bb5" stroke-width="2" stroke-dasharray="6 6"/>' + P_("M-60 -100 C-30 -20 20 30 96 60", GREY, 2.4, ' opacity=".5"') + G(58, 62, 0.5, heart(0, 0, 1, PINK)); return G(x, 470, k * 0.88, h, 45 + s * Math.sin(t * 1.6) * 2); };
   g += hk(178, a, 1) + hk(462, a - 0.5, -1);
