@@ -1,1 +1,254 @@
-[]
+[
+{
+"line": 0,
+"at": 0.2,
+"fx": "drip",
+"gain": 0.4
+},
+{
+"line": 0,
+"at": 2.55,
+"fx": "pop",
+"gain": 0.5
+},
+{
+"line": 1,
+"at": 0.7,
+"fx": "thud",
+"gain": 0.35
+},
+{
+"line": 1,
+"at": 1.52,
+"fx": "pop",
+"gain": 0.45
+},
+{
+"line": 2,
+"at": 0.18,
+"fx": "pop",
+"gain": 0.5
+},
+{
+"line": 3,
+"at": 1.7,
+"fx": "zap",
+"gain": 0.35
+},
+{
+"line": 3,
+"at": 2.54,
+"fx": "chime",
+"gain": 0.4
+},
+{
+"line": 4,
+"at": 0.81,
+"fx": "fizz",
+"gain": 0.35
+},
+{
+"line": 4,
+"at": 3.07,
+"fx": "pop",
+"gain": 0.45
+},
+{
+"line": 5,
+"at": 0.2,
+"fx": "thud",
+"gain": 0.4
+},
+{
+"line": 5,
+"at": 0.88,
+"fx": "thud",
+"gain": 0.4
+},
+{
+"line": 5,
+"at": 1.37,
+"fx": "wind",
+"gain": 0.3
+},
+{
+"line": 6,
+"at": 1.08,
+"fx": "ping",
+"gain": 0.4
+},
+{
+"line": 7,
+"at": 1.03,
+"fx": "thud",
+"gain": 0.5
+},
+{
+"line": 8,
+"at": 1.27,
+"fx": "tick",
+"gain": 0.4
+},
+{
+"line": 8,
+"at": 2.87,
+"fx": "clank",
+"gain": 0.35
+},
+{
+"line": 9,
+"at": 1.47,
+"fx": "drop",
+"gain": 0.45
+},
+{
+"line": 10,
+"at": 1.88,
+"fx": "chime",
+"gain": 0.45
+},
+{
+"line": 11,
+"at": 0.24,
+"fx": "pop",
+"gain": 0.45
+},
+{
+"line": 11,
+"at": 3.48,
+"fx": "beep",
+"gain": 0.3
+},
+{
+"line": 12,
+"at": 2.17,
+"fx": "wipe",
+"gain": 0.35
+},
+{
+"line": 13,
+"at": 1.39,
+"fx": "wind",
+"gain": 0.35
+},
+{
+"line": 13,
+"at": 2.23,
+"fx": "thud",
+"gain": 0.4
+},
+{
+"line": 14,
+"at": 1.09,
+"fx": "pop",
+"gain": 0.45
+},
+{
+"line": 14,
+"at": 1.78,
+"fx": "tick",
+"gain": 0.45
+},
+{
+"line": 14,
+"at": 3.18,
+"fx": "thud",
+"gain": 0.35
+},
+{
+"line": 15,
+"at": 2.93,
+"fx": "pop",
+"gain": 0.4
+},
+{
+"line": 15,
+"at": 4.17,
+"fx": "clank",
+"gain": 0.35
+},
+{
+"line": 16,
+"at": 1.86,
+"fx": "thud",
+"gain": 0.35
+},
+{
+"line": 16,
+"at": 2.28,
+"fx": "chime",
+"gain": 0.5
+},
+{
+"line": 17,
+"at": 0.2,
+"fx": "tick",
+"gain": 0.4
+},
+{
+"line": 17,
+"at": 1.34,
+"fx": "tick",
+"gain": 0.4
+},
+{
+"line": 17,
+"at": 2.52,
+"fx": "notify",
+"gain": 0.4
+},
+{
+"line": 18,
+"at": 1.63,
+"fx": "chime",
+"gain": 0.4
+},
+{
+"line": 18,
+"at": 2.48,
+"fx": "bell",
+"gain": 0.35
+},
+{
+"line": 19,
+"at": 1.09,
+"fx": "thud",
+"gain": 0.4
+},
+{
+"line": 20,
+"at": 1.14,
+"fx": "pop",
+"gain": 0.45
+},
+{
+"line": 20,
+"at": 1.81,
+"fx": "chime",
+"gain": 0.4
+},
+{
+"line": 21,
+"at": 1.65,
+"fx": "wipe",
+"gain": 0.35
+},
+{
+"line": 21,
+"at": 2.83,
+"fx": "chime",
+"gain": 0.45
+},
+{
+"line": 22,
+"at": 1.12,
+"fx": "beep",
+"gain": 0.3
+},
+{
+"line": 22,
+"at": 2.62,
+"fx": "chime",
+"gain": 0.5
+}
+]
