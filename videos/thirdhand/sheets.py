@@ -2,8 +2,8 @@
 from PIL import Image, ImageDraw, ImageFont
 import os, subprocess
 from concurrent.futures import ThreadPoolExecutor
-os.chdir(os.path.dirname(os.path.abspath(__file__))); S = [4, 6, 3, 5, 5, 1]
-EARLY = {0: .2, 1: .6, 3: .15, 8: .1, 11: .45, 18: .55, 19: .1, 20: .45}
+os.chdir(os.path.dirname(os.path.abspath(__file__))); S = [5, 5, 3, 5, 6]
+EARLY = {0: .3, 1: .45, 3: .4, 5: .4, 6: .35, 7: .45, 8: .5, 11: .4, 16: .4, 17: .5, 18: .5, 19: .45, 21: .4, 22: .5, 23: .3}
 jobs = [(i, .93) for i in range(24)] + list(EARLY.items())
 subprocess.run(['node', 'stills.js', ','.join(f'{i}:{p}' for i, p in jobs)], check=True)
 F = {(i, p): Image.open(f'build/stills/s{i:02d}_{round(p*100)}.png').copy() for i, p in jobs}
