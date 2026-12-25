@@ -23,7 +23,7 @@ svg{position:absolute;inset:0}
 var t = 1.2, w = '<rect x="0" y="0" width="360" height="640" fill="url(#grid)"/>', CX = 30, CY = 180, CW = 300, CH = 346;
 // الأب رامي الطفل، والطفل شفاف ورقبته منورة أحمر
 var sc = lounge(t) + '<circle cx="372" cy="250" r="250" fill="url(#glowW)" opacity=".9"/>' + duo(t, { hx: 372, lift: 122, bs: 0.86, P: BP.FLY, open: 14, mood: "laugh", tilt: -20, b: { xray: 1, mood: "worry", neck: "R", k: 1 } });
-sc += P_("M352 464 V492 M392 468 V490", ORANGE, 8, ' stroke-dasharray="14 13"') + crossMark(108, 190, 1.65, 1);
+sc += crossMark(108, 190, 1.65, 1);
 w += R(CX + 6, CY + 6, CW, CH, INK, 0, 12) + clipD("M42 180 H318 Q330 180 330 192 V514 Q330 526 318 526 H42 Q30 526 30 514 V192 Q30 180 42 180 Z", G(20, 124, 0.6, sc)) + R(CX, CY, CW, CH, "none", 2.4, 12);
 // بادج: مروحة السقف
 w += G(284, 474, 1, circle(3, 4, 50, INK, false, 0) + circle(0, 0, 50, "#f6d9cc", false, 2.6) + clipD("M-48 0 A48 48 0 1 0 48 0 A48 48 0 1 0 -48 0 Z", fan(0, 6, 0.2, 0.2) + warnSign(0, 31, 0.24, 0.22)));
