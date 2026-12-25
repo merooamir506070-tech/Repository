@@ -1,0 +1,41 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- Foreign cover style, legs up the wall topic -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#f7f3ea}
+svg{position:absolute;inset:0}
+.pill{position:absolute;left:22px;top:30px;padding:4px 12px;border-radius:20px;background:#d93a2b;color:#fff;font:900 13px/1.3 "Noto Sans Arabic",sans-serif;letter-spacing:2px;border:2px solid #111;box-shadow:2px 2px 0 #111}
+.t{position:absolute;left:20px;right:16px;top:64px;font:900 46px/1.02 "Noto Sans Arabic",sans-serif;color:#111;text-transform:uppercase;letter-spacing:-1px}
+.t .big{font-size:57px}
+.t .hl{display:inline-block;line-height:.9;background:linear-gradient(transparent 30%,#ffd23f 30%,#ffd23f 92%,transparent 92%);padding:0 6px;margin-left:-6px}
+.s{position:absolute;left:22px;right:20px;top:184px;font:700 16px/1.3 "Noto Sans Arabic",sans-serif;color:#3a3530}
+.dn{position:absolute;left:0;right:0;top:498px;text-align:center;font:900 15px "Noto Sans Arabic",sans-serif;letter-spacing:3px;color:#d93a2b}
+</style></head><body><div class="c">
+<svg viewBox="0 0 360 640"><defs><pattern id="ht" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.4" fill="#2a2622" opacity=".09"/></pattern>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowR" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff4a3a" stop-opacity=".8"/><stop offset="1" stop-color="#ff4a3a" stop-opacity="0"/></radialGradient>
+<filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4"/></filter>
+</defs><rect width="360" height="640" fill="url(#ht)"/><g id="g"></g></svg>
+<div class="pill">HEALTH TIP</div>
+<div class="t">Legs up<br><span class="big hl">the wall?</span></div>
+<div class="s">Here's what it does to your body</div>
+<div class="dn">WHAT CHANGES</div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:8},(_, i)=>({start:i*4,end:i*4+3,w:[i*4]}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 2.2, w = "", hx = 284, hy = 456, S = 0.7;
+w += '<ellipse cx="176" cy="372" rx="172" ry="126" fill="#ffd23f" opacity=".42"/>';
+w += R(316, 214, 60, 276, "#d9c5a0", 2.6) + '<rect x="316" y="214" width="60" height="276" fill="url(#hatch)"/>' + '<path d="M0 490 H360" stroke="#2a2622" stroke-width="3"/>' + R(20, 482, 294, 8, "#7fa3a0", 2, 4) + R(38, 462, 60, 20, "#fffdf5", 2, 9);
+w += woman(hx, hy, S, { rot: -90, leg: -180, split: 3, arm: [-34, 34], armF: [-34, 34], eyes: "closed" }, t);
+var P = veinPath(-180, -90), d = smooth(P);
+w += G(hx, hy, S, '<path d="' + d + '" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" opacity=".9"/><path d="' + d + '" fill="none" stroke="#2f7fd0" stroke-width="14" stroke-linecap="round"/>' + flow(P, t, 11, "#fff", 0.3, 4) + '<g transform="rotate(-90) translate(12 -138) scale(1.0)">' + circle(0, 3, 43, "#fff", false, 2.4) + heartA(0) + '</g>');
+w += G(212, 262, 0.62, bigDown(0, 0, 200, "#2f7fd0", 1, 0, 42));
+w += '<circle cx="107" cy="303" r="58" fill="#111"/>' + clock5(103, 299, 56, 1, 1, t) + '<g transform="rotate(-6 103 362)">' + R(62, 346, 84, 30, "#d93a2b", 2.4, 6) + T("5 MIN", 104, 368, 19, "#fff", 900) + '</g>';
+w += '<path d="M24 515 H98 M262 515 H336" stroke="#d93a2b" stroke-width="2.4"/>';
+var ic = [["ANKLES", '<g transform="translate(-5 -92) scale(.34)"><path d="' + legD(1) + '" fill="none" stroke="#d93a2b" stroke-width="6" stroke-dasharray="14 9"/>' + legG(0, { puff: 0 }, false) + '</g>'], ["HEART", G(-2, 0, 0.85, heartA(0))], ["CALM", G(-2, 30, 0.5, headS({ eyes: "closed" }, t))]];
+ic.forEach(function (q, i) { var x = 70 + i * 110; w += circle(x + 2, 570, 38, "#111", false, 0) + clipD("M" + (x - 37) + " 567 a37 37 0 0 1 74 0 a37 37 0 0 1 -74 0", '<rect x="' + (x - 40) + '" y="525" width="80" height="90" fill="#fff"/>' + G(x, 569, 1, q[1])) + circle(x, 567, 37, "none", false, 2.6) + T(q[0], x, 624, 13, "#111", 900); });
+document.getElementById("g").innerHTML = w;
+</script></body></html>
