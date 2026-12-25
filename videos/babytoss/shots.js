@@ -1208,7 +1208,7 @@ shot(8, camPush(320, 530, 1.0, 1.04), function (u, d, t) {
   s += handD([170, 900], -80, SKINB, 1.8) + handD([340, 900], -96, SKINB, 1.8);
   var rk = ease(nk(u, 8, "نص")); s += op(rk, R(436, 490, 34, 330, "#f2d98a", 2.8, 4) + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (i) { return line(436, 490 + i * 33, i % 5 ? 448 : 460, 490 + i * 33, INK, i % 5 ? 2 : 3.6); }).join("")) + tag("نص متر", 540, 660, nk(u, 8, "نص"), BLUE, 32);
   s += op(dn > 0 && dn < 1 ? 1 : 0, [120, 250, 380].map(function (x) { return line(x, y0 - lift - 390, x, y0 - lift - 320, ORANGE, 6); }).join(""));
-  return s + pbub(510, 300, (u - a + 0.2) / 0.35, speedo(0, 0, 0.98, 11 * fall * (dn < 1 ? 1 : 1 + 0.02 * Math.sin(t * 20)), t));
+  return s + pbub(488, 300, (u - a + 0.2) / 0.35, speedo(0, 0, 0.98, 11 * fall * (dn < 1 ? 1 : 1 + 0.02 * Math.sin(t * 20)), t));
 });
 shot(9, camMove([320, 540, 1.0], [325, 480, 1.18]), function (u, d, t) {
   var a = cue(9, "فجأة،") - 0.1, drop = 1 - ease(clamp(u / (a || 0.5))), h = cue(9, "بس"), k = ease((u - h) / 0.45), s = xpaper("#f3c0a8"), P = mixP(BP.UP, BP.JERK, k), sh = u > a && u < a + 0.3 ? 7 * Math.sin(u * 90) : 0;
@@ -1236,7 +1236,7 @@ shot(12, camPush(320, 530, 1.0, 1.03), function (u, d, t) {
   var h = cue(12, "إصابة") - 0.5, z = cue(12, "بس"), s = xpaper() + '<rect x="320" y="-700" width="1000" height="2500" fill="#e9b0a0" opacity=".55"/>' + line(320, -700, 320, 1800, INK, 4), kk = ease((u - h) / 0.4);
   var y = tossY(t, 1.2, 60); s += bb(166, 600 - Math.max(0, y), 0.78, mixP(BP.HAPPY, BP.FLY, clamp(y / 60) * 0.6), t, { xray: 1, mood: "calm" }) + handD([104, 690], -80, SKINB, 1.5) + handD([228, 690], -96, SKINB, 1.5);
   var q = Math.sin(t * 17) * kk; s += op(kk, bb(462 + q * 9, 600, 0.78, q > 0 ? mixP(BP.UP, BP.JERK, q * 0.8) : mixP(BP.UP, BP.BACK, -q * 0.8), t, { xray: 1, mood: "worry", neck: "R", k: 1 }) + P_("M366 420 q-16 40 0 80 M346 400 q-22 60 0 120 M572 420 q16 40 0 80 M588 400 q22 60 0 120", RED, 6));
-  s += T("رمية خفيفة", 162, 250, 38, INK, 900) + op(kk, T("هز عنيف", 480, 250, 38, RED, 900));
+  s += op(1 - kk, qMark(480, 520, (u - 0.2) / 0.35, t, 1.2)); s += T("رمية خفيفة", 162, 250, 38, INK, 900) + op(kk, T("هز عنيف", 480, 250, 38, RED, 900));
   s += hbar(46, 790, 228, 0.3, "#e2a23c", "", t) + op(kk, hbar(366, 790, 228, 0.97 * kk, RED, "", t)) + T("خطر الهزة", 160, 874, 28, INK, 800) + op(kk, T("خطر الهزة", 480, 874, 28, INK, 800));
   return s + (u > z ? pbub(166, 470, (u - z - 0.25) / 0.3, G(0, 0, 1, R(-126, -46, 252, 92, "#f8f2e4", 0, 12) + R(-126, -46, 252, 92, "none", 0, 12).replace("/>", ' stroke="' + RED + '" stroke-width="7"/>') + T("مش أمان!", 0, 18, 50, RED, 900), -9)) : "");
 });
@@ -1256,7 +1256,7 @@ shot(14, camMove([340, 480, 1.1], [360, 640, 1.16]), function (u, d, t) {
   s += [0.12, 0.42].map(function (q) { return q < k - 0.1 ? op(0.22, bb(lerp(402, 450, q), lerp(430, 726, q), 0.62, P, t, { flip: 1, xray: 1, rot: lerp(20, 146, q) })) : ""; }).join("");
   s += bb(x, y + 3 * Math.sin(t * 9), 0.62, P, t, { flip: 1, xray: 1, mood: "worry", rot: rot, neck: "R", k: ease((u - a) / 0.4) });
   s += op(ease((u - cue(14, "أول")) / 0.3), E(462, FYT + 14, 84 + 8 * Math.sin(t * 8), 16, "none", 0).replace("/>", ' stroke="' + RED + '" stroke-width="6"/>') + arrow(556, 760, 556, 880, RED, 11));
-  return s + lb(446, 836, 330, 770, "أتقل حتة", BLUE, ease((u - a) / 0.4), 27) + (u > cue(14, "تخبط") ? G(330, 880, 1, warnSign(0, 0, 0.9, t)) : "");
+  return s + lb(x - 34 + 136 * Math.sin(rot * Math.PI / 180), y - 136 * Math.cos(rot * Math.PI / 180), 330, 770, "أتقل حتة", BLUE, ease((u - a) / 0.4), 27) + (u > cue(14, "تخبط") ? G(330, 880, 1, warnSign(0, 0, 0.9, t)) : "");
 });
 // 15: مروحة السقف
 shot(15, camMove([320, 500, 1.0], [330, 200, 1.02]), function (u, d, t) {
@@ -1284,7 +1284,7 @@ shot(17, camMove([330, 330, 0.98], [340, 260, 1.12]), function (u, d, t) {
 });
 // 18: علامات الخطر
 shot(18, camPush(320, 522, 1.0, 1.03), function (u, d, t) {
-  var e = cue(18, "روح"), s = xpaper(), it = [["وقع", "وقع أو اتخبط"], ["رجّع،", "رجّع"], ["نام", "نوم غريب"], ["اتشنج،", "اتشنج"]], X = [458, 182, 458, 182], Y = [290, 290, 578, 578], M = ["worry", "sick", "sleep", "worry"];
+  var e = cue(18, "روح"), s = xpaper(), it = [["طفلك", "وقع أو اتخبط"], ["رجّع،", "رجّع"], ["نام", "نوم غريب"], ["اتشنج،", "اتشنج"]], X = [458, 182, 458, 182], Y = [290, 290, 578, 578], M = ["worry", "sick", "sleep", "worry"];
   it.forEach(function (q, i) {
     var sh = i === 3 ? Math.sin(t * 34) * 5 : 0, h = G(-16 + sh, 66, 0.86, headB(t, { mood: M[i] }) + (i === 0 ? circle(-6, -152, 17, "#e2705e", false, 2.4) + star(40, -178, 13, "#f2cf5a", t * 60) + star(-54, -172, 11, "#f2cf5a", -t * 60) : ""), i === 2 ? 16 : i === 3 ? sh * 1.4 : 0);
     if (i === 1) for (var j = 0; j < 5; j++) { var p = wrap(t * 1.2 + j / 5, 0, 1); h += circle(56 + p * 34, 46 + p * p * 60, 7 - 2 * p, "#cfc98a", false, 1.6); }
