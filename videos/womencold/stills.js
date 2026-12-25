@@ -1,11 +1,10 @@
-// يطلع صورة لكل مشهد عند نسبة p من طوله: node stills.js [p] [سطور مفصولة بفاصلة]
-const { chromium } = require('playwright');
+// صور المشاهد على 4 صفحات بالتوازي: node stills.js "0:.9,1:.3,..."  -> build/stills/s<سطر>_<نسبة>.png
+const { chromium } = require('playwright'), D = __dirname + '/build/';
 (async () => {
-  const p0 = parseFloat(process.argv[2] || '0.7'), only = process.argv[3] ? process.argv[3].split(',').map(Number) : null;
-  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 2 });
-  await p.goto('file://' + __dirname + '/build/index.html'); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(800);
-  const L = await p.evaluate(() => window.TIMING.lines.map(l => [l.start, l.end]));
-  require('fs').mkdirSync(__dirname + '/build/stills', { recursive: true });
-  for (let i = 0; i < L.length; i++) { if (only && !only.includes(i)) continue; const t = L[i][0] + (L[i][1] - L[i][0]) * p0; await p.evaluate(t => renderAt(t), t); await p.screenshot({ path: `${__dirname}/build/stills/s${String(i).padStart(2, '0')}_${process.argv[4] || 0}.png` }); }
+  const J = process.argv[2].split(',').map(x => x.split(':').map(Number)), b = await chromium.launch(); require('fs').mkdirSync(D + 'stills', { recursive: true });
+  await Promise.all([0, 1, 2, 3].map(async w => {
+    const p = await b.newPage({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 2 }); await p.goto('file://' + D + 'index.html'); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(500);
+    for (let k = w; k < J.length; k += 4) { const [i, q] = J[k]; await p.evaluate(([i, q]) => { const l = window.TIMING.lines[i]; renderAt(l.start + (l.end - l.start) * q); }, [i, q]); await p.screenshot({ path: `${D}stills/s${String(i).padStart(2, '0')}_${Math.round(q * 100)}.png` }); }
+  }));
   await b.close();
 })();

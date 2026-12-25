@@ -2,12 +2,11 @@
 from PIL import Image, ImageDraw, ImageFont
 import os, subprocess
 from concurrent.futures import ThreadPoolExecutor
-os.chdir(os.path.dirname(os.path.abspath(__file__))); S = [5, 5, 5, 5, 3, 1]
-EARLY = {0: .3, 3: .2, 5: .2, 10: .15, 7: .3, 12: .72, 13: .4, 14: .5, 15: .4, 16: .25, 17: .35, 19: .6, 21: .4, 22: .4}
-def grab(j):
-    i, p = j; subprocess.run(['node', 'stills.js', str(p), str(i), str(round(p * 100))], check=True); return (i, p), Image.open(f'build/stills/s{i:02d}_{round(p*100)}.png').copy()
+os.chdir(os.path.dirname(os.path.abspath(__file__))); S = [4, 6, 3, 5, 5, 1]
+EARLY = {0: .2, 1: .6, 3: .15, 8: .1, 11: .45, 18: .55, 19: .1, 20: .45}
 jobs = [(i, .93) for i in range(24)] + list(EARLY.items())
-with ThreadPoolExecutor(4) as ex: F = dict(ex.map(grab, jobs))
+subprocess.run(['node', 'stills.js', ','.join(f'{i}:{p}' for i, p in jobs)], check=True)
+F = {(i, p): Image.open(f'build/stills/s{i:02d}_{round(p*100)}.png').copy() for i, p in jobs}
 os.makedirs('build/rev', exist_ok=True); i = 0
 for p, n in enumerate(S, 1):
     ks = sorted(k for k in F if i <= k[0] < i + n); i += n; cols = min(len(ks), 4); w, h = 720, 1280; rows = -(-len(ks) // cols)
