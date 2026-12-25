@@ -1,0 +1,36 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- غلاف استايل ٢: فوق كريمي الملقاط غلط، تحت كحلي عند الدكتور والخرزة طلعت -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#24304a}
+svg{position:absolute;inset:0}
+.lt{position:absolute;top:16px;right:16px;font:900 26px/1.3 "Noto Sans Arabic";color:#2a2622;background:#f8f2e4;border:2.4px solid #2a2622;border-radius:24px;padding:0 14px 4px}
+.lb{position:absolute;bottom:18px;left:16px;font:900 26px/1.3 "Noto Sans Arabic";color:#fff;background:#24304a;border:2.4px solid #fff;border-radius:24px;padding:0 14px 4px}
+.mid{position:absolute;top:296px;left:0;right:0;text-align:center}.mid span{display:inline-block;background:#c4532c;color:#fff;font:900 24px/1.4 "Noto Sans Arabic";padding:2px 16px 6px;border-radius:6px;border:3px solid #fff;box-shadow:3px 4px 0 #2a2622}
+</style></head><body><div class="c">
+<svg viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+<clipPath id="ct"><rect x="0" y="0" width="360" height="320"/></clipPath><clipPath id="cb"><rect x="0" y="320" width="360" height="320"/></clipPath>
+</defs><g id="g"></g></svg>
+<div class="lt">بالملقاط؟ ✗</div>
+<div class="lb">عند الدكتور ✓</div>
+<div class="mid"><span>دخّل حاجة في مناخيره؟!</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:24},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 1.75, up = "", dn = "", i;
+up += glowDefs() + '<rect width="360" height="320" fill="#f6e7c8"/><rect width="360" height="320" fill="url(#hatch)" opacity=".5"/><circle cx="165" cy="190" r="190" fill="url(#gR)" opacity=".28"/>';
+up += kidF(138, 184, 0.7, 1.75, { mood: "cry", bead: 1 }) + tweez(138 - 13 + 9, 184 + 27 + 5, 0.95, 20, 18);
+up += crossMark(306, 124, 0.95, 1);
+dn += '<rect y="320" width="360" height="320" fill="#24304a"/><rect y="320" width="360" height="320" fill="url(#hatchW)" opacity=".35"/>';
+for (i = 0; i < 16; i++) dn += circle(hash(i) * 360, 345 + hash(i + 9) * 280, 1 + hash(i + 3) * 1.6, "#fff3c8", false, 0);
+dn += '<circle cx="108" cy="480" r="165" fill="url(#glowW)" opacity=".4"/>';
+dn += doc(316, 632 - 96 * 1.34, 1.34, t, lerpPose(POSE.STAND, POSE.REACH, 0.8), { flip: 1 }) + mama4(196, 634, 0.49, 0.3, { stand: 1, smile: 1 });
+dn += kidF(86, 466, 0.44, t, { mood: "smile", look: [2, 5] });
+dn += P_("M77 484 Q50 506 36 540", "#8fc0da", 4, ' stroke-dasharray="7 7"') + bead(33, 552, 13, 20) + star(16, 524, 9, "#f4c542", 0) + star(58, 566, 9, "#f4c542", 20) + star(160, 384, 10, "#f4c542", 0);
+dn += G(256, 398, 0.46, check(0, 0, 1));
+document.getElementById("g").innerHTML = '<g clip-path="url(#ct)">' + up + '</g><g clip-path="url(#cb)">' + dn + '</g><path d="M0 320 H360" stroke="#fff" stroke-width="3"/>';
+</script></body></html>
