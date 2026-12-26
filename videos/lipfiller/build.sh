@@ -1,2 +1,2 @@
 #!/bin/sh
-cd "$(dirname "$0")" && cat lib.js lib_zizo.js common_src.js eye_lib.js dark_lib.js pim_lib.js lip_lib.js scenes_src.js > shots.js
+cd "$(dirname "$0")" && cat lib.js lib_zizo.js common_src.js eye_lib.js dark_lib.js pim_lib.js lip_lib.js face_lib.js scenes_src.js > shots.js

@@ -3,32 +3,16 @@ var OKG = "#6b8f3c";
 function txtO(s, x, y, z, col) { return '<g stroke="#f8f2e4" stroke-width="12" stroke-linejoin="round" paint-order="stroke">' + T(s, x, y, z, col, 900) + '</g>'; }
 function face(t, o, y, s) { return bathBg(t) + mirror(t, wF(320, y || 470, s || 1.0, t, o)); }
 
-// لقطة قريبة على الشفايف: الإبرة بتدخل، والشفة بتبقى شفافة ويبان الفيلر بيتملي جوه
-function closeUp(t, p, see, gel, o) {
-  o = o || {}; var s = bgC("#bcd3d1"), sw = 5 * Math.sin(t * 1.5), Y = 520, S = 1.12, i;
-  s += shape("M-60 -300 H700 V1300 H-60 Z", HR3, true, 0) + P_("M10 -20 C-6 300 " + f(6 + sw) + " 700 -4 1100 M44 -20 C22 300 " + f(40 + sw) + " 800 26 1100 M630 -20 C646 300 " + f(634 - sw) + " 700 644 1100 M598 -20 C620 300 " + f(600 - sw) + " 800 614 1100", HR3L, 5);
-  s += shape("M168 700 L160 1200 H480 L472 700 Z", SKINS, true, 4) + shape("M160 1010 L60 1060 L40 1300 H600 L580 1060 L480 1010 C440 1060 200 1060 160 1010 Z", SW3, true, 4);
-  s += shape("M36 -300 C20 100 44 420 104 610 C160 770 240 880 320 880 C400 880 480 770 536 610 C596 420 620 100 604 -300 Z", SKINB, false, 5);
-  s += '<path d="M604 -300 C620 100 596 420 536 610 C480 770 400 880 320 880 C430 820 520 560 520 -300 Z" fill="#dc9f7b" opacity=".3"/><ellipse cx="120" cy="300" rx="80" ry="56" fill="#ee8f7c" opacity=".3"/><ellipse cx="520" cy="300" rx="80" ry="56" fill="#ee8f7c" opacity=".3"/>';
-  // المناخير وخط النص والدقن
-  s += P_("M288 -40 C280 100 226 170 236 226 C246 268 290 256 300 268 C312 280 330 280 342 268 C352 256 394 268 404 226 C412 180 372 140 362 100", INK, 6) + P_("M262 244 q18 -22 40 2 M378 244 q-18 -22 -40 2", INK, 5) + P_("M302 316 C300 350 298 380 296 400 M338 316 C340 350 342 380 344 400", "#c98d6b", 5) + P_("M262 742 q58 26 116 0", "#c98d6b", 5);
-  s += lipsF(320, Y, S, { p: p, c: -6, sw: 5 });
-  if (see > 0) { var D = lipsD(p, -6, 0), n = "", g = Math.max(0.01, gel);
-    n += '<path d="' + D.u + ' ' + D.l + '" fill="#f9d3ae"/>';
-    for (i = -3; i <= 3; i++) n += P_("M-220 " + f(i * 9 - D.hu * 0.42) + " C-120 " + f(i * 12 - D.hu * 0.62) + " 120 " + f(i * 12 - D.hu * 0.62) + " 220 " + f(i * 9 - D.hu * 0.42) + " M-220 " + f(i * 9 + D.hl * 0.5) + " C-120 " + f(i * 14 + D.hl * 0.72) + " 120 " + f(i * 14 + D.hl * 0.72) + " 220 " + f(i * 9 + D.hl * 0.5), "#e39a86", 4);
-    [[[-226, -4], [-150, -20], [-70, -26], [0, -20], [80, -26], [150, -20], [226, -4]], [[-226, 4], [-140, 34], [-50, 40], [40, 36], [140, 34], [226, 4]]].forEach(function (P) { n += P_(smooth(P), INK, 13) + P_(smooth(P), "#d8483c", 9) + flow(P, t, 9, "#f6b0a4", 0.3, 3.4); });
-    if (gel > 0) n += G(96, -D.hu * 0.6, 1, '<g transform="scale(' + f(1.9 * g) + ' ' + f(0.95 * g) + ')">' + gelB(0, 0, 40, t) + '</g>') + G(-96, -D.hu * 0.6, 1, '<g transform="scale(' + f(1.9 * clamp(g * 1.6 - 0.6)) + ' ' + f(0.95 * clamp(g * 1.6 - 0.6)) + ')">' + gelB(0, 0, 40, t + 2) + '</g>') + G(0, D.hl * 0.78, 1, '<g transform="scale(' + f(2.7 * clamp(g * 1.5 - 0.5)) + ' ' + f(clamp(g * 1.5 - 0.5)) + ')">' + gelB(0, 0, 42, t + 4) + '</g>');
-    n += '<path d="' + D.u + '" fill="none" stroke="' + LIPC + '" stroke-width="24"/><path d="' + D.l + '" fill="none" stroke="' + LIPC + '" stroke-width="24"/>';
-    s += op(see, G(320, Y, S, clipD(D.u + " " + D.l, n) + '<path d="' + D.u + ' ' + D.l + '" fill="none" stroke="' + INK + '" stroke-width="5"/>')); }
-  return s;
-}
-shot(0, camMove([320, 500, 1.0], [320, 530, 1.16]), function (u, d, t) {
-  var see = clamp(nk(u, 0, "جوه", 0.4)), inn = ease(nk(u, 0, "لما", 0.45)), gel = ease(clamp(nk(u, 0, "تحقنيها", 0.9))), p = lerp(0.3, 1.2, gel);
-  var hu = lipsD(p, 0, 0).hu, tx = 320 + 118 * 1.12, ty = 520 - hu * 0.66 * 1.12, away = 80 * (1 - inn) + 4 * Math.sin(t * 3) * (1 - inn);
-  var s = closeUp(t, p, see, gel);
-  if (gel > 0.3) [-1, 1].forEach(function (m) { s += op((gel - 0.3) * 2, P_("M" + (320 + m * 150) + " " + f(372 - 12 * Math.sin(t * 8)) + " l" + m * 20 + " -34 M" + (320 + m * 168) + " " + f(672 + 12 * Math.sin(t * 8)) + " l" + m * 24 + " 30", ORANGE, 9)); });
-  s += syG(tx + away * 0.5, ty - away * 0.86, 0.95, 28, 0.7 * gel, { glove: 1 });
-  return s + qMark(130, 800, nk(u, 0, "إيه"), t, 1.15);
+// الست في العيادة، والكاميرا بتزوم على شفايفها، والشفة بتشف ويبان الفيلر بيتملي جوه
+shot(0, camMove([320, 522, 1.0], [320, 522, 1.0]), function (u, d, t) {
+  var F = [320, 500], S = 1.08, L = [F[0], F[1] + 146 * S];
+  var c = camK(u, [[0, 320, 560, 1.0], [0.9, 320, 566, 1.06], [2.0, L[0], L[1] - 4, 3.3], [3.8, L[0], L[1] - 2, 3.75]]);
+  var see = ease(clamp((u - cue(0, "جوه") - 0.1) / 0.5)), inn = ease(clamp((u - cue(0, "شفايف")) / 0.4)), gel = ease(clamp((u - cue(0, "لما") + 0.05) / 1.05)), p = lerp(0.1, 1.15, gel);
+  var k = Math.pow(1 / (S * c[2]), 0.6) * 1.15, SX = 320, SY = 560;
+  var s = camG(c, SX, SY, clinicB() + G(F[0], F[1], S, lwk(bustB(t, { p: p, see: see, gel: gel, gy: 0.1, gx: 0.15 * Math.sin(t) }), k)));
+  var tx = SX + (F[0] + 27 * S - c[0]) * c[2], ty = SY + (F[1] + (146 - (19 + 13 * p) * 0.55) * S - c[1]) * c[2], aw = 1 - inn;
+  s += syG(tx + aw * 120 + 3 * Math.sin(t * 3) * aw, ty + aw * (c[2] < 2 ? 20 : lerp(20, -70, clamp((c[2] - 2) / 1.2))), 0.86, 26, 0.75 * gel, { glove: 1 });
+  return s + qMark(112, 860, nk(u, 0, "إيه"), t, 1.1) + tag("الفيلر", 320, 890, nk(u, 0, "بالفيلر"), OKG, 44);
 });
 shot(1, camMove([320, 540, 1.0], [320, 530, 1.06]), function (u, d, t) {
   var k = ease((u - 0.1) / 1.0), pm = Math.abs(Math.sin(t * 5)), s = paper() + bgC("#f3e6d8");
@@ -52,15 +36,23 @@ shot(3, camMove([320, 530, 1.0], [320, 500, 1.05]), function (u, d, t) {
   return s;
 });
 function knee(x, y, s, t) { var b = 5 * Math.sin(t * 2); return G(x, y, s, shape("M-34 -130 L-28 -50 C-54 -40 -54 -6 -26 -8 L26 -8 C54 -6 54 -40 28 -50 L34 -130 Z", BONE, true, 3.4) + shape("M-50 -4 C-60 " + f(16 + b * 0.4) + " 60 " + f(16 + b * 0.4) + " 50 -4 C40 " + f(26) + " -40 26 -50 -4 Z", GEL, false, 3) + shape("M-30 26 C-52 26 -48 58 -30 60 L-30 130 L30 130 L30 60 C48 58 52 26 30 26 Z", BONE, true, 3.4)); }
-shot(4, camMove([320, 540, 1.0], [320, 530, 1.05]), function (u, d, t) {
-  var A = nk(u, 4, "جلد"), B = nk(u, 4, "ومفاصل"), C = nk(u, 4, "وعيني"), m = nk(u, 4, "جسم", 0.6), s = room2(t);
-  s += op(m, '<ellipse cx="150" cy="560" rx="190" ry="440" fill="url(#glowW)"/>') + mama(120, 930, 1.4, t, { smile: 1, stand: 1 });
-  function dot(x, y, k) { return k > 0 ? circle(x, y, 11 + 3 * Math.sin(t * 6), GEL, false, 3.4) : ""; }
-  s += dot(218, 650, A) + dot(146, 770, B) + dot(154, 196, C);
-  s += magnL(480, 520, 118, bgC("#f4cbb0") + R(-150, -150, 300, 74, "#e3edee", 0) + R(-150, -76, 300, 34, "#eaa58b", 3) + chain(wavy(-120, 120, 0, 12, 28, t), 9, 9) + chain(wavy(-120, 120, 48, 12, 28, t + 2), 9, 9) + [0, 1, 2].map(function (i) { return dropS(-60 + i * 60, 26, 0.5, WAT); }).join(""), A, 218, 650) + tag("الجلد", 480, 655, A, OKG, 32);
-  s += magnL(480, 790, 105, bgC("#f0dcc8") + knee(0, -8, 0.72, t), B, 146, 770) + tag("المفاصل", 480, 912, B, OKG, 32);
-  s += magnL(480, 235, 118, bgC(SKINB) + G(0, 0, 1.45, eyeF(0, 0, 0.3 * Math.sin(t * 1.4), 0, 0, { ghost: 0 })), C, 154, 196) + tag("العين", 480, 370, C, OKG, 32);
-  return s;
+// الست من الأمام، والكاميرا بتزوم بجد على الجلد، وبعدين الركبة، وبعدين العين
+shot(4, camMove([320, 522, 1.0], [320, 522, 1.0]), function (u, d, t) {
+  var S = 0.285, X = 320, Y = 268, P = function (x, y) { return [X + x * S, Y + y * S]; }, sk = P(-84, 84), kn = P(-140, 1880), ey = P(70, 0), a = cue(4, "جلد"), b = cue(4, "ومفاصل"), e = cue(4, "وعيني"), SX = 320, SY = 560;
+  var c = camK(u, [[0, 320, 590, 1.0], [a - 0.75, 320, 580, 1.05], [a - 0.3, sk[0], sk[1], 9], [b - 0.08, sk[0], sk[1], 10], [b + 0.08, 312, 480, 2.0], [b + 0.27, kn[0], kn[1], 5], [e - 0.1, kn[0], kn[1], 5.5], [e + 0.05, 322, 480, 2.0], [e + 0.28, ey[0], ey[1], 17], [e + 1.1, ey[0], ey[1], 18.5]]);
+  var m = nk(u, 4, "جسم", 0.6), k = Math.pow(1 / (S * c[2]), 0.72) * 1.25;
+  var s = camG(c, SX, SY, room2(t) + E(X, Y + 2660 * S, 110, 13, "#a08a64", 0, ' opacity=".35"') + op(m * (0.75 + 0.25 * Math.sin(t * 5)), '<ellipse cx="320" cy="600" rx="230" ry="500" fill="url(#glowW)"/>') + G(X, Y, S, lwk(bodyB(t, { p: 0.2, sm: 1, gx: 0.25 * Math.sin(t * 1.3) }), k)));
+  // نقط منوّرة بتلف جوه الجسم قبل الزوم
+  if (c[2] < 1.6) for (var i = 0; i < 9; i++) { var q = P(120 * Math.sin(i * 2.1 + t), 500 + i * 230 + 40 * Math.sin(t * 2 + i)); s += op(m * (1.6 - c[2]) * 2, dropS(SX + (q[0] - c[0]) * c[2], SY + (q[1] - c[1]) * c[2], 0.5, GEL)); }
+  function win(k, inner) { k = ease(clamp(k)); if (k <= 0) return ""; var r = 232 * k; return circle(SX + 5, SY + 7, r, INK, false, 0) + '<g transform="translate(' + SX + ' ' + SY + ')">' + clipD("M" + f(-r) + " 0 A" + f(r) + " " + f(r) + " 0 1 0 " + f(r) + " 0 A" + f(r) + " " + f(r) + " 0 1 0 " + f(-r) + " 0 Z", inner) + '</g>' + circle(SX, SY, r, "none", false, 7 * k); }
+  var k1 = Math.min((u - a + 0.42) / 0.25, (b + 0.08 - u) / 0.14), k2 = Math.min((u - b - 0.15) / 0.2, (e + 0.06 - u) / 0.14), j;
+  if (k1 > 0) { var w = R(-240, -240, 480, 120, "#dfeeee", 0) + fs("M-240 -120 C-160 -136 -80 -112 0 -124 C80 -136 160 -112 240 -122 V-66 C160 -84 80 -44 0 -64 C-80 -84 -160 -44 -240 -62 Z", "#eaa58b", 4) + fs("M-240 -62 C-160 -44 -80 -84 0 -64 C80 -44 160 -84 240 -66 V150 H-240 Z", "#fbd3c0", 4) + R(-240, 150, 480, 100, "#f5d77f", 4);
+    [-6, 54, 114].forEach(function (y, r) { w += chain(wavy(-230, 230, y, 13, 36, t * 1.6 + r), 13, 12); for (j = 0; j < 6; j++) w += dropS(-190 + j * 76 + r * 14, y + 26 + 4 * Math.sin(t * 5 + j), 0.55, WAT); });
+    s += win(k1, w); }
+  if (k2 > 0) s += win(k2, bgC("#e8c9ae") + kneeB(t) + [0, 1, 2, 3].map(function (j) { return dropS(-66 + j * 44, 28 + 5 * Math.sin(t * 6 + j), 0.42, WAT); }).join(""));
+  var k3 = clamp((u - e - 0.2) / 0.3);
+  if (k3 > 0) for (j = 0; j < 8; j++) { var an = j / 8 * 6.283 + t * 0.5; s += op(k3, dropS(SX + 250 * Math.cos(an) * (1.25 - 0.25 * k3), SY + 215 * Math.sin(an) * (1.25 - 0.25 * k3), 0.85, GEL)); }
+  return s + tag("الجلد", 320, 880, k1 * 1.2, OKG, 48) + tag("المفاصل", 320, 880, k2 * 1.2, OKG, 48) + tag("العينين", 320, 880, k3 * 1.2, OKG, 48);
 });
 shot(5, camMove([320, 500, 1.0], [320, 540, 1.08]), function (u, d, t) {
   var s = paper() + bgC("#e6f0f3"), P = wavy(40, 600, 400, 40, 62, t * 0.6), n = 13, i, sp = nk(u, 5, "الإسفنجة");

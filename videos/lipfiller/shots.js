@@ -1214,37 +1214,118 @@ function mama4(x, y, s, t, o) {
   g += '<g transform="translate(0 ' + f(dy + b) + ')">' + back + u + h + '</g>' + (sit ? bb : '<g transform="translate(0 ' + f(b) + ')">' + bb + '</g>') + '<g transform="translate(0 ' + f(dy + b) + ')">' + front + '</g>';
   return '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + f(s) + ')">' + g + '</g>';
 }
+// وش الست رقم ٢ من الأمام، مرسوم من جديد بتظليل ناعم (المشهدين 0 و4)
+function lwk(s, k) { return s.replace(/stroke-width="([\d.]+)"/g, function (_, w) { return 'stroke-width="' + (w * k).toFixed(3) + '"'; }); }
+var BDEFS = '<defs><radialGradient id="bSkin" cx=".45" cy=".42" r=".68"><stop offset="0" stop-color="#fbdcc3"/><stop offset=".62" stop-color="#f4c8a8"/><stop offset="1" stop-color="#dfa27f"/></radialGradient>'
+  + '<linearGradient id="bNeck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf9170"/><stop offset=".45" stop-color="#eebb99"/><stop offset="1" stop-color="#f4c8a8"/></linearGradient>'
+  + '<linearGradient id="bHair" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f1410"/><stop offset=".3" stop-color="#4a3022"/><stop offset=".55" stop-color="#2b1d16"/><stop offset=".8" stop-color="#4a3022"/><stop offset="1" stop-color="#1f1410"/></linearGradient>'
+  + '<linearGradient id="bBl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9676f"/><stop offset=".5" stop-color="#d98b91"/><stop offset="1" stop-color="#b9676f"/></linearGradient>'
+  + '<linearGradient id="bTr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b59e75"/><stop offset=".5" stop-color="#d8c39c"/><stop offset="1" stop-color="#b59e75"/></linearGradient>'
+  + '<radialGradient id="bCheek"><stop offset="0" stop-color="#ee7f6c" stop-opacity=".5"/><stop offset="1" stop-color="#ee7f6c" stop-opacity="0"/></radialGradient>'
+  + '<radialGradient id="bShade"><stop offset="0" stop-color="#b86f50" stop-opacity=".5"/><stop offset="1" stop-color="#b86f50" stop-opacity="0"/></radialGradient>'
+  + '<radialGradient id="bLight"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
+  + '<radialGradient id="bIris"><stop offset="0" stop-color="#2a170c"/><stop offset=".5" stop-color="#8a5630"/><stop offset=".85" stop-color="#a86f3e"/><stop offset="1" stop-color="#4a2a15"/></radialGradient>'
+  + '<linearGradient id="bLipU" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8737a"/><stop offset="1" stop-color="#a9444f"/></linearGradient>'
+  + '<linearGradient id="bLipL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c75c66"/><stop offset=".55" stop-color="#e4868b"/><stop offset="1" stop-color="#bf5661"/></linearGradient>'
+  + '<radialGradient id="bIn"><stop offset="0" stop-color="#ffd9cf"/><stop offset="1" stop-color="#f0a09b"/></radialGradient>'
+  + '<radialGradient id="bGel" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#f2fdff"/><stop offset=".45" stop-color="#a4e0ec"/><stop offset="1" stop-color="#4fa9c2"/></radialGradient></defs>';
+function el(x, y, a, b, id, o) { return '<ellipse cx="' + f(x) + '" cy="' + f(y) + '" rx="' + f(a) + '" ry="' + f(b) + '" fill="url(#' + id + ')"' + (o != null ? ' opacity="' + f(o) + '"' : "") + '/>'; }
+function fp(d, c, o) { return '<path d="' + d + '" fill="' + c + '"' + (o != null ? ' opacity="' + o + '"' : "") + '/>'; }
+function fs(d, c, w, col) { return '<path d="' + d + '" fill="' + c + '" stroke="' + (col || INK) + '" stroke-width="' + w + '" stroke-linejoin="round"/>'; }
+// الشفايف: p امتلاء، see شفافية، gel كمية الفيلر جوه (الأبعاد حوالين مركز الشفايف)
+function lipsB(p, see, gel, t) {
+  var W = 60 + 5 * p, U = 19 + 13 * p, L = 24 + 17 * p, s = "", i;
+  var mid = "C" + f(-W * 0.6) + " 1 " + f(-W * 0.3) + " -4 -14 -1 C-6 1 -4 4 0 4 C4 4 6 1 14 -1 C" + f(W * 0.3) + " -4 " + f(W * 0.6) + " 1 " + f(W) + " 0";
+  var dim = "C" + f(W * 0.6) + " 1 " + f(W * 0.3) + " -4 14 -1 C6 1 4 4 0 4 C-4 4 -6 1 -14 -1 C" + f(-W * 0.3) + " -4 " + f(-W * 0.6) + " 1 " + f(-W) + " 0";
+  var top = "C" + f(-W * 0.72) + " " + f(-U * 0.5) + " " + f(-W * 0.42) + " " + f(-U) + " -15 " + f(-U) + " C-8 " + f(-U) + " -5 " + f(-U * 0.78) + " 0 " + f(-U * 0.76) + " C5 " + f(-U * 0.78) + " 8 " + f(-U) + " 15 " + f(-U) + " C" + f(W * 0.42) + " " + f(-U) + " " + f(W * 0.72) + " " + f(-U * 0.5) + " " + f(W) + " 0";
+  var dU = "M" + f(-W) + " 0 " + top + " " + dim + " Z", dL = "M" + f(-W) + " 0 " + mid + " C" + f(W * 0.74) + " " + f(L * 0.7) + " " + f(W * 0.4) + " " + f(L * 1.06) + " 0 " + f(L * 1.06) + " C" + f(-W * 0.4) + " " + f(L * 1.06) + " " + f(-W * 0.74) + " " + f(L * 0.7) + " " + f(-W) + " 0 Z";
+  s += el(0, L * 1.06 + 9, 40, 11, "bShade", 0.75) + fs(dU, "url(#bLipU)", 1.5, "#7d2f38") + fs(dL, "url(#bLipL)", 1.5, "#7d2f38");
+  var cr = ""; for (i = -3; i <= 3; i++) if (i) cr += P_("M" + i * 10 + " 6 q" + f(i * 0.9) + " " + f(L * 0.3) + " " + f(i * 0.4) + " " + f(L * 0.62) + " M" + i * 10 + " -5 q" + f(i * 0.6) + " " + f(-U * 0.25) + " " + f(-i * 0.4) + " " + f(-U * 0.5), "#9a3a45", 0.8);
+  s += op(0.35 * (1 - see), cr);
+  if (see > 0) {
+    var g = '<rect x="-80" y="-50" width="160" height="110" fill="url(#bIn)" opacity=".8"/>', v = "";
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (q) { var Y = q[1] < 0 ? -U * 0.4 : L * 0.45; v += P_("M" + q[0] * W * 0.95 + " " + q[1] * 1.5 + " C" + q[0] * 44 + " " + f(Y * 0.5) + " " + q[0] * 26 + " " + f(Y * 1.1) + " 0 " + f(Y * 0.8) + " M" + q[0] * 38 + " " + f(Y * 0.72) + " q" + -q[0] * 6 + " " + f(Y * 0.7) + " " + -q[0] * 14 + " " + f(Y * 0.8) + " M" + q[0] * 22 + " " + f(Y * 0.96) + " q" + -q[0] * 5 + " " + f(Y * 0.5) + " " + -q[0] * 13 + " " + f(Y * 0.5), "#d5483f", 1.5); });
+    g += op(0.75, v);
+    if (gel > 0) {
+      var bl = function (d, k, hx, hy) { return '<path d="' + d + '" fill="url(#bGel)" fill-opacity=".92" stroke="#3f93a8" stroke-width="1.1" transform="translate(' + f(hx) + ' ' + f(hy) + ') scale(' + f(k) + ') translate(' + f(-hx) + ' ' + f(-hy) + ')"/>'; };
+      var w = 1.2 * Math.sin(t * 3), kU = ease(clamp(gel * 1.9)), kV = ease(clamp(gel * 1.9 - 0.35)), kL = ease(clamp(gel * 1.7 - 0.45));
+      [[1, kU], [-1, kV]].forEach(function (q) { if (q[1] <= 0) return; var m = q[0], X = function (x) { return f(m * x); }; g += bl("M" + X(7) + " " + f(-U * 0.44) + " C" + X(8) + " " + f(-U * 0.86 + w * 0.4) + " " + X(24) + " " + f(-U * 0.92) + " " + X(34) + " " + f(-U * 0.7) + " C" + X(44) + " " + f(-U * 0.5) + " " + X(51 + w) + " " + f(-U * 0.3) + " " + X(46) + " " + f(-U * 0.22) + " C" + X(34) + " " + f(-U * 0.16) + " " + X(8) + " " + f(-U * 0.2) + " " + X(7) + " " + f(-U * 0.44) + " Z", q[1], m * 27, -U * 0.5) + op(q[1], el(m * 24, -U * 0.68, 9, U * 0.09, "bLight")); });
+      if (kL > 0) g += bl("M-46 " + f(L * 0.26) + " C-30 " + f(L * 0.16) + " 30 " + f(L * 0.16) + " 46 " + f(L * 0.26) + " C" + f(50 + w) + " " + f(L * 0.4) + " 30 " + f(L * 0.84) + " 0 " + f(L * 0.86 + w * 0.5) + " C-30 " + f(L * 0.84) + " " + f(-50 - w) + " " + f(L * 0.4) + " -46 " + f(L * 0.26) + " Z", kL, 0, L * 0.5) + op(kL, el(-12, L * 0.38, 20, L * 0.08, "bLight"));
+    }
+    s += op(see, clipD(dU, g) + clipD(dL, g)) + op(see, '<path d="' + dU + '" fill="none" stroke="#b34d58" stroke-width="2.6"/><path d="' + dL + '" fill="none" stroke="#b34d58" stroke-width="2.6"/>');
+  }
+  s += P_("M" + f(-W) + " 0 " + mid, "#6b242d", 2);
+  return s + el(-4, L * 0.6, 24, L * 0.17, "bLight", 1 - 0.55 * see) + el(-15, -U * 0.72, 9, 2.6, "bLight", 0.8) + el(15, -U * 0.72, 9, 2.6, "bLight", 0.8);
+}
+function eyeB(d, gx, gy, bl) {   // d = ‎-1 شمال، 1 يمين
+  var E_ = "M-40 7 C-28 -17 10 -25 42 -7 C28 15 -16 20 -40 7 Z", s = "", x = gx * 9 * d, y = gy * 5 - 3;
+  s += el(0, -18, 50, 20, "bShade", 0.45);
+  if (bl > 0.5) return '<g transform="scale(' + d + ' 1)">' + s + fp("M-40 7 C-28 -17 10 -25 42 -7 C28 15 -16 20 -40 7 Z", "#efbf9f") + P_("M-40 7 C-20 20 24 16 44 -6", "#1c1210", 4.4) + '</g>';
+  s += clipD(E_, '<rect x="-50" y="-34" width="100" height="64" fill="#fffaf4"/><circle cx="' + f(x) + '" cy="' + f(y) + '" r="18.5" fill="url(#bIris)" stroke="#3a2010" stroke-width="1.4"/><circle cx="' + f(x) + '" cy="' + f(y) + '" r="7.6" fill="#120b08"/><circle cx="' + f(x + 6 * d) + '" cy="' + f(y - 6) + '" r="4.4" fill="#fff"/><circle cx="' + f(x - 6 * d) + '" cy="' + f(y + 6) + '" r="2" fill="#fff" opacity=".8"/>' + fp("M-50 -34 H50 V-6 C20 -20 -20 -16 -42 8 Z", "#6b3b28", 0.28)) + circle(-37, 6, 2.6, "#e79a8c", false, 0);
+  s += fp("M-42 9 C-30 -20 10 -30 42 -10 C48 -9 54 -14 58 -20 C56 -8 50 -1 42 -3 C12 -19 -22 -12 -42 9 Z", "#1c1210") + P_("M30 -15 q8 -6 11 -14 M18 -20 q5 -7 6 -14 M5 -22 q2 -7 1 -13 M-9 -20 q-1 -6 -4 -11", "#1c1210", 1.8) + P_("M-30 12 C-10 20 20 17 40 -3", "#a56a50", 1.3) + P_("M-34 -9 C-18 -31 16 -37 44 -21", "#b87b5d", 1.7);
+  s += fp("M-38 -45 C-16 -56 18 -60 54 -36 C22 -51 -8 -47 -36 -38 C-41 -38 -42 -43 -38 -45 Z", "#3b261b");
+  return '<g transform="scale(' + d + ' 1)">' + s + '</g>';
+}
+function headB(t, o) {
+  o = o || {}; var s = "", bl = Math.sin(t * 1.3 + 0.6) > 0.992 ? 1 : 0, sw = 3 * Math.sin(t * 1.4);
+  [-1, 1].forEach(function (d) { s += el(d * 152, 116, 6, 6, "bLight") + circle(d * 151, 62, 8.5, "#fdf8ee", false, 1.4) + circle(d * 151 - 2.5, 59, 2.6, "#fff", false, 0); });
+  s += fs("M0 -205 C-108 -205 -152 -120 -148 -30 C-146 40 -138 96 -108 150 C-80 198 -36 236 0 236 C36 236 80 198 108 150 C138 96 146 40 148 -30 C152 -120 108 -205 0 -205 Z", "url(#bSkin)", 2, "#8a5136");
+  s += el(-86, 82, 46, 34, "bCheek") + el(86, 82, 46, 34, "bCheek") + el(0, 222, 46, 20, "bShade", 0.35) + el(0, -90, 70, 50, "bLight", 0.35);
+  s += el(-24, 18, 11, 48, "bShade", 0.4) + el(24, 18, 11, 48, "bShade", 0.4) + el(0, 34, 9, 44, "bLight", 0.7) + el(0, 82, 26, 10, "bShade", 0.6) + el(1, 66, 11, 8, "bLight", 0.9);
+  s += P_("M-23 74 C-29 66 -26 56 -19 55 M23 74 C29 66 26 56 19 55", "#a7654a", 1.8) + P_("M-9 82 C-4 86 4 86 9 82", "#a7654a", 1.7) + fp("M-20 77 C-16 71 -8 74 -8 80 C-12 83 -18 82 -20 77 Z M20 77 C16 71 8 74 8 80 C12 83 18 82 20 77 Z", "#7d4330");
+  s += el(-5, 104, 3.5, 13, "bShade", 0.7) + el(5, 104, 3.5, 13, "bShade", 0.7);
+  s += G(-70, 0, 1, eyeB(-1, o.gx || 0, o.gy || 0, bl)) + G(70, 0, 1, eyeB(1, o.gx || 0, o.gy || 0, bl)) + G(0, 146, 1, lipsB(o.p || 0, o.see || 0, o.gel || 0, t));
+  if (o.sm) s += P_("M-60 146 q-7 -2 -10 -9 M60 146 q7 -2 10 -9", "#7d2f38", 2.4) + P_("M-78 128 q-7 12 -2 24 M78 128 q7 12 2 24", "#c98d6b", 1.8);
+  // مقدمة الشعر: فرق في الجنب ونازل ناعم على الجنبين
+  s += fs("M34 -218 C-70 -244 -172 -190 -172 -50 C-174 60 " + f(-186 + sw) + " 190 " + f(-190 + sw) + " 330 C-170 350 -146 340 -136 312 C-150 220 -138 130 -146 50 C-146 -20 -128 -70 -92 -104 C-50 -140 10 -160 34 -218 Z", "url(#bHair)", 2, "#140d0a");
+  s += fs("M34 -218 C120 -230 176 -170 172 -50 C174 60 " + f(186 + sw) + " 190 " + f(190 + sw) + " 330 C170 350 146 340 136 312 C150 220 138 130 146 50 C146 -30 128 -96 92 -136 C72 -158 44 -180 34 -218 Z", "url(#bHair)", 2, "#140d0a");
+  s += op(0.6, P_("M20 -210 C-60 -200 -140 -140 -152 -30 C-158 80 " + f(-168 + sw) + " 200 " + f(-168 + sw) + " 310 M4 -196 C-50 -178 -112 -130 -134 -60 M48 -208 C110 -200 154 -130 158 -30 C162 80 " + f(168 + sw) + " 200 " + f(168 + sw) + " 310", "#8a5f42", 2.2));
+  return s;
+}
+// الجزء العلوي: شعر ورا + رقبة + بلوزة
+function bustB(t, o) {
+  var sw = 3 * Math.sin(t * 1.4), s = BDEFS;
+  s += fs("M0 -232 C-130 -238 -186 -160 -182 -30 C-184 120 " + f(-200 + sw) + " 280 " + f(-196 + sw) + " 520 L" + f(196 + sw) + " 520 C" + f(200 + sw) + " 280 184 120 182 -30 C186 -160 130 -238 0 -232 Z", "url(#bHair)", 2, "#140d0a");
+  s += fs("M-56 170 L-60 300 C-90 340 -150 350 -190 370 L0 500 L190 370 C150 350 90 340 60 300 L56 170 Z", "url(#bNeck)", 2, "#8a5136");
+  s += fs("M-64 312 C-120 344 -210 352 -248 400 C-262 450 -214 640 -206 740 C-206 800 -226 850 -236 900 L236 900 C226 850 206 800 206 740 C214 640 262 450 248 400 C210 352 120 344 64 312 C50 370 22 410 0 432 C-22 410 -50 370 -64 312 Z", "url(#bBl)", 2.2, "#5e2f34");
+  s += fs("M-64 312 L-100 334 L-42 430 L0 474 L0 432 C-24 408 -52 368 -64 312 Z M64 312 L100 334 L42 430 L0 474 L0 432 C24 408 52 368 64 312 Z", "#a85c64", 1.8, "#5e2f34") + P_("M-24 318 C-40 312 -60 316 -78 330 M24 318 C40 312 60 316 78 330", "#b87b5d", 1.8) + P_("M0 474 V880", "#a85c64", 2) + [540, 640, 740, 840].map(function (y) { return circle(0, y, 6, "#f3dcd6", false, 1.4); }).join("");
+  return s + (o && o.mid || "") + headB(t, o);
+}
+// الجسم كامل من الأمام
+function bodyB(t, o) {
+  var s = BDEFS, a = 8 * Math.sin(t * 1.6);
+  s += fs("M-150 2560 C-190 2600 -196 2650 -150 2656 H-64 C-40 2650 -44 2600 -62 2560 Z M150 2560 C190 2600 196 2650 150 2656 H64 C40 2650 44 2600 62 2560 Z", "#f4efe4", 2.2);
+  s += fs("M-226 860 C-256 1040 -262 1240 -250 1420 L-226 2570 H-40 L-8 1300 H8 L40 2570 H226 L250 1420 C262 1240 256 1040 226 860 Z", "url(#bTr)", 2.4, "#6b5836") + P_("M0 900 V1290 M-140 1300 L-134 2500 M140 1300 L134 2500 M-216 960 q40 60 10 130 M216 960 q-40 60 -10 130", "#a18a60", 2.2);
+  [-1, 1].forEach(function (d) { s += '<g transform="scale(' + d + ' 1)">' + fs("M264 1180 C262 1230 254 1276 262 1310 C270 1346 300 1346 312 1316 C326 1280 322 1230 316 1180 Z", "url(#bSkin)", 2, "#8a5136") + P_("M276 1330 V1284 M291 1336 V1284", "#b87b5d", 1.8) + fs("M206 372 C262 390 286 440 296 540 C312 760 " + f(326 + a) + " 980 " + f(326 + a * 0.6) + " 1192 L252 1192 C246 1000 236 820 214 640 Z", "url(#bBl)", 2.2, "#5e2f34") + P_("M253 1168 H" + f(326 + a * 0.6), "#a85c64", 3) + '</g>'; });
+  return s + bustB(t, o);
+}
+// كاميرا بمحطات: [ثانية، س، ص، زوم]
+function camK(u, K) { var i = 0; while (i < K.length - 2 && u > K[i + 1][0]) i++; var a = K[i], b = K[i + 1], k = ease(clamp((u - a[0]) / (b[0] - a[0]))), z = Math.exp(lerp(Math.log(a[3]), Math.log(b[3]), k)), w = Math.abs(a[3] - b[3]) < 0.3 ? k : 1 - (1 / z - 1 / b[3]) / (1 / a[3] - 1 / b[3]); return [lerp(a[1], b[1], w), lerp(a[2], b[2], w), z]; }
+function camG(c, sx, sy, inner) { return '<g transform="translate(' + f(sx) + ' ' + f(sy) + ') scale(' + c[2].toFixed(4) + ') translate(' + (-c[0]).toFixed(3) + ' ' + (-c[1]).toFixed(3) + ')">' + inner + '</g>'; }
+// العيادة: حيطة ناعمة ورف وشباك
+function clinicB() { return bgC("#d5e6e4") + R(-600, 740, 1840, 900, "#c3d8d6", 0) + line(-600, 740, 1240, 740, "#93b0ad", 3) + R(20, 190, 130, 180, "#eef7fa", 3, 8) + line(85, 190, 85, 370, INK, 2) + R(500, 230, 120, 96, "#fbf6ea", 3, 8) + R(548, 246, 24, 64, "#e25a4b", 0, 3) + R(528, 266, 64, 24, "#e25a4b", 0, 3); }
+// ركبة من جوه: عضمتين بغضروف، وبينهم السايل
+function kneeB(t) {
+  var b = 5 * Math.sin(t * 5), s = fs("M-122 -70 C-150 -20 -150 50 -118 96 C-60 124 60 124 118 96 C150 50 150 -20 122 -70 C60 -96 -60 -96 -122 -70 Z", "#e79a8c", 4) + fs("M-108 " + f(-18 + b) + " C-122 10 -118 50 -100 66 C-50 80 50 80 100 66 C118 50 122 10 108 " + f(-18 + b) + " Z", "url(#bGel)", 3.4, "#3f93a8");
+  s += fs("M-46 -260 L-52 -120 C-104 -108 -120 -58 -98 -18 C-76 14 -26 12 0 -14 C26 12 76 14 98 -18 C120 -58 104 -108 52 -120 L46 -260 Z", "#fbf3e2", 4) + P_("M-98 -18 C-76 14 -26 12 0 -14 C26 12 76 14 98 -18", "#8fc3d6", 10) + el(-30, -170, 14, 70, "bLight");
+  s += fs("M-104 62 C-60 46 -20 52 0 44 C20 52 60 46 104 62 C112 92 70 110 54 128 L46 260 H-46 L-54 128 C-70 110 -112 92 -104 62 Z", "#fbf3e2", 4) + P_("M-100 62 C-60 46 -20 52 0 44 C20 52 60 46 100 62", "#8fc3d6", 10);
+  return s;
+}
 // إيه اللي بيحصل جوه الشفايف بعد الفيلر: مشهد لكل سطر (0 لـ23). العالم 640×1045، والكاميرا [x, y, zoom] ونصها (320, 522).
 var OKG = "#6b8f3c";
 function txtO(s, x, y, z, col) { return '<g stroke="#f8f2e4" stroke-width="12" stroke-linejoin="round" paint-order="stroke">' + T(s, x, y, z, col, 900) + '</g>'; }
 function face(t, o, y, s) { return bathBg(t) + mirror(t, wF(320, y || 470, s || 1.0, t, o)); }
 
-// لقطة قريبة على الشفايف: الإبرة بتدخل، والشفة بتبقى شفافة ويبان الفيلر بيتملي جوه
-function closeUp(t, p, see, gel, o) {
-  o = o || {}; var s = bgC("#bcd3d1"), sw = 5 * Math.sin(t * 1.5), Y = 520, S = 1.12, i;
-  s += shape("M-60 -300 H700 V1300 H-60 Z", HR3, true, 0) + P_("M10 -20 C-6 300 " + f(6 + sw) + " 700 -4 1100 M44 -20 C22 300 " + f(40 + sw) + " 800 26 1100 M630 -20 C646 300 " + f(634 - sw) + " 700 644 1100 M598 -20 C620 300 " + f(600 - sw) + " 800 614 1100", HR3L, 5);
-  s += shape("M168 700 L160 1200 H480 L472 700 Z", SKINS, true, 4) + shape("M160 1010 L60 1060 L40 1300 H600 L580 1060 L480 1010 C440 1060 200 1060 160 1010 Z", SW3, true, 4);
-  s += shape("M36 -300 C20 100 44 420 104 610 C160 770 240 880 320 880 C400 880 480 770 536 610 C596 420 620 100 604 -300 Z", SKINB, false, 5);
-  s += '<path d="M604 -300 C620 100 596 420 536 610 C480 770 400 880 320 880 C430 820 520 560 520 -300 Z" fill="#dc9f7b" opacity=".3"/><ellipse cx="120" cy="300" rx="80" ry="56" fill="#ee8f7c" opacity=".3"/><ellipse cx="520" cy="300" rx="80" ry="56" fill="#ee8f7c" opacity=".3"/>';
-  // المناخير وخط النص والدقن
-  s += P_("M288 -40 C280 100 226 170 236 226 C246 268 290 256 300 268 C312 280 330 280 342 268 C352 256 394 268 404 226 C412 180 372 140 362 100", INK, 6) + P_("M262 244 q18 -22 40 2 M378 244 q-18 -22 -40 2", INK, 5) + P_("M302 316 C300 350 298 380 296 400 M338 316 C340 350 342 380 344 400", "#c98d6b", 5) + P_("M262 742 q58 26 116 0", "#c98d6b", 5);
-  s += lipsF(320, Y, S, { p: p, c: -6, sw: 5 });
-  if (see > 0) { var D = lipsD(p, -6, 0), n = "", g = Math.max(0.01, gel);
-    n += '<path d="' + D.u + ' ' + D.l + '" fill="#f9d3ae"/>';
-    for (i = -3; i <= 3; i++) n += P_("M-220 " + f(i * 9 - D.hu * 0.42) + " C-120 " + f(i * 12 - D.hu * 0.62) + " 120 " + f(i * 12 - D.hu * 0.62) + " 220 " + f(i * 9 - D.hu * 0.42) + " M-220 " + f(i * 9 + D.hl * 0.5) + " C-120 " + f(i * 14 + D.hl * 0.72) + " 120 " + f(i * 14 + D.hl * 0.72) + " 220 " + f(i * 9 + D.hl * 0.5), "#e39a86", 4);
-    [[[-226, -4], [-150, -20], [-70, -26], [0, -20], [80, -26], [150, -20], [226, -4]], [[-226, 4], [-140, 34], [-50, 40], [40, 36], [140, 34], [226, 4]]].forEach(function (P) { n += P_(smooth(P), INK, 13) + P_(smooth(P), "#d8483c", 9) + flow(P, t, 9, "#f6b0a4", 0.3, 3.4); });
-    if (gel > 0) n += G(96, -D.hu * 0.6, 1, '<g transform="scale(' + f(1.9 * g) + ' ' + f(0.95 * g) + ')">' + gelB(0, 0, 40, t) + '</g>') + G(-96, -D.hu * 0.6, 1, '<g transform="scale(' + f(1.9 * clamp(g * 1.6 - 0.6)) + ' ' + f(0.95 * clamp(g * 1.6 - 0.6)) + ')">' + gelB(0, 0, 40, t + 2) + '</g>') + G(0, D.hl * 0.78, 1, '<g transform="scale(' + f(2.7 * clamp(g * 1.5 - 0.5)) + ' ' + f(clamp(g * 1.5 - 0.5)) + ')">' + gelB(0, 0, 42, t + 4) + '</g>');
-    n += '<path d="' + D.u + '" fill="none" stroke="' + LIPC + '" stroke-width="24"/><path d="' + D.l + '" fill="none" stroke="' + LIPC + '" stroke-width="24"/>';
-    s += op(see, G(320, Y, S, clipD(D.u + " " + D.l, n) + '<path d="' + D.u + ' ' + D.l + '" fill="none" stroke="' + INK + '" stroke-width="5"/>')); }
-  return s;
-}
-shot(0, camMove([320, 500, 1.0], [320, 530, 1.16]), function (u, d, t) {
-  var see = clamp(nk(u, 0, "جوه", 0.4)), inn = ease(nk(u, 0, "لما", 0.45)), gel = ease(clamp(nk(u, 0, "تحقنيها", 0.9))), p = lerp(0.3, 1.2, gel);
-  var hu = lipsD(p, 0, 0).hu, tx = 320 + 118 * 1.12, ty = 520 - hu * 0.66 * 1.12, away = 80 * (1 - inn) + 4 * Math.sin(t * 3) * (1 - inn);
-  var s = closeUp(t, p, see, gel);
-  if (gel > 0.3) [-1, 1].forEach(function (m) { s += op((gel - 0.3) * 2, P_("M" + (320 + m * 150) + " " + f(372 - 12 * Math.sin(t * 8)) + " l" + m * 20 + " -34 M" + (320 + m * 168) + " " + f(672 + 12 * Math.sin(t * 8)) + " l" + m * 24 + " 30", ORANGE, 9)); });
-  s += syG(tx + away * 0.5, ty - away * 0.86, 0.95, 28, 0.7 * gel, { glove: 1 });
-  return s + qMark(130, 800, nk(u, 0, "إيه"), t, 1.15);
+// الست في العيادة، والكاميرا بتزوم على شفايفها، والشفة بتشف ويبان الفيلر بيتملي جوه
+shot(0, camMove([320, 522, 1.0], [320, 522, 1.0]), function (u, d, t) {
+  var F = [320, 500], S = 1.08, L = [F[0], F[1] + 146 * S];
+  var c = camK(u, [[0, 320, 560, 1.0], [0.9, 320, 566, 1.06], [2.0, L[0], L[1] - 4, 3.3], [3.8, L[0], L[1] - 2, 3.75]]);
+  var see = ease(clamp((u - cue(0, "جوه") - 0.1) / 0.5)), inn = ease(clamp((u - cue(0, "شفايف")) / 0.4)), gel = ease(clamp((u - cue(0, "لما") + 0.05) / 1.05)), p = lerp(0.1, 1.15, gel);
+  var k = Math.pow(1 / (S * c[2]), 0.6) * 1.15, SX = 320, SY = 560;
+  var s = camG(c, SX, SY, clinicB() + G(F[0], F[1], S, lwk(bustB(t, { p: p, see: see, gel: gel, gy: 0.1, gx: 0.15 * Math.sin(t) }), k)));
+  var tx = SX + (F[0] + 27 * S - c[0]) * c[2], ty = SY + (F[1] + (146 - (19 + 13 * p) * 0.55) * S - c[1]) * c[2], aw = 1 - inn;
+  s += syG(tx + aw * 120 + 3 * Math.sin(t * 3) * aw, ty + aw * (c[2] < 2 ? 20 : lerp(20, -70, clamp((c[2] - 2) / 1.2))), 0.86, 26, 0.75 * gel, { glove: 1 });
+  return s + qMark(112, 860, nk(u, 0, "إيه"), t, 1.1) + tag("الفيلر", 320, 890, nk(u, 0, "بالفيلر"), OKG, 44);
 });
 shot(1, camMove([320, 540, 1.0], [320, 530, 1.06]), function (u, d, t) {
   var k = ease((u - 0.1) / 1.0), pm = Math.abs(Math.sin(t * 5)), s = paper() + bgC("#f3e6d8");
@@ -1268,15 +1349,23 @@ shot(3, camMove([320, 530, 1.0], [320, 500, 1.05]), function (u, d, t) {
   return s;
 });
 function knee(x, y, s, t) { var b = 5 * Math.sin(t * 2); return G(x, y, s, shape("M-34 -130 L-28 -50 C-54 -40 -54 -6 -26 -8 L26 -8 C54 -6 54 -40 28 -50 L34 -130 Z", BONE, true, 3.4) + shape("M-50 -4 C-60 " + f(16 + b * 0.4) + " 60 " + f(16 + b * 0.4) + " 50 -4 C40 " + f(26) + " -40 26 -50 -4 Z", GEL, false, 3) + shape("M-30 26 C-52 26 -48 58 -30 60 L-30 130 L30 130 L30 60 C48 58 52 26 30 26 Z", BONE, true, 3.4)); }
-shot(4, camMove([320, 540, 1.0], [320, 530, 1.05]), function (u, d, t) {
-  var A = nk(u, 4, "جلد"), B = nk(u, 4, "ومفاصل"), C = nk(u, 4, "وعيني"), m = nk(u, 4, "جسم", 0.6), s = room2(t);
-  s += op(m, '<ellipse cx="150" cy="560" rx="190" ry="440" fill="url(#glowW)"/>') + mama(120, 930, 1.4, t, { smile: 1, stand: 1 });
-  function dot(x, y, k) { return k > 0 ? circle(x, y, 11 + 3 * Math.sin(t * 6), GEL, false, 3.4) : ""; }
-  s += dot(218, 650, A) + dot(146, 770, B) + dot(154, 196, C);
-  s += magnL(480, 520, 118, bgC("#f4cbb0") + R(-150, -150, 300, 74, "#e3edee", 0) + R(-150, -76, 300, 34, "#eaa58b", 3) + chain(wavy(-120, 120, 0, 12, 28, t), 9, 9) + chain(wavy(-120, 120, 48, 12, 28, t + 2), 9, 9) + [0, 1, 2].map(function (i) { return dropS(-60 + i * 60, 26, 0.5, WAT); }).join(""), A, 218, 650) + tag("الجلد", 480, 655, A, OKG, 32);
-  s += magnL(480, 790, 105, bgC("#f0dcc8") + knee(0, -8, 0.72, t), B, 146, 770) + tag("المفاصل", 480, 912, B, OKG, 32);
-  s += magnL(480, 235, 118, bgC(SKINB) + G(0, 0, 1.45, eyeF(0, 0, 0.3 * Math.sin(t * 1.4), 0, 0, { ghost: 0 })), C, 154, 196) + tag("العين", 480, 370, C, OKG, 32);
-  return s;
+// الست من الأمام، والكاميرا بتزوم بجد على الجلد، وبعدين الركبة، وبعدين العين
+shot(4, camMove([320, 522, 1.0], [320, 522, 1.0]), function (u, d, t) {
+  var S = 0.285, X = 320, Y = 268, P = function (x, y) { return [X + x * S, Y + y * S]; }, sk = P(-84, 84), kn = P(-140, 1880), ey = P(70, 0), a = cue(4, "جلد"), b = cue(4, "ومفاصل"), e = cue(4, "وعيني"), SX = 320, SY = 560;
+  var c = camK(u, [[0, 320, 590, 1.0], [a - 0.75, 320, 580, 1.05], [a - 0.3, sk[0], sk[1], 9], [b - 0.08, sk[0], sk[1], 10], [b + 0.08, 312, 480, 2.0], [b + 0.27, kn[0], kn[1], 5], [e - 0.1, kn[0], kn[1], 5.5], [e + 0.05, 322, 480, 2.0], [e + 0.28, ey[0], ey[1], 17], [e + 1.1, ey[0], ey[1], 18.5]]);
+  var m = nk(u, 4, "جسم", 0.6), k = Math.pow(1 / (S * c[2]), 0.72) * 1.25;
+  var s = camG(c, SX, SY, room2(t) + E(X, Y + 2660 * S, 110, 13, "#a08a64", 0, ' opacity=".35"') + op(m * (0.75 + 0.25 * Math.sin(t * 5)), '<ellipse cx="320" cy="600" rx="230" ry="500" fill="url(#glowW)"/>') + G(X, Y, S, lwk(bodyB(t, { p: 0.2, sm: 1, gx: 0.25 * Math.sin(t * 1.3) }), k)));
+  // نقط منوّرة بتلف جوه الجسم قبل الزوم
+  if (c[2] < 1.6) for (var i = 0; i < 9; i++) { var q = P(120 * Math.sin(i * 2.1 + t), 500 + i * 230 + 40 * Math.sin(t * 2 + i)); s += op(m * (1.6 - c[2]) * 2, dropS(SX + (q[0] - c[0]) * c[2], SY + (q[1] - c[1]) * c[2], 0.5, GEL)); }
+  function win(k, inner) { k = ease(clamp(k)); if (k <= 0) return ""; var r = 232 * k; return circle(SX + 5, SY + 7, r, INK, false, 0) + '<g transform="translate(' + SX + ' ' + SY + ')">' + clipD("M" + f(-r) + " 0 A" + f(r) + " " + f(r) + " 0 1 0 " + f(r) + " 0 A" + f(r) + " " + f(r) + " 0 1 0 " + f(-r) + " 0 Z", inner) + '</g>' + circle(SX, SY, r, "none", false, 7 * k); }
+  var k1 = Math.min((u - a + 0.42) / 0.25, (b + 0.08 - u) / 0.14), k2 = Math.min((u - b - 0.15) / 0.2, (e + 0.06 - u) / 0.14), j;
+  if (k1 > 0) { var w = R(-240, -240, 480, 120, "#dfeeee", 0) + fs("M-240 -120 C-160 -136 -80 -112 0 -124 C80 -136 160 -112 240 -122 V-66 C160 -84 80 -44 0 -64 C-80 -84 -160 -44 -240 -62 Z", "#eaa58b", 4) + fs("M-240 -62 C-160 -44 -80 -84 0 -64 C80 -44 160 -84 240 -66 V150 H-240 Z", "#fbd3c0", 4) + R(-240, 150, 480, 100, "#f5d77f", 4);
+    [-6, 54, 114].forEach(function (y, r) { w += chain(wavy(-230, 230, y, 13, 36, t * 1.6 + r), 13, 12); for (j = 0; j < 6; j++) w += dropS(-190 + j * 76 + r * 14, y + 26 + 4 * Math.sin(t * 5 + j), 0.55, WAT); });
+    s += win(k1, w); }
+  if (k2 > 0) s += win(k2, bgC("#e8c9ae") + kneeB(t) + [0, 1, 2, 3].map(function (j) { return dropS(-66 + j * 44, 28 + 5 * Math.sin(t * 6 + j), 0.42, WAT); }).join(""));
+  var k3 = clamp((u - e - 0.2) / 0.3);
+  if (k3 > 0) for (j = 0; j < 8; j++) { var an = j / 8 * 6.283 + t * 0.5; s += op(k3, dropS(SX + 250 * Math.cos(an) * (1.25 - 0.25 * k3), SY + 215 * Math.sin(an) * (1.25 - 0.25 * k3), 0.85, GEL)); }
+  return s + tag("الجلد", 320, 880, k1 * 1.2, OKG, 48) + tag("المفاصل", 320, 880, k2 * 1.2, OKG, 48) + tag("العينين", 320, 880, k3 * 1.2, OKG, 48);
 });
 shot(5, camMove([320, 500, 1.0], [320, 540, 1.08]), function (u, d, t) {
   var s = paper() + bgC("#e6f0f3"), P = wavy(40, 600, 400, 40, 62, t * 0.6), n = 13, i, sp = nk(u, 5, "الإسفنجة");
