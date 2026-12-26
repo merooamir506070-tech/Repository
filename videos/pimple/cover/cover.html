@@ -1,0 +1,40 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- غلاف استايل ٢: فوق كريمي العصر بالضوافر، تحت كحلي لزقة الحبوب -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#24304a}
+svg{position:absolute;inset:0}
+.lt{position:absolute;top:16px;right:16px;font:900 26px/1.3 "Noto Sans Arabic";color:#2a2622;background:#f8f2e4;border:2.4px solid #2a2622;border-radius:24px;padding:0 14px 4px}
+.lb{position:absolute;bottom:18px;left:16px;font:900 26px/1.3 "Noto Sans Arabic";color:#fff;background:#24304a;border:2.4px solid #fff;border-radius:24px;padding:0 14px 4px}
+.mid{position:absolute;top:296px;left:0;right:0;text-align:center}.mid span{display:inline-block;background:#c4532c;color:#fff;font:900 24px/1.4 "Noto Sans Arabic";padding:2px 16px 6px;border-radius:6px;border:3px solid #fff;box-shadow:3px 4px 0 #2a2622}
+</style></head><body><div class="c">
+<svg viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+<clipPath id="ct"><rect x="0" y="0" width="360" height="320"/></clipPath><clipPath id="cb"><rect x="0" y="320" width="360" height="320"/></clipPath>
+</defs><g id="g"></g></svg>
+<div class="lt">بضوافرك؟ ✗</div>
+<div class="lb">سيبيها تهدى ✓</div>
+<div class="mid"><span>إياكي تعصري الحباية!</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:24},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var RED2 = "#d8382c", t = 1.75, up = "", dn = "", i;
+up += '<rect width="360" height="320" fill="#f6e7c8"/><rect width="360" height="320" fill="url(#hatch)" opacity=".5"/><circle cx="165" cy="190" r="190" fill="url(#glowO)" opacity=".28"/>';
+
+var S1 = 1.0, X1 = 128, Y1 = 128, p1 = FP(X1, Y1, S1);
+up += face(X1, Y1, S1, t, { mouth: "o", gx: 0.6, gy: 0.7, brow: 0.8 }, { s: 1.35 });
+up += pointH(p1[0] - 25, p1[1] + 16, 0.95, 40, 1) + pointH(p1[0] + 25, p1[1] + 16, 0.95, -40, -1);
+up += P_("M" + (p1[0] - 22) + " " + (p1[1] - 34) + " l-10 -16 M" + p1[0] + " " + (p1[1] - 40) + " v-19 M" + (p1[0] + 22) + " " + (p1[1] - 34) + " l10 -16", RED2, 5) + crossMark(52, 262, 0.72, 1);
+dn += '<rect y="320" width="360" height="320" fill="#24304a"/><rect y="320" width="360" height="320" fill="url(#hatchW)" opacity=".35"/>';
+for (i = 0; i < 16; i++) dn += circle(hash(i) * 360, 345 + hash(i + 9) * 280, 1 + hash(i + 3) * 1.6, "#fff3c8", false, 0);
+dn += '<circle cx="180" cy="490" r="185" fill="url(#glowW)" opacity=".4"/>';
+var X2 = 196, Y2 = 478, S2 = 0.62, p2 = FP(X2, Y2, S2);
+dn += gF(X2, Y2, S2, t, { mouth: "smile", gx: 0.2, lid: 0.05 });
+dn += G(p2[0], p2[1], 0.36, '<circle r="74" fill="#fbe9c8" fill-opacity=".92" stroke="' + INK + '" stroke-width="7"/><circle r="56" fill="none" stroke="#fff" stroke-width="8"/>' + circle(0, 0, 20, "#e58f7c", false, 0));
+dn += star(334, 480, 10, "#f4c542", 0) + star(322, 560, 9, "#f4c542", 20) + star(40, 400, 11, "#f4c542", 10) + star(30, 520, 8, "#f4c542", 0);
+dn += G(322, 402, 0.52, check(0, 0, 1)) + G(52, 466, 0.42, iceB(0, 0, 1, t));
+document.getElementById("g").innerHTML = '<g clip-path="url(#ct)">' + up + '</g><g clip-path="url(#cb)">' + dn + '</g><path d="M0 320 H360" stroke="#fff" stroke-width="3"/>';
+</script></body></html>
