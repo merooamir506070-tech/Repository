@@ -4,7 +4,7 @@
 svg{position:absolute;inset:0}
 .t{position:absolute;left:0;right:0;top:46px;text-align:center}
 .l1{font:900 40px/1.25 "Noto Sans Arabic";color:#2a2622}
-.l2{display:inline-block;margin-top:8px;padding:0 16px 6px;background:#c4532c;color:#fff;font:900 26px/1.35 "Noto Sans Arabic";transform:rotate(-2deg);border:2.5px solid #2a2622;box-shadow:4px 4px 0 #2a2622}
+.l2{display:inline-block;margin-top:8px;padding:0 16px 6px;background:#c4532c;color:#fff;font:900 38px/1.35 "Noto Sans Arabic";transform:rotate(-2deg);border:2.5px solid #2a2622;box-shadow:4px 4px 0 #2a2622}
 .sub{position:absolute;left:0;right:0;bottom:46px;text-align:center}.sub span{display:inline-block;background:#f8f2e4;color:#2a2622;border:2px solid #2a2622;border-radius:30px;padding:2px 18px 6px;font:800 20px "Noto Sans Arabic";box-shadow:3px 3px 0 #2a2622}
 </style></head><body><div class="c" id="c">
 <svg id="s" viewBox="0 0 360 640"><defs>
@@ -14,17 +14,18 @@ svg{position:absolute;inset:0}
 <radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
 <radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
 </defs><g id="g"></g></svg>
-<div class="t"><div class="l1">إيه اللي بيحصل</div><div class="l2">جوه شفايفك بعد الفيلر؟</div></div>
+<div class="t"><div class="l1">الفيلر بيعمل إيه</div><div class="l2">جوه شفايفك؟</div></div>
 <div class="sub"><span>مش مجرد نفخ وخلاص!</span></div>
 </div>
 <script>window.TIMING={duration:120,lines:Array.from({length:24},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
 <script src="../style/helpers.js"></script><script src="../shots.js"></script>
 <script>
 var t = 1.2, w = '<rect x="0" y="0" width="360" height="640" fill="url(#grid)"/>', CX = 30, CY = 180, CW = 300, CH = 346;
-// قطاع الشفة بالجل والإبرة في كارت، وبادج وش الست رقم ٢
-var K = 0.6, X0 = 262, Y0 = 168, c = GC(0.75);
-var sc = lipSec(t, { v: 0.75, g: 1.1, both: 1, wat: 1 }) + needle(0.75, 1, 0.45) + '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="86" fill="none" stroke="' + ORANGE + '" stroke-width="6" stroke-dasharray="15 9"/>';
-w += R(CX + 6, CY + 6, CW, CH, INK, 0, 12) + clipD("M42 180 H318 Q330 180 330 192 V514 Q330 526 318 526 H42 Q30 526 30 514 V192 Q30 180 42 180 Z", G(CX - X0 * K, CY - Y0 * K, K, sc)) + R(CX, CY, CW, CH, "none", 2.4, 12);
-w += G(278, 468, 1, circle(3, 4, 60, INK, false, 0) + clipD("M-60 0 A60 60 0 1 0 60 0 A60 60 0 1 0 -60 0 Z", '<rect x="-60" y="-60" width="120" height="120" fill="#c8dcdb"/>' + wF(0, -6, 0.215, t, { p: 1.1, c: -12 })) + circle(0, 0, 60, "none", false, 2.8));
+// وش الست قريب، الإبرة داخلة في الشفة، وعدسة مكبرة طالعة من الشفايف بتوري الفيلر جوه
+var sc = bathBg(t) + wF(0, 0, 1, t, { p: 1.15, c: -10, gy: 0.25, gx: 0.1 }) + syG(48, 146, 0.72, 62, 0.35, { glove: 1 });
+w += R(CX + 6, CY + 6, CW, CH, INK, 0, 12) + clipD("M42 180 H318 Q330 180 330 192 V514 Q330 526 318 526 H42 Q30 526 30 514 V192 Q30 180 42 180 Z", G(200, 300, 0.62, sc)) + R(CX, CY, CW, CH, "none", 2.4, 12);
+var lens = '<rect x="-90" y="-90" width="180" height="180" fill="#dd7f7d"/>' + P_("M-70 -44 q30 -10 60 0 M10 48 q26 10 60 -2", "#a8434c", 2.4) + G(0, 0, 0.225, '<path d="M-244 -20 C-250 -170 -120 -196 0 -190 C130 -196 254 -160 244 0 C250 160 120 194 0 190 C-130 196 -256 150 -244 -20 Z" fill="#c9eef3"/>' + net(0, 0, 1, t, { gel: 1, wat: 1 }));
+w += P_("M168 408 L136 432", INK, 4, ' stroke-dasharray="7 6"') + circle(171, 405, 5, "#fff", false, 2.6) + G(88, 462, 1, P_("M-42 42 L-62 62", INK, 18) + P_("M-42 42 L-62 62", "#9a6a3e", 12) + circle(3, 4, 63, INK, false, 0) + clipD("M-61 0 A61 61 0 1 0 61 0 A61 61 0 1 0 -61 0 Z", lens) + circle(0, 0, 61, "none", false, 8) + '<circle r="61" fill="none" stroke="#d9dcdf" stroke-width="4"/>');
+w += tag("الفيلر", 84, 388, 1, GELD, 17);
 document.getElementById("g").innerHTML = w;
 </script></body></html>
