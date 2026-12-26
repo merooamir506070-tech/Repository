@@ -153,7 +153,7 @@ function lumen(t, h, a, top) { var s = '<rect x="-600" y="-600" width="1840" hei
 var C0 = [320, 522];
 // 0: Which organ in your body stores a green liquid, and squeezes it out when you eat?
 shot(0, function (u) { var a = kk(u, 0.75, 1.5), b = kk(u, 3.1, 3.6), k = a - b * 0.62; return [320, lerp(540, 455, k), lerp(1, 1.95, k)]; }, function (u, d, t) {
-  var sq = Math.max(kk(u, 2.55, 2.85) - kk(u, 3.6, 4.0), 0), e = kk(u, 3.2, 3.6), ch = u > 3.75, hy = lerp(232, 34, e) + (ch ? 60 * kk(u, 3.8, 4.1) : 0), hx = lerp(146, 48, e) + (ch ? 60 * kk(u, 3.8, 4.1) : 0);
+  var sq = Math.max(kk(u, 2.55, 2.85) - kk(u, 3.6, 4.0), 0), e = kk(u, 3.2, 3.6), ch = u > 3.75, hy = lerp(232, 34, e) + (ch ? 185 * kk(u, 3.8, 4.15) : 0), hx = lerp(146, 48, e) + (ch ? 92 * kk(u, 3.8, 4.1) : 0);
   var fork = '<g transform="translate(' + f(hx) + ' ' + f(hy) + ') rotate(' + f(-38) + ')">' + '<path d="M0 26 V-40" stroke="' + INK + '" stroke-width="7" stroke-linecap="round"/><path d="M0 26 V-40" stroke="#c7ccd2" stroke-width="4" stroke-linecap="round"/><path d="M-8 -62 V-46 Q0 -34 8 -46 V-62 M0 -62 V-40" stroke="' + INK + '" stroke-width="4" fill="none" stroke-linecap="round"/>' + (ch ? "" : G(0, -68, 0.5, circle(-14, 0, 17, "#c5713e", true, 4) + circle(12, 4, 18, "#d98a4d", true, 4))) + '</g>';
   var s = room(t) + '<ellipse cx="320" cy="1022" rx="120" ry="13" fill="#2a2622" opacity=".25"/>';
   s += manF(320, 238, 1, { xr: kk(u, 0.5, 0.95), bil: { hl: 0.3 + 0.7 * kk(u, 1.3, 1.7), sq: sq, conc: 0.35, open: sq, dim: 0.15 }, over: u > 2.6 ? op(sq, bflow(CYS.concat(CBD.slice(1)), t, 9, 0.8, 9)) : "", m: u > 3.35 && !ch ? 1 : 0, chew: ch, up: 1 - e, ly: 1, L: [-128, 268], bL: 1, R: [hx, hy], bR: -1, nhR: 1, front: fork + fist(hx, hy + 6, -38) }, t);
