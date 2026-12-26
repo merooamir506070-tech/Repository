@@ -3,7 +3,11 @@ var TX = 190, SX = 372;   // القاعدة والراجل الواقف في م�
 function standing(t, dx, o) { o = o || {}; o.flip = 1; return man(SX + (dx || 0), HIPS, PPEE, o); }
 function sitting(t, x, o) { return man(x == null ? TX : x, HIPW, PSIT, o || {}); }
 // الخيط طالع من ورا إيديه ونازل جوه القاعدة (بيترسم ورا القاعدة وورا الراجل)
-function sideStream(t, k) { var w = jw(SX, HIPS, MS, PPEE, "W1", 1); return stream([[w[0] + 4, w[1] + 14], [w[0] - 26, w[1] + 18], [w[0] - 52, w[1] + 44], [w[0] - 70, w[1] + 84], [w[0] - 80, FY - 96]], t, 0.5, k, 5) + splash(w[0] - 80, FY - 118, t, 8, clamp((k - 0.8) / 0.2), 60, 4); }
+function sideStream(t, k) {
+  var w = jw(SX, HIPS, MS, PPEE, "W1", 1), x0 = w[0] + 4, y0 = w[1] + 12, x1 = TX + 8, y1 = FY - 98, P = [];   // قوس بينزل في نص القاعدة
+  for (var i = 0; i <= 16; i++) { var p = i / 16; P.push([lerp(x0, x1, p), y0 + (y1 - y0) * (0.12 * p + 0.88 * p * p)]); }
+  return stream(P, t, 0.5, k, 5) + splash(x1, FY - 118, t, 8, clamp((k - 0.8) / 0.2), 60, 4);
+}
 // قطاع القاعدة المشترك
 var QX = 270, QY = 960, QS = 1.75, HIT = [QX + 30 * QS, QY + WY * QS], ST = [[590, 220], [540, 262], [468, 360], [396, 510], [340, 640], [HIT[0], HIT[1]]];
 function qsec(t) { return paper() + R(-600, QY, 1840, 700, FLOORT, 0) + line(-600, QY, 1240, QY, INK, 3) + toiletSec(QX, QY, QS, t); }
