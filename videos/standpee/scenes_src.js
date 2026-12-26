@@ -8,7 +8,9 @@ function qsec(t) { return paper() + R(-600, QY, 1840, 700, FLOORT, 0) + line(-60
 function srcDot() { return circle(590, 220, 15, INK, false, 0); }
 
 shot(0, camMove([310, 610, 1.0], [310, 630, 1.14]), function (u, d, t) {
-  var s = bath(t, { win: 0 }) + lidUp(TX, FY) + toiletW(TX, FY) + standing(t);
+  var s = bath(t, { win: 0 }) + lidUp(TX, FY), w = jw(SX, HIPS, MS, PPEE, "W1", 1), k = ease(u / 0.5);
+  // الخيط طالع من ورا إيديه ونازل جوه القاعدة (مرسوم ورا القاعدة وورا الراجل)
+  s += stream([[w[0] + 4, w[1] + 14], [w[0] - 26, w[1] + 18], [w[0] - 52, w[1] + 44], [w[0] - 70, w[1] + 84], [w[0] - 80, FY - 96]], t, 0.5, k, 5) + splash(w[0] - 80, FY - 118, t, 8, clamp((u - 0.5) / 0.3), 60, 4) + toiletW(TX, FY) + standing(t);
   s += pbub(165, 370, nk(u, 0, "أوعى"), warn(0, 0, 1.1, t)) + pbub(490, 370, nk(u, 0, "عارف"), G(0, 0, 1.1, circle(0, 0, 54, ORANGE, false, 3) + T("؟", 0, 28, 84, "#fff", 900), Math.sin(t * 3) * 8));
   return s;
 });
