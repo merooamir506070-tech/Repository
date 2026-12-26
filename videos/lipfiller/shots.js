@@ -1024,8 +1024,8 @@ function syr(x, y, s, rot, k) { return G(x, y, s, line(0, 0, 0, -70, INK, 5) + R
 function docF(x, y, s, t, o) { var g = withV("#3a2a20", "#f3f0e6", function () { return faceE(0, 0, 1, t, o || {}); }); g += shape("M-190 -110 C-216 -210 -170 -290 -130 -270 C-110 -320 -60 -300 -40 -310 C0 -340 40 -300 70 -308 C110 -310 130 -270 160 -262 C206 -220 200 -150 188 -100 C170 -140 150 -170 120 -176 C80 -150 -60 -140 -110 -178 C-150 -160 -170 -140 -190 -110 Z", "#3a2a20", true, 3); [-1, 1].forEach(function (d) { g += '<circle cx="' + 86 * d + '" cy="0" r="66" fill="#fff" fill-opacity=".12" stroke="' + INK + '" stroke-width="7"/>'; }); g += line(-20, -4, 20, -4, INK, 7) + P_("M-90 360 C-96 480 -40 520 -10 520 M90 360 C96 440 80 480 60 500", "#4a5360", 11) + circle(60, 516, 22, STEEL, false, 3); return G(x, y, s, g); }
 // الموسيقار سكريابين: شنب طويل ودقن صغيرة
 function scri(x, y, s, t, o) { var H = "#6a4c33", g = withV(H, "#2f2f38", function () { return faceE(0, 0, 1, t, { mouth: "flat", gx: 0.25 * Math.sin(t * 1.2), lid: 0.2 }); }); g += shape("M-190 -40 C-216 -170 -160 -292 0 -292 C160 -292 216 -170 190 -40 C176 -90 170 -140 130 -176 C60 -200 -60 -200 -130 -176 C-170 -140 -176 -90 -190 -40 Z", H, true, 3) + P_("M-110 -190 C-90 -240 -50 -262 -20 -270 M-40 -196 C-30 -240 0 -262 20 -272 M50 -194 C56 -230 70 -250 90 -258 M116 -180 C124 -204 134 -214 144 -220", "#93704f", 4); g += shape("M0 334 L-60 322 L-60 384 L0 356 L60 384 L60 322 Z", "#f6f1e4", false, 3) + shape("M-150 380 L-40 372 L0 560 L40 372 L150 380 L60 800 H-60 Z", "#f6f1e4", false, 3); g += shape("M0 136 C-30 126 -84 134 -140 104 C-120 160 -50 172 0 152 C50 172 120 160 140 104 C84 134 30 126 0 136 Z", H, true, 3) + shape("M-34 208 C-20 200 20 200 34 208 C36 260 16 306 0 312 C-16 306 -36 260 -34 208 Z", H, true, 3); return G(x, y, s, g + (o && o.ex || "")); }
-// ══ رسومات فيلر الشفايف: قطاع الشفة lipSec()، شبكة الجل net()، الست رقم ٣ من قدام wF()، شفايف lipsF()، شريان ves() ══
-var HR3 = "#9a4f2c", HR3D = "#6e3519", HR3L = "#c0703f", SW3 = "#8e4a63", SW3D = "#6f3349", GEL = "#a9dde6", GELD = "#3f93a8", WAT = "#6db4dd", LIPC = "#cf6a6c", LIPD = "#a8434c", GLOVE = "#7fa9cf", MUSM = "#c8695a", ENZ = "#7ea04a";
+// ══ رسومات فيلر الشفايف: قطاع الشفة lipSec()، شبكة الجل net()، الست رقم ٢ من قدام wF()، شفايف lipsF()، شريان ves() ══
+var HR3 = "#2b1d16", HR3D = "#4a3226", HR3L = "#6a4a38", SW3 = "#cf7f86", SW3D = "#ad6068", GEL = "#a9dde6", GELD = "#3f93a8", WAT = "#6db4dd", LIPC = "#cf6a6c", LIPD = "#a8434c", GLOVE = "#7fa9cf", MUSM = "#c8695a", ENZ = "#7ea04a";
 function bgC(c) { return '<rect x="-600" y="-600" width="1840" height="2300" fill="' + c + '"/>'; }
 function lb(px, py, lx, ly, text, col, k, sz) { k = clamp(k); if (k <= 0) return ""; var z = sz || 34, up = ly < py; return line(px, py, lerp(px, lx, k), lerp(py, ly + (up ? 12 : -z * 0.9), k), INK, 2.6) + circle(px, py, 6, col, false, 1.8) + op((k - 0.5) * 2, '<g stroke="#f8f2e4" stroke-width="9" stroke-linejoin="round" paint-order="stroke">' + T(text, lx, ly, z, col, 900) + '</g>'); }
 function magnL(x, y, r, inner, k, tx, ty) { var kk = clamp(k * 1.5); return (kk > 0 && tx != null ? P_("M" + f(tx) + " " + f(ty) + " L" + f(lerp(tx, x, kk)) + " " + f(lerp(ty, y, kk)), INK, 3.4, ' stroke-dasharray="9 8"') + circle(tx, ty, 9, "none", false, 3.4) : "") + inset(x, y, r, inner, k - 0.2) + (k > 0.4 ? circle(x, y, r, "none", false, 6) : ""); }
@@ -1044,14 +1044,16 @@ function lipsF(x, y, s, o) {
   if (o.patch) g += clipD(D.u + " " + D.l, o.patch);
   return G(x, y, s, g + (o.ex ? o.ex(D) : ""));
 }
-// ── الست رقم ٣ من قدام (الأصل بين العينين). o: gx gy lid brow، p امتلاء الشفايف، red احمرار حواليها، c، open، patch، ex ──
+// ── الست رقم ٢ من قدام (الأصل بين العينين). o: gx gy lid brow، p امتلاء الشفايف، red احمرار حواليها، c، open، patch، ex ──
 function wF(x, y, s, t, o) {
   o = o || {}; var g = "", l = o.lid || 0, br = o.brow || 0, sw = 4 * Math.sin(t * 1.5), bl = Math.sin(t * 1.1 + 1) > 0.985 ? 0.9 : l;
-  g += shape("M0 -276 C-150 -282 -226 -170 -216 -40 C-256 0 -200 60 -236 " + f(120 + sw) + " C-250 180 -214 210 -226 " + f(262 + sw) + " C-170 316 -110 300 -90 262 L90 262 C110 300 170 316 226 " + f(262 - sw) + " C214 210 250 180 236 " + f(120 - sw) + " C200 60 256 0 216 -40 C226 -170 150 -282 0 -276 Z", HR3, true, 3.4);
-  g += P_("M-196 -20 q-24 50 0 100 q-24 50 4 110 M196 -20 q24 50 0 100 q24 50 -4 110 M-172 100 q-20 60 6 130 M172 100 q20 60 -6 130", HR3D, 4);
+  // شعر طويل مفرود نازل ورا الكتاف
+  g += shape("M0 -276 C-140 -280 -214 -180 -210 -40 C-212 120 " + f(-222 + sw) + " 300 " + f(-214 + sw) + " 640 L" + f(214 - sw) + " 640 C" + f(222 - sw) + " 300 212 120 210 -40 C214 -180 140 -280 0 -276 Z", HR3, true, 3.4);
+
   g += shape("M-280 620 C-270 440 -180 380 -76 356 L76 356 C180 380 270 440 280 620 L280 1100 L-280 1100 Z", SW3, true, 3.4);
-  g += R(-56, 214, 112, 130, SKINS, 3, 14) + R(-76, 298, 152, 82, SW3D, 3.2, 26) + P_("M-48 306 v64 M-24 306 v66 M0 306 v66 M24 306 v66 M48 306 v64", INK, 1.6, ' opacity=".4"');
-  [-1, 1].forEach(function (d) { g += '<g transform="scale(' + d + ' 1)">' + shape("M162 -14 C190 -36 206 -14 198 20 C193 54 180 72 162 62 Z", SKINB, false, 3) + '<circle cx="182" cy="' + 92 + '" r="21" fill="none" stroke="' + INK + '" stroke-width="8"/><circle cx="182" cy="92" r="21" fill="none" stroke="#dcb445" stroke-width="5"/></g>'; });
+  g += shape("M-54 214 L-60 352 C-50 400 -20 436 0 470 C20 436 50 400 60 352 L54 214 Z", SKINS, false, 3) + shape("M-62 340 L-100 366 L-34 470 L0 500 L0 468 C-30 430 -56 392 -62 340 Z M62 340 L100 366 L34 470 L0 500 L0 468 C30 430 56 392 62 340 Z", SW3D, false, 3);
+  [-1, 1].forEach(function (d) { g += '<g transform="scale(' + d + ' 1)">' + shape("M150 60 C186 120 " + f(204 + sw * d) + " 300 " + f(190 + sw * d) + " 610 C168 630 140 628 122 606 C138 430 150 300 128 190 Z", HR3, true, 3) + P_("M164 130 C182 260 178 420 166 600 M150 200 C160 330 156 460 144 600", HR3L, 3) + '</g>'; });
+  [-1, 1].forEach(function (d) { g += '<g transform="scale(' + d + ' 1)">' + shape("M162 -14 C190 -36 206 -14 198 20 C193 54 180 72 162 62 Z", SKINB, false, 3) + circle(180, 74, 12, "#f8f3e6", false, 2.6) + circle(176, 70, 3.4, "#fff", false, 0) + '</g>'; });
   g += shape("M-166 -70 C-176 40 -166 120 -122 190 C-84 244 -40 272 0 272 C40 272 84 244 122 190 C166 120 176 40 166 -70 C158 -204 -158 -204 -166 -70 Z", SKINB, false, 3.4);
   g += '<path d="M166 -70 C176 40 166 120 122 190 C84 244 40 272 0 272 C64 246 126 164 136 -30 Z" fill="#dc9f7b" opacity=".28"/><ellipse cx="-100" cy="92" rx="34" ry="24" fill="#ee8f7c" opacity=".32"/><ellipse cx="100" cy="92" rx="34" ry="24" fill="#ee8f7c" opacity=".32"/>';
   g += shape("M-172 -10 C-200 -150 -140 -262 10 -262 C150 -258 200 -150 172 -10 C166 -80 146 -130 86 -178 C40 -120 -60 -92 -126 -84 C-150 -70 -164 -44 -172 -10 Z", HR3, true, 3.2) + P_("M86 -178 C50 -150 -20 -138 -90 -128 M96 -206 C40 -226 -40 -214 -110 -176 M110 -190 C136 -160 152 -120 158 -80", HR3L, 4) + P_("M60 -210 C20 -190 -50 -170 -120 -140", HR3D, 3.4);
@@ -1247,12 +1249,12 @@ shot(3, camMove([320, 530, 1.0], [320, 500, 1.05]), function (u, d, t) {
 function knee(x, y, s, t) { var b = 5 * Math.sin(t * 2); return G(x, y, s, shape("M-34 -130 L-28 -50 C-54 -40 -54 -6 -26 -8 L26 -8 C54 -6 54 -40 28 -50 L34 -130 Z", BONE, true, 3.4) + shape("M-50 -4 C-60 " + f(16 + b * 0.4) + " 60 " + f(16 + b * 0.4) + " 50 -4 C40 " + f(26) + " -40 26 -50 -4 Z", GEL, false, 3) + shape("M-30 26 C-52 26 -48 58 -30 60 L-30 130 L30 130 L30 60 C48 58 52 26 30 26 Z", BONE, true, 3.4)); }
 shot(4, camMove([320, 540, 1.0], [320, 530, 1.05]), function (u, d, t) {
   var A = nk(u, 4, "جلد"), B = nk(u, 4, "ومفاصل"), C = nk(u, 4, "وعيني"), m = nk(u, 4, "جسم", 0.6), s = room2(t);
-  s += op(m, '<ellipse cx="150" cy="560" rx="190" ry="440" fill="url(#glowW)"/>') + mama4(140, 930, 1.5, t, { smile: 1 });
+  s += op(m, '<ellipse cx="150" cy="560" rx="190" ry="440" fill="url(#glowW)"/>') + mama(120, 930, 1.4, t, { smile: 1, stand: 1 });
   function dot(x, y, k) { return k > 0 ? circle(x, y, 11 + 3 * Math.sin(t * 6), GEL, false, 3.4) : ""; }
-  s += dot(194, 585, A) + dot(176, 760, B) + dot(188, 204, C);
-  s += magnL(480, 520, 118, bgC("#f4cbb0") + R(-150, -150, 300, 74, "#e3edee", 0) + R(-150, -76, 300, 34, "#eaa58b", 3) + chain(wavy(-120, 120, 0, 12, 28, t), 9, 9) + chain(wavy(-120, 120, 48, 12, 28, t + 2), 9, 9) + [0, 1, 2].map(function (i) { return dropS(-60 + i * 60, 26, 0.5, WAT); }).join(""), A, 194, 585) + tag("الجلد", 480, 655, A, OKG, 32);
-  s += magnL(480, 790, 105, bgC("#f0dcc8") + knee(0, -8, 0.72, t), B, 176, 760) + tag("المفاصل", 480, 912, B, OKG, 32);
-  s += magnL(480, 235, 118, bgC(SKINB) + G(0, 0, 1.45, eyeF(0, 0, 0.3 * Math.sin(t * 1.4), 0, 0, { ghost: 0 })), C, 188, 204) + tag("العين", 480, 370, C, OKG, 32);
+  s += dot(218, 650, A) + dot(146, 770, B) + dot(154, 196, C);
+  s += magnL(480, 520, 118, bgC("#f4cbb0") + R(-150, -150, 300, 74, "#e3edee", 0) + R(-150, -76, 300, 34, "#eaa58b", 3) + chain(wavy(-120, 120, 0, 12, 28, t), 9, 9) + chain(wavy(-120, 120, 48, 12, 28, t + 2), 9, 9) + [0, 1, 2].map(function (i) { return dropS(-60 + i * 60, 26, 0.5, WAT); }).join(""), A, 218, 650) + tag("الجلد", 480, 655, A, OKG, 32);
+  s += magnL(480, 790, 105, bgC("#f0dcc8") + knee(0, -8, 0.72, t), B, 146, 770) + tag("المفاصل", 480, 912, B, OKG, 32);
+  s += magnL(480, 235, 118, bgC(SKINB) + G(0, 0, 1.45, eyeF(0, 0, 0.3 * Math.sin(t * 1.4), 0, 0, { ghost: 0 })), C, 154, 196) + tag("العين", 480, 370, C, OKG, 32);
   return s;
 });
 shot(5, camMove([320, 500, 1.0], [320, 540, 1.08]), function (u, d, t) {

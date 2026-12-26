@@ -33,12 +33,12 @@ shot(3, camMove([320, 530, 1.0], [320, 500, 1.05]), function (u, d, t) {
 function knee(x, y, s, t) { var b = 5 * Math.sin(t * 2); return G(x, y, s, shape("M-34 -130 L-28 -50 C-54 -40 -54 -6 -26 -8 L26 -8 C54 -6 54 -40 28 -50 L34 -130 Z", BONE, true, 3.4) + shape("M-50 -4 C-60 " + f(16 + b * 0.4) + " 60 " + f(16 + b * 0.4) + " 50 -4 C40 " + f(26) + " -40 26 -50 -4 Z", GEL, false, 3) + shape("M-30 26 C-52 26 -48 58 -30 60 L-30 130 L30 130 L30 60 C48 58 52 26 30 26 Z", BONE, true, 3.4)); }
 shot(4, camMove([320, 540, 1.0], [320, 530, 1.05]), function (u, d, t) {
   var A = nk(u, 4, "جلد"), B = nk(u, 4, "ومفاصل"), C = nk(u, 4, "وعيني"), m = nk(u, 4, "جسم", 0.6), s = room2(t);
-  s += op(m, '<ellipse cx="150" cy="560" rx="190" ry="440" fill="url(#glowW)"/>') + mama4(140, 930, 1.5, t, { smile: 1 });
+  s += op(m, '<ellipse cx="150" cy="560" rx="190" ry="440" fill="url(#glowW)"/>') + mama(120, 930, 1.4, t, { smile: 1, stand: 1 });
   function dot(x, y, k) { return k > 0 ? circle(x, y, 11 + 3 * Math.sin(t * 6), GEL, false, 3.4) : ""; }
-  s += dot(194, 585, A) + dot(176, 760, B) + dot(188, 204, C);
-  s += magnL(480, 520, 118, bgC("#f4cbb0") + R(-150, -150, 300, 74, "#e3edee", 0) + R(-150, -76, 300, 34, "#eaa58b", 3) + chain(wavy(-120, 120, 0, 12, 28, t), 9, 9) + chain(wavy(-120, 120, 48, 12, 28, t + 2), 9, 9) + [0, 1, 2].map(function (i) { return dropS(-60 + i * 60, 26, 0.5, WAT); }).join(""), A, 194, 585) + tag("الجلد", 480, 655, A, OKG, 32);
-  s += magnL(480, 790, 105, bgC("#f0dcc8") + knee(0, -8, 0.72, t), B, 176, 760) + tag("المفاصل", 480, 912, B, OKG, 32);
-  s += magnL(480, 235, 118, bgC(SKINB) + G(0, 0, 1.45, eyeF(0, 0, 0.3 * Math.sin(t * 1.4), 0, 0, { ghost: 0 })), C, 188, 204) + tag("العين", 480, 370, C, OKG, 32);
+  s += dot(218, 650, A) + dot(146, 770, B) + dot(154, 196, C);
+  s += magnL(480, 520, 118, bgC("#f4cbb0") + R(-150, -150, 300, 74, "#e3edee", 0) + R(-150, -76, 300, 34, "#eaa58b", 3) + chain(wavy(-120, 120, 0, 12, 28, t), 9, 9) + chain(wavy(-120, 120, 48, 12, 28, t + 2), 9, 9) + [0, 1, 2].map(function (i) { return dropS(-60 + i * 60, 26, 0.5, WAT); }).join(""), A, 218, 650) + tag("الجلد", 480, 655, A, OKG, 32);
+  s += magnL(480, 790, 105, bgC("#f0dcc8") + knee(0, -8, 0.72, t), B, 146, 770) + tag("المفاصل", 480, 912, B, OKG, 32);
+  s += magnL(480, 235, 118, bgC(SKINB) + G(0, 0, 1.45, eyeF(0, 0, 0.3 * Math.sin(t * 1.4), 0, 0, { ghost: 0 })), C, 154, 196) + tag("العين", 480, 370, C, OKG, 32);
   return s;
 });
 shot(5, camMove([320, 500, 1.0], [320, 540, 1.08]), function (u, d, t) {
