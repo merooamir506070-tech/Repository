@@ -797,9 +797,9 @@ var QX = 270, QY = 960, QS = 1.75, HIT = [QX + 30 * QS, QY + WY * QS], ST = [[59
 function qsec(t) { return paper() + R(-600, QY, 1840, 700, FLOORT, 0) + line(-600, QY, 1240, QY, INK, 3) + toiletSec(QX, QY, QS, t); }
 function srcDot() { return circle(590, 220, 15, INK, false, 0); }
 
-shot(0, camMove([320, 600, 1.0], [320, 590, 1.12]), function (u, d, t) {
-  var s = bath(t, { win: 0 }) + toiletF(320, FY + 14, 1.15) + manBack(320, FY + 96, 1.18, t);
-  s += pbub(155, 330, nk(u, 0, "أوعى"), warn(0, 0, 1.1, t)) + pbub(520, 340, nk(u, 0, "عارف"), G(0, 0, 1.1, circle(0, 0, 54, ORANGE, false, 3) + T("؟", 0, 28, 84, "#fff", 900), Math.sin(t * 3) * 8));
+shot(0, camMove([310, 610, 1.0], [310, 630, 1.14]), function (u, d, t) {
+  var s = bath(t, { win: 0 }) + lidUp(TX, FY) + toiletW(TX, FY) + standing(t);
+  s += pbub(165, 370, nk(u, 0, "أوعى"), warn(0, 0, 1.1, t)) + pbub(490, 370, nk(u, 0, "عارف"), G(0, 0, 1.1, circle(0, 0, 54, ORANGE, false, 3) + T("؟", 0, 28, 84, "#fff", 900), Math.sin(t * 3) * 8));
   return s;
 });
 shot(1, camMove([320, 600, 1.0], [320, 590, 1.05]), function (u, d, t) {
