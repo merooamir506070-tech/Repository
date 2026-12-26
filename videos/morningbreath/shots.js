@@ -1,8 +1,8 @@
 // 0: waking up, yawn, green breath
 shot(0, camPush(270, 510, 1, 1.13), function (u, d, t) {
-  var b = bed(false, t), o = ease((u - .3) / .7);
+  var b = bed(false, t), o = ease((u - .05) / .5);
   return R(-120, -120, 780, 1200, 'url(#room)') + R(-120, -120, 780, 1200, 'url(#grid)') + E(470, 150, 330, 330, 'url(#sun)') + b.back + face(270, 520, 1.02, t, { open: o, eyes: .35 + .5 * ease((u - 1.8) / .5) }) + b.front + clock(455, 790, .95, t, 7, u < 1.6)
-    + [0, 1, 2, 3, 4].map(function (i) { var p = clamp((u - .6) / 1.6 - i * .13), q = p * (1 - i * .17), sd = Math.sin(t * 1.5 + i) * 8; return p <= 0 ? '' : gas(lerp(270, 80, q) + sd, lerp(625, 330, q * q) + 25 * Math.sin(q * 3.14), .25 + .75 * q, t + i, .95, 7); }).join('');
+    + [0, 1, 2, 3, 4].map(function (i) { var p = clamp((u - .3) / 1.05 - i * .1), q = p * (1 - i * .17), sd = Math.sin(t * 1.5 + i) * 8; return p <= 0 ? '' : gas(lerp(270, 80, q) + sd, lerp(625, 330, q * q) + 25 * Math.sin(q * 3.14), .25 + .75 * q, t + i, .95, 7); }).join('');
 });
 // 1: saliva = tiny shower
 shot(1, camPush(270, 510, 1.02, 1.1), function (u, d, t) {
@@ -50,7 +50,7 @@ shot(6, camPush(270, 510, 1, 1.14), function (u, d, t) {
   for (var i = 0; i < 30; i++) s += E(hash(i) * 540, hash(i + 5) * 300, 2, 2, '#fff', .3 + .5 * Math.abs(Math.sin(t + i)));
   s += moon(445, 250, .9) + b.back + face(270, 520, 1.02, t, { night: 1, open: o, eyes: 0 }) + b.front;
   for (i = 0; i < 7; i++) { var p = (t * .5 + i / 7) % 1, x = 270 + (i - 3) * 13; s += P('M' + x + ' ' + f(600 - 210 * p) + 'q14 -18 0 -36t0 -36', '', '#f8f2e4', 5, ' opacity="' + f(.9 * o * Math.sin(p * 3.14)) + '"'); }
-  s += gas(lerp(270, 420, ease((u - 1.5) / 1.3)), lerp(610, 470, ease((u - 1.5) / 1.3)), .95 * ease((u - 1.5) / 1.2), t, .9) + gas(320, 590, .5 * ease((u - 1.5) / .8), t + 3, .9);
+  s += gas(lerp(270, 420, ease((u - 1) / 1.1)), lerp(610, 470, ease((u - 1) / 1.1)), .95 * ease((u - 1) / 1), t, .9) + gas(320, 590, .5 * ease((u - 1) / .6), t + 3, .9);
   ['z', 'z', 'Z'].forEach(function (z, i) { var p = (t * .4 + i / 3) % 1; s += '<text x="' + f(110 - 40 * p) + '" y="' + f(420 - 130 * p) + '" style="font:800 ' + f(34 + 30 * p) + 'px Noto Sans Arabic;fill:#f8f2e4" opacity="' + f(Math.sin(p * 3.14)) + '">' + z + '</text>'; });
   return s;
 });
@@ -70,7 +70,7 @@ shot(7, camPush(270, 520, 1, 1.05), function (u, d, t) {
 });
 // 8: water turns the shower back on
 shot(8, camPush(270, 510, 1.1, 1), function (u, d, t) {
-  var k = ease((u - 1.5) / .8), n = 1 - ease(u / 1.3), h = 52 * ease((u - .9) / 1.4), s = mouth(t, n, .7 * (1 - ease((u - .9) / .8)));
+  var k = ease((u - 1) / .6), n = 1 - ease(u / 1.3), h = 52 * ease((u - .9) / 1.4), s = mouth(t, n, .7 * (1 - ease((u - .9) / .8)));
   s += colony(t, 30, 2, 0, 230 * Math.max(0, u - 1.2)) + water(t, h) + gas(270, 440, 1.5, t, .8 * (1 - ease((u - .8) / 1)));
   s += valve(430, 262, -300 * k) + R(280, 254, 68, 16, 'url(#chv)', 4) + shower(270, t, k, 640 - h);
   // glass pouring from the left
