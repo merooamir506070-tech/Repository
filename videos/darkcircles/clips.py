@@ -2,7 +2,7 @@ import json,os,subprocess
 from concurrent.futures import ThreadPoolExecutor
 d=os.path.dirname(os.path.abspath(__file__));T=json.loads(open(d+'/build/timing.js').read().split('=',1)[1].strip().rstrip(';'));L=T['lines']
 END=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',d+'/build/video.mp4']))
-P=[1]*5+[2]*5+[3]*5+[4]*5+[5]*3+[6];os.makedirs(d+'/build/clips',exist_ok=True)
+P=[1]*3+[2]*5+[3]*4+[4]*6+[5]*5+[6];os.makedirs(d+'/build/clips',exist_ok=True)
 def go(i):
     a=0 if i==0 else (L[i-1]['end']+L[i]['start'])/2; b=END if i==len(L)-1 else (L[i]['end']+L[i+1]['start'])/2
     o=f'{d}/build/clips/part{P[i]}_line{i:02d}.mp4'
