@@ -48,8 +48,8 @@ function wom(x, y, s, t, o) {
   g += P('M-32 -216L-36 4H36L32 -216Q0 -190 -32 -216Z', '#f4ead6', INK, 2.2) + P('M-17 -220Q0 -196 17 -220L15 -224H-15Z', sk);
   [-1, 1].forEach(function (d) { g += '<g transform="scale(' + d + ' 1)">' + P('M24 -219Q66 -212 72 -188L62 -90L64 12H28Q34 -110 24 -219Z', cd, INK, 2.6) + P('M24 -219Q66 -212 72 -188L62 -90L64 12H28Q34 -110 24 -219Z', 'url(#hatchD)') + P('M31 -60h26', '', INK, 2) + '</g>'; });
   var la = o.l || [[-68, -188], [-86, -104], [-74, -18]], ra = o.r || [[68, -188], [86, -104], [74, -18]];
-  function hand(p, d) { return E(p[0], p[1], 11, 12, sk) + P('M' + (p[0] - 5) + ' ' + (p[1] + 5) + 'v6m5 -5v7m5 -8v6', '', INK, 1.5); }
-  var arms = limb(la[0], la[1], la[2], 25, cd) + hand(la[2]) + (o.held || '') + limb(ra[0], ra[1], ra[2], 25, cd) + hand(ra[2]);
+  function hand(p, e) { var up = p[1] < e[1] - 20; return up ? G(p[0], p[1] - 9, 1, P('M-10 8Q-13 -8 -8 -20Q-5 -24 -3 -19L-2 -23Q1 -27 3 -22L4 -19Q8 -23 9 -17L10 -6L16 -10Q20 -8 16 -3L9 8Z', sk, INK, 2) + P('M-3 -18v10M4 -18v10', '', INK, 1.4), 0) : E(p[0], p[1], 11, 12, sk) + P('M' + (p[0] - 5) + ' ' + (p[1] + 5) + 'v6m5 -5v7m5 -8v6', '', INK, 1.5); }
+  var arms = limb(la[0], la[1], la[2], 25, cd) + hand(la[2], la[1]) + (o.held || '') + limb(ra[0], ra[1], ra[2], 25, cd) + hand(ra[2], ra[1]);
   if (!o.armsTop) g += arms;
   var h = E(-42, -284, 7, 10, sk) + E(42, -284, 7, 10, sk) + P('M-41 -300C-42 -345 42 -345 41 -300C43 -262 26 -236 0 -234C-26 -236 -43 -262 -41 -300Z', sk, INK, 2.4) + P('M20 -330Q36 -280 8 -236Q42 -246 41 -300Q40 -318 20 -330Z', 'url(#hatchD)');
   [-1, 1].forEach(function (d) { var bl = (t * .33) % 1 < .035 ? .12 : 1; h += E(d * 17, -288, 8.2, 8 * e * bl, '#fff', 1, ' stroke="#2a2622" stroke-width="1.5"') + E(d * 17 + (o.lx || 0), -287 + (o.ly || 0), 4.2, Math.min(4.8, 6 * e * bl), '#3a241a') + E(d * 17 + 1.4 + (o.lx || 0), -289 + (o.ly || 0), 1.3, 1.3 * bl, '#fff', 1, ' stroke="none"') + P('M' + d * 26 + ' ' + (o.happy ? -304 : -301) + 'Q' + d * 17 + ' ' + (o.wide ? -314 : -308) + ' ' + d * 8 + ' ' + (o.happy ? -305 : -308), '', hr, 3.4) + E(d * 25, -270, 7, 4.5, '#c4532c', .28, ' stroke="none"'); });
@@ -186,7 +186,7 @@ shot(12, camPush(270, 510, 1, 1.08), function (u, d, t) {
   s += wom(270, 700, 1.38, t, { half: 1, wide: p < 0, happy: 0, l: [[-68, -188], [-104, -120], [-96, -190]], r: [[68, -188], [104, -120], [96, -190]] });
   s += R(-120, 610, 780, 500, '#e2cfa6') + R(-120, 610, 780, 500, 'url(#grid)') + P('M-120 610H660', '', INK, 3.4);
   function arc(a, b, c) { function q(z) { return f(C[0] + Math.cos(z) * 190) + ' ' + f(C[1] + Math.sin(z) * 190); } return P('M' + q(a) + 'A190 190 0 0 1 ' + q(b), '', c, 54).replace('stroke-linecap="round"', 'stroke-linecap="butt"'); }
-  s += arc(3.115, 6.31, INK).replace('stroke-width="54"', 'stroke-width="61"') + arc(3.1416, 3.86, '#9aa4a6') + arc(3.88, 4.7, '#e0b040') + arc(4.72, 6.283, '#c4532c');
+  s += arc(3.142, 6.282, INK).replace('stroke-width="54"', 'stroke-width="61"') + arc(3.1416, 3.86, '#9aa4a6') + arc(3.88, 4.7, '#e0b040') + arc(4.72, 6.283, '#c4532c');
   an = p < 0 ? 3.3 + .06 * Math.sin(t * 9) : lerp(3.3, 4.28, on(p, .5)) + .04 * Math.sin(t * 6); if (p > 0 && r < 0) an += .25 * Math.sin(p * 9) * Math.max(0, 1 - p);
   s += G(C[0], C[1], 1, P('M0 -13L170 0L0 13Z', '#f8f2e4', INK, 3.4) + E(0, 0, 24, 24, INK), an * 57.3) + tx(78, 885, 25, 'NEVER') + tx(462, 885, 25, 'OFTEN');
   s += qm(80, 250, 1.1, t, p < 0 ? W(12, 1, t) : 0, 0) + qm(465, 250, 1.1, t, p < 0 ? W(12, 3, t) : 0, 3);
