@@ -268,7 +268,7 @@ shot(9, camPush(320, 522, 1.0, 1.05), function (u, d, t) {
 });
 // 10: Now your enzymes can digest the fat, and your body can absorb it.
 function enz(x, y, s, rot, m) { var a = 10 + 32 * m, r = a * Math.PI / 180; return G(x, y, s, shape("M" + f(Math.cos(r) * 46) + " " + f(-Math.sin(r) * 46) + " A46 46 0 1 0 " + f(Math.cos(r) * 46) + " " + f(Math.sin(r) * 46) + " L6 0 Z", "#5d86b0", true, 3.2) + '<path d="M-26 -24 A36 36 0 0 1 -4 -36" stroke="#b9d2e8" stroke-width="6" fill="none" stroke-linecap="round"/>', rot); }
-shot(10, camMove([320, 470, 1.08], [320, 580, 1.08]), function (u, d, t) {
+shot(10, function (u) { var k = kk(u, 1.6, 2.4); return [320, lerp(490, 678, k), lerp(1.05, 1.24, k)]; }, function (u, d, t) {
   var ab = kk(u, 1.75, 2.5), s = lumen(t, 330, ab), VX = [32, 128, 224, 320, 416, 512, 608];
   var D = [[110, 420], [300, 275], [530, 420], [215, 570], [430, 570]], SD = [1, 1, -1, -1, 1];
   // دهون مهضومة نازلة للخمل
