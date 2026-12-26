@@ -39,18 +39,18 @@ function knee(x, y, s, t) { var b = 5 * Math.sin(t * 2); return G(x, y, s, shape
 // الست من الأمام، والكاميرا بتزوم بجد على الجلد، وبعدين الركبة، وبعدين العين
 shot(4, camMove([320, 522, 1.0], [320, 522, 1.0]), function (u, d, t) {
   var S = 0.285, X = 320, Y = 268, P = function (x, y) { return [X + x * S, Y + y * S]; }, sk = P(-84, 84), kn = P(-140, 1880), ey = P(70, 0), a = cue(4, "جلد"), b = cue(4, "ومفاصل"), e = cue(4, "وعيني"), SX = 320, SY = 560;
-  var c = camK(u, [[0, 320, 590, 1.0], [a - 0.75, 320, 580, 1.05], [a - 0.3, sk[0], sk[1], 9], [b - 0.08, sk[0], sk[1], 10], [b + 0.08, 312, 480, 2.0], [b + 0.27, kn[0], kn[1], 5], [e - 0.1, kn[0], kn[1], 5.5], [e + 0.05, 322, 480, 2.0], [e + 0.28, ey[0], ey[1], 17], [e + 1.1, ey[0], ey[1], 18.5]]);
+  var c = camK(u, [[0, 320, 590, 1.0], [a - 0.75, 320, 580, 1.05], [a - 0.3, sk[0], sk[1], 9], [b - 0.24, sk[0], sk[1], 10], [b - 0.09, 312, 480, 2.0], [b + 0.08, kn[0], kn[1], 5], [e + 0.1, kn[0], kn[1], 5.5], [e + 0.24, 322, 480, 2.0], [e + 0.45, ey[0], ey[1], 17], [e + 1.1, ey[0], ey[1], 18.5]]);
   var m = nk(u, 4, "جسم", 0.6), k = Math.pow(1 / (S * c[2]), 0.72) * 1.25;
   var s = camG(c, SX, SY, room2(t) + E(X, Y + 2660 * S, 110, 13, "#a08a64", 0, ' opacity=".35"') + op(m * (0.75 + 0.25 * Math.sin(t * 5)), '<ellipse cx="320" cy="600" rx="230" ry="500" fill="url(#glowW)"/>') + G(X, Y, S, lwk(bodyB(t, { p: 0.2, sm: 1, gx: 0.25 * Math.sin(t * 1.3) }), k)));
   // نقط منوّرة بتلف جوه الجسم قبل الزوم
   if (c[2] < 1.6) for (var i = 0; i < 9; i++) { var q = P(120 * Math.sin(i * 2.1 + t), 500 + i * 230 + 40 * Math.sin(t * 2 + i)); s += op(m * (1.6 - c[2]) * 2, dropS(SX + (q[0] - c[0]) * c[2], SY + (q[1] - c[1]) * c[2], 0.5, GEL)); }
   function win(k, inner) { k = ease(clamp(k)); if (k <= 0) return ""; var r = 232 * k; return circle(SX + 5, SY + 7, r, INK, false, 0) + '<g transform="translate(' + SX + ' ' + SY + ')">' + clipD("M" + f(-r) + " 0 A" + f(r) + " " + f(r) + " 0 1 0 " + f(r) + " 0 A" + f(r) + " " + f(r) + " 0 1 0 " + f(-r) + " 0 Z", inner) + '</g>' + circle(SX, SY, r, "none", false, 7 * k); }
-  var k1 = Math.min((u - a + 0.42) / 0.25, (b - 0.06 - u) / 0.12), k2 = Math.min((u - b - 0.15) / 0.2, (e - 0.08 - u) / 0.12), j;
+  var k1 = Math.min((u - a + 0.42) / 0.25, (b - 0.22 - u) / 0.12), k2 = Math.min((u - b + 0.02) / 0.16, (e + 0.12 - u) / 0.12), j;
   if (k1 > 0) { var w = R(-240, -240, 480, 120, "#dfeeee", 0) + fs("M-240 -120 C-160 -136 -80 -112 0 -124 C80 -136 160 -112 240 -122 V-66 C160 -84 80 -44 0 -64 C-80 -84 -160 -44 -240 -62 Z", "#eaa58b", 4) + fs("M-240 -62 C-160 -44 -80 -84 0 -64 C80 -44 160 -84 240 -66 V150 H-240 Z", "#fbd3c0", 4) + R(-240, 150, 480, 100, "#f5d77f", 4);
     [-6, 54, 114].forEach(function (y, r) { w += chain(wavy(-230, 230, y, 13, 36, t * 1.6 + r), 13, 12); for (j = 0; j < 6; j++) w += dropS(-190 + j * 76 + r * 14, y + 26 + 4 * Math.sin(t * 5 + j), 0.55, WAT); });
     s += win(k1, w); }
   if (k2 > 0) s += win(k2, bgC("#e8c9ae") + kneeB(t) + [0, 1, 2, 3].map(function (j) { return dropS(-66 + j * 44, 28 + 5 * Math.sin(t * 6 + j), 0.42, WAT); }).join(""));
-  var k3 = clamp((u - e - 0.2) / 0.3);
+  var k3 = clamp((u - e - 0.38) / 0.25);
   if (k3 > 0) for (j = 0; j < 8; j++) { var an = j / 8 * 6.283 + t * 0.5; s += op(k3, dropS(SX + 250 * Math.cos(an) * (1.25 - 0.25 * k3), SY + 215 * Math.sin(an) * (1.25 - 0.25 * k3), 0.85, GEL)); }
   return s + tag("الجلد", 320, 880, k1 * 1.2, OKG, 48) + tag("المفاصل", 320, 880, k2 * 1.2, OKG, 48) + tag("العينين", 320, 880, k3 * 1.2, OKG, 48);
 });
