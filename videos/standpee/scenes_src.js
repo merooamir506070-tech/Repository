@@ -2,20 +2,21 @@
 var TX = 190, SX = 372;   // القاعدة والراجل الواقف في مشاهد الجنب
 function standing(t, dx, o) { o = o || {}; o.flip = 1; return man(SX + (dx || 0), HIPS, PPEE, o); }
 function sitting(t, x, o) { return man(x == null ? TX : x, HIPW, PSIT, o || {}); }
+// الخيط طالع من ورا إيديه ونازل جوه القاعدة (بيترسم ورا القاعدة وورا الراجل)
+function sideStream(t, k) { var w = jw(SX, HIPS, MS, PPEE, "W1", 1); return stream([[w[0] + 4, w[1] + 14], [w[0] - 26, w[1] + 18], [w[0] - 52, w[1] + 44], [w[0] - 70, w[1] + 84], [w[0] - 80, FY - 96]], t, 0.5, k, 5) + splash(w[0] - 80, FY - 118, t, 8, clamp((k - 0.8) / 0.2), 60, 4); }
 // قطاع القاعدة المشترك
 var QX = 270, QY = 960, QS = 1.75, HIT = [QX + 30 * QS, QY + WY * QS], ST = [[590, 220], [540, 262], [468, 360], [396, 510], [340, 640], [HIT[0], HIT[1]]];
 function qsec(t) { return paper() + R(-600, QY, 1840, 700, FLOORT, 0) + line(-600, QY, 1240, QY, INK, 3) + toiletSec(QX, QY, QS, t); }
 function srcDot() { return circle(590, 220, 15, INK, false, 0); }
 
 shot(0, camMove([310, 610, 1.0], [310, 630, 1.14]), function (u, d, t) {
-  var s = bath(t, { win: 0 }) + lidUp(TX, FY), w = jw(SX, HIPS, MS, PPEE, "W1", 1), k = ease(u / 0.5);
-  // الخيط طالع من ورا إيديه ونازل جوه القاعدة (مرسوم ورا القاعدة وورا الراجل)
-  s += stream([[w[0] + 4, w[1] + 14], [w[0] - 26, w[1] + 18], [w[0] - 52, w[1] + 44], [w[0] - 70, w[1] + 84], [w[0] - 80, FY - 96]], t, 0.5, k, 5) + splash(w[0] - 80, FY - 118, t, 8, clamp((u - 0.5) / 0.3), 60, 4) + toiletW(TX, FY) + standing(t);
+  var s = bath(t, { win: 0 }) + lidUp(TX, FY), k = ease(u / 0.5);
+  s += sideStream(t, k) + toiletW(TX, FY) + standing(t);
   s += pbub(165, 370, nk(u, 0, "أوعى"), warn(0, 0, 1.1, t)) + pbub(490, 370, nk(u, 0, "عارف"), G(0, 0, 1.1, circle(0, 0, 54, ORANGE, false, 3) + T("؟", 0, 28, 84, "#fff", 900), Math.sin(t * 3) * 8));
   return s;
 });
 shot(1, camMove([320, 600, 1.0], [320, 590, 1.05]), function (u, d, t) {
-  var s = bath(t, { win: 0 }) + lidUp(TX, FY) + toiletW(TX, FY) + standing(t);
+  var s = bath(t, { win: 0 }) + lidUp(TX, FY) + sideStream(t, 1) + toiletW(TX, FY) + standing(t);
   var inn = clipR(-90, -80, 180, 150, toiletSec(-14, 66, 0.44, t) + stream([[74, -76], [40, -50], [10, -10], [0, 8]], t, 1, 1, 3.4));
   return s + trailDots(352, 440, 300, 372, nk(u, 1, "إن", 0.6)) + cloud(230, 280, 1.45, inn, nk(u, 1, "إن")) + check(388, 212, nk(u, 1, "وخلاص"));
 });
@@ -79,7 +80,7 @@ shot(11, function (u, d) { var k = ease(nk(u, 11, "وتحتها", 0.7)); return 
   var k = 0.25 + 0.6 * ease(u / 1.5), b = 1 - ease(nk(u, 11, "وتحتها", 0.5)), s = paper() + pelM(330, 600, 1.12, t, { fill: k, lab: { bl: ease(u / 0.5), pr: ease(nk(u, 11, "البروستاتا", 0.6)), ur: ease(nk(u, 11, "مجرى", 0.6)) } });
   return s + op(b, G(110, 420, 0.95, balloon(0, 0, k, t)));
 });
-shot(12, camMove([320, 580, 1.0], [320, 590, 1.04]), function (u, d, t) {
+shot(12, camMove([320, 580, 0.95], [320, 590, 0.98]), function (u, d, t) {
   var fl = 0.9 - 0.88 * ease((u - 0.8) / 1.9), fw = fl > 0.05 ? clamp((u - 0.7) / 0.3) : 0, s = paper();
   s += card(24, 170, 286, 800) + card(330, 170, 286, 800);
   s += clipR(28, 174, 278, 420, pelM(166, 372, 0.55, t, { fill: fl, flow: fw, relax: 0.6 })) + clipR(334, 174, 278, 420, pelM(472, 372, 0.55, t, { fill: fl, flow: fw }));
@@ -97,7 +98,7 @@ shot(14, camMove([320, 580, 1.0], [320, 600, 1.06]), function (u, d, t) {
   s += pbub(135, 900, u / 0.35, G(0, 0, 1, card(-100, -150, 220, 230)) + G(-10, 66, 0.56, toiletW(0, 0) + man(0, -130, PSIT, {})));
   return s + tag("مرتاحة", 450, 960, nk(u, 14, "بترتاح"), OKG, 32);
 });
-shot(15, camMove([320, 590, 1.0], [320, 580, 1.05]), function (u, d, t) {
+shot(15, camMove([320, 590, 0.95], [320, 580, 0.98]), function (u, d, t) {
   var e = ease((u - 0.5) / 2.4), k = ease(nk(u, 15, "بيفضل", 0.8)), s = paper() + card(24, 200, 286, 760) + card(330, 200, 286, 760);
   s += T("واقف", 472, 262, 42, ORANGE, 900) + T("قاعد", 166, 262, 42, OKG, 900);
   s += bladOnly(472, 400, 1.05, t, lerp(0.85, 0.42, e)) + bladOnly(166, 400, 1.05, t, lerp(0.85, 0.16, e));
