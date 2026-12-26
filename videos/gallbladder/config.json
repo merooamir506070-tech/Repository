@@ -1,0 +1,8 @@
+{
+ "style": "custom", "title": "", "sub": "", "brand": "", "music": true,
+ "keywords": {
+  "0": {"green": "g", "squeezes": "o"}, "1": {"gallbladder,": "g"}, "2": {"liver": "o", "bile,": "g"}, "3": {"stores": "b", "concentrated.": "g"},
+  "4": {"burger.": "o"}, "5": {"fat": "o", "CCK": "b"}, "6": {"Squeeze!": "o"}, "7": {"contracts,": "o", "bile": "g"},
+  "8": {"fat": "o", "water": "b"}, "9": {"dish": "b", "soap,": "b", "tiny": "o"}, "10": {"enzymes": "b", "absorb": "o"}, "11": {"removed?": "o"}, "12": {"straight": "o"}
+ }
+}
