@@ -190,7 +190,7 @@ shot(12, camPush(270, 510, 1, 1.08), function (u, d, t) {
   an = p < 0 ? 3.3 + .06 * Math.sin(t * 9) : lerp(3.3, 4.28, on(p, .5)) + .04 * Math.sin(t * 6); if (p > 0 && r < 0) an += .25 * Math.sin(p * 9) * Math.max(0, 1 - p);
   s += G(C[0], C[1], 1, P('M0 -13L170 0L0 13Z', '#f8f2e4', INK, 3.4) + E(0, 0, 24, 24, INK), an * 57.3) + tx(78, 885, 25, 'NEVER') + tx(462, 885, 25, 'OFTEN');
   s += qm(80, 250, 1.1, t, p < 0 ? W(12, 1, t) : 0, 0) + qm(465, 250, 1.1, t, p < 0 ? W(12, 3, t) : 0, 3);
-  return s + tag(270, 160, 'POSSIBLE', '#c4532c', p, 38) + tag(270, 906, 'RARE', '#46698a', r, 40);
+  return s + tag(270, 160, 'POSSIBLE', '#c4532c', p, 38) + tag(270, 600, 'RARE', '#46698a', r, 40);
 });
 // 13: تلامس مباشر مع الفتحة
 shot(13, function (u, d) { var k = ease((u - 1.2) / 1.6); return [270, lerp(560, 680, k), lerp(1, 1.14, k)]; }, function (u, d, t) {
