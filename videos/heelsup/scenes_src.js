@@ -19,17 +19,20 @@ shot(0, function (u, d) { var c = camK(u, [[0, 320, 520, 1.0], [0.55, 312, 530, 
   [-1, 1].forEach(function (m) { s += op(red, arrow(222 + m * 152, 800, 222 + m * (96 - 5 * Math.sin(t * 9)), 812, HOT, 6, red)); });
   return s;
 });
-// 1: رجعت البيت بالكعب، قعدت على ركبها (قعدتها الأولى) ورمت الجزمة
-shot(1, camMove([320, 522, 1.0], [320, 560, 1.05]), function (u, d, t) {
-  var off = clamp((u - cue(1, "بترجعي") + 0.1) / 0.3), s = bg2(ROOMW, ROOMF, 880);
-  s += R(20, 300, 190, 580, "#a8704a", 3.4, 6) + R(44, 330, 142, 230, "#b9825a", 2.4, 4) + R(44, 590, 142, 250, "#b9825a", 2.4, 4) + circle(188, 600, 10, "#e2b23c", false, 2.4) + rug(955);
-  s += R(470, 250, 130, 150, "#dfe9ee", 3, 4) + G(535, 340, 1, shape("M-30 40 L-12 -10 L6 14 L18 -6 L36 40 Z", "#8fae7a", false, 2));
-  var a = clamp((u - cue(1, "البيت") + 0.2) / 0.45), b = clamp((u - cue(1, "البيت") + 0.12) / 0.45);
-  if (off < 1) s += op(1 - off, mamaH(320, 935, 1.5, t, { hand: [62, -270] }));
-  if (off > 0) s += op(off, mama(290, 965, 1.72, t, { smile: a > 0.3, hand: a > 0 ? [92 + 10 * Math.sin(t * 5), -230] : [96, -120] }));
-  if (off > 0.5) s += pumpAlone(lerp(430, 560, a), 985 - 260 * Math.sin(a * 3.14), 0.5, 380 * a - 14, {}) + pumpAlone(lerp(420, 120, b), 1015 - 300 * Math.sin(b * 3.14), 0.5, -90 * b, {});
-  s += op(E0((u - cue(1, "بتقلعيه")) / 0.3), sparkle(320, 900, t, 1, 6, 210));
-  return s + qMark(535, 520, nk(u, 1, "ليه"), t, 1);
+// 1: الست رقم ٢ من الأمام: قريب على وشها وهي بتفكر، وبعدين الكاميرا ترجع وتقلع الكعب
+shot(1, function (u, d) { var q = cue(1, "بترجعي"), c = camK(u, [[0, 320, 372, 1.8], [q - 0.35, 320, 362, 1.9], [q + 0.25, 320, 522, 1.0], [d + 0.4, 320, 530, 1.03]]); return c; }, function (u, d, t) {
+  var S = 0.318, X = 320, Y = 172, q = cue(1, "بترجعي"), h = cue(1, "البيت"), s = bg2(ROOMW, ROOMF, 880), think = 1 - E0((u - q + 0.3) / 0.4);
+  s += R(20, 300, 170, 580, "#a8704a", 3.4, 6) + R(44, 330, 122, 230, "#b9825a", 2.4, 4) + R(44, 590, 122, 250, "#b9825a", 2.4, 4) + circle(168, 600, 10, "#e2b23c", false, 2.4) + rug(985);
+  s += R(478, 250, 124, 146, "#dfe9ee", 3, 4) + G(540, 336, 1, shape("M-30 40 L-12 -10 L6 14 L18 -6 L36 40 Z", "#8fae7a", false, 2));
+  var a = clamp((u - h + 0.2) / 0.45), b = clamp((u - h + 0.12) / 0.45), off = u > h - 0.2 ? 1 : 0, hop = off ? 12 * Math.abs(Math.sin(clamp((u - h + 0.2) / 0.5) * 3.14)) : 0;
+  var z = lerp(1, 1.9, think), k = Math.pow(1 / (S * z), 0.72) * 1.2, jy = 14 * Math.sin(t * 6) * a;
+  var r = [[lerp(318, 380, think), lerp(760, 830, think)], [lerp(296, 120, think), lerp(1090, 372, think) + 5 * Math.sin(t * 4)]];
+  var o = { heel: 1 - off, gx: think * 0.55 * Math.sin(t * 1.5 + 0.6), gy: -0.5 * think, worry: think, sm: off, r: r };
+  if (off) { o.l = [[lerp(-318, -400, a), lerp(760, 720, a)], [lerp(-296, -500, a), lerp(1090, 300, a) + jy]]; o.r = [[lerp(318, 400, a), lerp(760, 720, a)], [lerp(296, 500, a), lerp(1090, 300, a) - jy]]; }
+  s += E(X, 1022, 120, 13, "#8c5a5c", 0, ' opacity=".35"') + GB(X, Y - hop, S, lwk(bodyF(t, o), k));
+  if (off) s += pumpAlone(lerp(350, 545, a), 1000 - 260 * Math.sin(a * 3.14), 0.5, 380 * a - 14, {}) + pumpAlone(lerp(285, 100, b), 1000 - 300 * Math.sin(b * 3.14), 0.5, -90 * b, {});
+  s += op(E0((u - cue(1, "بتقلعيه")) / 0.3), sparkle(320, 960, t, 1, 6, 210));
+  return s + G(436, 250, 0.62 * think, qMark(0, 0, nk(u, 1, "ليه"), t, 1));
 });
 // 2: القدم عريضة، وبوز الجزمة مدبب
 shot(2, C0(1.04), function (u, d, t) {
@@ -178,9 +181,9 @@ shot(19, camMove([320, 522, 1.0], [320, 580, 1.08]), function (u, d, t) {
   var k = E0((u - cue(19, "الإصابات")) / 0.5), s = bg2(ROOMW, ROOMF, 880), h = E0((u - cue(19, "نص") + 0.2) / 0.5), sw = k * (10 + 2 * Math.sin(t * 9));
   s += R(40, 560, 250, 200, "#8fa9a0", 3.4, 26) + R(20, 660, 290, 160, "#a5bdb4", 3.4, 24) + R(40, 815, 26, 66, "#8a5a35", 3) + R(264, 815, 26, 66, "#8a5a35", 3) + R(40, 330, 90, 110, "#dfe9ee", 3, 4);
   s += '<path d="M200 930 H640 L690 1000 H150 Z" fill="#d98f95" stroke="' + INK + '" stroke-width="3.4"/><path d="M200 930 q-26 -34 20 -40 q46 0 40 40 Z" fill="#c4737b" stroke="' + INK + '" stroke-width="3.2"/>';
-  s += '<g transform="rotate(' + f(sw) + ' 330 960)">' + mamaH(330, 960, 1.5, t, { hand: k > 0.3 ? [110, -300 + 14 * Math.sin(t * 12)] : [60, -285] }) + '</g>';
-  s += op(k, P_("M470 420 q40 26 50 70 M500 380 q50 34 64 90", HOT, 8));
-  var H = "M-80 -10 L0 -84 L80 -10 V80 H-80 Z"; s += G(130, 215, pop(h), shape(H, "#f8f2e4", false, 4) + clipD(H, R(-90, -90, 90, 180, HOT, 0)) + P_(H, INK, 4) + T("½", 0, 56, 74, INK, 900));
+  var fl = 26 * Math.sin(t * 11), w = Math.min(k, 1);
+  s += '<g transform="rotate(' + f(sw * 1.1) + ' 300 1000)">' + GB(290, 186, 0.3, lwk(bodyF(t, { heel: 1, worry: 0.4 + 0.6 * w, gy: w, gx: -0.4 * w, l: [[lerp(-318, -440, w), lerp(760, 620, w)], [lerp(-296, -640, w), lerp(1090, 560, w) + fl]], r: [[lerp(318, 420, w), lerp(760, 640, w)], [lerp(296, 500, w), lerp(1090, 270, w) - fl]] }), 2.8)) + '</g>';
+  var H = "M-80 -10 L0 -84 L80 -10 V80 H-80 Z"; s += G(118, 190, 0.85 * pop(h), shape(H, "#f8f2e4", false, 4) + clipD(H, R(-90, -90, 90, 180, HOT, 0)) + P_(H, INK, 4) + T("½", 0, 56, 74, INK, 900));
   return s;
 });
 // 20: الجزمة دي مناسبة؟
