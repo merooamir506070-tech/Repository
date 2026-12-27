@@ -1,0 +1,44 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- Foreign cover style, paper or water topic -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#f7f3ea}
+svg{position:absolute;inset:0}
+.pill{position:absolute;left:22px;top:30px;padding:4px 12px;border-radius:20px;background:#d93a2b;color:#fff;font:900 13px/1.3 "Noto Sans Arabic",sans-serif;letter-spacing:2px;border:2px solid #111;box-shadow:2px 2px 0 #111}
+.t{position:absolute;left:20px;right:16px;top:72px;font:900 46px/1.02 "Noto Sans Arabic",sans-serif;color:#111;text-transform:uppercase;letter-spacing:-1px}
+.t .sm{font-size:32px;letter-spacing:-1.4px;white-space:nowrap}.t .big{font-size:64px;white-space:nowrap}
+.t .hl{display:inline-block;line-height:.9;background:linear-gradient(transparent 30%,#ffd23f 30%,#ffd23f 92%,transparent 92%);padding:0 6px;margin-left:-6px}
+.s{position:absolute;left:22px;right:20px;top:190px;font:700 16px/1.3 "Noto Sans Arabic",sans-serif;color:#3a3530}
+.dn{position:absolute;left:0;right:0;top:498px;text-align:center;font:900 15px "Noto Sans Arabic",sans-serif;letter-spacing:3px;color:#d93a2b}
+</style></head><body><div class="c">
+<svg viewBox="0 0 360 640"><defs><pattern id="hatchD" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V8" stroke="#2a2622" stroke-width="1.2" opacity=".28"/></pattern><pattern id="ht" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.4" fill="#2a2622" opacity=".09"/></pattern>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowR" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff4a3a" stop-opacity=".8"/><stop offset="1" stop-color="#ff4a3a" stop-opacity="0"/></radialGradient>
+<filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8"/></filter><filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4"/></filter>
+</defs><rect width="360" height="640" fill="url(#ht)"/><g id="g"></g></svg>
+<div class="pill">BATHROOM FACTS</div>
+<div class="t"><span style="font-size:52px">Paper</span><br><span class="big hl" style="font-size:58px">or water?</span></div>
+<div class="s">Would you wipe mud with dry paper?</div>
+<div class="dn">DO IT RIGHT</div>
+</div>
+<script>window.TIMING={duration:30,lines:[{start:0,end:3}]};</script><script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 1.1, w = DEFS;
+w += '<ellipse cx="180" cy="366" rx="174" ry="124" fill="#ffd23f" opacity=".42"/><clipPath id="wc"><rect x="0" y="206" width="360" height="280"/></clipPath><g clip-path="url(#wc)">';
+var mud = blob(0, -4, .62, 0, 1, MUD).replace(/<path d="M-78[^>]*>/, '') + P('M-60 2Q0 -14 62 0M-40 -60Q-36 -100 -44 -140M10 -64Q14 -110 16 -150', '', MUD, 9) + [[-70, -96], [60, -80], [-34, 92]].map(function (p) { return Eo(p[0], p[1], 10, 9, MUD); }).join('');
+w += palm(100, 404, .54, -4, { flip: 1, over: mud }) + G(0, 0, 1, wiper(122, 410, .44, -8, t, .9));
+// إيد نضيفة تحت المياه
+w += palm(262, 414, .54, 4) + spray(268, 266, .5, -76, t, 210, 44, 10) + sprayer(268, 266, .5, -76);
+[[212, 380], [334, 340], [250, 452]].forEach(function (q, i) { w += star(q[0], q[1], [.5, .6, .42][i], 1); });
+w += [[240, 396], [262, 408], [244, 424], [284, 418], [268, 434]].map(function (q) { return drop(q[0], q[1], .26, WT); }).join('');
+w += '</g><path d="M14 486H346" stroke="#2a2622" stroke-width="3" stroke-linecap="round"/>';
+w += Eo(182, 312, 25, 25, '#111') + E(180, 310, 24, 24, '#d93a2b', 1, ' stroke="#111" stroke-width="2.6"') + tx(180, 318, 21, 'VS', '#fff') + cross(36, 268, .4, 1) + check(330, 460, .5, 1);
+w += '<path d="M24 515 H100 M260 515 H336" stroke="#d93a2b" stroke-width="2.4"/>';
+var ic = [['GENTLE', spray(4, -6, .3, 0, t, 90, 14, 6) + sprayer(4, -6, .3, 0)],
+ ['FRONT TO BACK', P('M-24 0H8', '', INK, 13) + P('M-24 0H8', '', '#d93a2b', 7) + P('M6 -16L28 0L6 16Z', '#d93a2b', INK, 2.6)],
+ ['PAT DRY', pad(0, 20, t, { s: .2 }) + P('M-40 21H40V50H-40Z', SK, INK, 2.4)]];
+ic.forEach(function (q, i) { var x = 62 + i * 118; w += Eo(x + 2, 570, 38, 38, '#111') + '<clipPath id="k' + i + '"><circle cx="' + x + '" cy="567" r="37"/></clipPath><g clip-path="url(#k' + i + ')"><rect x="' + (x - 40) + '" y="525" width="80" height="90" fill="#fff"/>' + G(x, 567, 1, q[1]) + '</g><circle cx="' + x + '" cy="567" r="37" fill="none" stroke="#2a2622" stroke-width="2.6"/><text x="' + x + '" y="624" text-anchor="middle" style="font:900 12px Noto Sans Arabic;fill:#111">' + q[0] + '</text>'; });
+document.getElementById("g").innerHTML = w;
+</script></body></html>
