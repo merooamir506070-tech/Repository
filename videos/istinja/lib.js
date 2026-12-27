@@ -1,0 +1,12 @@
+// ── أدوات ──
+function W(i, k, t) { return t - LN[i].w[k]; }                       // ثواني من نطق الكلمة k
+function on(x, d) { return ease(x / (d || .35)); }
+function tx(x, y, s, str, col, o, ex) { return '<text x="' + f(x) + '" y="' + f(y) + '" text-anchor="middle" style="font:800 ' + s + 'px Noto Sans Arabic;fill:' + (col || INK) + '"' + (o == null ? '' : ' opacity="' + (+o).toFixed(2) + '"') + (ex || '') + '>' + str + '</text>'; }
+function tag(x, y, str, col, k, s) { if (k <= 0) return ''; s = s || 30; var w = str.length * s * .64 + 34, h = s * 1.65; return G(x, y, pop(k), R(-w / 2 + 5, -h / 2 + 5, w, h, INK, 10) + R(-w / 2, -h / 2, w, h, col, 10) + tx(0, s * .36, s, str, '#f8f2e4')); }
+function bgc(c, g) { return R(-120, -120, 780, 1200, c) + (g === 0 ? '' : R(-120, -120, 780, 1200, 'url(#grid)')); }
+function cross(x, y, s, k) { return k <= 0 ? '' : G(x, y, s * pop(k), P('M-34 -34L34 34M34 -34L-34 34', '', INK, 24) + P('M-34 -34L34 34M34 -34L-34 34', '', '#c4532c', 16)); }
+function drop(x, y, s, c) { return G(x, y, s, P('M0 -30C16 -6 22 4 22 14A22 22 0 1 1 -22 14C-22 4 -16 -6 0 -30Z', c || '#8fb9d3') + E(-8, 14, 4, 8, '#fff', .8)); }
+function vapor(x, y, t, k, n) { var s = ''; for (var i = 0; i < (n || 5); i++) { var p = (t * .55 + i * .37) % 1; s += P('M' + f(x + (i - (n || 5) / 2 + .5) * 38) + ' ' + f(y - 130 * p) + 'q13 -14 0 -30t0 -30', '', '#7fa3b8', 5, ' opacity="' + f(k * Math.sin(p * 3.14)) + '"'); } return s; }
+function limb(a, b, c, w, col) { var d = 'M' + a + 'L' + b + 'L' + c; return P(d, '', INK, w + 5) + P(d, '', col, w); }
+function blob(x, y, s, t, k, c) { var d = '', n = 14, q = []; for (var i = 0; i < n; i++) { var a = i / n * 6.283, r = 120 * (1 + .1 * Math.sin(i * 2.3) + .02 * Math.sin(t * 3 + i)); q.push([Math.cos(a) * r, Math.sin(a) * r * .82]); } for (i = 0; i < n; i++) { var A = q[i], B = q[(i + 1) % n], m = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2]; d += (i ? '' : 'M' + f((q[n - 1][0] + A[0]) / 2) + ' ' + f((q[n - 1][1] + A[1]) / 2)) + 'Q' + f(A[0]) + ' ' + f(A[1]) + ' ' + f(m[0]) + ' ' + f(m[1]); } return G(x, y, s, P(d + 'Z', c || '#e9ecdf', INK, 3, ' fill-opacity="' + (k == null ? .86 : k) + '"') + P('M-78 -46Q-50 -76 -12 -80', '', '#fff', 8, ' opacity=".85"')); }
+function qm(x, y, s, t, k, sd) { return k <= 0 ? '' : G(x, y + 7 * Math.sin(t * 2.4 + sd), s * pop(k), tx(3, 25, 74, '?', INK) + tx(0, 22, 74, '?', '#c4532c'), 10 * Math.sin(t * 1.7 + sd)); }
