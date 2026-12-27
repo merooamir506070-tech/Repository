@@ -205,9 +205,9 @@ shot(8, function (u, d) { return [270, lerp(480, 520, ease(u / 3)), lerp(1.08, 1
   b += G(X, Y - 8 + 3 * Math.sin(t * 5), .62, Po('M-34 4H38L24 26H-22Z', '#8a5f34', INK, 3.4) + Po('M4 4V-54', '', INK, 5) + Po('M4 -54Q46 -30 34 -4H4Z', CR, INK, 3.4), 5 * Math.sin(t * 4));
   b += tx(64, -60, 21, 'Arabia', '#5d4630') + (c > 0 ? Eo(190, -70, 34 + 5 * Math.sin(t * 7), 34 + 5 * Math.sin(t * 7), 'none', 1, ' stroke="#c4532c" stroke-width="5"') : '') + tx(190, -62, 23, 'China', c > 0 ? RD : '#5d4630');
   var by = lerp(540, 425, ease((pp + .5) / .5)); s += G(270, by, 1, b);
-  s += tag(270, by - 262, '9TH CENTURY', BL, W(8, 1, t), 36);
-  if (pp > -.1) s += G(150, 775, pop(pp + .1), Ro(-110 + 5, -112 + 5, 220, 224, INK, 16) + Ro(-110, -112, 220, 224, CR, 16)) + (pp > 0 ? roll(150, 730, .8, t, 80, 40) + check(226, 850, .95, pp - .15) + tag(150, 915, 'PAPER', BL, pp, 28) : '');
-  if (wa > -.35) s += G(394, 775, pop(wa + .35), Ro(-110 + 5, -112 + 5, 220, 224, INK, 16) + Ro(-110, -112, 220, 224, CR, 16) + drop(0, -4 + 4 * Math.sin(t * 4), 2.6, WT)) + cross(394, 775, 1.7, wa + .2) + tag(394, 915, 'WATER', RD, wa + .25, 28);
+  s += tag(270, by - 262, 'CHINA, 9TH CENTURY', BL, W(8, 1, t), 31);
+  if (pp > -.1) s += G(150, 775, pop(pp + .1), Ro(-110 + 5, -112 + 5, 220, 224, INK, 16) + Ro(-110, -112, 220, 224, CR, 16)) + (pp > 0 ? roll(150, 730, .8, t, 80, 40) + tag(150, 915, 'USED', BL, pp, 28) : '');
+  if (wa > -.35) s += G(394, 775, pop(wa + .35), Ro(-110 + 5, -112 + 5, 220, 224, INK, 16) + Ro(-110, -112, 220, 224, CR, 16) + drop(0, -4 + 4 * Math.sin(t * 4), 2.6, WT)) + cross(394, 775, 1.7, wa + .2) + tag(394, 915, 'NOT USED', RD, wa + .25, 28);
   return s;
 });
 // 9: زمان إبريق، دلوقتي شطاف
