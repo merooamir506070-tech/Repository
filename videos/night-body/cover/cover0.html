@@ -1,0 +1,40 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- غلاف استايل ٢ من المشهد 0: فوق الصبح صاحي مخضوض، تحت بالليل نايم والإسفنجة بتتملي دم -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#24304a}
+svg{position:absolute;inset:0}
+.lt{position:absolute;top:16px;right:16px;font:900 26px/1.3 "Noto Sans Arabic";color:#2a2622;background:#f8f2e4;border:2.4px solid #2a2622;border-radius:24px;padding:0 14px 4px}
+.lb{position:absolute;bottom:18px;left:16px;font:900 26px/1.3 "Noto Sans Arabic";color:#fff;background:#24304a;border:2.4px solid #fff;border-radius:24px;padding:0 14px 4px}
+.mid{position:absolute;top:296px;left:0;right:0;text-align:center}.mid span{display:inline-block;background:#c4532c;color:#fff;font:900 21px/1.4 "Noto Sans Arabic";white-space:nowrap;padding:2px 12px 6px;border-radius:6px;border:3px solid #fff;box-shadow:3px 4px 0 #2a2622}
+</style></head><body><div class="c">
+<svg viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+<clipPath id="ct"><rect x="0" y="0" width="360" height="320"/></clipPath><clipPath id="cb"><rect x="0" y="320" width="360" height="320"/></clipPath>
+</defs><g id="g"></g></svg>
+<div class="lt">الصبح؟!</div>
+<div class="lb">وإنت نايم…</div>
+<div class="mid"><span>ليه بيحصل انتصاب أثناء النوم؟</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:23},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 1.3, Z = 1.1 * 360 / 640;
+// السرير من المشهد 0 (معكوس: الراس شمال). w = 1 صاحي مخضوض
+function bed0(k, w) {
+  var P = w ? POSE.PEEK : POSE.LIE, by = BY - 12 * MS;
+  var pil = w ? shape("M420 " + (BY + 2) + " C408 " + (BY - 44) + " 440 " + (BY - 66) + " 474 " + (BY - 62) + " C506 " + (BY - 62) + " 512 " + (BY - 30) + " 506 " + (BY + 2) + " Z", "#f4efe0", true, 2.6) : "";
+  return flip(320, nroom(t, { win: 0, wall: k ? "#f6e7c8" : "#24304a", floor: k ? "#c9a47c" : "#3a3f52" }) + pil + manBed(t, P, { eyes: w, up: w, X: w ? 388 : 398 }) + (w ? wideEye(MX, by, MS, P, 1, 0.3) : "")) + alarm(22, BY - 58, 0.95, t, w, w ? 7 : 3);
+}
+function half(y0, dy, k, w) { return '<g transform="translate(' + f(-12) + ' ' + f(y0 - dy * Z) + ') scale(' + f(Z) + ')">' + bed0(k, w) + '</g>'; }
+var up = half(0, 318, 1, 1), dn = half(320, 318, 0, 0), i;
+up += '<circle cx="62" cy="60" r="72" fill="url(#glowO)" opacity=".5"/>' + G(58, 62, 0.62, sunS(0, 0, 46, t));
+up += '<circle cx="190" cy="100" r="62" fill="url(#glowO)" opacity=".45"/>' + G(178, 118, 0.8, T("!", 0, 0, 120, INK, 900) + T("!", -4, -4, 120, ORANGE, 900), 8);
+for (i = 0; i < 24; i++) dn += circle(hash(i) * 360, 362 + hash(i + 30) * 80, 1.2 + 1.1 * hash(i + 60), "#fff8d8", false, 0);
+dn += '<path d="M48 372 A24 24 0 1 0 70 408 A19 19 0 0 1 48 372 Z" fill="#f6e7a8" stroke="' + INK + '" stroke-width="2"/>';
+dn += T("z", 134, 470, 20, "#cfe0ff", 900) + T("z", 152, 446, 26, "#cfe0ff", 900) + T("z", 174, 418, 33, "#cfe0ff", 900);
+dn += G(284, 402, 0.4, circle(0, 0, 122, "#d8584c", false, 0) + circle(0, 0, 114, "#f8f2e4", false, 5) + sponge(-34, -72, 104, 144, 1, t) + [-40, 2, 44].map(function (y, i) { return rcell(-88 + i * 16, y, 1.1, i * 30); }).join(""));
+document.getElementById("g").innerHTML = '<g clip-path="url(#ct)">' + up + '</g><g clip-path="url(#cb)">' + dn + '</g><path d="M0 320 H360" stroke="#fff" stroke-width="3"/>';
+</script></body></html>
