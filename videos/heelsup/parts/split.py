@@ -3,8 +3,8 @@ import sys, os, json
 D = os.path.dirname(os.path.abspath(__file__)) + "/.."
 sys.path.insert(0, os.path.abspath(D + "/../../.claude/skills/eh-elhekaya-animation/engine"))
 import video as V
-# كلمات المحاذاة وقفت قبلها: متقاسة من الموجة
-FIX = {28: {6: [17.15, 17.76], 7: [17.84, 18.55]}, 29: {6: [2.10, 2.37], 7: [2.38, 2.82]}, 25: {0: [0.0, .5]}, 16: {0: [12.80, 13.05]}}
+# كلمات المحاذاة وقفت قبلها: متقاسة من الموجة (وسطر 28 بتفريغ Whisper)
+FIX = {28: {6: [17.17, 17.52], 7: [17.53, 17.86], 8: [17.88, 18.09], 9: [18.10, 18.29], 10: [18.30, 18.66]}, 29: {6: [2.10, 2.37], 7: [2.38, 2.82]}, 25: {0: [0.0, .5]}, 16: {0: [12.80, 13.05]}}
 lines = V.lines_of(D); SR = V.SR; os.makedirs(D + "/build", exist_ok=True); W = json.load(open(D + "/parts/words.json"))
 off = {}; t = 0.3; frames = b"\x00\x00" * int(0.3 * SR); GAP = b"\x00\x00" * int(0.35 * SR)
 for p in range(1, 7):
