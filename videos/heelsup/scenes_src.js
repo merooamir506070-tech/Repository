@@ -182,14 +182,28 @@ shot(18, camMove([320, 620, 1.0], [320, 640, 1.06]), function (u, d, t) {
   var a = -1.5708 + 6.283 * 0.55 * z, R0 = 84; s += circle(505, 330, R0, "#f8f2e4", false, 4) + '<path d="M505 330 L505 ' + (330 - R0) + ' A' + R0 + ' ' + R0 + ' 0 ' + (0.55 * z > 0.5 ? 1 : 0) + ' 1 ' + f(505 + R0 * Math.cos(a)) + ' ' + f(330 + R0 * Math.sin(a)) + ' Z" fill="' + HOT + '" stroke="' + INK + '" stroke-width="3"/>' + op(z, T("أكتر من النص", 505, 462, 28, INK, 900));
   return s + pill("التواء", 508, 640, nk(u, 18, "التواء"), HOT, 38) + pill("شد", 510, 735, nk(u, 18, "شد"), "#d17a1e", 44);
 });
-// 19: جوه البيت: بتتكعبل في السجادة
-shot(19, camMove([320, 522, 1.0], [320, 580, 1.08]), function (u, d, t) {
-  var k = E0((u - cue(19, "الإصابات")) / 0.5), s = bg2(ROOMW, ROOMF, 880), h = E0((u - cue(19, "نص") + 0.2) / 0.5), sw = k * (10 + 2 * Math.sin(t * 9));
-  s += R(40, 560, 250, 200, "#8fa9a0", 3.4, 26) + R(20, 660, 290, 160, "#a5bdb4", 3.4, 24) + R(40, 815, 26, 66, "#8a5a35", 3) + R(264, 815, 26, 66, "#8a5a35", 3) + R(40, 330, 90, 110, "#dfe9ee", 3, 4);
-  s += '<path d="M200 930 H640 L690 1000 H150 Z" fill="#d98f95" stroke="' + INK + '" stroke-width="3.4"/><path d="M200 930 q-26 -34 20 -40 q46 0 40 40 Z" fill="#c4737b" stroke="' + INK + '" stroke-width="3.2"/>';
-  var fl = 26 * Math.sin(t * 11), w = Math.min(k, 1);
-  s += '<g transform="rotate(' + f(sw * 1.1) + ' 300 1000)">' + GB(290, 186, 0.3, lwk(bodyF(t, { heel: 1, worry: 0.4 + 0.6 * w, gy: w, gx: -0.4 * w, l: [[lerp(-318, -440, w), lerp(760, 620, w)], [lerp(-296, -640, w), lerp(1090, 560, w) + fl]], r: [[lerp(318, 420, w), lerp(760, 640, w)], [lerp(296, 500, w), lerp(1090, 270, w) - fl]] }), 2.8)) + '</g>';
-  var H = "M-80 -10 L0 -84 L80 -10 V80 H-80 Z"; s += G(118, 190, 0.85 * pop(h), shape(H, "#f8f2e4", false, 4) + clipD(H, R(-90, -90, 90, 180, HOT, 0)) + P_(H, INK, 4) + T("½", 0, 56, 74, INK, 900));
+// 19: ماشية جوه البيت بالكعب، كاحلها يتلوي، وتقع على الأرض
+shot(19, function (u, d) { var q = cue(19, "الإصابات"); return camK(u, [[0, 320, 522, 1.0], [q + 0.1, 320, 530, 1.03], [q + 0.8, 326, 610, 1.05], [d + 0.4, 326, 620, 1.08]]); }, function (u, d, t) {
+  var q = cue(19, "الإصابات") - 0.12, h = E0((u - cue(19, "نص") + 0.2) / 0.4), tw = E0((u - q) / 0.25), g = clamp((u - q - 0.3) / 0.45), fl = g * g, land = u - q - 0.75, wk = 1 - clamp((u - q + 0.1) / 0.15), s = bg2(ROOMW, ROOMF, 850);
+  s += R(40, 540, 250, 190, "#8fa9a0", 3.4, 26) + R(20, 636, 290, 156, "#a5bdb4", 3.4, 24) + R(40, 788, 26, 64, "#8a5a35", 3) + R(264, 788, 26, 64, "#8a5a35", 3) + R(500, 560, 104, 290, "#a8704a", 3.4, 6) + R(516, 580, 72, 110, "#b9825a", 2.4, 4) + R(516, 710, 72, 110, "#b9825a", 2.4, 4) + circle(522, 702, 6, "#e2b23c", false, 2) + R(516, 500, 40, 60, "#6f8f86", 3, 4) + P_("M536 500 q-26 -40 -40 -44 M536 500 q0 -50 6 -66 M536 500 q24 -34 44 -36", "#6d9a5c", 9);
+  s += '<ellipse cx="320" cy="975" rx="330" ry="62" fill="#d98f95" stroke="' + INK + '" stroke-width="3.2"/><ellipse cx="320" cy="975" rx="296" ry="48" fill="none" stroke="#b9686f" stroke-width="2.6" stroke-dasharray="10 8"/>';
+  // المشي ناحية الكاميرا
+  var ph = Math.min(u, q) * Math.PI / 0.4, sL = Math.max(0, Math.sin(ph)) * wk, sR = Math.max(0, -Math.sin(ph)) * wk, ap = ease(clamp(u / q)), S = lerp(lerp(0.245, 0.3, ap), 0.315, fl), ft = lerp(925, 985, ap);
+  var P2 = function (a, b, k) { return [lerp(a[0], b[0], k), lerp(a[1], b[1], k)]; }, w = Math.sin(t * 13) * (1 - fl);
+  var stand = ft - 1716 * S - 8 * Math.abs(Math.sin(ph)) * wk + 14 * tw, shake = land > 0 ? 9 * Math.exp(-land * 7) * Math.sin(land * 34) : 0;
+  var X = lerp(320 + 7 * Math.sin(ph) * wk - 16 * tw, 408, fl), Y = lerp(stand, 936, fl) + shake;
+  var L = [P2(P2([-114, 1880 - 60 * sL], [-190, 1850], tw), [-560, 890], fl), P2(P2([-118, 2560 - 190 * sL], [-250, 2500], tw), [-955, 1060], fl), lerp(52 * tw, 150, fl), tw];
+  var Rr = [P2([114, 1880 - 60 * sR], [400, 690], fl), P2([118, 2560 - 190 * sR], [400, 1150], fl), lerp(0, -14, fl), 0];
+  var sw = Math.sin(ph) * wk, l = [P2(P2([-322, 760], [-430, 640], tw), [-420, 800], fl), P2(P2([-300 + 60 * Math.max(0, sw), 1090 - 90 * Math.max(0, sw)], [-620, 460 + 40 * w], tw), [-590, 1010], fl)], r = [P2(P2([322, 760], [430, 640], tw), [440, 720], fl), P2(P2([300 - 60 * Math.max(0, -sw), 1090 - 90 * Math.max(0, -sw)], [600, 380 - 40 * w], tw), [600, 1085], fl)];
+  s += E(lerp(320, 300, fl), ft - 1, lerp(105, 250, fl), lerp(13, 18, fl), "#8c5a5c", 0, ' opacity=".35"');
+  var H = "M-80 -10 L0 -84 L80 -10 V80 H-80 Z"; s += G(lerp(530, 190, fl), lerp(200, 330, fl), pop(h), G(0, 0, 0.9, shape(H, "#f8f2e4", false, 4) + clipD(H, R(-90, -90, 90, 180, HOT, 0)) + P_(H, INK, 4) + T("½", 0, 56, 74, INK, 900)));
+  s += bodyJ(X, Y, S, t, { rot: lerp(-15 * tw + 1.5 * sw, 7, fl), L: L, R: Rr, l: l, r: r, sit: fl > 0.45, worry: tw, gy: 0.8 * tw, gx: -0.7 * tw, shut: land > -0.12 && land < 0.35 ? 1 : 0 }, 2.7);
+  if (tw > 0 && fl < 0.3) s += zig(200, 850, 1.1, t, tw) + zig(165, 930, 0.8, t + 0.4, tw);
+  if (land > 0) {
+    var e = clamp(land / 0.5), ax = X + (-955) * S, ay = Y + 40 * S;
+    s += op(1 - e, [-1, 1].map(function (m) { return [0, 1, 2].map(function (i) { return circle(400 + m * (90 + 90 * e + 34 * i), 985 - 16 * i * e, 20 - 4 * i + 10 * e, "#efe3cf", true, 2.4); }).join(""); }).join(""));
+    s += op(e, zig(ax - 6, ay - 120, 1.0, t, 1) + zig(ax + 60, ay - 150, 0.8, t + 0.4, 1) + sparkle(X + 10, Y - 1330 * S, t, 1, 5, 70));
+  }
   return s;
 });
 // 20: الجزمة دي مناسبة؟

@@ -1267,7 +1267,7 @@ function eyeB(d, gx, gy, bl) {   // d = ‎-1 شمال، 1 يمين
   return '<g transform="scale(' + d + ' 1)">' + s + '</g>';
 }
 function headB(t, o) {
-  o = o || {}; var s = "", bl = Math.sin(t * 1.3 + 0.6) > 0.992 ? 1 : 0, sw = 3 * Math.sin(t * 1.4);
+  o = o || {}; var s = "", bl = o.shut || Math.sin(t * 1.3 + 0.6) > 0.992 ? 1 : 0, sw = 3 * Math.sin(t * 1.4);
   [-1, 1].forEach(function (d) { s += el(d * 152, 116, 6, 6, "bLight") + circle(d * 151, 62, 8.5, "#fdf8ee", false, 1.4) + circle(d * 151 - 2.5, 59, 2.6, "#fff", false, 0); });
   s += fs("M0 -205 C-108 -205 -152 -120 -148 -30 C-146 40 -138 96 -108 150 C-80 198 -36 236 0 236 C36 236 80 198 108 150 C138 96 146 40 148 -30 C152 -120 108 -205 0 -205 Z", "url(#bSkin)", 2, "#8a5136");
   s += el(-86, 82, 46, 34, "bCheek") + el(86, 82, 46, 34, "bCheek") + el(0, 222, 46, 20, "bShade", 0.35) + el(0, -90, 70, 50, "bLight", 0.35);
@@ -1340,6 +1340,27 @@ function bodyF(t, o) {
   return s + low + h + hi;
 }
 function GB(x, y, s, inner) { return '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + s.toFixed(4) + ')">' + inner + '</g>'; }   // G بيقرّب المقاس لرقم عشري واحد
+
+// رجل بمفاصل: hp حوض، kn ركبة، an كاحل، rot لفة القدم، tw 0..1 التواء (الكاحل يبان ويحمر)
+function legF(d, hp, kn, an, rot, tw) {
+  var a = Math.atan2(an[1] - kn[1], an[0] - kn[0]), c = Math.cos(a), n = Math.sin(a), cut = 6 + 120 * tw, hem = [an[0] - c * cut, an[1] - n * cut];
+  var m1 = [lerp(hp[0], kn[0], 0.78), lerp(hp[1], kn[1], 0.78)], m2 = [lerp(kn[0], hem[0], 0.26), lerp(kn[1], hem[1], 0.26)];
+  var p = "M" + f(hp[0]) + " " + f(hp[1]) + " L" + f(m1[0]) + " " + f(m1[1]) + " Q" + f(kn[0]) + " " + f(kn[1]) + " " + f(m2[0]) + " " + f(m2[1]) + " L" + f(hem[0]) + " " + f(hem[1]);
+  var B = function (w, col, x) { return '<path d="' + p + '" fill="none" stroke="' + col + '" stroke-width=\'' + w + '\'' + (x || "") + '/>'; }, s = "";
+  s += '<g transform="translate(' + f(an[0] - 118 * d) + ' ' + f(an[1] - 2560) + ') rotate(' + f(rot) + ' ' + 118 * d + ' 2560)">' + shoeF(d, 1) + '</g>';
+  if (tw > 0.02) { var sk = "M" + f(hem[0] - c * 20) + " " + f(hem[1] - n * 20) + " L" + f(an[0] + c * 26) + " " + f(an[1] + n * 26); s += '<path d="' + sk + '" stroke="#8a5136" stroke-width=\'98\' fill="none" stroke-linecap="round"/><path d="' + sk + '" stroke="#f1c19f" stroke-width=\'88\' fill="none" stroke-linecap="round"/>' + op(tw, hot(an[0] - c * 20, an[1] - n * 20, 88, 88, 1)); }
+  s += '<circle cx="' + f(hp[0]) + '" cy="' + f(hp[1]) + '" r="106" fill="#6b5836"/>' + B(212, "#6b5836") + '<circle cx="' + f(hp[0]) + '" cy="' + f(hp[1]) + '" r="101" fill="#cdb78e"/>' + B(202, "#cdb78e") + B(70, "#dcc8a2", ' opacity=".6"') + B(5, "#a18a60");
+  return s + P_("M" + f(hem[0] - n * 104) + " " + f(hem[1] + c * 104) + " L" + f(hem[0] + n * 104) + " " + f(hem[1] - c * 104), "#6b5836", 2.6);
+}
+// الست بمفاصل: الحوض في (x,y)، o.rot ميل الجسم، o.L/o.R = [ركبة، كاحل، لفة القدم، التواء]
+function bodyJ(x, y, s, t, o, k) {
+  var top = '<g transform="rotate(' + f(o.rot || 0) + ' 0 1010)">', hips = fp("M-228 858 C-240 940 -228 1040 -207 1110 L207 1110 C228 1040 240 940 228 858 Z", "#cdb78e") + P_("M-228 858 C-240 940 -228 1000 -213 1060 M228 858 C240 940 228 1000 213 1060", "#6b5836", 2.4) + P_("M0 900 V1090", "#a18a60", 2);
+  var Lg = legF(-1, [-108, 1050], o.L[0], o.L[1], o.L[2], o.L[3]), Rg = legF(1, [108, 1050], o.R[0], o.R[1], o.R[2], o.R[3]);
+  var up = function (a) { return a[1][1] < 700; }, aL = armF(-1, o.l[0], o.l[1]), aR = armF(1, o.r[0], o.r[1]), h = bustB(t, o);
+  if (o.worry) h = h.replace(/<path d="M-38 -45 /g, '<path transform="rotate(' + f(15 * o.worry) + ' 10 -46)" d="M-38 -45 ');
+  var body = top + (up(o.r) ? "" : aR) + (o.sit || up(o.l) ? "" : aL) + '</g>' + (o.sit ? "" : Lg + Rg) + top + hips + h + (up(o.r) ? aR : "") + (up(o.l) ? aL : "") + '</g>' + (o.sit ? Rg + Lg + top + (up(o.l) ? "" : aL) + '</g>' : "");
+  return '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + s.toFixed(4) + ') translate(0 -1010)">' + lwk(body, k) + '</g>';
+}
 // ══ مكتبة القدم والكعب: قدم من الجنب ومن فوق ومن تحت، ساق من ورا، جزم ══
 var MUS = "#c9404a", MUSD = "#8f2530", TEN = "#f3ead6", NAIL = "#c8323a", OKG = "#6b8f3c", SKO = "#7d4a33", HOT = "#e0322e";
 function hot(x, y, a, b, k) { return k <= 0 ? "" : '<ellipse cx="' + f(x) + '" cy="' + f(y) + '" rx="' + f(a) + '" ry="' + f(b) + '" fill="url(#fHot)" opacity="' + f(clamp(k)) + '"/>'; }
@@ -1662,14 +1683,28 @@ shot(18, camMove([320, 620, 1.0], [320, 640, 1.06]), function (u, d, t) {
   var a = -1.5708 + 6.283 * 0.55 * z, R0 = 84; s += circle(505, 330, R0, "#f8f2e4", false, 4) + '<path d="M505 330 L505 ' + (330 - R0) + ' A' + R0 + ' ' + R0 + ' 0 ' + (0.55 * z > 0.5 ? 1 : 0) + ' 1 ' + f(505 + R0 * Math.cos(a)) + ' ' + f(330 + R0 * Math.sin(a)) + ' Z" fill="' + HOT + '" stroke="' + INK + '" stroke-width="3"/>' + op(z, T("أكتر من النص", 505, 462, 28, INK, 900));
   return s + pill("التواء", 508, 640, nk(u, 18, "التواء"), HOT, 38) + pill("شد", 510, 735, nk(u, 18, "شد"), "#d17a1e", 44);
 });
-// 19: جوه البيت: بتتكعبل في السجادة
-shot(19, camMove([320, 522, 1.0], [320, 580, 1.08]), function (u, d, t) {
-  var k = E0((u - cue(19, "الإصابات")) / 0.5), s = bg2(ROOMW, ROOMF, 880), h = E0((u - cue(19, "نص") + 0.2) / 0.5), sw = k * (10 + 2 * Math.sin(t * 9));
-  s += R(40, 560, 250, 200, "#8fa9a0", 3.4, 26) + R(20, 660, 290, 160, "#a5bdb4", 3.4, 24) + R(40, 815, 26, 66, "#8a5a35", 3) + R(264, 815, 26, 66, "#8a5a35", 3) + R(40, 330, 90, 110, "#dfe9ee", 3, 4);
-  s += '<path d="M200 930 H640 L690 1000 H150 Z" fill="#d98f95" stroke="' + INK + '" stroke-width="3.4"/><path d="M200 930 q-26 -34 20 -40 q46 0 40 40 Z" fill="#c4737b" stroke="' + INK + '" stroke-width="3.2"/>';
-  var fl = 26 * Math.sin(t * 11), w = Math.min(k, 1);
-  s += '<g transform="rotate(' + f(sw * 1.1) + ' 300 1000)">' + GB(290, 186, 0.3, lwk(bodyF(t, { heel: 1, worry: 0.4 + 0.6 * w, gy: w, gx: -0.4 * w, l: [[lerp(-318, -440, w), lerp(760, 620, w)], [lerp(-296, -640, w), lerp(1090, 560, w) + fl]], r: [[lerp(318, 420, w), lerp(760, 640, w)], [lerp(296, 500, w), lerp(1090, 270, w) - fl]] }), 2.8)) + '</g>';
-  var H = "M-80 -10 L0 -84 L80 -10 V80 H-80 Z"; s += G(118, 190, 0.85 * pop(h), shape(H, "#f8f2e4", false, 4) + clipD(H, R(-90, -90, 90, 180, HOT, 0)) + P_(H, INK, 4) + T("½", 0, 56, 74, INK, 900));
+// 19: ماشية جوه البيت بالكعب، كاحلها يتلوي، وتقع على الأرض
+shot(19, function (u, d) { var q = cue(19, "الإصابات"); return camK(u, [[0, 320, 522, 1.0], [q + 0.1, 320, 530, 1.03], [q + 0.8, 326, 610, 1.05], [d + 0.4, 326, 620, 1.08]]); }, function (u, d, t) {
+  var q = cue(19, "الإصابات") - 0.12, h = E0((u - cue(19, "نص") + 0.2) / 0.4), tw = E0((u - q) / 0.25), g = clamp((u - q - 0.3) / 0.45), fl = g * g, land = u - q - 0.75, wk = 1 - clamp((u - q + 0.1) / 0.15), s = bg2(ROOMW, ROOMF, 850);
+  s += R(40, 540, 250, 190, "#8fa9a0", 3.4, 26) + R(20, 636, 290, 156, "#a5bdb4", 3.4, 24) + R(40, 788, 26, 64, "#8a5a35", 3) + R(264, 788, 26, 64, "#8a5a35", 3) + R(500, 560, 104, 290, "#a8704a", 3.4, 6) + R(516, 580, 72, 110, "#b9825a", 2.4, 4) + R(516, 710, 72, 110, "#b9825a", 2.4, 4) + circle(522, 702, 6, "#e2b23c", false, 2) + R(516, 500, 40, 60, "#6f8f86", 3, 4) + P_("M536 500 q-26 -40 -40 -44 M536 500 q0 -50 6 -66 M536 500 q24 -34 44 -36", "#6d9a5c", 9);
+  s += '<ellipse cx="320" cy="975" rx="330" ry="62" fill="#d98f95" stroke="' + INK + '" stroke-width="3.2"/><ellipse cx="320" cy="975" rx="296" ry="48" fill="none" stroke="#b9686f" stroke-width="2.6" stroke-dasharray="10 8"/>';
+  // المشي ناحية الكاميرا
+  var ph = Math.min(u, q) * Math.PI / 0.4, sL = Math.max(0, Math.sin(ph)) * wk, sR = Math.max(0, -Math.sin(ph)) * wk, ap = ease(clamp(u / q)), S = lerp(lerp(0.245, 0.3, ap), 0.315, fl), ft = lerp(925, 985, ap);
+  var P2 = function (a, b, k) { return [lerp(a[0], b[0], k), lerp(a[1], b[1], k)]; }, w = Math.sin(t * 13) * (1 - fl);
+  var stand = ft - 1716 * S - 8 * Math.abs(Math.sin(ph)) * wk + 14 * tw, shake = land > 0 ? 9 * Math.exp(-land * 7) * Math.sin(land * 34) : 0;
+  var X = lerp(320 + 7 * Math.sin(ph) * wk - 16 * tw, 408, fl), Y = lerp(stand, 936, fl) + shake;
+  var L = [P2(P2([-114, 1880 - 60 * sL], [-190, 1850], tw), [-560, 890], fl), P2(P2([-118, 2560 - 190 * sL], [-250, 2500], tw), [-955, 1060], fl), lerp(52 * tw, 150, fl), tw];
+  var Rr = [P2([114, 1880 - 60 * sR], [400, 690], fl), P2([118, 2560 - 190 * sR], [400, 1150], fl), lerp(0, -14, fl), 0];
+  var sw = Math.sin(ph) * wk, l = [P2(P2([-322, 760], [-430, 640], tw), [-420, 800], fl), P2(P2([-300 + 60 * Math.max(0, sw), 1090 - 90 * Math.max(0, sw)], [-620, 460 + 40 * w], tw), [-590, 1010], fl)], r = [P2(P2([322, 760], [430, 640], tw), [440, 720], fl), P2(P2([300 - 60 * Math.max(0, -sw), 1090 - 90 * Math.max(0, -sw)], [600, 380 - 40 * w], tw), [600, 1085], fl)];
+  s += E(lerp(320, 300, fl), ft - 1, lerp(105, 250, fl), lerp(13, 18, fl), "#8c5a5c", 0, ' opacity=".35"');
+  var H = "M-80 -10 L0 -84 L80 -10 V80 H-80 Z"; s += G(lerp(530, 190, fl), lerp(200, 330, fl), pop(h), G(0, 0, 0.9, shape(H, "#f8f2e4", false, 4) + clipD(H, R(-90, -90, 90, 180, HOT, 0)) + P_(H, INK, 4) + T("½", 0, 56, 74, INK, 900)));
+  s += bodyJ(X, Y, S, t, { rot: lerp(-15 * tw + 1.5 * sw, 7, fl), L: L, R: Rr, l: l, r: r, sit: fl > 0.45, worry: tw, gy: 0.8 * tw, gx: -0.7 * tw, shut: land > -0.12 && land < 0.35 ? 1 : 0 }, 2.7);
+  if (tw > 0 && fl < 0.3) s += zig(200, 850, 1.1, t, tw) + zig(165, 930, 0.8, t + 0.4, tw);
+  if (land > 0) {
+    var e = clamp(land / 0.5), ax = X + (-955) * S, ay = Y + 40 * S;
+    s += op(1 - e, [-1, 1].map(function (m) { return [0, 1, 2].map(function (i) { return circle(400 + m * (90 + 90 * e + 34 * i), 985 - 16 * i * e, 20 - 4 * i + 10 * e, "#efe3cf", true, 2.4); }).join(""); }).join(""));
+    s += op(e, zig(ax - 6, ay - 120, 1.0, t, 1) + zig(ax + 60, ay - 150, 0.8, t + 0.4, 1) + sparkle(X + 10, Y - 1330 * S, t, 1, 5, 70));
+  }
   return s;
 });
 // 20: الجزمة دي مناسبة؟
