@@ -1,8 +1,12 @@
 // ليه الانتصاب بيحصل أثناء النوم: مشهد لكل سطر (0 لـ23). العالم 640×1045، والكاميرا [x, y, zoom] والنص (320, 522)
-// 0: من الشباك بالليل، الدنيا تصبّح، المنبه يرن والراجل يصحى مستغرب
-shot(0, function (u, d) { var a = ease((u - 0.2) / 2.2), b = ease((u - 3.4) / 1.8); return [lerp(lerp(200, 330, a), 400, b), lerp(lerp(330, 540, a), 540, b), lerp(lerp(1.75, 1.0, a), 1.16, b)]; }, function (u, d, t) {
-  var k = ease((u - 1.9) / 1.4), w = ease((u - 3.7) / 0.5), P = lerpPose(POSE.LIE, POSE.WAKE, w);
-  return dayRoom(t, k, { ring: u > 3.2 && u < 4.7, hh: lerp(3, 7, ease((u - 0.6) / 2.6)) }) + manBed(t, P, { eyes: w > 0.4 ? 1 : 0, mouth: w > 0.6 ? 1 : 0 }) + zzz(420, BY - 130, t, 1 - ease((u - 3.1) / 0.4), "#cfe0ff") + qMark(400, 330, (u - 4.1) / 0.35, t, 0.95);
+// 0: على ترتيب لقطة المرجع: قريبة على الشباك بالليل، الكاميرا تبعد والدنيا تصبّح، المنبه يرن، والراجل يفتح عينيه وهو على ضهره و«!»
+//    الأوضة معكوسة هنا (الراس والمنبه شمال، والشباك يمين)
+shot(0, function (u, d) { var a = ease((u - 0.3) / 2.1), b = ease((u - 3.3) / 1.7); return [lerp(lerp(455, 292, a), 262, b), lerp(lerp(330, 540, a), 545, b), lerp(lerp(1.75, 1.0, a), 1.24, b)]; }, function (u, d, t) {
+  var k = ease((u - 1.3) / 1.5), w = ease((u - 3.5) / 0.35), P = lerpPose(POSE.LIE, POSE.PEEK, w), by = BY - 12 * MS, ring_ = u > 2.7 && u < 4.2;
+  var s = flip(320, dayRoom(t, k, { noAl: 1 }) + (w > 0.2 ? shape("M420 " + (BY + 2) + " C408 " + (BY - 44) + " 440 " + (BY - 66) + " 474 " + (BY - 62) + " C506 " + (BY - 62) + " 512 " + (BY - 30) + " 506 " + (BY + 2) + " Z", "#f4efe0", true, 2.6) : "") + manBed(t, P, { eyes: w > 0.4 ? 1 : 0, br: 3 }) + (w > 0.4 ? wideEye(MX, by, MS, P, pop((u - 3.6) / 0.3), Math.sin(t * 5) * 0.7) : ""));
+  s += alarm(22, BY - 58, 0.95, t, ring_, lerp(3, 7, ease((u - 0.5) / 2.2))) + zzz(190, BY - 125, t, 1 - ease((u - 2.7) / 0.4), "#cfe0ff");
+  var q = pop((u - 3.75) / 0.3); if (q > 0) s += G(205, 455 - 5 * Math.abs(Math.sin(t * 7)), q, '<circle r="84" cy="-10" fill="url(#glowW)"/>' + T("!", 0, 34, 128, INK, 900) + T("!", -4, 30, 128, "#f2b03a", 900), Math.sin(t * 9) * 5);
+  return s;
 });
 // 1: صاحي قاعد على السرير، وفوقه حلم مش واضح
 shot(1, camMove([340, 540, 1.0], [370, 500, 1.1]), function (u, d, t) {

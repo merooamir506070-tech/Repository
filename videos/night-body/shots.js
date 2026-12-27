@@ -469,7 +469,7 @@ function headR(o, rot) {   // راس حقيقية من الجنب، الوش ن�
     '<circle cx="9.5" cy="-3" r="3.6" fill="none" stroke="' + INK + '" stroke-width="1.2"/><path d="M6 -3.3 L-2 -2" stroke="' + INK + '" stroke-width="1"/><path d="M-7 -9 L0 -3" stroke="' + ORANGE + '" stroke-width="2.2" stroke-linecap="round"/><path d="M-7 -9 l-1.4 -1.2" stroke="' + INK + '" stroke-width="2.2" stroke-linecap="round"/>';
   else if (o.who === "nw") {   // شعر كيرلي قصير ودقن خفيفة وشنب
     [[-10, -2], [-10.5, -7.5], [-7.5, -12.5], [-3, -16], [2, -17.5], [7, -16.5], [11, -13]].forEach(function (c) { g += circle(c[0], c[1], 4.4, HAIRC, false, 0.9); });
-    g += '<path d="M-1.5 8.5 C2 12.5 8 13.6 12.6 9.6 L13.4 6.2 C11 9.6 6 10.6 2.2 8.4 C1 9 -0.4 8.8 -1.5 8.5 Z" fill="' + HAIRC + '" opacity=".9"/>' + '<path d="M10.6 5.3 q1.8 -1.1 3 0.2" stroke="' + HAIRC + '" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+    if (o.beard) g += '<path d="M-1.5 8.5 C2 12.5 8 13.6 12.6 9.6 L13.4 6.2 C11 9.6 6 10.6 2.2 8.4 C1 9 -0.4 8.8 -1.5 8.5 Z" fill="' + HAIRC + '" opacity=".9"/>' + '<path d="M10.6 5.3 q1.8 -1.1 3 0.2" stroke="' + HAIRC + '" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
   }
   else g += '<path d="M-11 0 C-13 -9 -7 -17 2 -17 C8 -17 12 -14 13 -9 C9 -11 4 -11 1 -8 C-2 -6 -4 -6 -5 -3 C-6 -1 -8 1 -11 0 Z" fill="' + HAIRC + '" stroke="' + INK + '" stroke-width="1.2"/>' + '<path d="M13.4 2 C13 6 11 9 7.5 10" stroke="' + INK + '" stroke-width=".6" fill="none" opacity=".35"/>';
   return '<g transform="rotate(' + f(rot) + ')">' + g + '</g>';
@@ -916,17 +916,18 @@ function XW(p) { return [p[0], BEDY + p[1]]; }
 // أوضة متغمّقة شوية عشان الأشعة تبان
 function dim(k) { return '<rect x="-600" y="-600" width="1840" height="2300" fill="#10141c" opacity="' + f(0.45 * k) + '"/>'; }
 
-// ══ رسومات فيديو النوم: الأوضة من الليل للصبح dayRoom()، الوش بالدقن faceM()، رسم الليلة hypno()، ودايرة المخ → البوابة → الإسفنجة sys() ══
+// ══ رسومات فيديو النوم: الأوضة من الليل للصبح dayRoom()، وش الراجل faceM()، رسم الليلة hypno()، ودايرة المخ → البوابة → الإسفنجة sys() ══
 var PJ = "#d9a441", PJD = "#a97a28", ART = "#c9453c", ARTL = "#e58a7c", VEIN = "#5f7fae", NADR = "#4f8fd0", SPD = "#ecd3ae", WALLM = "#d98a86";
 POSE.WAKE = { tr: -112, th1: 0, sh1: 0, th2: -3, sh2: 2, ua1: 150, fa1: 118, ua2: 60, fa2: 20, hd: 4 };
+POSE.PEEK = { tr: -163, th1: 0, sh1: 0, th2: -3, sh2: 2, ua1: 14, fa1: 4, ua2: 10, fa2: 2, hd: 44 };
+// عين مفتوحة على الآخر وحاجب مرفوع فوق راس person (نفس مكان ولفة الراس)
+function wideEye(x, y, s, P, k, look) { var c = jw(x, y, s, P, "C", 1); return '<g transform="translate(' + f(c[0]) + ' ' + f(c[1]) + ') scale(' + f(-s) + ' ' + f(s) + ') rotate(' + f(P.tr + 90 + P.hd) + ')">' + E(8.6, -3.4, 3.9 * k, 4.6 * k, "#fff", 1.1) + circle(9.8 + look, -3, 1.7 * k, "#2a1c14", false, 0.1) + P_("M4.6 -10.4 q4 -2.6 8 -0.6", HAIRC, 1.7) + E(12.2, 7.6, 1.3 * k, 1.8 * k, "#7a3a33", 0.7) + '</g>'; }
 // بيجامة خردلي للراجل الكيرلي (who = nw)
 function man(x, y, s, P, o) { o = o || {}; o.who = "nw"; return person(x, y, s, P, o).split("#a8434f").join(PJ).split("#86333d").join(PJD).split("#7d8590").join("#5b6f8c").split("#636a74").join("#46576f"); }
-function manBed(t, P, o) { o = o || {}; o.flip = 1; return man(MX, BY - 12 * MS, MS, P, o) + (o.duv === 0 ? "" : duvet(t, o.br, o.X)); }
-// وش الراجل من قدام: وش faceE بشعر كيرلي ودقن وبيجامة
+function manBed(t, P, o) { o = o || {}; o.flip = 1; var sv = shoeR, m; shoeR = function () { return ""; }; m = man(MX, BY - 12 * MS, MS, P, o); shoeR = sv; return m + (o.duv === 0 ? "" : duvet(t, o.br, o.X)); }
+// وش الراجل من قدام: وش faceE بشعر كيرلي وبيجامة، من غير دقن
 function faceM(x, y, s, t, o) {
   o = o || {}; var g = faceE(0, 0, 1, t, o).split(SHIRT).join(PJ).split("#44698c").join(PJD);
-  g += shape("M-182 40 C-184 140 -140 214 -90 252 C-50 286 50 286 90 252 C140 214 184 140 182 40 C164 90 146 122 104 134 C60 142 34 140 0 146 C-34 140 -60 142 -104 134 C-146 122 -164 90 -182 40 Z", HAIRC, true, 3);
-  g += o.mouth === "o" ? E(0, 186, 22, 16, "#8a3a35", 3) : o.mouth === "flat" ? P_("M-36 190 C-10 178 12 178 38 192", "#d98a7c", 8) : P_("M-42 180 C-22 200 22 200 42 180", "#d98a7c", 8);
   [[-186, -60, 34], [-196, -112, 40], [-176, -170, 44], [-138, -222, 46], [-86, -256, 48], [-26, -270, 50], [36, -268, 50], [94, -248, 48], [142, -212, 46], [178, -160, 44], [196, -106, 40], [186, -58, 32], [-110, -170, 40], [-50, -186, 42], [16, -190, 42], [78, -180, 42], [126, -148, 34]].forEach(function (c) { g += circle(c[0], c[1], c[2], HAIRC, false, 2.4); });
   [[-150, -190], [-90, -230], [-20, -240], [50, -232], [116, -200], [-60, -170], [30, -172]].forEach(function (c) { g += P_("M" + (c[0] - 16) + " " + (c[1] + 6) + " q14 -22 30 0", "#6a584c", 3.4); });
   return G(x, y, s, g);
@@ -955,7 +956,7 @@ function alarm(x, y, s, t, ringing, hh) {   // hh الساعة بالأرقام
 function dayRoom(t, k, o) {
   o = o || {}; var s = nroom(t, { win: 0, wall: mix(NW, "#ecc9a6", k), floor: mix(NF, "#b08a68", k) });
   s += op(0.16 + 0.3 * k, '<path d="M60 130 H300 L560 900 H170 Z" fill="' + mix("#9fb4e6", "#fff1bd", k) + '"/>') + skyWin(70, 110, 230, 290, t, k);
-  return s + alarm(618, BY - 58, 0.95, t, o.ring, o.hh);
+  return o.noAl ? s : s + alarm(618, BY - 58, 0.95, t, o.ring, o.hh);
 }
 // ══ رسم الليلة: موجات النوم من 11 لـ7. p = لحد فين اترسمت (0..1)، o.last تكبير آخر مرة، o.n يبيّن الأرقام ══
 var REM = [[0.1875, 0.02], [0.385, 0.042], [0.58, 0.06], [0.765, 0.076], [0.94, 0.058]], CX0 = 60, CX1 = 584, CY0 = 330, CY1 = 690;
@@ -1034,10 +1035,14 @@ function bus(x, y, s, t) {
   return G(x, y + Math.sin(t * 16) * 2, s, g);
 }
 // ليه الانتصاب بيحصل أثناء النوم: مشهد لكل سطر (0 لـ23). العالم 640×1045، والكاميرا [x, y, zoom] والنص (320, 522)
-// 0: من الشباك بالليل، الدنيا تصبّح، المنبه يرن والراجل يصحى مستغرب
-shot(0, function (u, d) { var a = ease((u - 0.2) / 2.2), b = ease((u - 3.4) / 1.8); return [lerp(lerp(200, 330, a), 400, b), lerp(lerp(330, 540, a), 540, b), lerp(lerp(1.75, 1.0, a), 1.16, b)]; }, function (u, d, t) {
-  var k = ease((u - 1.9) / 1.4), w = ease((u - 3.7) / 0.5), P = lerpPose(POSE.LIE, POSE.WAKE, w);
-  return dayRoom(t, k, { ring: u > 3.2 && u < 4.7, hh: lerp(3, 7, ease((u - 0.6) / 2.6)) }) + manBed(t, P, { eyes: w > 0.4 ? 1 : 0, mouth: w > 0.6 ? 1 : 0 }) + zzz(420, BY - 130, t, 1 - ease((u - 3.1) / 0.4), "#cfe0ff") + qMark(400, 330, (u - 4.1) / 0.35, t, 0.95);
+// 0: على ترتيب لقطة المرجع: قريبة على الشباك بالليل، الكاميرا تبعد والدنيا تصبّح، المنبه يرن، والراجل يفتح عينيه وهو على ضهره و«!»
+//    الأوضة معكوسة هنا (الراس والمنبه شمال، والشباك يمين)
+shot(0, function (u, d) { var a = ease((u - 0.3) / 2.1), b = ease((u - 3.3) / 1.7); return [lerp(lerp(455, 292, a), 262, b), lerp(lerp(330, 540, a), 545, b), lerp(lerp(1.75, 1.0, a), 1.24, b)]; }, function (u, d, t) {
+  var k = ease((u - 1.3) / 1.5), w = ease((u - 3.5) / 0.35), P = lerpPose(POSE.LIE, POSE.PEEK, w), by = BY - 12 * MS, ring_ = u > 2.7 && u < 4.2;
+  var s = flip(320, dayRoom(t, k, { noAl: 1 }) + (w > 0.2 ? shape("M420 " + (BY + 2) + " C408 " + (BY - 44) + " 440 " + (BY - 66) + " 474 " + (BY - 62) + " C506 " + (BY - 62) + " 512 " + (BY - 30) + " 506 " + (BY + 2) + " Z", "#f4efe0", true, 2.6) : "") + manBed(t, P, { eyes: w > 0.4 ? 1 : 0, br: 3 }) + (w > 0.4 ? wideEye(MX, by, MS, P, pop((u - 3.6) / 0.3), Math.sin(t * 5) * 0.7) : ""));
+  s += alarm(22, BY - 58, 0.95, t, ring_, lerp(3, 7, ease((u - 0.5) / 2.2))) + zzz(190, BY - 125, t, 1 - ease((u - 2.7) / 0.4), "#cfe0ff");
+  var q = pop((u - 3.75) / 0.3); if (q > 0) s += G(205, 455 - 5 * Math.abs(Math.sin(t * 7)), q, '<circle r="84" cy="-10" fill="url(#glowW)"/>' + T("!", 0, 34, 128, INK, 900) + T("!", -4, 30, 128, "#f2b03a", 900), Math.sin(t * 9) * 5);
+  return s;
 });
 // 1: صاحي قاعد على السرير، وفوقه حلم مش واضح
 shot(1, camMove([340, 540, 1.0], [370, 500, 1.1]), function (u, d, t) {
