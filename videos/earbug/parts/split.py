@@ -3,7 +3,7 @@ import sys, os, json, re, difflib
 D = os.path.dirname(os.path.abspath(__file__)) + "/.."
 sys.path.insert(0, os.path.abspath(D + "/../../.claude/skills/eh-elhekaya-animation/engine"))
 import video as V
-S = [5, 4, 6, 4, 5, 1]
+S = [5, 6, 3, 4, 6]
 lines = V.lines_of(D); SR = V.SR; os.makedirs(D + "/build", exist_ok=True); W = json.load(open(D + "/parts/whisper.json"))
 N = lambda w: re.sub("[أإآ]", "ا", re.sub("[^ء-يA-Z0-9]", "", w)).replace("ة", "ه").replace("ى", "ي")
 sim = lambda a, b: difflib.SequenceMatcher(None, a, b).ratio()
