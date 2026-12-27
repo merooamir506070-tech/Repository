@@ -3,10 +3,10 @@
 //    الأوضة معكوسة هنا (الراس والمنبه شمال، والشباك يمين)
 shot(0, function () { return [318, 540, 0.96]; }, function (u, d, t) {
   var k = ease((u - 1.3) / 1.5), w = ease((u - 3.5) / 0.35), P = lerpPose(POSE.LIE, POSE.PEEK, w), by = BY - 12 * MS, ring_ = u > 2.7 && u < 4.2;
-  var s = flip(320, dayRoom(t, k, { noAl: 1 }) + (w > 0.2 ? shape("M420 " + (BY + 2) + " C408 " + (BY - 44) + " 440 " + (BY - 66) + " 474 " + (BY - 62) + " C506 " + (BY - 62) + " 512 " + (BY - 30) + " 506 " + (BY + 2) + " Z", "#f4efe0", true, 2.6) : "") + manBed(t, P, { eyes: w > 0.4 ? 1 : 0, br: 3 }) + (w > 0.4 ? wideEye(MX, by, MS, P, pop((u - 3.6) / 0.3), Math.sin(t * 5) * 0.7) : ""));
+  var s = flip(320, dayRoom(t, k, { noAl: 1 }) + (w > 0.2 ? shape("M420 " + (BY + 2) + " C408 " + (BY - 44) + " 440 " + (BY - 66) + " 474 " + (BY - 62) + " C506 " + (BY - 62) + " 512 " + (BY - 30) + " 506 " + (BY + 2) + " Z", "#f4efe0", true, 2.6) : "") + manBed(t, P, { eyes: w > 0.4 ? 1 : 0, up: w, X: lerp(398, 388, w) }) + (w > 0.4 ? wideEye(MX, by, MS, P, pop((u - 3.6) / 0.3), Math.sin(t * 5) * 0.7) : ""));
   s += alarm(22, BY - 58, 0.95, t, ring_, lerp(3, 7, ease((u - 0.5) / 2.2))) + zzz(190, BY - 125, t, 1 - ease((u - 2.7) / 0.4), "#cfe0ff");
   var fl = ease((u - cue(0, "انتصاب") - 0.2) / 1.6), z = u - cue(0, "انتصاب");
-  s += pbub(165, 235, z / 0.35, circle(0, 0, 118, "#f8f2e4", false, 3.4) + sponge(-42, -66, 100, 132, fl, t) + [-34, 6, 46].map(function (y, i) { return rcell(-104 + ((t * 0.7 + i * 0.33) % 1) * 56, y, 0.8, i * 30); }).join("")) + tag("دم بيتملي", 165, 372, z - 0.2, ORANGE, 28);
+  s += pbub(165, 235, z / 0.35, circle(0, 0, 122 + 5 * fl * Math.sin(t * 9), "#d8584c", false, 0) + circle(0, 0, 114, "#f8f2e4", false, 3.4) + sponge(lerp(-34, -44, fl), lerp(-50, -72, fl), lerp(80, 104, fl), lerp(100, 144, fl), fl, t) + [-34, 6, 46].map(function (y, i) { return rcell(-104 + ((t * 0.7 + i * 0.33) % 1) * 56, y, 0.8, i * 30); }).join("")) + tag("دم بيتملي", 165, 372, z - 0.2, ORANGE, 28);
   var q = pop((u - 3.75) / 0.3); if (q > 0) s += G(300, 488 - 5 * Math.abs(Math.sin(t * 7)), q * 0.85, '<circle r="84" cy="-10" fill="url(#glowW)"/>' + T("!", 0, 34, 128, INK, 900) + T("!", -4, 30, 128, "#f2b03a", 900), Math.sin(t * 9) * 5);
   return s;
 });
@@ -25,16 +25,16 @@ shot(2, camMove([320, 530, 1.0], [320, 520, 1.1]), function (u, d, t) {
   return s + G(500, 210, pop(nk(u, 2, "مشكلة")) * (1 + 0.04 * Math.sin(t * 7)), shape("M0 -78 L84 66 H-84 Z", "#f2c14e", true, 4) + T("!", 0, 50, 100, INK, 900));
 });
 // 3: حلم عادي: بيجري ورا الأتوبيس
-shot(3, camMove([300, 540, 1.0], [350, 540, 1.06]), function (u, d, t) {
-  var s = '<rect x="-600" y="-600" width="1840" height="2300" fill="#d5e3ea"/>' + sunS(130, 210, 44, t), i, go = nk(u, 3, "بتجري", 0.6), sc = t * 190;
+shot(3, camMove([395, 540, 0.8], [410, 540, 0.83]), function (u, d, t) {
+  var s = '<rect x="-600" y="-600" width="1840" height="2300" fill="#d5e3ea"/>' + sunS(110, 170, 54, t), i, go = nk(u, 3, "بتجري", 0.6), sc = t * 190;
   for (i = -1; i < 7; i++) { var bx = i * 170 - (sc * 0.4 % 170), h = 240 + 120 * hash(i + 3 + Math.floor(sc * 0.4 / 170)); s += R(bx, 690 - h, 140, h + 10, ["#e3cfa6", "#d9b48c", "#cdc9bb"][((i + Math.floor(sc * 0.4 / 170)) % 3 + 3) % 3], 2.4); for (var r = 0; r < 4; r++) for (var c = 0; c < 2; c++) s += R(bx + 26 + c * 54, 710 - h + r * 58, 32, 34, "#9fb8c6", 1.8); }
   s += R(-600, 700, 1840, 60, "#c9c2b3", 2.6) + R(-600, 760, 1840, 700, "#77746e", 2.6) + '<rect x="-600" y="760" width="1840" height="700" fill="url(#hatch)"/>';
   for (i = -1; i < 7; i++) s += R(i * 170 - (sc % 170), 880, 90, 14, "#f4e6c4", 0, 4);
-  s += bus(lerp(420, 470, ease(go)), 838, 0.98, t);
+  s += bus(lerp(665, 700, ease(go)), 846, 2.35, t);
   var a = Math.sin(t * 11), P = { tr: -76, th1: 80 - 48 * a, sh1: 105 - 20 * a + 26, th2: 80 + 48 * a, sh2: 105 + 20 * a + 26, ua1: 90 + 55 * a, fa1: 20 + 45 * a, ua2: -10, fa2: -30, hd: 0 };
-  s += man(112, 838 - 82 * 1.75 - Math.abs(a) * 10, 1.75, P, { eyes: 1, mouth: 1 }) + bubble("استنى!", 150, 470, nk(u, 3, "ورا"), 34, 0);
-  for (i = 0; i < 12; i++) { var an = i / 12 * 6.283 + t * 0.12; s += '<circle cx="' + f(320 + Math.cos(an) * 440) + '" cy="' + f(530 + Math.sin(an) * 640) + '" r="' + f(150 + 14 * Math.sin(t + i)) + '" fill="#fbf8f0" opacity=".85"/>'; }
-  return s + tag("حلم عادي جدًا", 320, 250, nk(u, 3, "عادية"), BLUE, 34);
+  s += man(95, 838 - 82 * 1.75 - Math.abs(a) * 10, 1.75, P, { eyes: 1, mouth: 1 }) + bubble("استنى!", 128, 462, nk(u, 3, "ورا"), 34, 0);
+  for (i = 0; i < 12; i++) { var an = i / 12 * 6.283 + t * 0.12; s += '<circle cx="' + f(400 + Math.cos(an) * 545) + '" cy="' + f(530 + Math.sin(an) * 790) + '" r="' + f(175 + 14 * Math.sin(t + i)) + '" fill="#fbf8f0" opacity=".85"/>'; }
+  return s + tag("حلم عادي جدًا", 410, 215, nk(u, 3, "عادية"), BLUE, 42);
 });
 // 4: نايم، وحد مجهول في أوضة تحكم بيدوس الزرار
 shot(4, camMove([345, 540, 1.0], [345, 525, 1.05]), function (u, d, t) {

@@ -6,9 +6,20 @@ POSE.PEEK = { tr: -163, th1: 0, sh1: 0, th2: -3, sh2: 2, ua1: 14, fa1: 4, ua2: 1
 function wideEye(x, y, s, P, k, look) { var c = jw(x, y, s, P, "C", 1); return '<g transform="translate(' + f(c[0]) + ' ' + f(c[1]) + ') scale(' + f(-s) + ' ' + f(s) + ') rotate(' + f(P.tr + 90 + P.hd) + ')">' + E(8.6, -3.4, 3.9 * k, 4.6 * k, "#fff", 1.1) + circle(9.8 + look, -3, 1.7 * k, "#2a1c14", false, 0.1) + P_("M4.6 -10.4 q4 -2.6 8 -0.6", HAIRC, 1.7) + E(12.2, 7.6, 1.3 * k, 1.8 * k, "#7a3a33", 0.7) + '</g>'; }
 // بيجامة خردلي للراجل الكيرلي (who = nw)
 function man(x, y, s, P, o) { o = o || {}; o.who = "nw"; return person(x, y, s, P, o).split("#a8434f").join(PJ).split("#86333d").join(PJD).split("#7d8590").join("#5b6f8c").split("#636a74").join("#46576f"); }
-function manBed(t, P, o) { o = o || {}; o.flip = 1; var sv = shoeR, m; shoeR = function () { return ""; }; m = man(MX, BY - 12 * MS, MS, P, o); shoeR = sv; return m + (o.duv === 0 ? "" : cover(t, o.br, o.X || (P.tr < -150 ? 392 : 338))); }
+function manBed(t, P, o) { o = o || {}; o.flip = 1; var sv = shoeR, sh_ = handR, m; shoeR = function () { return ""; }; if (o.up != null) { handR = shoeR; P = Object.assign({}, P, { ua1: P.tr + 180, fa1: P.tr, ua2: P.tr + 180, fa2: P.tr }); } m = man(MX, BY - 12 * MS, MS, P, o); shoeR = sv; handR = sh_; return m + (o.duv === 0 ? "" : cover(t, o.br, o.X || (P.tr < -150 ? 392 : 338), o.up)); }
 // الغطا: مفرود ناعم لحد الصدر، نازل على جنب السرير بحرف مموّج، والملاية البيضا مطوية من فوق
-function cover(t, k, X) {
+// up: 0 نايم مفرود .. 1 راسه وصدره مرفوعين على المخدة، والغطا ماشي على صدره وإيديه ماسكة طرفه
+function cover(t, k, X, up) {
+  if (up != null) {
+    var br = Math.sin(t * 1.5) * 2.5, e = BY - 72 - 34 * up - br, Y2 = BY + 100, m = 6, ww = (X + 20 - 6) / m, j, D = "M" + X + " " + f(e) + " C" + (X - 34) + " " + f(e - 5) + " " + (X - 84) + " " + f(lerp(BY - 71, BY - 80, up) - br * 0.5) + " " + (X - 142) + " " + (BY - 66) + " C200 " + (BY - 61) + " 120 " + (BY - 57) + " 66 " + (BY - 56) + " C30 " + (BY - 56) + " 14 " + (BY - 36) + " 10 " + (BY - 4) + " L6 " + Y2;
+    for (j = 0; j < m; j++) D += " q" + f(ww / 2) + " " + (j % 2 ? 9 : 17) + " " + f(ww) + " 0";
+    var g = shape(D + " L" + (X + 20) + " " + (BY + 4) + " Z", TEAL, true, 2.8);
+    for (j = 1; j < m; j++) g += P_("M" + f(6 + j * ww) + " " + Y2 + " q" + (j % 2 ? -7 : 7) + " -34 " + (j % 2 ? 2 : -3) + " " + (j % 2 ? -78 : -62), "#2c6a66", 2.4);
+    g += P_("M" + (X - 40) + " " + f(e + 26) + " q-30 6 -58 24 M" + (X - 34) + " " + f(e + 52) + " q-26 4 -46 20", "#2c6a66", 2.4) + P_("M16 " + (BY + 6) + " C120 " + (BY - 4) + " 240 " + (BY + 2) + " " + (X - 22) + " " + (BY - 2), "#6fb0aa", 3, ' opacity=".6"');
+    g += shape("M" + (X - 28) + " " + f(e - 3) + " Q" + (X - 6) + " " + f(e - 11) + " " + (X + 8) + " " + f(e + 4) + " Q" + (X + 22) + " " + f((e + Y2) / 2) + " " + (X + 24) + " " + (Y2 + 4) + " Q" + (X + 6) + " " + (Y2 + 14) + " " + (X - 14) + " " + (Y2 + 6) + " Q" + (X - 12) + " " + f((e + Y2) / 2) + " " + (X - 28) + " " + f(e - 3) + " Z", "#f4efe0", true, 2.6);
+    var hk = clamp(up * 1.6 - 0.6); if (hk > 0) [[-12, 2], [2, 26]].forEach(function (q) { g += G(X + q[0], e + q[1], hk, R(-15, -10, 28, 21, SKINB, 2.4, 9) + P_("M-7 -9 v9 M0 -9 v10 M7 -8 v8", INK, 1.6)); });
+    return g;
+  }
   var b = Math.sin(t * 1.5) * (k == null ? 3 : k), top = "M" + X + " " + f(BY - 50 - b) + " C" + (X - 50) + " " + f(BY - 62 - b) + " " + (X - 110) + " " + f(BY - 65 - b * 0.6) + " 200 " + (BY - 60) + " C140 " + (BY - 55) + " 100 " + (BY - 53) + " 66 " + (BY - 54) + " C30 " + (BY - 54) + " 14 " + (BY - 34) + " 10 " + (BY - 4), Y = BY + 100, i, n = 6, w = (X + 14 - 6) / n, d = top + " L6 " + Y;
   for (i = 0; i < n; i++) d += " q" + f(w / 2) + " " + (i % 2 ? 9 : 17) + " " + f(w) + " 0";
   d += " L" + (X + 16) + " " + (BY + 4) + " Z"; var s = shape(d, TEAL, true, 2.8);
