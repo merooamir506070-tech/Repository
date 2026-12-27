@@ -38,9 +38,9 @@ shot(4, camMove([230, 570, 1.08], [300, 570, 1.38]), function (u, d, t) {
 });
 // 5: بالليل، صراصير ناحية المخدة
 shot(5, function (u, d) { var k = ease(u / d); return [320, lerp(660, 560, k), lerp(0.92, 1.1, k)]; }, function (u, d, t) {
-  var S = bedTop(t), c = cue(5, "صراصير"), i; S += faceF(320, 500, 1.12, t, { eyes: "shut", mouth: "sleep", tilt: -12 }) + blk(800) + moon(1);
+  var S = bedTop(t), c = cue(5, "صراصير"), i; S += faceF(320, 500, 1.12, t, { eyes: "shut", mouth: "sleep", tilt: -12 }) + blk(800) + moon(0.8);
   var A = [[[-60, 960], [90, 860], [60, 720], [60, 640], [84, 580]], [[700, 980], [560, 880], [600, 760], [560, 680]], [[320, 1120], [380, 980], [300, 900], [330, 850]]];
-  A.forEach(function (P, j) { var q = clamp((u - (j ? c - 0.9 + j * 0.2 : 0.4)) / (j ? 2.0 : d - 0.8)); if (q <= 0) return; var a = along(P, q), b = along(P, Math.min(1, q + 0.02)), a0 = q > 0.97 ? along(P, q - 0.03) : a, b0 = q > 0.97 ? a : b; S += E(a[0] + 6, a[1] + 14, 44, 16, "#0e1828", 0, ' opacity=".4"') + bugT(a[0], a[1], j ? 0.5 : 0.62, Math.atan2(b0[1] - a0[1], b0[0] - a0[0]) * 57.3, t, { v: q < 1 ? 20 : 3 }); });
+  A.forEach(function (P, j) { var q = clamp((u - (j ? c - 0.9 + j * 0.2 : 0.4)) / (j ? 2.0 : d - 0.8)); if (q <= 0) return; var a = along(P, q), b = along(P, Math.min(1, q + 0.02)), a0 = q > 0.97 ? along(P, q - 0.03) : a, b0 = q > 0.97 ? a : b; S += glowC(a[0], a[1], 78, "glowW", 0.55) + bugT(a[0], a[1], j ? 0.5 : 0.62, Math.atan2(b0[1] - a0[1], b0[0] - a0[0]) * 57.3, t, { v: q < 1 ? 20 : 3 }); });
   return S + zzz(440, 340, t, 1, "#f8f2e4") + circle(560, 290, 38, "#f7e7a8", false, 0) + circle(576, 280, 34, "#4c5f7a", false, 0);
 });
 // 6: ٢٤ حشرة
@@ -68,8 +68,8 @@ shot(8, camMove([220, 570, 1.02], [330, 570, 1.22]), function (u, d, t) {
 });
 // 9: مش عارف يلف
 shot(9, camPush(330, 575, 1.45, 1.6), function (u, d, t) {
-  var c = cue(9, "وصعب"), S, r, q = Math.abs(Math.sin(u * 3.2)), dx = 0; if (u < c) { r = -38 * q; } else { r = 0; dx = -0.05 * Math.max(0, Math.sin((u - c) * 5)); }
-  S = secBg() + earSec(t, { bug: onFloor(0.42 + dx, 0.98, t, { v: 22, rot: r, dy: r * 0.35 }) });
+  var c = cue(9, "وصعب"), S, r, q = Math.abs(Math.sin(u * 3.2)), dx = 0; if (u < c) { r = -27 * q; } else { r = 0; dx = -0.05 * Math.max(0, Math.sin((u - c) * 5)); }
+  S = secBg() + earSec(t, { bug: onFloor(0.42 + dx, 0.98, t, { v: 22, rot: r, dy: r * 1.15 }) });
   if (u < c && q > 0.75) S += G(cc(0.6)[0] - 4, rf(0.56) + 6, (q - 0.75) * 4, star(0, 0, 32, "#f2c14e", t * 40) + star(0, 0, 15, "#fff", 0));
   if (u < c) S += P_("M270 480 C300 430 380 430 410 480", ORANGE, 9, ' stroke-dasharray="18 12"');
   return S + (u < c ? tag("مش عارف يلف", 330, 385, nk(u, 9, "تلف"), ORANGE, 30) : arrow(390, 735, 270, 735, ORANGE, 12, ease((u - c) / 0.5)) + crossMark(330, 735, 1.1, nk(u, 9, "لورا.")));

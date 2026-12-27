@@ -1,0 +1,36 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- غلاف استايل ٢: فوق كريمي عود القطن بيزق الصرصار جوه الودن، تحت كحلي عند الدكتور والصرصار طلع -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#24304a}
+svg{position:absolute;inset:0}
+.lt{position:absolute;top:16px;right:16px;font:900 26px/1.3 "Noto Sans Arabic";color:#2a2622;background:#f8f2e4;border:2.4px solid #2a2622;border-radius:24px;padding:0 14px 4px}
+.lb{position:absolute;bottom:18px;left:16px;font:900 26px/1.3 "Noto Sans Arabic";color:#fff;background:#24304a;border:2.4px solid #fff;border-radius:24px;padding:0 14px 4px}
+.mid{position:absolute;top:292px;left:0;right:0;text-align:center}.mid span{display:inline-block;background:#c4532c;color:#fff;font:900 28px/1.4 "Noto Sans Arabic";padding:2px 16px 6px;border-radius:6px;border:3px solid #fff;box-shadow:3px 4px 0 #2a2622}
+</style></head><body><div class="c">
+<svg viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+<clipPath id="ct"><rect x="0" y="0" width="360" height="320"/></clipPath><clipPath id="cb"><rect x="0" y="320" width="360" height="320"/></clipPath>
+</defs><g id="g"></g></svg>
+<div class="lt">بعود قطن؟ ✗</div>
+<div class="lb">عند الدكتور ✓</div>
+<div class="mid"><span>حشرة دخلت ودنك؟!</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:24},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 1.75, up = "", dn = "", i;
+up += glowDefs() + '<rect width="360" height="320" fill="#f6e7c8"/><rect width="360" height="320" fill="url(#hatch)" opacity=".5"/><circle cx="165" cy="190" r="190" fill="url(#gR)" opacity=".28"/>';
+up += earOut(120, 176, 0.72, t, { red: 0.6, over: clipD("M-60 -300 H600 V400 H-60 Z", bugT(38, 22, 0.98, 184, 0.4)) });
+up += swab(182, 205, 0.62, 196) + bolt(34, 120, 0.5, -30) + bolt(40, 214, 0.42, -70) + '<circle cx="304" cy="128" r="44" fill="#f8f2e4" stroke="#2a2622" stroke-width="3"/>' + crossMark(304, 128, 0.8, 1);
+dn += '<rect y="320" width="360" height="320" fill="#24304a"/><rect y="320" width="360" height="320" fill="url(#hatchW)" opacity=".35"/>';
+for (i = 0; i < 16; i++) dn += circle(hash(i) * 360, 345 + hash(i + 9) * 280, 1 + hash(i + 3) * 1.6, "#fff3c8", false, 0);
+dn += '<circle cx="108" cy="480" r="165" fill="url(#glowW)" opacity=".4"/>';
+dn += faceF(262, 462, 0.44, t, { who: "doc", eyes: "open", mouth: "smile", look: -9 }) + faceF(104, 508, 0.46, t, { eyes: "open", mouth: "smile", look: 6 });
+dn += otos(184, 510, 0.4, 0) + G(230, 590, 0.5, shape("M-30 -30 C-46 -80 40 -92 60 -50 C70 -10 60 40 40 60 L-20 60 C-40 30 -40 0 -30 -30 Z", SKINB, false, 3.6) + P_("M-34 -30 q40 -14 70 0 M-34 -2 q40 -14 70 0 M-30 26 q36 -14 62 0", "#b9775a", 4) + shape("M-26 56 L-50 420 L130 420 L48 50 Z", "#f7f5ee", true, 3.6));
+dn += P_("M30 500 Q12 470 34 424", "#8fc0da", 4, ' stroke-dasharray="7 7"') + '<circle cx="48" cy="394" r="38" fill="#f8f2e4" stroke="#2a2622" stroke-width="2.6"/>' + bugT(46, 394, 0.36, -60, 0.4) + star(98, 370, 9, "#f4c542", 0) + star(14, 446, 8, "#f4c542", 20);
+dn += G(156, 398, 0.46, check(0, 0, 1));
+document.getElementById("g").innerHTML = '<g clip-path="url(#ct)">' + up + '</g><g clip-path="url(#cb)">' + dn + '</g><path d="M0 320 H360" stroke="#fff" stroke-width="3"/>';
+</script></body></html>

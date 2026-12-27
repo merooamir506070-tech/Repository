@@ -944,7 +944,7 @@ function scis(x, y, s, rot, op_) {   // مقص طرفه مدوّر، الطرف 
 }
 function trimmer(x, y, s, rot, t) { var v = Math.sin(t * 70) * 1.6; return G(x + v, y, s, R(-6, -17, 60, 34, "#c3ccd3", 3, 8) + [0, 1, 2, 3].map(function (i) { return line(4 + i * 10, -13, 4 + i * 10, 13, INK, 3); }).join("") + shape("M54 -26 C90 -44 300 -44 330 -30 Q346 0 330 30 C300 44 90 44 54 26 Z", "#3f5570", true, 3.2) + R(130, -13, 60, 26, "#7ea04a", 2.6, 13) + circle(176, 0, 10, "#f8f2e4", false, 2), rot); }
 // ══ رسومات «حشرة جوه الودن»: صرصار من فوق/الجنب، الودن من بره earOut()، قطاع الودن earSec()، الطبلة من قدام drumF()، الوش faceF() ══
-var BUG = "#b8743a", BUGD = "#7c4620", BUGL = "#dca469", WAX = "#dfa437", WAXL = "#f6d480", WAXD = "#a8701c", CAN = "#e59a8c", CAND = "#c26a5e", CART = "#a9cbe0", OIL = "#f0c13c", SKD = "#dd9f7c";
+var BUG = "#54321f", BUGD = "#331d11", BUGL = "#96643f", WAX = "#dfa437", WAXL = "#f6d480", WAXD = "#a8701c", CAN = "#e59a8c", CAND = "#c26a5e", CART = "#a9cbe0", OIL = "#f0c13c", SKD = "#dd9f7c";
 function hatchAll(o) { return '<rect x="-900" y="-900" width="2440" height="2900" fill="url(#hatch)" opacity="' + (o || .25) + '"/>'; }
 function leg2(a, b, c, w) { var d = "M" + a.map(f).join(" ") + " L" + b.map(f).join(" ") + " L" + c.map(f).join(" "); return P_(d, INK, w + 3.4) + P_(d, BUGD, w); }
 // ── صرصار من الجنب: رجليه عند y=0، راسه ناحية +x، طوله ~150 ──
@@ -953,9 +953,9 @@ function bugS(x, y, s, t, o) {
   [[-26, -12], [6, -11], [40, -12]].forEach(function (q, k) { var p = Math.sin(t * v + k * 2.1 + 3) * 9; g += leg2([q[0] + 6, q[1]], [q[0] + 10 + p * 0.5 + (k - 1) * 14, -25], [q[0] + 14 + p + (k - 1) * 24, 0], 3.4); });
   if (o.fl) for (i = 0; i < 2; i++) { var a = -34 - 26 * i + 24 * Math.sin(t * 55 + i); g += '<g transform="translate(26 -34) rotate(' + f(-a) + ')" opacity="' + f(o.fl * 0.85) + '">' + shape("M0 0 C-30 -34 -100 -38 -124 -10 C-110 12 -40 14 0 0 Z", "#ecd3a6", false, 2.4) + P_("M-4 -2 C-40 -14 -80 -18 -112 -10 M-10 0 C-44 -2 -80 0 -108 0", "#a8794a", 2) + '</g>'; }
   g += P_("M-72 -16 l-18 -9 M-72 -13 l-19 2", INK, 3.4);
-  g += shape("M-78 -14 C-62 -36 8 -44 42 -36 C54 -30 54 -14 44 -9 C8 -2 -52 -3 -78 -14 Z", "#8f5427", false, 3) + P_("M-60 -11 q3 5 2 7 M-40 -8 q3 4 2 6 M-20 -6 q3 3 2 5 M0 -5 q3 3 2 5", INK, 2);
+  g += shape("M-78 -14 C-62 -36 8 -44 42 -36 C54 -30 54 -14 44 -9 C8 -2 -52 -3 -78 -14 Z", "#3d2415", false, 3) + P_("M-60 -11 q3 5 2 7 M-40 -8 q3 4 2 6 M-20 -6 q3 3 2 5 M0 -5 q3 3 2 5", INK, 2);
   g += shape("M-88 -18 C-64 -40 6 -48 42 -37 C40 -26 20 -18 -10 -15 C-40 -12 -70 -12 -88 -18 Z", BUG, true, 3) + P_("M-74 -20 C-40 -32 0 -36 34 -32 M-60 -18 C-30 -24 0 -26 26 -25", BUGL, 2.4);
-  g += shape("M26 -38 C40 -47 62 -40 66 -24 C66 -13 50 -8 36 -11 C28 -18 25 -28 26 -38 Z", BUGL, false, 3) + P_("M36 -38 C42 -30 42 -22 40 -14 M52 -38 C57 -30 58 -22 54 -13", "#3b2210", 4.6);
+  g += shape("M26 -38 C40 -47 62 -40 66 -24 C66 -13 50 -8 36 -11 C28 -18 25 -28 26 -38 Z", BUGL, false, 3) + P_("M36 -38 C42 -30 42 -22 40 -14 M52 -38 C57 -30 58 -22 54 -13", "#1d1009", 4.6);
   g += E(68, -17, 11, 13, BUG, 3) + circle(72, -21, 4.2, "#1a1210", false, 1) + circle(73.4, -22.6, 1.4, "#fff", false, 0) + P_("M70 -5 q4 6 9 5", INK, 2.6);
   var w = Math.sin(t * 5) * 10, w2 = Math.sin(t * 4.2 + 1) * 10; g += P_("M74 -28 C92 " + f(-50 + w * 0.4) + " 116 " + f(-54 + w) + " 134 " + f(-42 + w), INK, 3) + P_("M77 -24 C98 " + f(-34 + w2 * 0.4) + " 122 " + f(-30 + w2) + " 138 " + f(-16 + w2), INK, 3);
   [[-34, -9], [-2, -8], [34, -10]].forEach(function (q, k) { var p = Math.sin(t * v + k * 2.1) * (st ? 4 : 10), n = k - 1, kn = [q[0] + n * 18 + p * 0.5 - 4, -24 - (k === 0 ? 2 : 0)], ft = [q[0] + n * 30 + p - 2, 0]; g += leg2(q, kn, ft, 5); g += P_("M" + f((kn[0] + ft[0]) / 2) + " " + f((kn[1] + ft[1]) / 2) + " l-6 1 M" + f(kn[0] * 0.3 + ft[0] * 0.7) + " " + f(kn[1] * 0.3 + ft[1] * 0.7) + " l-6 1", INK, 2); if (st) g += '<path d="M' + f(ft[0] - 13) + ' 5 Q' + f(ft[0] - 3) + ' ' + f(-22 * st) + ' ' + f(ft[0]) + ' ' + f(-20 * st) + ' Q' + f(ft[0] + 3) + ' ' + f(-22 * st) + ' ' + f(ft[0] + 13) + ' 5 Z" fill="' + WAX + '" stroke="' + WAXD + '" stroke-width="2"/>'; });
@@ -967,7 +967,7 @@ function bugT(x, y, s, rot, t, o) {
   [-1, 1].forEach(function (z) { for (k = 0; k < 3; k++) { var p = Math.sin(t * v + k * 2.1 + (z > 0 ? 3.1 : 0)) * 9, n = k - 1, bx = 8 + n * 20; g += leg2([bx, z * 14], [bx + n * 16 + p * 0.5 + 4, z * 38], [bx + n * 34 + p - 4, z * (62 - Math.abs(n) * 6)], 4.4); } var w = Math.sin(t * 6 + z) * 9; g += P_("M66 " + z * 7 + " C88 " + f(z * 14 + w * 0.3) + " 112 " + f(z * 34 + w) + " 138 " + f(z * 30 + w), INK, 3); g += P_("M-74 " + z * 8 + " l-16 " + z * 9, INK, 4); });
   g += shape("M-82 0 C-80 -24 -20 -34 28 -26 C36 -14 36 14 28 26 C-20 34 -80 24 -82 0 Z", BUG, true, 3) + P_("M28 0 C-10 -4 -50 6 -80 2", INK, 2.6) + P_("M20 -16 C-14 -22 -44 -18 -66 -9 M20 14 C-14 20 -44 18 -64 10", BUGL, 2.4);
   g += E(62, 0, 14, 13, BUG, 3) + circle(66, -9, 4, "#1a1210", false, 0) + circle(66, 9, 4, "#1a1210", false, 0);
-  g += shape("M22 -24 C44 -32 62 -16 60 0 C62 16 44 32 22 24 C16 10 16 -10 22 -24 Z", BUGL, false, 3) + P_("M28 -9 C36 -12 44 -11 52 -8 M28 9 C36 12 44 11 52 8", "#3b2210", 6);
+  g += shape("M22 -24 C44 -32 62 -16 60 0 C62 16 44 32 22 24 C16 10 16 -10 22 -24 Z", BUGL, false, 3) + P_("M28 -9 C36 -12 44 -11 52 -8 M28 9 C36 12 44 11 52 8", "#1d1009", 6);
   return G(x, y, s, g, rot);
 }
 function flyT(x, y, s, rot) { return G(x, y, s, P_("M-10 -12 l-14 -20 M4 -14 l2 -22 M14 -10 l16 -16 M-10 12 l-14 20 M4 14 l2 22 M14 10 l16 16", INK, 3.4) + E(-14, 0, 24, 15, "#4a5560", 2.8) + E(12, 0, 15, 14, "#6b7782", 2.8) + E(30, 0, 10, 13, "#b5402f", 2.6) + '<path d="M10 -6 C-10 -30 -50 -30 -54 -14 C-40 -4 -10 -2 10 -6 Z M10 6 C-10 30 -50 30 -54 14 C-40 4 -10 2 10 6 Z" fill="#dfeaf0" fill-opacity=".8" stroke="' + INK + '" stroke-width="2.2"/>', rot); }
@@ -1139,9 +1139,9 @@ shot(4, camMove([230, 570, 1.08], [300, 570, 1.38]), function (u, d, t) {
 });
 // 5: بالليل، صراصير ناحية المخدة
 shot(5, function (u, d) { var k = ease(u / d); return [320, lerp(660, 560, k), lerp(0.92, 1.1, k)]; }, function (u, d, t) {
-  var S = bedTop(t), c = cue(5, "صراصير"), i; S += faceF(320, 500, 1.12, t, { eyes: "shut", mouth: "sleep", tilt: -12 }) + blk(800) + moon(1);
+  var S = bedTop(t), c = cue(5, "صراصير"), i; S += faceF(320, 500, 1.12, t, { eyes: "shut", mouth: "sleep", tilt: -12 }) + blk(800) + moon(0.8);
   var A = [[[-60, 960], [90, 860], [60, 720], [60, 640], [84, 580]], [[700, 980], [560, 880], [600, 760], [560, 680]], [[320, 1120], [380, 980], [300, 900], [330, 850]]];
-  A.forEach(function (P, j) { var q = clamp((u - (j ? c - 0.9 + j * 0.2 : 0.4)) / (j ? 2.0 : d - 0.8)); if (q <= 0) return; var a = along(P, q), b = along(P, Math.min(1, q + 0.02)), a0 = q > 0.97 ? along(P, q - 0.03) : a, b0 = q > 0.97 ? a : b; S += E(a[0] + 6, a[1] + 14, 44, 16, "#0e1828", 0, ' opacity=".4"') + bugT(a[0], a[1], j ? 0.5 : 0.62, Math.atan2(b0[1] - a0[1], b0[0] - a0[0]) * 57.3, t, { v: q < 1 ? 20 : 3 }); });
+  A.forEach(function (P, j) { var q = clamp((u - (j ? c - 0.9 + j * 0.2 : 0.4)) / (j ? 2.0 : d - 0.8)); if (q <= 0) return; var a = along(P, q), b = along(P, Math.min(1, q + 0.02)), a0 = q > 0.97 ? along(P, q - 0.03) : a, b0 = q > 0.97 ? a : b; S += glowC(a[0], a[1], 78, "glowW", 0.55) + bugT(a[0], a[1], j ? 0.5 : 0.62, Math.atan2(b0[1] - a0[1], b0[0] - a0[0]) * 57.3, t, { v: q < 1 ? 20 : 3 }); });
   return S + zzz(440, 340, t, 1, "#f8f2e4") + circle(560, 290, 38, "#f7e7a8", false, 0) + circle(576, 280, 34, "#4c5f7a", false, 0);
 });
 // 6: ٢٤ حشرة
@@ -1169,8 +1169,8 @@ shot(8, camMove([220, 570, 1.02], [330, 570, 1.22]), function (u, d, t) {
 });
 // 9: مش عارف يلف
 shot(9, camPush(330, 575, 1.45, 1.6), function (u, d, t) {
-  var c = cue(9, "وصعب"), S, r, q = Math.abs(Math.sin(u * 3.2)), dx = 0; if (u < c) { r = -38 * q; } else { r = 0; dx = -0.05 * Math.max(0, Math.sin((u - c) * 5)); }
-  S = secBg() + earSec(t, { bug: onFloor(0.42 + dx, 0.98, t, { v: 22, rot: r, dy: r * 0.35 }) });
+  var c = cue(9, "وصعب"), S, r, q = Math.abs(Math.sin(u * 3.2)), dx = 0; if (u < c) { r = -27 * q; } else { r = 0; dx = -0.05 * Math.max(0, Math.sin((u - c) * 5)); }
+  S = secBg() + earSec(t, { bug: onFloor(0.42 + dx, 0.98, t, { v: 22, rot: r, dy: r * 1.15 }) });
   if (u < c && q > 0.75) S += G(cc(0.6)[0] - 4, rf(0.56) + 6, (q - 0.75) * 4, star(0, 0, 32, "#f2c14e", t * 40) + star(0, 0, 15, "#fff", 0));
   if (u < c) S += P_("M270 480 C300 430 380 430 410 480", ORANGE, 9, ' stroke-dasharray="18 12"');
   return S + (u < c ? tag("مش عارف يلف", 330, 385, nk(u, 9, "تلف"), ORANGE, 30) : arrow(390, 735, 270, 735, ORANGE, 12, ease((u - c) / 0.5)) + crossMark(330, 735, 1.1, nk(u, 9, "لورا.")));

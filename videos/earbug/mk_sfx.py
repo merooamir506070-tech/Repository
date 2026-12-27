@@ -2,11 +2,10 @@
 import json, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 L = json.loads(open('build/timing.js').read().split('=', 1)[1].strip().rstrip(';'))['lines']
-C = """0 بالكامل pop .5|1 شكله pop .35|1 فبتنتفه zap .4|1 جدوره thud .35|2 أصلًا pop .4|2 ليه؟ pop .5|3 بتتنفس wind .3|3 عشرة tick .5|3 لتر chime .35|4 تراب pop .45|4 ودخان pop .45|4 وحبوب pop .45|4 وميكروبات pop .5|5 الباب wind .3|5 شعر pop .45
-6 مية tick .5|6 وعشرين tick .5|6 الشبكة chime .3|7 الأتربة thud .3|7 الكبيرة thud .4|7 بتخبط thud .4|7 وبتقف pop .5|8 الصغيرة fizz .3|8 فبتعدّي wipe .35|9 خط wipe .3|9 مخاط splash .3|9 بتمسك drip .4|10 أهداب pop .4|10 الموج waves .3|10 وتزق wipe .35|11 تحس drip .4|11 بتقضي fizz .4|12 بتدفّي steam .3|12 وترطّبه drip .4|12 قبل pop .4
-13 الجيوب chime .35|13 فراغات wind .25|14 غاز fizz .3|14 أكسيد pop .45|14 تقاوم zap .3|15 شيلت wipe .4|16 بس wind .35|16 مبقاش thud .5|17 مرضى pop .35|17 قليل pop .45|17 ربو tick .4|17 كتير pop .45|18 دليل pop .45|18 العلماء pop .4
-19 نفسه zap .35|19 جرح thud .4|19 والبكتيريا fizz .3|19 التهاب beep .3|20 نادرة pop .45|20 المنطقة beep .3|20 ممكن wipe .3|21 الطرف pop .4|21 ماكينة motor .3|21 مخصوصة chime .4|22 ومتنتفوش beep .35|23 مش thud .3|23 حارس pop .5|23 باب clank .35|24 لايك pop .5|24 وتابعنا chime .4"""
-FX = set(os.environ.get('FX', '').split()); out = [{"line": 0, "at": .5, "fx": "zap", "gain": .4}, {"line": 0, "at": .85, "fx": "pop", "gain": .45}] + [{"line": 21, "at": 1.2 + i * .48, "fx": "clink", "gain": .3} for i in range(5)]
+C = """0 حشرة fizz .3|0 جوه wipe .35|1 وفجأة boom .3|1 خربشة creak .35|1 وزنّة hum .4|2 إزاي؟ pop .5|2 وليه pop .45|3 قناة pop .35|3 طوله wipe .3|3 اتنين chime .35|4 ضلمة wind .3|4 ودافي steam .3|4 مخبأ pop .45|5 نايم drip .25|5 صراصير fizz .35|6 جنوب pop .4|6 أربعة tick .5|6 وعشرين tick .5|6 حشرة chime .35|7 وأكتر thud .35|7 عشر chime .45
+8 بسهولة wipe .35|8 المشكلة thud .35|8 الرجوع beep .35|9 تلف thud .4|9 لورا beep .35|10 لقدام wipe .35|10 أعمق pop .5|11 شمع pop .45|11 لزجة splash .25|11 التراب drip .4|12 يلزق splash .3|12 تموت thud .4|13 تزق thud .35|13 وتسد clank .35|13 سمعك hum .3|14 طبلة pop .45|14 سُمكه chime .3|15 رفرفة hum .5|15 طيارة jet .4
+16 خربشتها creak .3|16 قرصتك zap .45|16 تلتهب beep .3|17 تتجرح creak .35|17 تتخرم pop .5|18 الغلطة beep .35|18 تدخّل wipe .35|18 قطن beep .35|19 بتزق thud .4|19 تجرح zap .4|20 تهدى chime .3|20 وتميّل wipe .35|20 لفوق pop .45|21 سليمة pop .4|21 نقّط drip .5|21 زيت drip .5|21 أطفال drip .45|21 دافي pop .4|21 يطلّعها splash .3|22 دم drip .5|22 إفرازات drip .4|22 وجع zap .4|22 متحطش beep .4|22 للدكتور chime .4|23 يبص pop .35|23 رجل pop .5|23 وتلهب zap .3"""
+FX = set(os.environ.get('FX', '').split()); out = [{"line": 0, "at": .15, "fx": "fizz", "gain": .25}]
 for c in C.replace('\n', '|').split('|'):
     n, w, f, g = c.split(); l = L[int(n)]; W = l['text'].split(); i = next((i for i, x in enumerate(W) if w in x), None)
     if i is None: print('مش موجودة', n, w, '<-', l['text']); continue
