@@ -49,7 +49,7 @@ function footSide(x, y, s, h, t, o) {
 // ── القدم من فوق (الصوابع لفوق، الصباع الكبير شمال). o: q زنقة 0..1، bun عضمة، hot، cuff، w عرض
 var TOES = [[-64, -138, 92, 56, -3], [-14, -160, 88, 37, 0], [23, -152, 74, 34, 4], [56, -134, 60, 32, 9], [84, -104, 48, 30, 16]], TOEQ = [24, 6, -5, -15, -27];
 function toeList(o) { var q = o.q || 0, b = o.bun || 0; return TOES.map(function (T0, i) { return [T0[0] * (1 - 0.14 * q) - (i ? 0 : 8 * b), T0[1] - (i ? 4 : 0) * q, T0[2], T0[3] * (1 - 0.1 * q), i ? lerp(T0[4], TOEQ[i], q) + b * (i === 1 ? 5 : 0) : lerp(T0[4], TOEQ[0], Math.max(q, b))]; }); }
-function bodyP(o) { var q = o.q || 0, b = o.bun || 0, k = 1 - 0.1 * q; return [[0, 262], [50, 244], [66, 178], [62, 90], [82 * k, 0], [102 * k, -70], [94 * k, -112], [50 * k, -140], [-20 * k, -156], [-78 * k, -146], [-98 * k - 32 * b, -104], [-84 * k - 8 * b, -40], [-62, 60], [-62, 178], [-48, 244]]; }
+function bodyP(o) { if (o.leg) { var B = bodyP(Object.assign({}, o, { leg: 0 })); return [[62, 90], [57, 150], [62, 260], [86, 400], [96, 520], [88, 700], [80, 900], [-80, 900], [-92, 700], [-100, 520], [-90, 400], [-64, 260], [-58, 150], [-62, 80]].slice(0, 7).concat([[-80, 900], [-92, 700], [-100, 520], [-90, 400], [-64, 260], [-58, 150], [-62, 80]]).concat([B[11], B[10], B[9], B[8], B[7], B[6], B[5], B[4]]); } var q = o.q || 0, b = o.bun || 0, k = 1 - 0.1 * q; return [[0, 262], [50, 244], [66, 178], [62, 90], [82 * k, 0], [102 * k, -70], [94 * k, -112], [50 * k, -140], [-20 * k, -156], [-78 * k, -146], [-98 * k - 32 * b, -104], [-84 * k - 8 * b, -40], [-62, 60], [-62, 178], [-48, 244]]; }
 function toeD(T0) { var w = T0[3] / 2, l = T0[2]; return "M" + f(-w * 0.9) + " 30 C" + f(-w * 0.86) + " " + f(-l * 0.3) + " " + f(-w * 1.05) + " " + f(-l * 0.55) + " " + f(-w) + " " + f(-l + w) + " C" + f(-w * 0.95) + " " + f(-l - w * 0.35) + " " + f(w * 0.95) + " " + f(-l - w * 0.35) + " " + f(w) + " " + f(-l + w) + " C" + f(w * 1.05) + " " + f(-l * 0.55) + " " + f(w * 0.86) + " " + f(-l * 0.3) + " " + f(w * 0.9) + " 30 Z"; }
 function footTop(x, y, s, t, o) {
   o = o || {}; var TL = toeList(o), bd = closed(bodyP(o)), out = "", fi = "", i, g = "", sole = o.sole;
@@ -67,7 +67,8 @@ function footTop(x, y, s, t, o) {
   if (o.hot) inn += hot(0, -100, 128, 70, o.hot) + hot(0, -90, 90, 46, o.hot);
   g += clipD(bd, inn);
   if (o.tip) g += hot(-8, -190, 84, 74, o.tip * 0.6);
-  if (o.cuff !== 0 && !sole) g += shape("M-86 190 C-90 130 -50 96 0 96 C50 96 90 130 86 190 C98 250 104 300 108 360 H-108 C-104 300 -98 250 -86 190 Z", "url(#fTr)", false, 3.4) + P_("M-82 176 C-84 134 -48 110 0 110 C48 110 84 134 82 176 M-30 150 C-36 220 -40 290 -42 352 M34 150 C40 220 44 290 46 352", "#8a7650", 2.4);
+  if (o.leg) g += P_("M54 128 q-12 14 -2 30 M-55 132 q12 12 3 28", SKO, 3, ' opacity=".5"') + P_("M-26 300 C-34 420 -34 540 -26 660", "#fff", 14, ' opacity=".25"');
+  if (o.cuff !== 0 && !sole && !o.leg) g += shape("M-86 190 C-90 130 -50 96 0 96 C50 96 90 130 86 190 C98 250 104 300 108 360 H-108 C-104 300 -98 250 -86 190 Z", "url(#fTr)", false, 3.4) + P_("M-82 176 C-84 134 -48 110 0 110 C48 110 84 134 82 176 M-30 150 C-36 220 -40 290 -42 352 M34 150 C40 220 44 290 46 352", "#8a7650", 2.4);
   return G(x, y, s, g);
 }
 // رسمة حدود القدم على الورقة: p قد إيه اترسم
@@ -113,6 +114,22 @@ function zig(x, y, s, t, k, col) { return op(k * (0.6 + 0.4 * Math.sin(t * 14)),
 function flame(x, y, s, t) { var w = 5 * Math.sin(t * 11 + x); return G(x, y, s, shape("M0 0 C-30 0 -34 -34 -16 -56 C-14 -42 -6 -40 -4 -50 C-4 -72 " + f(4 + w) + " -84 " + f(10 + w) + " -96 C14 -70 34 -54 30 -28 C28 -8 16 0 0 0 Z", "#f0812c", false, 3) + '<path d="M0 -4 C-14 -6 -14 -24 -4 -36 C0 -26 14 -34 ' + f(8 + w * 0.5) + ' -52 C22 -30 18 -6 0 -4 Z" fill="#ffd45c"/>'); }
 function cobble(y, n) { var s = R(-600, y, 1840, 900, "#8d8478", 0), i, j; for (j = 0; j < 6; j++) for (i = 0; i < 9; i++) { var q = hash(i * 7 + j * 31), x = -120 + i * 104 + (j % 2) * 50; s += E(x, y + 26 + j * 62, 47 + q * 7, 27 + q * 5, ["#cfc6b6", "#bdb3a2", "#d9d1c2", "#aea493"][Math.floor(q * 4)], 3) + E(x - 12, y + 17 + j * 62, 18, 7, "#fff", 0, ' opacity=".35"'); } return s; }
 // الست واقفة بكعب: mama والكعب تحت رجليها
-function mamaH(x, y, s, t, o) { var h = 26; return G(x, y - h * s * 0.8, s, G(0, 0, 1, mama(0, 0, 1, t, Object.assign({ stand: 1 }, o)))) + [[-20, 0.85], [22, 1]].map(function (q) { return G(x + q[0] * s, y, s * q[1], '<path d="M-24 -26 C-26 -34 -22 -38 -16 -36 C-4 -26 12 -14 34 -4 L36 0 H12 C2 -6 -8 -14 -16 -16 L-18 0 H-22 Z" fill="url(#fBlk)" stroke="' + INK + '" stroke-width="1.8" stroke-linejoin="round"/>'); }).join(""); }
+function mamaH(x, y, s, t, o) { var h = 22; return G(x, y - h * s, s, G(0, 0, 1, mama(0, 0, 1, t, Object.assign({ stand: 1 }, o)))) + [[-24, 0.9], [38, 1]].map(function (q) { return G(x + q[0] * s, y, s * q[1], '<path d="M-24 -26 C-26 -34 -22 -38 -16 -36 C-4 -26 12 -14 34 -4 L36 0 H12 C2 -6 -8 -14 -16 -16 L-18 0 H-22 Z" fill="url(#fBlk)" stroke="' + INK + '" stroke-width="1.8" stroke-linejoin="round"/>'); }).join(""); }
 function shoeOnly(sh, h) { var full = footSide(0, 0, 1, h, 0, { shoe: sh, hem: 0 }), legS = footSide(0, 0, 1, h, 0, { hem: 0 }); var core = legS.slice(legS.indexOf(">") + 1, legS.length - 4), n = core.replace(/cd\d+/g, "@"), F = full.replace(/cd\d+/g, "@"), i = F.indexOf(n); var inner = F.slice(F.indexOf(">") + 1, F.length - 4); inner = inner.replace(n, '<path d="' + closed([footGeo(h).r(-176, -50), footGeo(h).r(-120, -34), footGeo(h).r(-60, -32), [4, -46], footGeo(h).r(-60, -14), footGeo(h).r(-120, -6), footGeo(h).r(-172, -14)]) + '" fill="#ead9c2" stroke="' + INK + '" stroke-width="2.6"/>'); return inner; }
 function pumpAlone(x, y, s, rot, o) { o = o || {}; return G(x, y, s, shoeOnly(o.shoe || "pump", o.h == null ? 105 : o.h), rot); }
+
+// ══ القدم من قدام (الصوابع لتحت) جوه جزمة ببوز: زي بداية المرجع. in 0..1 دخول الرجل، clr 0..1 الشفافية بتمشي من البوز
+var VAMP = "M-88 -4 C-98 -60 -96 -130 -68 -200 C-48 -250 -28 -310 -16 -336 C-10 -346 2 -346 8 -336 C20 -310 40 -250 60 -200 C94 -130 98 -60 88 -4 Q50 -66 2 -96 Q-50 -66 -88 -4 Z";
+var BACKS = "M-88 -4 C-86 60 -82 130 -72 186 C-56 226 56 226 72 186 C82 130 86 60 88 -4 Q50 -66 2 -96 Q-50 -66 -88 -4 Z";
+function footIn(x, y, s, t, o) {
+  var dy = 210 * (1 - o.in), c = clamp(o.clr), Y = lerp(-350, 240, c), id = "fi" + (++CLIPN), g = "";
+  function part(d, blk) { var st = blk ? "" : P_(d, "#b9a6a8", 9) + P_(d, "#fff", 6); return '<path d="' + d + '" fill="' + (blk ? "url(#fBlk)" : "#fff") + '"' + (blk ? ' stroke="' + INK + '" stroke-width="4"' : ' opacity=".24"') + '/>' + st; }
+  g += '<clipPath id="' + id + 'a"><rect x="-200" y="-400" width="400" height="' + f(Math.max(0, Y + 400)) + '"/></clipPath><clipPath id="' + id + 'b"><rect x="-200" y="' + f(Y) + '" width="400" height="900"/></clipPath>';
+  function two(d, inner) { return '<g clip-path="url(#' + id + 'a)">' + part(d, 0) + '</g><g clip-path="url(#' + id + 'b)">' + part(d, 1) + (inner || "") + '</g>'; }
+  g += two(BACKS, '<path d="M-70 0 C-68 60 -66 120 -58 176 C-44 206 44 206 58 176 C66 120 68 60 70 0 Q40 -50 2 -76 Q-40 -50 -70 0 Z" fill="#ead9c2"/>');
+  var ft = footTop(0, dy, 0.9, t, { leg: 1, q: o.in * 0.9, tip: o.red });
+  g += ft + two(VAMP, P_("M-62 -120 C-54 -180 -36 -240 -20 -290", "#fff", 9, ' opacity=".55"') + P_("M-80 -20 Q-46 -76 2 -106 Q46 -76 80 -20", "#6b6265", 3));
+  if (c > 0.01 && c < 0.99) g += '<rect x="-110" y="' + f(Y - 5) + '" width="220" height="10" rx="5" fill="#fff" opacity=".85"/>';
+  if (c > 0.5) g += P_("M-54 -170 C-46 -220 -34 -258 -22 -292", "#fff", 7, ' opacity=".9"') + E(-3, -322, 7, 10, "#fff", 0, ' opacity=".8"');
+  return G(x, y, s, g, 180);
+}

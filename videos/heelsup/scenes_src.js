@@ -4,21 +4,31 @@ function C0(z) { return camMove([320, 522, 1.0], [320, 522, z || 1.05]); }
 function E0(k) { return ease(clamp(k)); }
 function rug(y) { return E(320, y, 330, 60, "#d98f95", 3) + E(320, y, 290, 46, "none", 2.4).replace("/>", ' stroke-dasharray="10 9"/>'); }
 
-// 0: الكعب بيدق على الأرض، وبعدين الجزمة تشف ويبان اللي جوه
-shot(0, camMove([330, 540, 1.0], [330, 540, 1.06]), function (u, d, t) {
-  var no = nk(u, 0, "اوعي", 0.3), see = E0((u - cue(0, "بيعمل")) / 0.5), st = u < 1.2 ? Math.abs(Math.sin(u * 5.2)) : 0, s = bg2("#efd3cc", "#c98f7f", 880) + rug(935);
-  s += footSide(385, 885 - 26 * st, 1.5, 108, t, { shoe: "pump", clear: see * 0.95, musc: see, ball: see * (0.8 + 0.2 * Math.sin(t * 7)) });
-  s += op(1 - see, crossMark(320, 560, 3.4, no)) + qMark(545, 300, nk(u, 0, "إيه"), t, 1.15);
+// 0: زي بداية المرجع: رجلها بتدخل في الجزمة، الكاميرا تقرّب، والجزمة تشف ويبان الصوابع مزنوقة
+shot(0, function (u, d) { var c = camK(u, [[0, 320, 520, 1.0], [0.55, 312, 530, 1.03], [1.25, 232, 712, 1.52], [3.6, 230, 722, 1.62]]); return [c[0], c[1], c[2]]; }, function (u, d, t) {
+  var in_ = E0((u - 0.08) / 0.5), clr = E0((u - cue(0, "إنتي") + 0.12) / 0.45), red = E0((u - cue(0, "بيعمل")) / 0.5), s = bgC("#e9b7ab");
+  for (var i = 0; i < 9; i++) s += circle(330 + (i % 5) * 62 + 12 * (i % 2), 60 + Math.floor(i / 5) * 60 + 26 * Math.sin(i * 1.7), 17 + 6 * hash(i), "#ffe9bf", false, 0.1).replace("<circle", '<circle opacity="' + f(0.6 + 0.3 * Math.sin(t * 2 + i)) + '"');
+  s += R(-600, 330, 1840, 1400, "#cf9156", 0) + [0, 1, 2, 3, 4, 5, 6].map(function (i) { return line(-600, 390 + i * 105 + i * i * 4, 1240, 390 + i * 105 + i * i * 4, "#a86f3c", 3) + line(60 + (i * 173) % 560, 390 + i * 105 + i * i * 4, 50 + (i * 173) % 560, 495 + i * 113 + i * i * 4, "#a86f3c", 3); }).join("") + line(-600, 330, 1240, 330, INK, 3);
+  s += shape("M-40 -20 H26 L34 520 H-40 Z", "#96283c", true, 3.4);
+  s += '<path d="M-60 440 L590 400 L660 960 L-80 1010 Z" fill="#e7a9a6" stroke="' + INK + '" stroke-width="3.4"/><path d="M-30 466 L566 428 L630 934 L-50 982 Z" fill="none" stroke="#c97f80" stroke-width="3" stroke-dasharray="12 10"/>';
+  s += E(232, 700, 118, 230, "#a8605f", 0, ' opacity=".28"') + E(462, 700, 110, 170, "#a8605f", 0, ' opacity=".25"');
+  s += '<g transform="translate(446 640) rotate(180) scale(-0.92 0.92)">' + footTop(0, 0, 1, t, { leg: 1, wig: 0.8 }) + '</g>';
+  s += footIn(222, 625, 0.98, t, { in: in_, clr: clr, red: red * (0.85 + 0.15 * Math.sin(t * 8)) });
+  var w = 7 * Math.sin(t * 2.2);
+  s += '<path d="M96 -200 L70 ' + f(150 + w) + ' Q130 ' + f(196 - w) + ' 200 ' + f(166 + w) + ' T330 ' + f(172 - w) + ' T450 ' + f(168 + w) + ' T592 ' + f(146 - w) + ' L560 -200 Z" fill="url(#fTr)" stroke="' + INK + '" stroke-width="3.6"/>' + P_("M150 -100 Q140 60 150 " + f(168) + " M262 -100 Q268 60 256 " + f(164) + " M390 -100 Q384 60 398 " + f(160) + " M500 -100 Q510 50 512 " + f(150), "#9c855a", 3, ' opacity=".7"');
+  [-1, 1].forEach(function (m) { s += op(red, arrow(222 + m * 152, 800, 222 + m * (96 - 5 * Math.sin(t * 9)), 812, HOT, 6, red)); });
   return s;
 });
-// 1: رجعت البيت: جزمة طايرة، وهي حافية ومرتاحة
-shot(1, camMove([320, 522, 1.0], [325, 550, 1.05]), function (u, d, t) {
-  var off = clamp((u - cue(1, "بترجعي")) / 0.5), k = ease(off), s = bg2(ROOMW, ROOMF, 880);
-  s += R(20, 300, 190, 580, "#a8704a", 3.4, 6) + R(44, 330, 142, 230, "#b9825a", 2.4, 4) + R(44, 590, 142, 250, "#b9825a", 2.4, 4) + circle(188, 600, 10, "#e2b23c", false, 2.4) + rug(950);
+// 1: رجعت البيت بالكعب، قعدت على ركبها (قعدتها الأولى) ورمت الجزمة
+shot(1, camMove([320, 522, 1.0], [320, 560, 1.05]), function (u, d, t) {
+  var off = clamp((u - cue(1, "بترجعي") + 0.1) / 0.3), s = bg2(ROOMW, ROOMF, 880);
+  s += R(20, 300, 190, 580, "#a8704a", 3.4, 6) + R(44, 330, 142, 230, "#b9825a", 2.4, 4) + R(44, 590, 142, 250, "#b9825a", 2.4, 4) + circle(188, 600, 10, "#e2b23c", false, 2.4) + rug(955);
   s += R(470, 250, 130, 150, "#dfe9ee", 3, 4) + G(535, 340, 1, shape("M-30 40 L-12 -10 L6 14 L18 -6 L36 40 Z", "#8fae7a", false, 2));
-  s += k < 0.5 ? mamaH(330, 930, 1.36, t, { hand: [60, -285] }) : mama(330, 930, 1.36, t, { stand: 1, smile: 1, hand: [44, -330] });
-  if (off > 0.5) { var a = clamp((u - cue(1, "البيت")) / 0.55), b = clamp((u - cue(1, "البيت") - 0.12) / 0.55); s += pumpAlone(lerp(350, 555, a), 1000 - 230 * Math.sin(a * 3.14), 0.5, 380 * a - 14, {}) + pumpAlone(lerp(340, 190, b), 1010 - 160 * Math.sin(b * 3.14), 0.5, -270 * b + 180 * b, {}); }
-  s += op(E0((u - cue(1, "بتقلعيه")) / 0.3), sparkle(400, 960, t, 1, 5, 110));
+  var a = clamp((u - cue(1, "البيت") + 0.2) / 0.45), b = clamp((u - cue(1, "البيت") + 0.12) / 0.45);
+  if (off < 1) s += op(1 - off, mamaH(320, 935, 1.5, t, { hand: [62, -270] }));
+  if (off > 0) s += op(off, mama(290, 965, 1.72, t, { smile: a > 0.3, hand: a > 0 ? [92 + 10 * Math.sin(t * 5), -230] : [96, -120] }));
+  if (off > 0.5) s += pumpAlone(lerp(430, 560, a), 985 - 260 * Math.sin(a * 3.14), 0.5, 380 * a - 14, {}) + pumpAlone(lerp(420, 120, b), 1015 - 300 * Math.sin(b * 3.14), 0.5, -90 * b, {});
+  s += op(E0((u - cue(1, "بتقلعيه")) / 0.3), sparkle(320, 900, t, 1, 6, 210));
   return s + qMark(535, 520, nk(u, 1, "ليه"), t, 1);
 });
 // 2: القدم عريضة، وبوز الجزمة مدبب
