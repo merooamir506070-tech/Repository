@@ -1,0 +1,40 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- غلاف استايل ٢: فوق كريمي «بسبب حلم؟» وعليه ✗، تحت كحلي «السر في المخ» والحارس نايم، وبوكس برتقالي في النص -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#24304a}
+svg{position:absolute;inset:0}
+.lt{position:absolute;top:16px;right:16px;font:900 26px/1.3 "Noto Sans Arabic";color:#2a2622;background:#f8f2e4;border:2.4px solid #2a2622;border-radius:24px;padding:0 14px 4px}
+.lb{position:absolute;bottom:18px;left:16px;font:900 26px/1.3 "Noto Sans Arabic";color:#fff;background:#24304a;border:2.4px solid #fff;border-radius:24px;padding:0 14px 4px}
+.mid{position:absolute;top:296px;left:0;right:0;text-align:center}.mid span{display:inline-block;background:#c4532c;color:#fff;font:900 21px/1.4 "Noto Sans Arabic";white-space:nowrap;padding:2px 12px 6px;border-radius:6px;border:3px solid #fff;box-shadow:3px 4px 0 #2a2622}
+</style></head><body><div class="c">
+<svg viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+<clipPath id="ct"><rect x="0" y="0" width="360" height="320"/></clipPath><clipPath id="cb"><rect x="0" y="320" width="360" height="320"/></clipPath>
+</defs><g id="g"></g></svg>
+<div class="lt">بسبب حلم؟</div>
+<div class="lb">السر في المخ</div>
+<div class="mid"><span>ليه بيحصل انتصاب وإنت نايم؟</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:23},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 1.3, up = "", dn = "", K = 360 / 640, w = "", b = "", i;
+up += '<rect width="360" height="320" fill="#f6e7c8"/><rect width="360" height="320" fill="url(#hatch)" opacity=".5"/>';
+// فوق: الراجل قلقان وفوقه سحابة حلم مشطوبة
+w += faceM(190, 330, 0.7, t, { lid: 0.05, gx: 0.5, gy: -0.35, brow: 1, mouth: "flat" });
+w += circle(368, 372, 9, "#fff", false, 2.4) + circle(392, 345, 14, "#fff", false, 2.6);
+w += cloud(486, 232, 0.94, T("؟", 0, 40, 124, BLUE, 900), 1);
+w += G(545, 345, 0.62, P_("M-66 -66 L66 66 M66 -66 L-66 66", "#fff", 30) + P_("M-66 -66 L66 66 M66 -66 L-66 66", ORANGE, 19));
+up += G(0, 0, K, w);
+// تحت: قطاع الراس نايم والمخ منوّر، والحارس نايم على الكرسي
+for (i = 0; i < 26; i++) b += circle(hash(i) * 640, 60 + hash(i + 30) * 480, 2 + 2 * hash(i + 60), "#fff8d8", false, 0);
+b += '<circle cx="205" cy="280" r="290" fill="url(#glowO)" opacity=".55"/>' + headShut(210, 300, 0.82, t);
+b += '<path d="M562 72 A36 36 0 1 0 595 126 A29 29 0 0 1 562 72 Z" fill="#f6e7a8" stroke="' + INK + '" stroke-width="2.6"/>';
+b += T("z", 468, 262, 34, "#cfe0ff", 900) + T("z", 490, 226, 44, "#cfe0ff", 900) + T("z", 520, 186, 56, "#cfe0ff", 900) + tag("REM", 522, 335, 1, ORANGE, 46);
+b += G(522, 455, 1.1, check(0, 0, 1));
+dn += '<rect y="320" width="360" height="320" fill="#24304a"/><rect y="320" width="360" height="320" fill="url(#hatchW)" opacity=".25"/>' + G(0, 320, K, b);
+document.getElementById("g").innerHTML = '<g clip-path="url(#ct)">' + up + '</g><g clip-path="url(#cb)">' + dn + '</g><path d="M0 320 H360" stroke="#fff" stroke-width="3"/>';
+</script></body></html>
