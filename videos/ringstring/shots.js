@@ -22,7 +22,7 @@ function limb(d, w, c) { return P(d, '', INK, w + 5.5) + P(d, '', c || SK, w); }
 function fist(c) {
   c = c || SK; var s = limb('M-60 960Q-150 860 -188 748', 66, c) + E(-190, 726, 17, 22, '#f3cdb8', 1, ' stroke="#2a2622" stroke-width="2" transform="rotate(-18 -190 726)"');
   [[232, 770], [168, 742], [102, 722]].forEach(function (p) { s += R(p[0] - 36, p[1], 72, 260, c, 34) + P('M' + (p[0] - 16) + ' ' + (p[1] + 26) + 'q16 -9 32 0M' + (p[0] - 13) + ' ' + (p[1] + 36) + 'q13 -7 26 0', '', '#8a5a44', 2); });
-  return s + P('M-62 742C-74 800 -112 850 -108 940L-120 1120H270L268 880Q240 846 200 862Q170 838 132 850Q100 826 62 838L60 742Z', c) + P('M200 862Q250 850 268 880L270 1120H150Q210 980 200 862Z', 'url(#hatchD)');
+  return s + P('M-60 748C-72 800 -112 850 -108 940L-120 1120H270L268 880Q240 846 200 862Q170 838 132 850Q100 826 61 838L60 748Z', c) + P('M200 862Q250 850 268 880L270 1120H150Q210 980 200 862Z', 'url(#hatchD)');
 }
 function finger(o) {
   var c = o.c || SK, d = prof(230, 756, o), s = P(d, c) + '<clipPath id="fg' + (o.id || '') + '"><path d="' + d + '"/></clipPath><g clip-path="url(#fg' + (o.id || '') + ')">';
@@ -46,7 +46,7 @@ function gripB(y, w, dx) { return R(200, y - 190, 260, 330, SK, 90) + limb('M330
 function gripF(y, w) { return limb('M330 ' + (y + 74) + 'Q200 ' + (y + 60) + ' ' + (w + 26) + ' ' + (y + 6), 60) + E(w + 30, y - 2, 25, 17, '#f6d6c6', 1, ' stroke="#2a2622" stroke-width="2.2" transform="rotate(14 ' + (w + 30) + ' ' + (y - 2) + ')"') + P('M' + (w + 96) + ' ' + (y + 14) + 'q8 12 4 26M' + (w + 108) + ' ' + (y + 17) + 'q8 12 4 24', '', '#8a5a44', 2.2); }
 function arr(x, y, r, len, c, s) { return G(x, y, s || 1, P('M0 0V' + -len + 'M-17 ' + (-len + 17) + 'L0 ' + -len + 'L17 ' + (-len + 17), '', INK, 17) + P('M0 0V' + -len + 'M-17 ' + (-len + 17) + 'L0 ' + -len + 'L17 ' + (-len + 17), '', c, 10.5), r); }
 // سهم لف حوالين الصباع
-function spin(y, w, c, t, rev) { var d = 'M' + -w + ' ' + y + 'A' + w + ' 24 0 0 0 ' + w + ' ' + y, hd = 'M' + (w - 20) + ' ' + (y + 6) + 'L' + w + ' ' + (y - 6) + 'L' + (w + 12) + ' ' + (y + 18), g = P(d + hd, '', INK, 14) + P(d + hd, '', c, 8.5); return G(4 * Math.sin(t * 5), 0, 1, rev ? '<g transform="scale(-1 1)">' + g + '</g>' : g); }
+function spin(y, w, c, t, rev) { var d = 'M' + -w + ' ' + y + 'A' + w + ' 24 0 0 0 ' + w + ' ' + y, hd = 'M' + (w - 19) + ' ' + (y + 9) + 'L' + (w + 1) + ' ' + (y - 9) + 'L' + (w + 17) + ' ' + (y + 12), g = P(d + hd, '', INK, 14) + P(d + hd, '', c, 8.5); return G(4 * Math.sin(t * 5), 0, 1, rev ? '<g transform="scale(-1 1)">' + g + '</g>' : g); }
 function check(x, y, s, k) { return k <= 0 ? '' : G(x, y, s * pop(k), P('M-32 2L-8 28L36 -28', '', INK, 24) + P('M-32 2L-8 28L36 -28', '', GRN, 16)); }
 function star(x, y, s, k) { return k <= 0 || k > 1 ? '' : G(x, y, s * Math.sin(k * 3.14), P('M0 -26Q4 -4 26 0Q4 4 0 26Q-4 4 -26 0Q-4 -4 0 -26Z', '#f3cf7a', INK, 2.4), k * 60); }
 function sweat(x, y, t) { var p = (t * .9) % 1; return G(0, 0, 1, drop(x, y + 40 * p, .5), 0, 1 - p); }
