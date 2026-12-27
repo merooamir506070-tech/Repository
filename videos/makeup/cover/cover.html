@@ -1,0 +1,32 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- استايل ١ «ورق كريمي»: ورق كريمي بمربعات خفيفة، رسمة الفيديو في النص، العنوان فوق (سطر غامق + سطر في بوكس برتقالي مايل)، وكبسولة تحت. -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#ede4cf}
+svg{position:absolute;inset:0}
+.t{position:absolute;left:0;right:0;top:40px;text-align:center}
+.l1{font:900 46px/1.2 "Noto Sans Arabic";color:#2a2622}
+.l2{display:inline-block;margin-top:15px;padding:0 16px 6px;background:#c4532c;color:#fff;font:900 31px/1.4 "Noto Sans Arabic";transform:rotate(-2deg);border:2.5px solid #2a2622;box-shadow:4px 4px 0 #2a2622}
+.sub{position:absolute;left:0;right:0;bottom:46px;text-align:center}.sub span{display:inline-block;background:#f8f2e4;color:#2a2622;border:2px solid #2a2622;border-radius:30px;padding:2px 18px 6px;font:800 20px "Noto Sans Arabic";box-shadow:3px 3px 0 #2a2622}
+</style></head><body><div class="c" id="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+</defs><g id="g"></g></svg>
+<div class="t"><div class="l1">اوعي تنامي</div><div class="l2">بالمكياج والمسكرة!</div></div>
+<div class="sub"><span>شوفي بيحصل إيه في عينك!</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:24},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 1.2, w = '<rect x="0" y="0" width="360" height="640" fill="url(#grid)"/>', CX = 30, CY = 180, CW = 300, CH = 346;
+// نايمة على المخدة والمسكرة سايحة، وعدسة طالعة من عينها بتوري الكتل السودا تحت الجفن
+CY = 184; CH = 342;
+var o = { shut: 1, mk: 1, sm2: 1 }, sc = '<rect x="-600" y="-600" width="1300" height="1500" fill="#33446f"/>' + shape("M-330 420 C-370 160 -330 -170 -250 -230 C-120 -270 120 -270 250 -230 C330 -170 370 160 330 420 Z", "#f7f2e6", true, 4) + BM(0, 0, 1, t, o, 1) + zzz(150, -150, 1.4, 1, "#33446f");
+var D = "M42 184 H318 Q330 184 330 196 V514 Q330 526 318 526 H42 Q30 526 30 514 V196 Q30 184 42 184 Z";
+w += R(CX + 6, CY + 6, CW, CH, INK, 0, 12) + clipD(D, G(200, 322, 0.7, sc).replace("scale(0.7)", "scale(0.86)")) + R(CX, CY, CW, CH, "none", 2.4, 12);
+var lens = skinBg() + '<g transform="translate(0 20) scale(.27)">' + bigE(0, 0, 1, t, { ev: 1, lumps: 8, gy: 0.4, red: 0.8, mk: 0.6 }) + '</g>';
+w += P_("M150 366 L124 392", INK, 4, ' stroke-dasharray="7 6"') + G(94, 452, 1, P_("M-46 46 L-66 66", INK, 18) + P_("M-46 46 L-66 66", "#9a6a3e", 12) + circle(3, 4, 71, INK, false, 0) + clipD("M-69 0 A69 69 0 1 0 69 0 A69 69 0 1 0 -69 0 Z", lens) + circle(0, 0, 69, "none", false, 8) + '<circle r="69" fill="none" stroke="#d9dcdf" stroke-width="4"/>') + crossMark(292, 224, 0.62, 1);
+document.getElementById("g").innerHTML = w;
+</script></body></html>
