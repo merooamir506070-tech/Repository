@@ -2,10 +2,11 @@
 import json, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 L = json.loads(open('build/timing.js').read().split('=', 1)[1].strip().rstrip(';'))['lines']
-C = """1 تفتكر pop .45|1 مش pop .4|2 بيقلق creak .3|2 مشكلة beep .35|3 عادية pop .45|3 الأتوبيس rev .3|4 مش pop .4|4 حاسس tick .4|5 REM zap .35|6 ساعة tick .5|6 ونص tick .5|7 الجفن wipe .35|7 أحلامك pop .4|8 بترتخي fizz .3|8 الحلم thud .4|9 علاقة pop .45
-10 بيطلّع zap .35|10 نورأدرينالين pop .45|11 مقفولة clank .4|11 حارس pop .45|12 بتسكت fizz .35|13 نام creak .4|13 اتفتحت clank .4|14 والدم drip .4|15 الإسفنجة pop .4|15 بتتملي drip .4|16 بتتقفل clank .35|17 مرات pop .45|17 ساعة tick .45|18 مرة pop .4|19 الصبح bell .3|20 الفجر wipe .3|20 بتصحى bell .3|21 السبب thud .45|22 جديد drip .35|22 يحافظ pop .4|23 صيانة clank .35
-24 ماتقلقش pop .45|24 وقلة pop .4|25 فترة pop .35|25 إنذار bell .3|25 القلب thud .4|25 السكر beep .35|26 أربع tick .5|26 حالة beep .35|27 زمان pop .4|27 بطوابع wipe .4|28 يلف wipe .35|28 مقطوع snip .55|28 حصل pop .45|29 غالبًا pop .4|29 المشكلة fizz .3|29 نفسية pop .45"""
-FX = set(os.environ.get('FX', '').split()); out = [{"line": 0, "at": 1.85, "fx": "pop", "gain": .4}] + [{"line": 0, "at": a, "fx": f, "gain": g} for a, f, g in ((2.75, "bell", .4), (3.3, "bell", .35), (3.8, "pop", .6))]
+C = """0 بالكامل pop .5|1 شكله pop .35|1 فبتنتفه zap .4|1 جدوره thud .35|2 أصلًا pop .4|2 ليه؟ pop .5|3 بتتنفس wind .3|3 عشرة tick .5|3 لتر chime .35|4 تراب pop .45|4 ودخان pop .45|4 وحبوب pop .45|4 وميكروبات pop .5|5 الباب wind .3|5 شعر pop .45
+6 مية tick .5|6 وعشرين tick .5|6 الشبكة chime .3|7 الأتربة thud .3|7 الكبيرة thud .4|7 بتخبط thud .4|7 وبتقف pop .5|8 الصغيرة fizz .3|8 فبتعدّي wipe .35|9 خط wipe .3|9 مخاط splash .3|9 بتمسك drip .4|10 أهداب pop .4|10 الموج waves .3|10 وتزق wipe .35|11 تحس drip .4|11 بتقضي fizz .4|12 بتدفّي steam .3|12 وترطّبه drip .4|12 قبل pop .4
+13 الجيوب chime .35|13 فراغات wind .25|14 غاز fizz .3|14 أكسيد pop .45|14 تقاوم zap .3|15 شيلت wipe .4|16 بس wind .35|16 مبقاش thud .5|17 مرضى pop .35|17 قليل pop .45|17 ربو tick .4|17 كتير pop .45|18 دليل pop .45|18 العلماء pop .4
+19 نفسه zap .35|19 جرح thud .4|19 والبكتيريا fizz .3|19 التهاب beep .3|20 نادرة pop .45|20 المنطقة beep .3|20 ممكن wipe .3|21 الطرف pop .4|21 ماكينة motor .3|21 مخصوصة chime .4|22 ومتنتفوش beep .35|23 مش thud .3|23 حارس pop .5|23 باب clank .35|24 لايك pop .5|24 وتابعنا chime .4"""
+FX = set(os.environ.get('FX', '').split()); out = [{"line": 0, "at": .5, "fx": "zap", "gain": .4}, {"line": 0, "at": .85, "fx": "pop", "gain": .45}] + [{"line": 21, "at": 1.2 + i * .48, "fx": "clink", "gain": .3} for i in range(5)]
 for c in C.replace('\n', '|').split('|'):
     n, w, f, g = c.split(); l = L[int(n)]; W = l['text'].split(); i = next((i for i, x in enumerate(W) if w in x), None)
     if i is None: print('مش موجودة', n, w, '<-', l['text']); continue

@@ -140,6 +140,9 @@ shot(16, function (u, d) { var k = u / d; return [320, 555, lerp(1.0, 1.35, k * 
 shot(17, camMove([320, 540, 0.94], [320, 545, 0.96]), function (u, d, t) {
   var S = paper() + glowDefs(), Q = [[482, "قليل", 0.12, "قليل", 44.7, 1, 9, "شعر قليل", "ربو"], [158, "كتير.", 1, "كتير.", 16.7, 0, 2, "شعر كتير", "كتير."]];
   S += tag("٢٣٣ مريض بحساسية موسمية", 320, 215, nk(u, 17, "مرضى"), BLUE, 30);
+  // المرضى: صفوف وشوش بتعطس، بتختفي لما الكروت تظهر
+  var gone = clamp(nk(u, 17, "اللي", 0.3));
+  if (gone < 1) { var pg = "", i, tee = [TEE, "#c98a4a", "#5f86a9", "#a8636f"]; for (i = 0; i < 9; i++) { var X = 130 + (i % 3) * 190, Y = 360 + Math.floor(i / 3) * 220, sn = Math.max(0, Math.sin(t * 4 + i * 1.7)), c = "M-85 -92 h170 v184 h-170 Z"; pg += pbub(X, Y, (u - 0.1 - i * 0.07) / 0.3, card(-85, -92, 170, 184, "#e6eef2") + clipD(c, manF(0, 14 + sn * 6, 0.46, t + i, { mood: sn > 0.5 ? "wince" : "worry" }).split(TEE).join(tee[i % 4]) + glowC(0, 44, 26, "gR", 0.7) + (sn > 0.5 ? dropS(-8, 58 + 26 * sn, 0.3, "#bfe0ef") + dropS(10, 54 + 34 * sn, 0.24, "#bfe0ef") : "")) + pollen(58, -64, 0.6, t * 60 + i * 30)); } S += op(1 - gone, pg); }
   Q.forEach(function (q) {
     var k = q[5] ? nk(u, 17, "اللي") : nk(u, 17, "أكتر"), kk = q[5] ? nk(u, 17, "ربو", 0.7) : nk(u, 17, "شعرهم", 0.4), g = card(-146, -92, 292, 690, q[5] ? "#fbe6dc" : "#e9efdc");
     g += G(0, 40, 0.27, clipD("M-380 0 A380 380 0 1 0 380 0 A380 380 0 1 0 -380 0 Z", G(-TX, -TY, 1, tunnelBg(t) + tHairs(t, q[2]))) + '<circle r="380" fill="none" stroke="' + INK + '" stroke-width="13"/>') + T(q[7], 0, 194, 38, q[5] ? ORANGE : OLIVE, 900);
