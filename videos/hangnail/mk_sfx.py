@@ -2,13 +2,14 @@
 import json, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 L = json.loads(open('build/timing.js').read().split('=', 1)[1].strip().rstrip(';'))['lines']
-C = """0 بالكامل pop .5|1 شكله pop .35|1 فبتنتفه zap .4|1 جدوره thud .35|2 أصلًا pop .4|2 ليه؟ pop .5|3 بتتنفس wind .3|3 عشرة tick .5|3 لتر chime .35|4 تراب pop .45|4 ودخان pop .45|4 وحبوب pop .45|4 وميكروبات pop .5|5 الباب wind .3|5 شعر pop .45
-6 مية tick .5|6 وعشرين tick .5|6 الشبكة chime .3|7 الأتربة thud .3|7 الكبيرة thud .4|7 بتخبط thud .4|7 وبتقف pop .5|8 الصغيرة fizz .3|8 فبتعدّي wipe .35|9 خط wipe .3|9 مخاط splash .3|9 بتمسك drip .4|10 أهداب pop .4|10 الموج waves .3|10 وتزق wipe .35|11 تحس drip .4|11 بتقضي fizz .4|12 بتدفّي steam .3|12 وترطّبه drip .4|12 قبل pop .4
-13 الجيوب chime .35|13 فراغات wind .25|14 غاز fizz .3|14 أكسيد pop .45|14 تقاوم zap .3|15 شيلت wipe .4|16 بس wind .35|16 مبقاش thud .5|17 مرضى pop .35|17 قليل pop .45|17 ربو tick .4|17 كتير pop .45|18 دليل pop .45|18 العلماء pop .4
-19 نفسه zap .35|19 جرح thud .4|19 والبكتيريا fizz .3|19 التهاب beep .3|20 نادرة pop .45|20 المنطقة beep .3|20 ممكن wipe .3|21 الطرف pop .4|21 ماكينة motor .3|21 مخصوصة chime .4|22 ومتنتفوش beep .35|23 مش thud .3|23 حارس pop .5|23 باب clank .35|24 لايك pop .5|24 وتابعنا chime .4"""
-FX = set(os.environ.get('FX', '').split()); out = [{"line": 0, "at": .5, "fx": "zap", "gain": .4}, {"line": 0, "at": .85, "fx": "pop", "gain": .45}] + [{"line": 21, "at": 1.2 + i * .48, "fx": "clink", "gain": .3} for i in range(5)]
+C = """0 صغيرة creak .35|0 إنت zap .45|0 أذيت thud .4|1 هتطلع pop .35|1 وفجأة wipe .45|1 وسابت zap .35|1 بيحرق fizz .35|2 أصغر pop .45|2 حبة pop .45|2 الوجع beep .3|2 كله pop .4|3 نقرّب whoosh .4|3 جواه chime .3|4 ضفرك thud .35|4 شريط pop .45|4 اتشقق creak .35|5 البرد wind .3|5 الغسيل splash .35|5 والصابون fizz .3
+6 ميت pop .45|6 قصّيته clink .5|6 هتحس chime .35|7 التاني thud .3|7 لسه pop .45|7 حي pop .4|8 متوقع creak .35|8 يتقطع clink .35|9 بيتسلخ wipe .5|9 السليم zap .35|10 تشد creak .35|10 فيتقشر wipe .45|10 طويل pop .45|11 تشد creak .4|11 بيطول wipe .35|11 وبينزل thud .4|12 ويوصل drip .4|12 الدم drip .5|12 والأعصاب zap .45
+13 استنى beep .4|13 دراعك pop .45|13 وميوجعكش pop .45|14 صوابعك ping .35|14 إحساسًا chime .35|15 الواحد pop .35|15 حوالي tick .45|15 وأربعين chime .4|16 نهايات spark .35|16 إشارة zap .4|16 للمخ ping .4|17 الفروع spark .35|17 الغطا wipe .35|17 بيحميها zap .3|18 المية splash .3|18 والصابون fizz .3|18 نقطة drip .5|18 تنط zap .5|19 بتستخدم pop .4|19 صوابعك pop .4|19 طول pop .4|19 اليوم pop .4|19 يتخبط thud .5
+20 فتحت creak .5|20 للبكتيريا fizz .35|21 بسنانك creak .35|21 بكتيريا fizz .35|22 يوم tick .4|22 يحمر wipe .3|22 وينبض thud .4|22 صديد drip .4|23 ضيق pop .4|23 ورم thud .35|23 بيضغط zap .4|24 تعمل pop .45|24 إيه pop .4|25 دافية splash .4|25 كام tick .4|25 يطرى chime .3|26 قص pop .3|26 بقصافة clink .5|26 غير beep .3|27 مرطب splash .25|27 لأن wipe .3|27 الأول chime .35
+28 واتجرحت thud .3|28 اغسلها splash .4|28 وغطيها wipe .4|28 نضيفة chime .35|29 صديد pop .4|29 الاحمرار pop .4|29 سكر pop .4|29 لدكتور chime .35|29 ومتفتحهاش beep .35|30 إيدك wipe .3|30 امسك thud .5|31 قصها clink .5|31 ومتشدهاش beep .35|32 لايك pop .5|32 وتابعنا chime .4"""
+FX = set(os.environ.get('FX', '').split()); out = []
 for c in C.replace('\n', '|').split('|'):
-    n, w, f, g = c.split(); l = L[int(n)]; W = l['text'].split(); i = next((i for i, x in enumerate(W) if w in x), None)
+    n, w, f, g = c.split(); l = L[int(n)]; W = l['text'].split(); i = next((i for i, x in enumerate(W) if x.startswith(w)), None)
     if i is None: print('مش موجودة', n, w, '<-', l['text']); continue
     if FX and f not in FX: print('مؤثر ناقص', f)
     out.append({"line": int(n), "at": round(l['w'][i] - l['start'], 2), "fx": f, "gain": float(g)})
