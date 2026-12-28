@@ -14,7 +14,7 @@ shot(1, function (u, d) { return [CX, 500, 1 + .04 * u / d]; }, function (u, d, 
   var k = W(1, 5, t) + .12, s;
   if (k < 0) {
     s = bgc('#ecdcc2') + E(270, 460, 360, 380, 'url(#sun)', .5); var en = ease(u / .3);
-    var ph = limb('M250 620Q190 420 118 300', 120, SK) + R(-163, -262, 336, 610, INK, 40) + R(-170, -270, 336, 610, '#3d4a5c', 40) + '<clipPath id="ph"><rect x="-150" y="-238" width="296" height="546" rx="20"/></clipPath><g clip-path="url(#ph)">' + R(-150, -238, 296, 546, '#c9dbe0') + E(-2, 0, 200, 240, 'url(#sun)', .8) + head(-2, 56, .82, t, 'sn', { h: .95, side: 0, mood: 'smile', nose: .4 }) + R(-150, 250, 296, 60, '#f8f2e4') + G(-112, 279, .55, P('M0 22C-46 -8 -26 -38 0 -16C26 -38 46 -8 0 22Z', RED)) + P('M-70 272H60M-70 288H10', '', '#a89c84', 6) + '</g>' + E(-2, -252, 5, 5, '#111');
+    var ph = limb('M250 620Q190 420 118 300', 120, SK) + R(-163, -262, 336, 610, INK, 40) + R(-170, -270, 336, 610, '#3d4a5c', 40) + '<clipPath id="ph"><rect x="-150" y="-238" width="296" height="546" rx="20"/></clipPath><g clip-path="url(#ph)">' + R(-150, -238, 296, 546, '#c9dbe0') + E(-2, 0, 200, 240, 'url(#sun)', .8) + head(-2, 56, .82, t, 'dummy', { h: .95, side: 0, blank: 1 }) + R(-150, 250, 296, 60, '#f8f2e4') + G(-112, 279, .55, P('M0 22C-46 -8 -26 -38 0 -16C26 -38 46 -8 0 22Z', RED)) + P('M-70 272H60M-70 288H10', '', '#a89c84', 6) + '</g>' + E(-2, -252, 5, 5, '#111');
     [0, 1, 2, 3].forEach(function (i) { ph += limb('M-214 ' + (60 + i * 62) + 'Q-190 ' + (44 + i * 62) + ' -146 ' + (56 + i * 62), 42, SK); }); ph += limb('M196 330Q200 190 150 130', 56, SK) + E(148, 124, 15, 22, '#f6d6c6', 1, ' stroke="#2a2622" stroke-width="2" transform="rotate(-20 148 124)"');
     s += G(CX, 470 + 500 * (1 - en), 1, ph, 2 * Math.sin(t * 2)); var x = W(1, 2, t); s += star(430, 190, 1.1, (u - .3) / .6);
     return s + cross(CX, 480, 3.1, x) + bot(872, "DON'T COPY", RED, x - .1);
@@ -36,7 +36,7 @@ function scale(x, y, s, a, C) {
 // 2: أنف كبير ← حجم وارتفاع
 shot(2, camPush(CX, CY - 10, 1.02, 1), function (u, d, t) {
   var k = ease((W(2, 4, t) + .1) / .75), a = W(2, 4, t), b = W(2, 9, t), ov = k * (1 - k) * .5, s = shop(t, '#f0dfc0');
-  s += head(CX, 590, 1.14, t, 'bn', { h: lerp(0, .95, k) + ov, side: .15, cape: 1, mood: b > 0 ? 'smile' : k > .4 ? 'calm' : 'worry', look: k < .3 ? [0, 6] : [0, -5] });
+  s += head(CX, 590, 1.14, t, 'bn', { nose: lerp(0.4, 1, ease(u / .4)), h: lerp(0, .95, k) + ov, side: .15, cape: 1, mood: b > 0 ? 'smile' : k > .4 ? 'calm' : 'worry', look: k < .3 ? [0, 6] : [0, -5] });
   s += ring(CX, 640, 96, 82, t, a > 0 ? 0 : u - .1) ;
   if (a > 0 && b < .2) s += arr(70, 330 - 8 * Math.sin(t * 7), 0, 110, GRN, 1.05) + arr(470, 330 - 8 * Math.sin(t * 7), 0, 110, GRN, 1.05);
   if (b < 0) s += tag(CX, 890, 'BIG NOSE', RED, a > 0 ? 0 : u - .1, 32) + bot(890, 'VOLUME + HEIGHT', GRN, a);
@@ -46,7 +46,7 @@ shot(2, camPush(CX, CY - 10, 1.02, 1), function (u, d, t) {
 // 3: أنف صغير ← أوطى
 shot(3, camPush(CX, CY - 10, 1, 1.04), function (u, d, t) {
   var k = ease((W(3, 2, t)) / .7), a = W(3, 2, t), s = shop(t, '#dfe6da'), top = lerp(590 - 1.14 * 365, 590 - 1.14 * 215, k);
-  s += head(CX, 590, 1.14, t, 'sn', { h: lerp(1, .06, k), side: .35, cape: 1, mood: k > .7 ? 'smile' : 'worry', look: k < .3 ? [0, 5] : [0, 0] });
+  s += head(CX, 590, 1.14, t, 'sn', { nose: lerp(1, 0, ease(u / .4)), h: lerp(1, .06, k), side: .35, cape: 1, mood: k > .7 ? 'smile' : 'worry', look: k < .3 ? [0, 5] : [0, 0] });
   s += ring(CX, 598, 50, 48, t, a > 0 ? 0 : u - .05);
   if (a > 0) s += P('M90 ' + f(590 - 1.14 * 365) + 'H450', '', RED, 4, ' stroke-dasharray="10 9"') + G(0, 0, 1, arr(150, top - 96, 180, 74, GRN, 1) + arr(390, top - 96, 180, 74, GRN, 1));
   return s + tag(CX, 890, 'SMALL NOSE', RED, a > 0 ? 0 : u - .05, 32) + bot(890, 'LOWER TOP', GRN, W(3, 4, t));
@@ -54,7 +54,7 @@ shot(3, camPush(CX, CY - 10, 1, 1.04), function (u, d, t) {
 // 4: ودان كبيرة ← الجوانب تغطي أول الودن
 shot(4, camPush(CX, CY + 10, 1.02, 1.06), function (u, d, t) {
   var k = ease((W(4, 4, t) + .1) / .8), a = W(4, 2, t), s = shop(t, '#e6e3cb'), up = W(4, 5, t) - .1;
-  s += head(CX, 590, 1.06, t, 'be', { h: .28, side: lerp(0, 1, k), cape: 1, wig: 1 - k, mood: k > .8 ? 'smile' : 'worry', look: [k > .3 ? 0 : 10 * Math.sin(t * 7), 0] });
+  s += head(CX, 590, 1.06, t, 'be', { ear: lerp(0.4, 1, ease(u / .4)), h: .28, side: lerp(0, 1, k), cape: 1, wig: 1 - k, mood: k > .8 ? 'smile' : 'worry', look: [k > .3 ? 0 : 10 * Math.sin(t * 7), 0] });
   if (a < 0) s += ring(74, 582, 66, 112, t, u - .1) + ring(466, 582, 66, 112, t, u - .1);
   if (a > .1 && k < 1) s += arr(58, 360 + 60 * k, 180, 70, GRN, .95) + arr(482, 360 + 60 * k, 180, 70, GRN, .95);
   return s + label(462, 548, 420, 404, 'covered', '#5f7a30', up * 2.4) + label(466, 612, 418, 752, 'visible', '#46698a', (up - .25) * 2.4) + tag(CX, 890, 'BIG EARS', RED, a > 0 ? 0 : u - .1, 32) + bot(890, 'LONGER SIDES', GRN, W(4, 4, t));
@@ -62,7 +62,7 @@ shot(4, camPush(CX, CY + 10, 1.02, 1.06), function (u, d, t) {
 // 5: ودان صغيرة ← قصّر الجوانب
 shot(5, camPush(CX, CY, 1.02, 1.07), function (u, d, t) {
   var a = W(5, 2, t), k = ease(a / .85), s = shop(t, '#f0dcc6'), y = lerp(640, 420, k), out = ease((W(5, 7, t) - .05) / .3);
-  s += head(CX, 590, 1.14, t, 'se', { h: .42, side: lerp(1, 0, k), cape: 1, mood: k > .8 ? 'smile' : 'calm' });
+  s += head(CX, 590, 1.14, t, 'se', { ear: lerp(1, 0, ease(u / .4)), h: .42, side: lerp(1, 0, k), cape: 1, mood: k > .8 ? 'smile' : 'calm' });
   if (a > -.3 && out < 1) s += bits(90, y, t, 1 - out, WHO.se.hr) + bits(450, y, t + .4, 1 - out, WHO.se.hr) + clipper(lerp(600, 462, ease((a + .3) / .3)) + 180 * out, y, .95, -8, t);
   if (a < 0) s += ring(CX - 178, 588, 44, 66, t, u - .1) + ring(CX + 178, 588, 44, 66, t, u - .1);
   var z = W(5, 5, t); return s + star(88, 500, 1.2, (z - .1) / .6) + star(454, 480, 1.2, (z - .25) / .6) + tag(CX, 890, 'SMALL EARS', RED, a > 0 ? 0 : u - .1, 32) + bot(890, 'SHORT SIDES', GRN, W(5, 3, t));
@@ -70,7 +70,7 @@ shot(5, camPush(CX, CY, 1.02, 1.07), function (u, d, t) {
 // 6: حواجب تقيلة ← الجبهة مكشوفة
 shot(6, camPush(CX, CY - 5, 1.02, 1.06), function (u, d, t) {
   var a = W(6, 2, t), k = ease((a - .15) / .8), z = W(6, 9, t), s = shop(t, '#ead9d0'), bp = z > 0 ? Math.abs(Math.sin(z * 7)) * Math.exp(-z * 1.6) : 0, i;
-  s += head(CX, 590, 1.14, t, 'tb', { h: lerp(.25, .6, k), side: .15, fr: 1 - k, cape: 1, bpop: bp, mood: z > 0 ? 'smile' : k > .5 ? 'calm' : 'worry' });
+  s += head(CX, 590, 1.14, t, 'tb', { brow: lerp(0.35, 1, ease(u / .4)), h: lerp(.25, .6, k), side: .15, fr: 1 - k, cape: 1, bpop: bp, mood: z > 0 ? 'smile' : k > .5 ? 'calm' : 'worry' });
   if (a > -.1 && k < 1) s += comb(lerp(330, 300, k) + 20 * Math.sin(k * 3), lerp(500, 300, k), 1, 184) + pinch(lerp(420, 392, k), lerp(505, 300, k), .8, 0);
   if (a < 0) s += ring(CX, 512, 160, 46, t, u - .1);
   var fc = W(6, 4, t); if (fc > .55) s += label(CX - 20, 456, 98, 350, 'clear', '#5f7a30', (fc - .55) * 3);

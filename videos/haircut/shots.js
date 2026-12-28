@@ -15,15 +15,9 @@ function check(x, y, s, k) { return k <= 0 ? '' : G(x, y, s * pop(k), P('M-32 2L
 function star(x, y, s, k) { return k <= 0 || k > 1 ? '' : G(x, y, s * Math.sin(k * 3.14), P('M0 -26Q4 -4 26 0Q4 4 0 26Q-4 4 -26 0Q-4 -4 0 -26Z', '#f3cf7a', INK, 2.4), k * 60); }
 // ══ رسومات «قصة الشعر لشكل وشك»: head() وش من قدام بملامح وشعر متغيّرين ══
 var SK = '#e6b391', GLV = '#9fc3cf', GRN = '#7f9a4a', RED = '#c4532c', BLU = '#3f6fa8';
-// الشخصيات: لون بشرة، ضل، شعر، لمعة، هدوم + ملامح (nose/ear/brow من 0 لـ1)
-var WHO = {
-  a: { sk: '#e6b391', sd: '#c98a6a', hr: '#2f2723', hl: '#62524a', top: '#3f7d86', nose: .4, ear: .4, brow: .35 },
-  bn: { sk: '#e8b896', sd: '#cd8f6e', hr: '#3b2a20', hl: '#76573f', top: '#c4703c', nose: 1, ear: .4, brow: .35 },
-  sn: { sk: '#f0c7a8', sd: '#d59d7c', hr: '#a9703a', hl: '#d6a263', top: '#5c7fa3', nose: 0, ear: .4, brow: .3 },
-  be: { sk: '#efc3a4', sd: '#d2977a', hr: '#8f4526', hl: '#c4744a', top: '#6f8a4a', nose: .4, ear: 1, brow: .3 },
-  se: { sk: '#b87f5c', sd: '#94603f', hr: '#231d1b', hl: '#57483f', top: '#d0a03c', nose: .45, ear: 0, brow: .4 },
-  tb: { sk: '#d9a27c', sd: '#b67d58', hr: '#211b19', hl: '#574840', top: '#8a5f86', nose: .4, ear: .4, brow: 1 }
-};
+// شخص واحد في الفيديو كله: نفس الألوان، والملامح بس اللي بتتغير (nose/ear/brow من 0 لـ1)
+function ME(n, e, b) { return { sk: '#e6b391', sd: '#c98a6a', hr: '#33271f', hl: '#6d5647', top: '#3f7d86', nose: n, ear: e, brow: b }; }
+var WHO = { a: ME(.4, .4, .35), bn: ME(1, .4, .35), sn: ME(0, .4, .35), be: ME(.4, 1, .35), se: ME(.4, 0, .35), tb: ME(.4, .4, 1), dummy: { sk: '#e9dfca', sd: '#c9b999', hr: '#8a6a4a', hl: '#c09a70', top: '#a89c84', nose: .4, ear: .4, brow: 0 } };
 var hid = 0;
 // o: h ارتفاع الشعر من فوق (0 لازق .. 1 عالي)، side جوانب (0 قصيرة .. 1 مغطية أول الودن)، fr قُصّة على الجبهة، mood، look، cape
 function head(x, y, s, t, who, o) {
@@ -45,7 +39,8 @@ function head(x, y, s, t, who, o) {
   for (z = -1; z < 2; z += 2) { g += P('M' + z * 160 + ' -180L' + z * 112 + ' -150Q' + z * 120 + ' -70 ' + z * 134 + ' ' + 8 + 'L' + z * 160 + ' 14Z', C.hr, 'none', 0, ' opacity=".5"'); for (i = 0; i < 14; i++) g += P('M' + f(z * (126 + 22 * hash(i))) + ' ' + f(-140 + 140 * hash(i + 9)) + 'l' + z * 3 + ' 8', '', C.hr, 2.4); }
   g += E(-88, 62, 30, 17, '#e07a5c', .3, ' stroke="none"') + E(88, 62, 30, 17, '#e07a5c', .3, ' stroke="none"') + '</g>';
   // العين والحاجب
-  var lk = o.look || [3 * Math.sin(t * 1.1), 0], bp = o.bpop || 0;
+  if (!o.blank) {
+  var yb, X, th, up, a, b, bw, lk = o.look || [3 * Math.sin(t * 1.1), 0], bp = o.bpop || 0;
   for (z = -1; z < 2; z += 2) {
     var X = z * 62;
     if (bl || md === 'happy') g += P('M' + (X - 26) + ' -8Q' + X + ' ' + (md === 'happy' ? -34 : 8) + ' ' + (X + 26) + ' -8', '', INK, 6);
@@ -62,6 +57,7 @@ function head(x, y, s, t, who, o) {
   // البق
   var my = 118 + 14 * ns;
   g += md === 'happy' || md === 'smile' ? P('M-46 ' + (my - 6) + 'Q0 ' + (my + 10) + ' 46 ' + (my - 6) + 'Q34 ' + (my + 36) + ' 0 ' + (my + 36) + 'Q-34 ' + (my + 36) + ' -46 ' + (my - 6) + 'Z', '#7d3033', INK, 3.4) + P('M-39 ' + (my - 2) + 'Q0 ' + (my + 11) + ' 39 ' + (my - 2) + 'L34 ' + (my + 9) + 'Q0 ' + (my + 20) + ' -34 ' + (my + 9) + 'Z', '#fffdf6', 'none', 0) : P(md === 'worry' ? 'M-32 ' + (my + 10) + 'Q0 ' + (my - 8) + ' 32 ' + (my + 10) : 'M-34 ' + my + 'Q0 ' + (my + 10) + ' 34 ' + my, '', INK, 5.4) + P('M-15 ' + (my + 24) + 'q15 6 30 0', '', C.sd, 3.4);
+  }
   // الجوانب الطويلة: بتنزل من فوق وتغطي أول الودن
   if (sd > .02) for (z = -1; z < 2; z += 2) { var yb2 = lerp(-120, 2, sd), xo = lerp(154, 150 + 46 * lerp(.7, 1.25, er), sd), d = 'M' + z * 104 + ' -160Q' + f(z * (xo + 2)) + ' -170 ' + f(z * xo) + ' ' + f(yb2 - 44) + 'Q' + f(z * (xo + 5)) + ' ' + f(yb2 - 16) + ' ' + f(z * (xo - 10)) + ' ' + f(yb2) + 'L' + f(z * (xo - 20)) + ' ' + f(yb2 - 10) + 'L' + f(z * (xo - 30)) + ' ' + f(yb2 + 8) + 'L' + f(z * lerp(144, xo - 42, .5)) + ' ' + f(yb2 - 6) + 'L' + z * 132 + ' ' + f(yb2 + 10) + 'Q' + z * 122 + ' ' + f(yb2 - 50) + ' ' + z * 104 + ' -140Z';
     g += P(d, C.hr, INK, 3.2) + P('M' + z * 124 + ' -140Q' + z * 144 + ' ' + f(yb2 - 70) + ' ' + z * 140 + ' ' + f(yb2 - 14) + 'M' + z * 134 + ' -150Q' + f(z * (xo - 8)) + ' ' + f(yb2 - 80) + ' ' + f(z * (xo - 16)) + ' ' + f(yb2 - 20), '', C.hl, 4); }
@@ -103,7 +99,7 @@ shot(1, function (u, d) { return [CX, 500, 1 + .04 * u / d]; }, function (u, d, 
   var k = W(1, 5, t) + .12, s;
   if (k < 0) {
     s = bgc('#ecdcc2') + E(270, 460, 360, 380, 'url(#sun)', .5); var en = ease(u / .3);
-    var ph = limb('M250 620Q190 420 118 300', 120, SK) + R(-163, -262, 336, 610, INK, 40) + R(-170, -270, 336, 610, '#3d4a5c', 40) + '<clipPath id="ph"><rect x="-150" y="-238" width="296" height="546" rx="20"/></clipPath><g clip-path="url(#ph)">' + R(-150, -238, 296, 546, '#c9dbe0') + E(-2, 0, 200, 240, 'url(#sun)', .8) + head(-2, 56, .82, t, 'sn', { h: .95, side: 0, mood: 'smile', nose: .4 }) + R(-150, 250, 296, 60, '#f8f2e4') + G(-112, 279, .55, P('M0 22C-46 -8 -26 -38 0 -16C26 -38 46 -8 0 22Z', RED)) + P('M-70 272H60M-70 288H10', '', '#a89c84', 6) + '</g>' + E(-2, -252, 5, 5, '#111');
+    var ph = limb('M250 620Q190 420 118 300', 120, SK) + R(-163, -262, 336, 610, INK, 40) + R(-170, -270, 336, 610, '#3d4a5c', 40) + '<clipPath id="ph"><rect x="-150" y="-238" width="296" height="546" rx="20"/></clipPath><g clip-path="url(#ph)">' + R(-150, -238, 296, 546, '#c9dbe0') + E(-2, 0, 200, 240, 'url(#sun)', .8) + head(-2, 56, .82, t, 'dummy', { h: .95, side: 0, blank: 1 }) + R(-150, 250, 296, 60, '#f8f2e4') + G(-112, 279, .55, P('M0 22C-46 -8 -26 -38 0 -16C26 -38 46 -8 0 22Z', RED)) + P('M-70 272H60M-70 288H10', '', '#a89c84', 6) + '</g>' + E(-2, -252, 5, 5, '#111');
     [0, 1, 2, 3].forEach(function (i) { ph += limb('M-214 ' + (60 + i * 62) + 'Q-190 ' + (44 + i * 62) + ' -146 ' + (56 + i * 62), 42, SK); }); ph += limb('M196 330Q200 190 150 130', 56, SK) + E(148, 124, 15, 22, '#f6d6c6', 1, ' stroke="#2a2622" stroke-width="2" transform="rotate(-20 148 124)"');
     s += G(CX, 470 + 500 * (1 - en), 1, ph, 2 * Math.sin(t * 2)); var x = W(1, 2, t); s += star(430, 190, 1.1, (u - .3) / .6);
     return s + cross(CX, 480, 3.1, x) + bot(872, "DON'T COPY", RED, x - .1);
@@ -125,7 +121,7 @@ function scale(x, y, s, a, C) {
 // 2: أنف كبير ← حجم وارتفاع
 shot(2, camPush(CX, CY - 10, 1.02, 1), function (u, d, t) {
   var k = ease((W(2, 4, t) + .1) / .75), a = W(2, 4, t), b = W(2, 9, t), ov = k * (1 - k) * .5, s = shop(t, '#f0dfc0');
-  s += head(CX, 590, 1.14, t, 'bn', { h: lerp(0, .95, k) + ov, side: .15, cape: 1, mood: b > 0 ? 'smile' : k > .4 ? 'calm' : 'worry', look: k < .3 ? [0, 6] : [0, -5] });
+  s += head(CX, 590, 1.14, t, 'bn', { nose: lerp(0.4, 1, ease(u / .4)), h: lerp(0, .95, k) + ov, side: .15, cape: 1, mood: b > 0 ? 'smile' : k > .4 ? 'calm' : 'worry', look: k < .3 ? [0, 6] : [0, -5] });
   s += ring(CX, 640, 96, 82, t, a > 0 ? 0 : u - .1) ;
   if (a > 0 && b < .2) s += arr(70, 330 - 8 * Math.sin(t * 7), 0, 110, GRN, 1.05) + arr(470, 330 - 8 * Math.sin(t * 7), 0, 110, GRN, 1.05);
   if (b < 0) s += tag(CX, 890, 'BIG NOSE', RED, a > 0 ? 0 : u - .1, 32) + bot(890, 'VOLUME + HEIGHT', GRN, a);
@@ -135,7 +131,7 @@ shot(2, camPush(CX, CY - 10, 1.02, 1), function (u, d, t) {
 // 3: أنف صغير ← أوطى
 shot(3, camPush(CX, CY - 10, 1, 1.04), function (u, d, t) {
   var k = ease((W(3, 2, t)) / .7), a = W(3, 2, t), s = shop(t, '#dfe6da'), top = lerp(590 - 1.14 * 365, 590 - 1.14 * 215, k);
-  s += head(CX, 590, 1.14, t, 'sn', { h: lerp(1, .06, k), side: .35, cape: 1, mood: k > .7 ? 'smile' : 'worry', look: k < .3 ? [0, 5] : [0, 0] });
+  s += head(CX, 590, 1.14, t, 'sn', { nose: lerp(1, 0, ease(u / .4)), h: lerp(1, .06, k), side: .35, cape: 1, mood: k > .7 ? 'smile' : 'worry', look: k < .3 ? [0, 5] : [0, 0] });
   s += ring(CX, 598, 50, 48, t, a > 0 ? 0 : u - .05);
   if (a > 0) s += P('M90 ' + f(590 - 1.14 * 365) + 'H450', '', RED, 4, ' stroke-dasharray="10 9"') + G(0, 0, 1, arr(150, top - 96, 180, 74, GRN, 1) + arr(390, top - 96, 180, 74, GRN, 1));
   return s + tag(CX, 890, 'SMALL NOSE', RED, a > 0 ? 0 : u - .05, 32) + bot(890, 'LOWER TOP', GRN, W(3, 4, t));
@@ -143,7 +139,7 @@ shot(3, camPush(CX, CY - 10, 1, 1.04), function (u, d, t) {
 // 4: ودان كبيرة ← الجوانب تغطي أول الودن
 shot(4, camPush(CX, CY + 10, 1.02, 1.06), function (u, d, t) {
   var k = ease((W(4, 4, t) + .1) / .8), a = W(4, 2, t), s = shop(t, '#e6e3cb'), up = W(4, 5, t) - .1;
-  s += head(CX, 590, 1.06, t, 'be', { h: .28, side: lerp(0, 1, k), cape: 1, wig: 1 - k, mood: k > .8 ? 'smile' : 'worry', look: [k > .3 ? 0 : 10 * Math.sin(t * 7), 0] });
+  s += head(CX, 590, 1.06, t, 'be', { ear: lerp(0.4, 1, ease(u / .4)), h: .28, side: lerp(0, 1, k), cape: 1, wig: 1 - k, mood: k > .8 ? 'smile' : 'worry', look: [k > .3 ? 0 : 10 * Math.sin(t * 7), 0] });
   if (a < 0) s += ring(74, 582, 66, 112, t, u - .1) + ring(466, 582, 66, 112, t, u - .1);
   if (a > .1 && k < 1) s += arr(58, 360 + 60 * k, 180, 70, GRN, .95) + arr(482, 360 + 60 * k, 180, 70, GRN, .95);
   return s + label(462, 548, 420, 404, 'covered', '#5f7a30', up * 2.4) + label(466, 612, 418, 752, 'visible', '#46698a', (up - .25) * 2.4) + tag(CX, 890, 'BIG EARS', RED, a > 0 ? 0 : u - .1, 32) + bot(890, 'LONGER SIDES', GRN, W(4, 4, t));
@@ -151,7 +147,7 @@ shot(4, camPush(CX, CY + 10, 1.02, 1.06), function (u, d, t) {
 // 5: ودان صغيرة ← قصّر الجوانب
 shot(5, camPush(CX, CY, 1.02, 1.07), function (u, d, t) {
   var a = W(5, 2, t), k = ease(a / .85), s = shop(t, '#f0dcc6'), y = lerp(640, 420, k), out = ease((W(5, 7, t) - .05) / .3);
-  s += head(CX, 590, 1.14, t, 'se', { h: .42, side: lerp(1, 0, k), cape: 1, mood: k > .8 ? 'smile' : 'calm' });
+  s += head(CX, 590, 1.14, t, 'se', { ear: lerp(1, 0, ease(u / .4)), h: .42, side: lerp(1, 0, k), cape: 1, mood: k > .8 ? 'smile' : 'calm' });
   if (a > -.3 && out < 1) s += bits(90, y, t, 1 - out, WHO.se.hr) + bits(450, y, t + .4, 1 - out, WHO.se.hr) + clipper(lerp(600, 462, ease((a + .3) / .3)) + 180 * out, y, .95, -8, t);
   if (a < 0) s += ring(CX - 178, 588, 44, 66, t, u - .1) + ring(CX + 178, 588, 44, 66, t, u - .1);
   var z = W(5, 5, t); return s + star(88, 500, 1.2, (z - .1) / .6) + star(454, 480, 1.2, (z - .25) / .6) + tag(CX, 890, 'SMALL EARS', RED, a > 0 ? 0 : u - .1, 32) + bot(890, 'SHORT SIDES', GRN, W(5, 3, t));
@@ -159,7 +155,7 @@ shot(5, camPush(CX, CY, 1.02, 1.07), function (u, d, t) {
 // 6: حواجب تقيلة ← الجبهة مكشوفة
 shot(6, camPush(CX, CY - 5, 1.02, 1.06), function (u, d, t) {
   var a = W(6, 2, t), k = ease((a - .15) / .8), z = W(6, 9, t), s = shop(t, '#ead9d0'), bp = z > 0 ? Math.abs(Math.sin(z * 7)) * Math.exp(-z * 1.6) : 0, i;
-  s += head(CX, 590, 1.14, t, 'tb', { h: lerp(.25, .6, k), side: .15, fr: 1 - k, cape: 1, bpop: bp, mood: z > 0 ? 'smile' : k > .5 ? 'calm' : 'worry' });
+  s += head(CX, 590, 1.14, t, 'tb', { brow: lerp(0.35, 1, ease(u / .4)), h: lerp(.25, .6, k), side: .15, fr: 1 - k, cape: 1, bpop: bp, mood: z > 0 ? 'smile' : k > .5 ? 'calm' : 'worry' });
   if (a > -.1 && k < 1) s += comb(lerp(330, 300, k) + 20 * Math.sin(k * 3), lerp(500, 300, k), 1, 184) + pinch(lerp(420, 392, k), lerp(505, 300, k), .8, 0);
   if (a < 0) s += ring(CX, 512, 160, 46, t, u - .1);
   var fc = W(6, 4, t); if (fc > .55) s += label(CX - 20, 456, 98, 350, 'clear', '#5f7a30', (fc - .55) * 3);

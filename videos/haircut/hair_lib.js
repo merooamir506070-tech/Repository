@@ -1,14 +1,8 @@
 // ══ رسومات «قصة الشعر لشكل وشك»: head() وش من قدام بملامح وشعر متغيّرين ══
 var SK = '#e6b391', GLV = '#9fc3cf', GRN = '#7f9a4a', RED = '#c4532c', BLU = '#3f6fa8';
-// الشخصيات: لون بشرة، ضل، شعر، لمعة، هدوم + ملامح (nose/ear/brow من 0 لـ1)
-var WHO = {
-  a: { sk: '#e6b391', sd: '#c98a6a', hr: '#2f2723', hl: '#62524a', top: '#3f7d86', nose: .4, ear: .4, brow: .35 },
-  bn: { sk: '#e8b896', sd: '#cd8f6e', hr: '#3b2a20', hl: '#76573f', top: '#c4703c', nose: 1, ear: .4, brow: .35 },
-  sn: { sk: '#f0c7a8', sd: '#d59d7c', hr: '#a9703a', hl: '#d6a263', top: '#5c7fa3', nose: 0, ear: .4, brow: .3 },
-  be: { sk: '#efc3a4', sd: '#d2977a', hr: '#8f4526', hl: '#c4744a', top: '#6f8a4a', nose: .4, ear: 1, brow: .3 },
-  se: { sk: '#b87f5c', sd: '#94603f', hr: '#231d1b', hl: '#57483f', top: '#d0a03c', nose: .45, ear: 0, brow: .4 },
-  tb: { sk: '#d9a27c', sd: '#b67d58', hr: '#211b19', hl: '#574840', top: '#8a5f86', nose: .4, ear: .4, brow: 1 }
-};
+// شخص واحد في الفيديو كله: نفس الألوان، والملامح بس اللي بتتغير (nose/ear/brow من 0 لـ1)
+function ME(n, e, b) { return { sk: '#e6b391', sd: '#c98a6a', hr: '#33271f', hl: '#6d5647', top: '#3f7d86', nose: n, ear: e, brow: b }; }
+var WHO = { a: ME(.4, .4, .35), bn: ME(1, .4, .35), sn: ME(0, .4, .35), be: ME(.4, 1, .35), se: ME(.4, 0, .35), tb: ME(.4, .4, 1), dummy: { sk: '#e9dfca', sd: '#c9b999', hr: '#8a6a4a', hl: '#c09a70', top: '#a89c84', nose: .4, ear: .4, brow: 0 } };
 var hid = 0;
 // o: h ارتفاع الشعر من فوق (0 لازق .. 1 عالي)، side جوانب (0 قصيرة .. 1 مغطية أول الودن)، fr قُصّة على الجبهة، mood، look، cape
 function head(x, y, s, t, who, o) {
@@ -30,7 +24,8 @@ function head(x, y, s, t, who, o) {
   for (z = -1; z < 2; z += 2) { g += P('M' + z * 160 + ' -180L' + z * 112 + ' -150Q' + z * 120 + ' -70 ' + z * 134 + ' ' + 8 + 'L' + z * 160 + ' 14Z', C.hr, 'none', 0, ' opacity=".5"'); for (i = 0; i < 14; i++) g += P('M' + f(z * (126 + 22 * hash(i))) + ' ' + f(-140 + 140 * hash(i + 9)) + 'l' + z * 3 + ' 8', '', C.hr, 2.4); }
   g += E(-88, 62, 30, 17, '#e07a5c', .3, ' stroke="none"') + E(88, 62, 30, 17, '#e07a5c', .3, ' stroke="none"') + '</g>';
   // العين والحاجب
-  var lk = o.look || [3 * Math.sin(t * 1.1), 0], bp = o.bpop || 0;
+  if (!o.blank) {
+  var yb, X, th, up, a, b, bw, lk = o.look || [3 * Math.sin(t * 1.1), 0], bp = o.bpop || 0;
   for (z = -1; z < 2; z += 2) {
     var X = z * 62;
     if (bl || md === 'happy') g += P('M' + (X - 26) + ' -8Q' + X + ' ' + (md === 'happy' ? -34 : 8) + ' ' + (X + 26) + ' -8', '', INK, 6);
@@ -47,6 +42,7 @@ function head(x, y, s, t, who, o) {
   // البق
   var my = 118 + 14 * ns;
   g += md === 'happy' || md === 'smile' ? P('M-46 ' + (my - 6) + 'Q0 ' + (my + 10) + ' 46 ' + (my - 6) + 'Q34 ' + (my + 36) + ' 0 ' + (my + 36) + 'Q-34 ' + (my + 36) + ' -46 ' + (my - 6) + 'Z', '#7d3033', INK, 3.4) + P('M-39 ' + (my - 2) + 'Q0 ' + (my + 11) + ' 39 ' + (my - 2) + 'L34 ' + (my + 9) + 'Q0 ' + (my + 20) + ' -34 ' + (my + 9) + 'Z', '#fffdf6', 'none', 0) : P(md === 'worry' ? 'M-32 ' + (my + 10) + 'Q0 ' + (my - 8) + ' 32 ' + (my + 10) : 'M-34 ' + my + 'Q0 ' + (my + 10) + ' 34 ' + my, '', INK, 5.4) + P('M-15 ' + (my + 24) + 'q15 6 30 0', '', C.sd, 3.4);
+  }
   // الجوانب الطويلة: بتنزل من فوق وتغطي أول الودن
   if (sd > .02) for (z = -1; z < 2; z += 2) { var yb2 = lerp(-120, 2, sd), xo = lerp(154, 150 + 46 * lerp(.7, 1.25, er), sd), d = 'M' + z * 104 + ' -160Q' + f(z * (xo + 2)) + ' -170 ' + f(z * xo) + ' ' + f(yb2 - 44) + 'Q' + f(z * (xo + 5)) + ' ' + f(yb2 - 16) + ' ' + f(z * (xo - 10)) + ' ' + f(yb2) + 'L' + f(z * (xo - 20)) + ' ' + f(yb2 - 10) + 'L' + f(z * (xo - 30)) + ' ' + f(yb2 + 8) + 'L' + f(z * lerp(144, xo - 42, .5)) + ' ' + f(yb2 - 6) + 'L' + z * 132 + ' ' + f(yb2 + 10) + 'Q' + z * 122 + ' ' + f(yb2 - 50) + ' ' + z * 104 + ' -140Z';
     g += P(d, C.hr, INK, 3.2) + P('M' + z * 124 + ' -140Q' + z * 144 + ' ' + f(yb2 - 70) + ' ' + z * 140 + ' ' + f(yb2 - 14) + 'M' + z * 134 + ' -150Q' + f(z * (xo - 8)) + ' ' + f(yb2 - 80) + ' ' + f(z * (xo - 16)) + ' ' + f(yb2 - 20), '', C.hl, 4); }
