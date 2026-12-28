@@ -58,7 +58,7 @@ shot(3, function (u, d) { var c = cue(3, "مساحته") - 0.12; return u < c ? 
   var w = ease((u - c) / 0.7), n = nk(u, 3, "مش");
   S = plainW("#cfe2ea") + soleF(320, 560, 0.98, t, { les: callW(0.25 + 0.8 * w) });
   S += (w > 0.4 ? ar2(320, 415, 320 - 160 * w, 415, ORANGE, 12) + ar2(320, 415, 320 + 160 * w, 415, ORANGE, 12) : "") + tag("بقعة واسعة", 320, 270, nk(u, 3, "واسعة"), ORANGE, 48);
-  return S + faceL(488, 880, 116, n, t, "smile") + tag("غالبًا مش بيوجع", 456, 1030, n, OLIVE, 36);
+  return S + faceL(488, 880, 116, n, t, "smile") + tag("غالبًا مش بيوجع", 428, 1030, n, OLIVE, 34);
 });
 // 4: مسمار القدم: أصغر من الكالو، قلب ناشف زي المسمار، بيدخل لجوه مع الدوسة
 shot(4, function (u, d) { var c = cue(4, "وفي") - 0.12; return u < c ? [320, 600, lerp(1.0, 1.06, u / c)] : [320, 620, 1.0]; }, function (u, d, t) {
