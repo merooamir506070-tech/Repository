@@ -4,7 +4,7 @@ const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647},rr=(a,b)=>a+
 const I=[1,0,0,1,0,0];
 const TR=(x,y,s=1,a=0,fx=1)=>{a*=Math.PI/180;const c=Math.cos(a)*s,n=Math.sin(a)*s;return[c*fx,n*fx,-n,c,x,y]};
 const mul=(A,B)=>[A[0]*B[0]+A[2]*B[1],A[1]*B[0]+A[3]*B[1],A[0]*B[2]+A[2]*B[3],A[1]*B[2]+A[3]*B[3],A[0]*B[4]+A[2]*B[5]+A[4],A[1]*B[4]+A[3]*B[5]+A[5]];
-function pts(d,M,step=9){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);const L=p.getTotalLength(),n=Math.max(3,Math.ceil(L/step)),o=[];for(let i=0;i<=n;i++){const q=p.getPointAtLength(L*i/n);o.push([M[0]*q.x+M[2]*q.y+M[4],M[1]*q.x+M[3]*q.y+M[5]])}return o}
+const PC=new Map();function pts(d,M,step=9){const key=step+d;let L0=PC.get(key);if(!L0){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);const L=p.getTotalLength(),n=Math.max(3,Math.ceil(L/step));L0=[];for(let i=0;i<=n;i++){const q=p.getPointAtLength(L*i/n);L0.push([q.x,q.y])}if(PC.size>20000)PC.clear();PC.set(key,L0)}return L0.map(q=>[M[0]*q[0]+M[2]*q[1]+M[4],M[1]*q[0]+M[3]*q[1]+M[5]])}
 function wob(P,a){let p1=rr(0,9),p2=rr(0,9),f1=rr(.06,.12),f2=rr(.2,.33);return P.map((q,i)=>[q[0]+a*(Math.sin(i*f1+p1)+.5*Math.sin(i*f2+p2)),q[1]+a*(Math.cos(i*f1*1.1+p2)+.5*Math.sin(i*f2*.9+p1))])}
 function trace(P,cl){ctx.beginPath();P.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));if(cl)ctx.closePath()}
 function bbox(P){let a=1e9,b=1e9,c=-1e9,d=-1e9;P.forEach(q=>{a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])});return[a,b,c,d]}

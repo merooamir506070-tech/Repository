@@ -1,0 +1,6 @@
+// غلاف استايل ٤: node cover/make.js
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:400,height:400}});await p.goto('file://'+__dirname+'/../index.html');await p.evaluate(()=>init());
+const save=(n,u)=>fs.writeFileSync(__dirname+'/'+n,Buffer.from(u.split(',')[1],'base64'));
+save('face.png',await p.evaluate(()=>{ctx.clearRect(0,0,W,H);TT=99.2;seed=9;M0=I;lady(TR(540,900,1.85,-5),{eyes:'shut',sm:1,top:PNK});grain2();return document.querySelector('canvas').toDataURL()}));
+save('eye.png',await p.evaluate(()=>{ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle=PAL.water.bg;ctx.fillRect(0,0,W,H);TT=9.2;DD=10;KK=.9;AN=0;seed=1970;M0=I;bg(SK,.8);eyeBig({red:1});[[330,1010,20],[395,1120,17],[742,1060,22],[800,985,16],[690,1170,17],[300,1330,22],[430,1400,24],[620,1370,18],[770,1400,24],[540,1450,18]].forEach(q=>flake(...q));grain2();return document.querySelector('canvas').toDataURL()}));
+const q=await b.newPage({viewport:{width:360,height:640},deviceScaleFactor:3});await q.goto('file://'+__dirname+'/cover.html');await q.evaluate(()=>document.fonts.ready);await q.waitForTimeout(400);await q.screenshot({path:__dirname+'/cover.png'});await b.close()})()
