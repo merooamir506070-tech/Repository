@@ -1,0 +1,12 @@
+# مؤثرات مربوطة بالكلمات: سطر، كلمة (أو ثانية)، مؤثر، علو
+import json,os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+T=json.loads(open('build/timing.js').read().split('=',1)[1].strip().rstrip(';'))['lines']
+S="""0 ضهرها؟ zap .35|0 وفي whoosh .4|0 بطنها… zap .35|0 طب pop .5|0 إزاي؟ pop .4|1 شهور pop .4|1 .8 whoosh .3|1 زي chime .4|2 .35 whoosh .35|2 صغير، pop .4|2 عضم tick .5|3 .4 wind .3|3 ويطلع whoosh .3|4 .8 thud .5|4 .95 servo .3|4 خمسة bell .4|5 بطيخة thud .55|5 أربعة tick .5|6 .5 creak .4|6 ينام thud .5|6 ضهرك؟ pop .4|7 الرحم pop .35|7 العمود pop .35|7 أكبر chime .4|8 .5 hum .3|8 رجليكي whoosh .3|8 قلبك. pop .5|9 .2 whoosh .4|9 بينزل creak .4|9 ويضغطه. thud .6|10 .2 splash .35|10 داس thud .6|10 برجله. drip .5|11 .3 hum .35|11 الرنين beep .35|11 الدم whoosh .35|11 قل servo .35|11 وتمانين boom .35|12 .2 zap .3|12 وبيفتح whoosh .35|12 طريق chime .4|13 .2 drip .4|13 كل tick .5|13 نقص. thud .4|14 .3 thud .4|14 بدوخة spark .3|14 نهجان. wind .4|15 .2 waves .25|15 للمشيمة pop .35|15 أكسجين beep .3|15 أقل drop .4|16 .1 waves .25|16 بيعمل pop .5|17 .3 beep .3|17 راقبوا beep .3|17 الليل beep .3|18 أمه pop .35|18 بيهدى wipe .3|18 تقل. drop .35|19 بيوفّر pop .4|19 لحد pop .35|19 تتقلبي. chime .45|20 .5 tick .4|20 .9 tick .4|20 1.3 tick .4|20 التمانية bell .45|20 جنبك. whoosh .35|20 4.2 chime .4|21 الليل، pop .4|21 القيلولة. pop .45|22 وعلى pop .35|22 البيبي splash .3|22 مية waves .35|22 وعضلات thud .35|22 بتحميه. chime .4|23 تكبر، wind .3|23 كورة، drop .5|23 هترتاحي. zap .35|24 الحل… chime .5|24 نامي whoosh .4|24 جنبك. bell .4|25 بيميل whoosh .35|25 بعيد pop .35|25 يمشي waves .3|25 براحته. chime .4|26 الشمال pop .4|26 اليمين؟ pop .4|26 الاتنين bell .4|26 أمان pop .4|27 اتني whoosh .3|27 مخدة thud .35|27 ضهرك pop .35|27 وحوضك pop .35|28 صغيرة thud .35|28 تشيل pop .35|29 ورا thud .4|29 تتقلبي thud .3|30 تقومي، creak .4|30 ماتقوميش zap .4|30 مرة pop .35|31 .1 pop .4|31 رجليكي whoosh .35|31 وزقّي whoosh .4|31 بإيدك. chime .4|32 صحيتي notify .35|32 لقيتي pop .35|32 ماتتخضيش. chime .4|33 .1 whoosh .4|33 وكمّلي chime .4|34 حركة pop .35|34 قلّت drop .45|34 كلمي ping .45|34 دكتورك pop .4|34 فورًا. bell .45"""
+o=[]
+for q in S.split("|"):
+    l,w,fx,g=q.split(); l=int(l); L=T[l]
+    try: a=float(w)
+    except ValueError: a=L["w"][L["text"].split().index(w)]-L["start"]
+    o.append({"line":l,"at":round(max(0,a),2),"fx":fx,"gain":float(g)})
+json.dump(o,open("sfx.json","w"),ensure_ascii=False); print(len(o))
