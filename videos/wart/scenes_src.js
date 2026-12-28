@@ -16,7 +16,7 @@ shot(0, function (u, d) { var a = cue(0, "وبيوجعك") - 0.1, b = cue(0, "أ
 // 1: تلات احتمالات
 function trio(t, k1, k2, k3, hl) {
   var S = plainW("#e8dcc2"), D = [[320, 410, "كالو", callT(0, 0, 0.92), k1], [168, 740, "مسمار قدم", cornT(0, 0, 1.3), k2], [472, 740, "ثؤلول", wartT(0, 0, 1.12, t), k3]];
-  D.forEach(function (q, i) { S += pbub(q[0], q[1], q[4], lens(0, 0, 132 * (hl === i ? 1.06 : 1), '<g transform="translate(-320 -560)">' + ridges(320, 560, 60, i === 2 ? 1 : 0) + '</g>' + q[3], "#f3bf9d")) + tag(q[2], q[0], q[1] + 168, q[4] - 0.4, [OLIVE, "#a8741a", RED_][i], 38); });
+  D.forEach(function (q, i) { S += G(q[0], q[1], 1, lens(0, 0, 132 * (hl === i ? 1.06 : 1), '<g transform="translate(-320 -560)">' + ridges(320, 560, 60, i === 2 ? clamp(q[4]) : 0) + '</g>' + pbub(0, 0, q[4], q[3]) + (q[4] <= 0 ? T("؟", 6 * Math.sin(t * 5 + i), 44, 130, "#a85a3a", 900) : ""), "#f3bf9d")) + tag(q[2], q[0], q[1] + 168, q[4] - 0.4, [OLIVE, "#a8741a", RED_][i], 38); });
   return S;
 }
 shot(1, camMove([320, 590, 1.0], [320, 600, 1.04]), function (u, d, t) {
@@ -48,7 +48,7 @@ shot(4, function (u, d) { var k = ease((u - 0.8) / 1.6); return [320, lerp(560, 
 });
 // 5: الثؤلول وHPV
 shot(5, function (u, d) { var k = ease(u / 1.6); return [320, lerp(600, 570, k), lerp(0.9, 1.0, k)]; }, function (u, d, t) {
-  var S = plainW("#d9e3dc"), z = ease((u - 0.3) / 1.2), v = nk(u, 5, "فيروس"), i, sc = lerp(1.0, 3.45, z);
+  var z = ease((u - 0.3) / 1.2), S = plainW(mix("#d9e3dc", "#eeb58f", z * 2)), v = nk(u, 5, "فيروس"), i, sc = lerp(1.0, 3.45, z);
   S += soleF(320, 590, sc, t, { leg: 1, red: 0.25, w: {} });
   for (i = 0; i < 11; i++) { var a = i / 11 * 6.283 + t * (i % 2 ? 0.7 : -0.5), r = lerp(620, i % 2 ? 210 : 268, ease(v * 0.45 - i * 0.03)); if (v > 0) S += vir(320 + Math.cos(a) * r, 590 + Math.sin(a) * r * 0.95, 1.15 + 0.35 * hash(i), t * 50 + i * 40); }
   var h = nk(u, 5, "HPV."), ey = nk(u, 5, "عين");
