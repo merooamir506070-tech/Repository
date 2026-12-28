@@ -38,7 +38,7 @@ const C=(p,c,w,w2)=>({p,c,w,w2});
 const SKIN=C('#6b6660','#f2c3a2','#f3c3a0','#ee9f8a'),HAIR=C('#26252c','#7a4a34','#5b3a34','#2f2036'),PIL=C('#8a8a92','#dfe6ea','#dfe3f0','#cfc6e2'),RED=C('#c2333c','#ff7d86','#d63a56','#a51f4a'),BLK={p:'#1d1c22',c:'#0e1513',w:'#1d1720'};
 const MAS=()=>ST==='chalk'?'#0a0f0e':'#1d1a22';
 function flake(x,y,r){const n=6,P=[];const a0=rr(0,6);for(let i=0;i<n;i++){const a=a0+i/n*6.283,q=r*rr(.6,1.15);P.push([x+Math.cos(a)*q,y+Math.sin(a)*q])}trace(P,1);ctx.fillStyle=MAS();ctx.globalAlpha=.95;ctx.fill();ctx.globalAlpha=1;if(ST==='chalk'){ctx.strokeStyle='#f3efe2';ctx.lineWidth=2.6;ctx.stroke()}}
-function lash(x0,y0,cx,cy,x1,y1,w){const P=pts(`M${x0} ${y0} Q${cx} ${cy} ${x1} ${y1}`,I,5);if(ST==='chalk')taper(P,w+13,'#f3efe2',.95,1);taper(P,w,MAS(),1,2)}
+function lash(x0,y0,cx,cy,x1,y1,w){const P=pts(`M${x0} ${y0} Q${cx} ${cy} ${x1} ${y1}`,I,5);if(ST==='chalk')taper(P,w+(w>12?9:4),'#f3efe2',.95,2);taper(P,w,MAS(),1,2)}
 // ===== الوش =====
 function face(M){const E=[];
  shape('M0 -375 C-170 -385 -275 -260 -262 -90 C-255 60 -330 130 -360 300 C-385 440 -270 520 -190 430 C-130 350 -120 260 -110 180 L110 180 C120 260 150 350 215 400 C310 460 385 390 350 270 C315 160 255 60 262 -90 C275 -260 170 -385 0 -375Z',M,{c:HAIR,t:.8,a:70,w:7,ca:.75});
