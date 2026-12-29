@@ -1,13 +1,15 @@
 // التنميل: مشهد لكل سطر. العالم 640×1045
-// 0: أوضة بالليل، راجل نايم على جنبه ودراعه محشور تحته. نقرّب على الدراع والعصب يبان مزنوق، وبعدين الإيد بتشكشك
+// 0: زي أول مشهد في المرجع: إيد من فوق على الملاية بتشكشك، ننزل مع الدراع والعصب ينوّر لحد الراس اللي نايمة عليه، وبعدين نبعد ونشوف الجسم كله
+// الدراع متصغّر HK عشان الإيد تبقى قد الوش
+var HK = 0.62, HX = 322, HY = 1900;
+function HP(x, y) { return [HX + (x - HX) * HK, HY + (y - HY) * HK]; }
 shot(0, function (u, d) {
-  var a = cue(0, "جوه") - 0.15, b = cue(0, "لما"), k1 = ease((u - a) / (b - a + 0.1)), k2 = ease((u - b - 0.1) / 0.9);
-  return [lerp(lerp(320, 322, k1), 320, k2), lerp(lerp(540, 752, k1), 738, k2), lerp(lerp(1.0 + 0.04 * clamp(u / a), 1.75, k1), 1.3, k2)];
+  var a = cue(0, "جوه") - 0.1, b = cue(0, "لما") - 0.1, k1 = ease((u - a) / (b - a + 0.25)), k2 = ease((u - b - 0.3) / 1.1);
+  return [lerp(lerp(322, 335, k1), 395, k2), lerp(lerp(1070, 1540, k1), 1470, k2), lerp(lerp(1.4 + 0.06 * clamp(u / a), 1.25, k1), 0.73, k2)];
 }, function (u, d, t) {
-  var a = cue(0, "جوه") - 0.15, b = cue(0, "لما"), x = ease((u - a) / 0.6), y = 1 - ease((u - b - 0.1) / 0.8), e = ease((u - b - 0.1) / 0.8), s = nightN(t), P = AP(326, 1330);
-  s += sleepBed(t, { xr: x * y, nerve: x * (0.25 + 0.75 * y), weak: x, tw: 1.4 });
-  s += op(x * y, gl(P[0], P[1] - 6, 74 + 8 * Math.sin(t * 7), "gRd", 1) + arrow(P[0] - 62, 560, P[0] - 62, 640 + 6 * Math.sin(t * 6), "#d8392e", 9) + arrow(P[0] + 62, 560, P[0] + 62, 640 + 6 * Math.sin(t * 6), "#d8392e", 9));
-  s += G(AX, AY, AS, pricks(t, lerp(0.75, 1, e), lerp(1.5, 1.35, e)), 180) + zzz(70, 440, t, 1, "#f8f2e4");
+  var a = cue(0, "جوه") - 0.1, b = cue(0, "لما") - 0.1, x = ease((u - a) / 0.7), e = ease((u - b) / 0.6), P = HP(322, 1330); NPIN = 1330;
+  var s = bedN() + '<g transform="translate(' + f(HX * (1 - HK)) + ' ' + f(HY * (1 - HK)) + ') scale(' + HK + ')">' + armN(t, { xr: x, nerve: x, weak: e, tw: 1.2 }) + pricks(t, lerp(0.95, 0.8, x), lerp(1.1, 1.7, e)) + '</g>' + sleepN(t);
+  s += gl(P[0], 1500, 105 + 12 * Math.sin(t * 7), "gRd", e) + op(e, P_("M170 1470 l-44 -24 M160 1516 h-54 M500 1470 l44 -24 M510 1516 h54", "#d8392e", 12)) + zzz(560, 1600, t, 0.4 + 0.6 * e, "#f8f2e4");
   return s;
 });
 function FARM(x, y, s, t, z) { return '<g transform="translate(' + x + " " + f(y) + ") scale(" + s * z + " " + s + ') translate(-322 -1340)">' + clipD("M0 0 H800 V1460 H0 Z", armN(t, {})) + '</g>'; }
