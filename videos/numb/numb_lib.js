@@ -26,11 +26,11 @@ var PALM = "M196 500 C188 560 192 640 214 706 C224 742 236 762 240 800 L400 800 
 var ARMP = "M240 780 C232 900 208 1040 206 1180 C204 1290 220 1330 218 1400 C210 1560 196 1760 178 2000 L470 2000 C456 1760 446 1560 436 1400 C434 1330 446 1270 440 1170 C430 1030 404 900 400 780 Z";
 var NERV = [[330, 2010], [326, 1800], [318, 1660], [322, 1500], [330, 1340], [326, 1180], [322, 1000], [320, 850], [322, 740]];
 function tipF(q, k) { var a = q[4] * Math.PI / 180; return [q[0] + Math.sin(a) * q[2] * k, q[1] - Math.cos(a) * q[2] * k]; }
-function smoothP(P) { var d = "M" + f(P[0][0]) + " " + f(P[0][1]), i; for (i = 1; i < P.length - 1; i++) d += " Q" + f(P[i][0]) + " " + f(P[i][1]) + " " + f((P[i][0] + P[i + 1][0]) / 2) + " " + f((P[i][1] + P[i + 1][1]) / 2); return d + " L" + f(P[P.length - 1][0]) + " " + f(P[P.length - 1][1]); }
+function smN(P) { var d = "M" + f(P[0][0]) + " " + f(P[0][1]), i; for (i = 1; i < P.length - 1; i++) d += " Q" + f(P[i][0]) + " " + f(P[i][1]) + " " + f((P[i][0] + P[i + 1][0]) / 2) + " " + f((P[i][1] + P[i + 1][1]) / 2); return d + " L" + f(P[P.length - 1][0]) + " " + f(P[P.length - 1][1]); }
 function branches() { return FNG.map(function (q) { return [[322, 740], [lerp(322, q[0], 0.4), 640], [q[0], q[1]], tipF(q, 0.5), tipF(q, 0.84)]; }).concat([[[322, 740], [392, 700], [THB[0], THB[1]], tipF(THB, 0.8)]]); }
 // العصب: k ظهوره، weak ضعف الإشارة بعد الزنقة
 function nerveN(t, k, weak) {
-  if (k <= 0) return ""; var s = "", B = branches(), D = [smoothP(NERV)].concat(B.map(smoothP)), W = [15, 7, 7, 7, 7, 7], i;
+  if (k <= 0) return ""; var s = "", B = branches(), D = [smN(NERV)].concat(B.map(smN)), W = [15, 7, 7, 7, 7, 7], i;
   D.forEach(function (d, j) { s += '<path d="' + d + '" stroke="#ffd24a" stroke-width="' + W[j] * 3 + '" fill="none" stroke-linecap="round" opacity=".28"/>'; });
   D.forEach(function (d, j) { s += P_(d, INK, W[j] + 5); }); D.forEach(function (d, j) { s += P_(d, "#f2c14e", W[j]); }); s += P_(D[0], "#fff0b4", 4);
   for (i = 0; i < 11; i++) { var p = wrap(t * 0.32 + i / 11, 0, 1), q = along(NERV, p), a = q[1] < (NPIN || 1560) ? 1 - weak * (0.65 + 0.35 * Math.sin(t * 17 + i * 3)) : 1; s += gl(q[0], q[1], 38, "gNv", a) + op(a, circle(q[0], q[1], 7.5, "#fffbe6", false, 2)); }
@@ -102,12 +102,17 @@ function nightN(t) {
   return s + R(42, 636, 1000, 214, "#ece4d2", 4, 22) + line(60, 700, 1000, 700, "#c9bda3", 4) + line(60, 818, 1000, 818, "#c9bda3", 4) + shape("M48 690 C40 600 70 560 130 566 C190 556 244 580 252 640 C256 676 240 692 190 690 Z", "#f8f2e4", true, 3.8) + P_("M80 600 q24 14 30 40 M214 600 q-8 20 2 44", "#cfc3a8", 4);
 }
 // وش نايم من قدام (الراس لفوق، والرقبة لتحت عند y=112)
-function faceN(t) {
-  var sk = "#e6ae8a", H = "M-76 -20 C-80 -84 -46 -112 0 -112 C46 -112 80 -84 76 -20 C76 32 62 74 32 98 C14 110 -14 110 -32 98 C-62 74 -76 32 -76 -20 Z", s = E(-78, 2, 14, 24, sk, 3.4) + E(78, 2, 14, 24, sk, 3.4) + shape(H, sk, false, 4);
+function faceN(t, o) {
+  o = o || {}; var sk = "#e6ae8a", H = "M-76 -20 C-80 -84 -46 -112 0 -112 C46 -112 80 -84 76 -20 C76 32 62 74 32 98 C14 110 -14 110 -32 98 C-62 74 -76 32 -76 -20 Z", s = E(-78, 2, 14, 24, sk, 3.4) + E(78, 2, 14, 24, sk, 3.4) + shape(H, sk, false, 4);
   s += clipD(H, '<path d="M-80 26 C-60 46 -40 34 0 34 C40 34 60 46 80 26 V120 H-80 Z" fill="#8a6a58" opacity=".36"/>' + gl(-46, 26, 24, "gRd", 0.35) + gl(46, 26, 24, "gRd", 0.35) + '<path d="M-80 -120 H-34 C-62 -50 -62 40 -26 112 H-80 Z" fill="url(#hatch)"/>');
   s += shape("M-80 -14 C-96 -84 -58 -132 -4 -130 C58 -134 96 -84 80 -12 C72 -36 66 -52 54 -62 C36 -48 14 -62 -2 -56 C-22 -48 -44 -62 -56 -54 C-68 -44 -74 -30 -80 -14 Z", HRN, false, 3.6) + P_("M-52 -92 q10 18 4 30 M-22 -108 q8 24 2 40 M12 -110 q8 22 4 40 M44 -98 q8 18 8 32", "#5b463a", 3.4);
-  s += P_("M-54 -26 q17 -11 34 -3 M20 -29 q17 -8 34 3", HRN, 6.4) + P_("M-52 -2 q16 13 32 1 M20 -1 q16 12 32 -1", INK, 4.4) + P_("M-46 5 l-4 7 M-36 7 l-1 8 M36 6 l1 8 M46 4 l4 7", INK, 2.4) + P_("M-4 2 q-10 24 -8 30 q10 8 22 0", SKND, 3.6);
-  return s + E(2, 62, 15, 6 + 3 * Math.sin(t * 1.7), "#8c3f36", 2.8);
+  var dr = o.droop || 0;
+  s += P_("M-54 " + f(-26 - (o.up || 0)) + " q17 -11 34 -3", HRN, 6.4) + P_("M20 " + f(-29 - (o.up || 0) + 12 * dr) + " q17 -8 34 3", HRN, 6.4) + P_("M-4 2 q-10 24 -8 30 q10 8 22 0", SKND, 3.6);
+  if (o.open) [-36, 36].forEach(function (x, j) { var h = j ? 12 - 7 * dr : 12, b = wrap(t, 0, 3.4) < 0.13 ? 0.1 : 1, y = j ? 5 * dr : 0; s += E(x, y, 16, h * b, "#fff", 3) + (b > 0.5 ? circle(x + (o.lx || 0), y + (o.ly || 0), Math.min(7, h * 0.7), "#3a2a20", false, 0) : ""); });
+  else s += P_("M-52 -2 q16 13 32 1 M20 -1 q16 12 32 -1", INK, 4.4) + P_("M-46 5 l-4 7 M-36 7 l-1 8 M36 6 l1 8 M46 4 l4 7", INK, 2.4);
+  if (!o.open) return s + E(2, 62, 15, 6 + 3 * Math.sin(t * 1.7), "#8c3f36", 2.8);
+  if (dr) return s + P_("M-26 60 C-10 58 8 60 " + f(28) + " " + f(60 + 22 * dr), "#8c3f36", 6) + op(dr, P_("M44 26 q-6 22 0 40", SKND, 3.4));
+  return s + (o.mood === "smile" ? P_("M-24 54 Q0 78 26 54", "#8c3f36", 6) : o.mood === "worry" ? P_("M-20 68 Q0 52 22 68", "#8c3f36", 6) : P_("M-18 62 q20 5 38 0", "#8c3f36", 6));
 }
 // o: زي armN، press ضغط الجسم
 function sleepBed(t, o) {
