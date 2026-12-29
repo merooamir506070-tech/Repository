@@ -170,3 +170,12 @@ shot(22, function (u, d) { var k = ease((u - cue(22, "وهيمشي") + 0.25) / 0
   if (e > 0) { var z = sofaF(t), k = clamp((u - a) / (d - a + 0.3)); z += '<circle cx="320" cy="660" r="330" fill="url(#glowW)" opacity=".55"/>' + fv(320, lerp(930, 985, k), lerp(1.2, 1.5, k), t, { x: 1, sp: [SPG, 1], w: 17, mood: "smile" }); for (var i = 0; i < 6; i++) { var p = wrap(t * 0.4 + i / 6, 0, 1); z += op(Math.sin(p * 3.14), heart(80 + i * 96, 520 - p * 220, 0.9, i % 2 ? "#e0424b" : "#f08a7a")); } s += op(e, z); }
   return s;
 });
+// 23: مشهد المتابعة
+shot(23, camMove([320, 540, 1.0], [320, 530, 1.05]), function (u, d, t) {
+  var lk = cue(23, "لايك") - 0.15, tap = cue(23, "وتابعنا") + 0.15, pr = u > tap, s = paper() + pageCard(t, pr, pop((u - 0.05) / 0.35)), hp = ease((u - tap + 0.6) / 0.5) - ease((u - tap - 0.3) / 0.6), hx = lerp(620, 470, hp), hy = lerp(900, 670, hp) + (Math.abs(u - tap) < 0.1 ? 8 : 0);
+  if (hp > 0.01) s += hand(hx, hy, 1.1, -20);
+  if (pr) s += sparkle(450, 655, t, ease((u - tap) / 0.3), 6, 170);
+  s += likeIcon(130, 890, (u - lk) / 0.3, t);
+  for (var i = 0; i < 3; i++) { var q = wrap(t * 0.7 + i / 3, 0, 1); s += op(ease((u - lk) / 0.3) * (1 - q), heart(130 + (i - 1) * 40, 830 - q * 120, 0.5, "#e0424b")); }
+  return s;
+});

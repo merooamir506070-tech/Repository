@@ -1,6 +1,6 @@
 # بديل Whisper من غير إنترنت: يوزّع كلمات السكريبت على الكلام حسب السكتات -> parts/whisper.json
 import subprocess, json, os, re, numpy as np
-os.chdir(os.path.dirname(os.path.abspath(__file__)) + "/.."); S = [3, 5, 6, 3, 6]
+os.chdir(os.path.dirname(os.path.abspath(__file__)) + "/.."); S = [3, 5, 6, 3, 6, 1]
 L = [l for l in open("script.txt", encoding="utf-8").read().split("\n") if l.strip()]; o = {}; li = 0
 wt = lambda w: len(re.sub("[^ء-ي]", "", w)) + 1.2
 for p, n in enumerate(S, 1):

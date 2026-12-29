@@ -1,7 +1,7 @@
 # صور المراجعة لكل جزء: python3 sheets.py -> build/rev/partN.png (بعد run.sh)
 from PIL import Image, ImageDraw, ImageFont
 import os, subprocess
-os.chdir(os.path.dirname(os.path.abspath(__file__))); S = [3, 5, 6, 3, 6]; os.makedirs('build/rev', exist_ok=True)
+os.chdir(os.path.dirname(os.path.abspath(__file__))); S = [3, 5, 6, 3, 6, 1]; os.makedirs('build/rev', exist_ok=True)
 AT = {0: [.35, .95], 2: [.95], 4: [.4, .95], 5: [.4, .95], 7: [.35, .95], 8: [.2, .95], 14: [.4, .95], 20: [.45, .95], 22: [.25, .95]}
 jobs = [(i, p) for i in range(sum(S)) for p in AT.get(i, [.94])]
 subprocess.run(['node', 'grab.js'] + [f'{i}:{p}' for i, p in jobs], check=True)
