@@ -86,11 +86,11 @@ function dad(x, y, s, t, o) {
   var B = ik(S, loc(o.h2), 90, 88, 1), F = ik(S, loc(o.h1), 90, 88, 1), g = "", fr = "";
   g += limb2(S, B[0], B[1], 34, 25, 19, "#dba683") + '<path d="' + taperPath(S, lp(S, B[0], 0.72), 42, 36) + '" fill="' + TEED + '" stroke="' + INK + '" stroke-width="2.4"/>' + handD(B[1], o.a2 == null ? B[2] : o.a2, "#dba683");
   var L = o.legs || [[[26, 116], [10, 232]], [[-14, 118], [-34, 230]]], sho = function (p, c, r) { return G(p[0], p[1], 1, '<path d="M-20 -10 C-4 -16 12 -14 24 -4 C40 0 50 6 50 16 L-22 16 C-26 6 -24 -4 -20 -10 Z" fill="' + c + '" stroke="' + INK + '" stroke-width="2.4"/><path d="M-22 14 H50" stroke="#fff" stroke-width="4"/>', r || 0); };
-  g += limb2([0, 4], L[1][0], L[1][1], 58, 44, 30, CHINOD) + sho(L[1][1], "#7a4a32", L[1][2]) + limb2([2, 4], L[0][0], L[0][1], 60, 46, 32, CHINO) + sho(L[0][1], "#94593b", L[0][2]);
+  g += limb2([0, 4], L[1][0], L[1][1], 58, 44, 30, CHINOD) + sho(L[1][1], DOCF ? "#7a4a32" : "#d5d0c2", L[1][2]) + limb2([2, 4], L[0][0], L[0][1], 60, 46, 32, CHINO) + sho(L[0][1], DOCF ? "#94593b" : "#f6f2e6", L[0][2]);
   g += '<path d="M-18 -178 L-20 -200 L20 -202 L24 -174 Z" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2.4"/>';
   var tb = "M-32 18 C-42 -30 -50 -90 -44 -140 C-40 -170 -26 -184 -6 -186 C14 -186 34 -176 40 -150 C48 -110 42 -50 36 18 Z";
   g += '<path d="' + tb + '" fill="' + TEE + '" stroke="' + INK + '" stroke-width="2.8"/><path d="' + tb + '" fill="url(#hatch)" opacity=".4"/><path d="M-20 -182 C-6 -170 14 -170 26 -178" stroke="' + TEED + '" stroke-width="5" fill="none"/>';
-  g += G(4, -200, 1, headD(t, o.mood || "smile"), o.tilt || 0);
+  g += (DOCF ? "" : shirtD()) + G(4, -200, 1, (DOCF ? headD : headM)(t, o.mood || "smile"), o.tilt || 0);
   fr += limb2(S, F[0], F[1], 36, 27, 20, SKINB) + '<path d="' + taperPath(add(S, 180, 0), lp(S, F[0], 0.74), 46, 39) + '" fill="' + TEE + '" stroke="' + INK + '" stroke-width="2.4"/>' + '<circle cx="' + S[0] + '" cy="' + S[1] + '" r="22" fill="' + TEE + '"/>' + handD(F[1], o.a1 == null ? F[2] : o.a1, SKINB);
   return { back: wr + g + "</g>", front: wr + fr + "</g>" };
 }

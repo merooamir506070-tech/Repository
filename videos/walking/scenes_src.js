@@ -8,7 +8,7 @@ function dash(x1, y1, x2, y2, col, w) { return line(x1, y1, x2, y2, col, w || 5,
 // 0: الأب ماشي بالطفل غلط
 shot(0, camMove([300, 540, 1.0], [370, 620, 1.18]), function (u, d, t) {
   var b = cue(0, "بتأخر"), k = ease((u - b) / 0.6), s = lounge(t, { nosofa: 1 }) + wrongWalk(190 + 38 * u, t);
-  s += pbub(470, 330, (u - cue(0, "إنت") + 0.1) / 0.35, card(-140, -74, 290, 138) + T("تعلّم المشي", 0, -26, 36, INK, 900) + hbar(-114, -4, 228, lerp(0.72, 0.24, k) + 0.02 * Math.sin(t * 6), k > 0.4 ? RED : "#e2a23c", "", t));
+  s += pbub(476, 300, (u - cue(0, "إنت") + 0.1) / 0.35, card(-140, -74, 290, 138) + T("تعلّم المشي", 0, -26, 36, INK, 900) + hbar(-114, -4, 228, lerp(0.72, 0.24, k) + 0.02 * Math.sin(t * 6), k > 0.4 ? RED : "#e2a23c", "", t));
   return s + op(1 - ease((u - b) / 0.4), crossMark(96, 480, 1.3, nk(u, 0, "دي؟")));
 });
 // 1: الإيدين مرفوعة لفوق

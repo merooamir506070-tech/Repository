@@ -111,7 +111,22 @@ function ball(x, y, r, a) { return G(x, y, r / 40, circle(0, 0, 40, "#e2705e", t
 function footPr(x, y, a, s, L, col) { return G(x, y, s, '<g transform="scale(' + (L ? -1 : 1) + ' 1)"><path d="M-7 14 C-13 4 -11 -12 -3 -16 C8 -20 13 -8 9 2 C6 8 8 14 5 20 C1 26 -5 22 -7 14 Z" fill="' + col + '"/><circle cx="-6" cy="-23" r="4.4" fill="' + col + '"/><circle cx="2" cy="-25" r="3.4" fill="' + col + '"/><circle cx="8" cy="-22" r="3" fill="' + col + '"/><circle cx="12.5" cy="-17" r="2.6" fill="' + col + '"/></g>', a); }
 // دكتور أطفال: نفس جسم الأب بألوان تانية
 function doctor(x, y, t, o) {
-  var sv = [TEE, TEED, CHINO, CHINOD, HAIRP]; TEE = "#fbf8ee"; TEED = "#d9d6ca"; CHINO = "#5c7f8c"; CHINOD = "#48666f"; HAIRP = "#9a958c"; var D = dad(x, y, 1, t, o); TEE = sv[0]; TEED = sv[1]; CHINO = sv[2]; CHINOD = sv[3]; HAIRP = sv[4];
+  var sv = [TEE, TEED, CHINO, CHINOD, HAIRP]; TEE = "#fbf8ee"; TEED = "#d9d6ca"; CHINO = "#5c7f8c"; CHINOD = "#48666f"; HAIRP = "#9a958c"; DOCF = 1; var D = dad(x, y, 1, t, o); DOCF = 0; TEE = sv[0]; TEED = sv[1]; CHINO = sv[2]; CHINOD = sv[3]; HAIRP = sv[4];
   D.back += G(x, y, 1, P_("M-16 -178 C-14 -120 10 -110 24 -120 C34 -130 30 -160 24 -176", "#36424a", 6) + G(30, -262, 1, circle(4, 0, 15, "none", false, 3) + line(-11, 0, -34, 2, INK, 3)));
   return D;
+}
+
+// ══ الأب الجديد: شعر أسود كيرلي، دقن خفيفة، قميص نبيتي بكم مرفوع، جينز وكوتشي أبيض ══
+var DOCF = 0, HAIRM = "#241d1b"; TEE = "#a3473f"; TEED = "#7f352f"; CHINO = "#4d6a8c"; CHINOD = "#3b5470";
+function shirtD() { return P_("M31 -168 C40 -120 36 -50 30 16", TEED, 4) + [-140, -106, -72, -38].map(function (y) { return circle(37, y, 2.8, "#f3e6d0", false, 1.2); }).join("") + shape("M-20 -186 C-8 -176 8 -172 20 -178 L34 -160 C22 -154 4 -158 -8 -164 Z", "#b9574e", false, 2.4) + P_("M-26 -4 q6 -14 2 -30", TEED, 3); }
+function headM(t, m) {
+  var FC = "M-24 14 C-28 -10 -50 -26 -48 -62 C-46 -100 -14 -114 14 -110 C40 -106 51 -88 49 -66 L51 -58 C57 -50 66 -42 62 -37 C59 -33 53 -35 52 -34 C55 -28 54 -25 51 -22 C54 -18 52 -13 49 -11 C52 2 42 12 27 11 C15 10 8 4 4 4 L6 16 Z", g = '<path d="' + FC + '" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>';
+  g += clipD(FC, '<path d="M-14 -46 C-8 -30 6 -26 20 -29 C34 -34 44 -36 60 -34 L60 20 H0 C-8 0 -14 -20 -14 -46 Z" fill="' + HAIRM + '" opacity=".24"/>' + [[2, -14], [10, -4], [18, 4], [28, 6], [38, 4], [12, -18], [22, -8], [32, -2], [43, -3], [0, -26], [-6, -34]].map(function (p) { return line(p[0], p[1], p[0] + 1.5, p[1] + 3.5, HAIRM, 1.6); }).join(""));
+  var C = [[-34, -26, 11], [-44, -42, 14], [-50, -62, 16], [-48, -84, 18], [-34, -104, 19], [-12, -118, 20], [12, -122, 20], [34, -114, 18], [50, -98, 14], [-28, -52, 14], [-30, -76, 19], [-8, -94, 21], [16, -100, 18], [36, -94, 12], [-16, -66, 11]];
+  C.forEach(function (c) { g += circle(c[0], c[1], c[2], HAIRM, false, 2.6); }); C.forEach(function (c) { g += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + (c[2] - 1) + '" fill="' + HAIRM + '"/>'; });
+  C.forEach(function (c, i) { if (i !== 14) g += P_("M" + (c[0] - 8) + " " + (c[1] + 2) + " a8 8 0 1 1 11 5", "#5c4c46", 2.2); });
+  g += '<path d="M-20 -46 C-26 -66 2 -68 2 -50 C2 -38 -6 -28 -12 -32 C-16 -34 -16 -40 -20 -46 Z" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2"/>' + P_("M-12 -50 q8 -4 8 6", INK, 1.5);
+  if (m === "smile" || m === "laugh") g += P_("M27 -61 q8 -8 16 0", INK, 3); else g += E(36, -61, 7.5, 6.5, "#fff", 1.6) + circle(39, -61, 3.8, "#3a2a20", false, 0);
+  g += P_("M23 -76 q12 -8 26 0", HAIRM, 5.4);
+  return g + (m === "calm" ? P_("M36 -20 q7 2 14 -2", "#8a4a40", 3) : '<path d="M29 -25 C37 -20 46 -21 52 -25 C52 -13 46 -7 40 -9 C34 -11 30 -17 29 -25 Z" fill="#fff" stroke="' + INK + '" stroke-width="2"/>');
 }
