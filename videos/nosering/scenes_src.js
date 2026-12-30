@@ -3,7 +3,7 @@ function wd(i, k, t) { return t - LN[i].w[k]; }
 function on(x, d) { return ease(clamp(x / (d || 0.35))); }
 function wat(i, k) { return LN[i].w[k] - LN[i].start + 0.08; }
 var SX = 22, SYF = 68;   // مكان الثقب على وش الست
-function faceW(t, o) { return bustB(t, o); }
+function faceW(t, o) { return bustE(t, o); }
 function gemF(t, k) { return k ? G(SX, SYF, 0.2 * k, gem(0, 0, 23, t)) : ""; }
 function faceBg() { return clinicB(); }
 function tearF(t, k) {   // دمعة ماشية على الخد من العين اليمين
@@ -49,8 +49,8 @@ shot(2, function (u, d) { return [lerp(320, 335, ease(u / d)), lerp(560, 535, ea
 var GG = [128, 8], NVN = [[22, 66], [40, 62], [62, 50], [90, 34], GG], NVE = [GG, [118, -14], [104, -22], [86, -20], [78, -8]], NVB = [GG, [134, -40], [118, -96], [70, -128], [20, -132]];
 shot(3, camPush(320, 505, 1, 1.12), function (u, d, t) {
   var a = wd(3, 4, t), b = wd(3, 7, t), m = wd(3, 10, t), rf = wd(3, 2, t), s = RDEFS + glowDefs() + faceBg(), nv = function (P) { return smooth(P); };
-  var g = faceW(t, { gx: 0.2, gy: 0.2 }), hd = "M0 -205 C-108 -205 -152 -120 -148 -30 C-146 40 -138 96 -108 150 C-80 198 -36 236 0 236 C36 236 80 198 108 150 C138 96 146 40 148 -30 C152 -120 108 -205 0 -205 Z";
-  g += '<path d="' + hd + '" fill="#2b4a70" opacity=".3"/>';
+  var g = faceW(t, { gx: 0.2, gy: 0.2, nb: 1 }), hd = "M0 -205 C-108 -205 -152 -120 -148 -30 C-146 40 -138 96 -108 150 C-80 198 -36 236 0 236 C36 236 80 198 108 150 C138 96 146 40 148 -30 C152 -120 108 -205 0 -205 Z";
+  g += '<path transform="translate(0 6) scale(.95 .96)" d="' + hd + '" fill="#2b4a70" opacity=".3"/>';
   // المخ
   g += op(0.95, shape("M-104 -92 C-120 -150 -70 -190 -20 -178 C0 -196 40 -194 58 -176 C104 -178 124 -130 104 -92 C96 -66 50 -70 30 -78 C0 -66 -40 -66 -58 -78 C-80 -66 -100 -72 -104 -92 Z", BRAIN, false, 2) + P_("M0 -186 V-76 M-80 -140 q20 -20 34 0 q14 18 30 -4 M-88 -104 q18 -16 34 2 M24 -150 q18 -20 34 0 q14 14 30 -6 M28 -108 q22 -16 36 2", BRAIND, 4));
   [NVB, NVE, NVN, [GG, [120, 60], [98, 110], [70, 150]]].forEach(function (P, i) { g += P_(nv(P), INK, i === 3 ? 6 : 9) + P_(nv(P), i === 3 ? "#c79a35" : GOLDN, i === 3 ? 3.6 : 6); });

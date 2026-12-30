@@ -25,7 +25,7 @@ for (i = 0; i < 46; i++) { var x = hash(i) * 360, y = hash(i + 50) * 330, r = 0.
 w += '<ellipse cx="180" cy="430" rx="260" ry="230" fill="url(#glowW)" opacity=".4"/>';
 var S = 0.94, FX = 158, FY_ = 418;
 var tr = tearF(t, 0.85);
-w += RDEFS + glowDefs() + G(FX, FY_, S, bustB(t, { gx: 0.7, gy: 0.5 }) + tr);
+w += RDEFS + glowDefs() + G(FX, FY_, S, bustE(t, { gx: 0.7, gy: 0.5 }) + tr);
 w += '<rect x="0" y="0" width="360" height="640" fill="url(#nightV)" style="mix-blend-mode:multiply"/>';
 var nx = FX + SX * S, ny = FY_ + SYF * S;
 w += '<circle cx="' + nx + '" cy="' + ny + '" r="52" fill="url(#gR)"/>' + G(nx, ny, 0.42, gem(0, 0, 25, t)) + glint(nx + 9, ny - 9, 15, 1);
