@@ -1,0 +1,40 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- استايل ٢ «قبل وبعد»: فوق كريمي (نايم على نفس الحتة والراس بتتفرد)، تحت كحلي (وقت البطن مع الأم). -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#24304a}
+svg{position:absolute;inset:0}
+.lab{position:absolute;font:900 22px "Noto Sans Arabic";padding:0 12px 4px;border-radius:20px;border:2px solid #2a2622}
+.l1{top:16px;right:14px;background:#f8f2e4;color:#2a2622;box-shadow:3px 3px 0 #2a2622}
+.l2{bottom:16px;left:14px;background:#24304a;color:#fff;border-color:#fff}
+.q{position:absolute;left:0;right:0;top:293px;text-align:center}
+.q span{display:inline-block;background:#c4532c;color:#fff;font:900 26px/1.5 "Noto Sans Arabic";padding:2px 14px 5px;border-radius:6px;border:3px solid #fff;white-space:nowrap;box-shadow:0 3px 0 #2a2622}
+</style></head><body><div class="c" id="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+</defs><g id="g"></g></svg>
+<div class="lab l1">ساند على نفس الحتة ✗</div>
+<div class="lab l2">على بطنه وهو صاحي ✓</div>
+<div class="q"><span>ليه راس ابنك مسطّحة؟</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:24},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 2.4, w = "";
+function clipR(x, y, ww, h, inner) { return clipD("M" + x + " " + y + " h" + ww + " v" + h + " h" + (-ww) + " Z", inner); }
+// فوق: نايم على ضهره والمرتبة بتفرد ورا الراس، ودايرة فيها الراس من فوق
+var up = glowDefs() + '<rect width="360" height="320" fill="#f6e7c8"/><rect width="360" height="320" fill="url(#hatch)" opacity=".5"/>';
+up += R(-10, 262, 380, 80, "#e3e9ec", 3) + '<ellipse cx="80" cy="264" rx="84" ry="26" fill="url(#gR)"/>' + lieS(134, 262, .64, t, { k: 1, m: "calm" }) + line(44, 264, 112, 264, RED, 6);
+up += circle(284, 138, 58, "#fff8e6", false, 3) + headTop(284, 140, .235, t, { k: 1, ideal: 1, red: 1, flatLine: 1 });
+w += clipR(0, 0, 360, 320, up) + '<line x1="0" y1="320" x2="360" y2="320" stroke="#2a2622" stroke-width="3"/>';
+// تحت: الأم رقم ٣ قاعدة جنبه وهو على بطنه وصاحي
+var dn = "";
+for (var i = 0; i < 22; i++) dn += '<circle cx="' + ((i * 97) % 360) + '" cy="' + (346 + (i * 53) % 280) + '" r="' + (1 + (i % 3) * 0.6) + '" fill="#fff" opacity=".6"/>';
+dn += '<circle cx="180" cy="500" r="190" fill="url(#glowW)" opacity=".35"/>' + R(-10, 542, 380, 110, "#6fa3c4", 3) + line(-10, 554, 370, 554, "#f4f1e6", 3);
+dn += flip(272, mama4(272, 566, .585, t, { kneel: 1, smile: 1, hand: [100, -350] })) + rattle(213, 443, .3, t) + tumS(118, 566, .42, t, { lift: 1 });
+dn += okC(66, 400, 30, 1);
+w += clipR(0, 321, 360, 319, dn);
+document.getElementById("g").innerHTML = w;
+</script></body></html>
