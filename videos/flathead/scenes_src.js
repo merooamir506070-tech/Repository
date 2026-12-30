@@ -111,7 +111,7 @@ shot(14, camMove([320, 490, 1.02], [320, 470, 1.1]), function (u, d, t) {
 function mat(y) { return shape("M-80 " + (y - 46) + " H720 L800 " + (y + 60) + " H-160 Z", "#7fb0c9", true, 3.4) + P_("M-90 " + (y - 26) + " H730 M-130 " + (y + 36) + " H770", "#f8f2e4", 7); }
 shot(15, camMove([320, 540, 1.0], [320, 575, 1.06]), function (u, d, t) {
   var l = ease((u - cue(15, "حطّيه")) / .8), a = nk(u, 15, "صاحي،"), s = rom(t) + mat(940), r = 6 * Math.sin(t * 5);
-  s += flip(490, mama(490, 960, 1.72, t, { smile: 1, hand: [92, -176 + r * .4] })) + rattle(322, 612 + r, .62, t) + tumS(172, 968, .64, t, { lift: .25 + .75 * l });
+  s += flip(510, mama4(510, 960, 1.7, t, { kneel: 1, smile: 1, hand: [100, -350 + r * .4] })) + rattle(340, 612 + r, .62, t) + tumS(158, 968, .6, t, { lift: .25 + .75 * l });
   return s + tag("وهو صاحي", 200, 165, a, "#3c8247", 44) + sunS(520, 175, 46, t) + tag("وإنتي جنبه", 200, 265, nk(u, 15, "وإنتي"), ORANGE, 40);
 });
 shot(16, camMove([320, 540, 1.0], [320, 540, 1.04]), function (u, d, t) {
@@ -133,7 +133,7 @@ shot(17, camMove([320, 522, 1.0], [320, 530, 1.04]), function (u, d, t) {
 });
 // 18: شيليه أكتر، والكرسي أقل
 shot(18, camMove([320, 540, 1.04], [320, 540, 1.0]), function (u, d, t) {
-  var c = nk(u, 18, "وقلّلي"), k = ease(c / 1.2), sw = 8 * Math.sin(t * 1.8), s = rom(t) + momCarry(lerp(320, 225, k) + sw, 330, .62, t);
+  var c = nk(u, 18, "وقلّلي"), k = ease(c / 1.2), sw = 8 * Math.sin(t * 1.8), s = rom(t) + mama4(lerp(270, 170, k) + sw, 1030, 1.7, t, { stand: 1, smile: 1, hold: 1, pat: 1, babyG: upS(72, -392, .44, t) });
   s += tag("أكتر", lerp(530, 470, k), 180, nk(u, 18, "أكتر،"), "#3c8247", 50);
   if (c > 0) s += pbub(490, 800, c, card(-130, -150, 260, 300) + bouncer(8, 74, .95, t) + arrow(0, -128, 0, -60, RED, 12, 1)) + tag("الكرسي أقل", 490, 985, nk(u, 18, "الكرسي"), RED, 36);
   return s;

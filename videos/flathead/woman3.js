@@ -1,8 +1,10 @@
 // الست رقم ٣ (من فيديو ضوافر البيبي)، ومعاها o.hand و o.walk
 var HR4 = "#9a4f2c", HR4D = "#6e3519", SWT = "#8e4a63", SWTD = "#6f3349", TR = "#7d8a55", TRD = "#626e40", SNK = "#f4efe0";
 function mama4(x, y, s, t, o) {
-  o = o || {}; var g = "", b = Math.sin(t * 2.2) * 1.5, pat = o.pat ? -Math.abs(Math.sin(t * 6)) * 12 : 0, sit = o.lap || o.prone, dy = sit ? 90 : 0;
-  if (sit) {
+  o = o || {}; var g = "", b = Math.sin(t * 2.2) * 1.5, pat = o.pat ? -Math.abs(Math.sin(t * 6)) * 12 : 0, sit = o.lap || o.prone || o.kneel, dy = o.kneel ? 178 : sit ? 90 : 0, kn = function (P, c, q) { return shape("M" + (q - 26) + " -20 C" + (q - 34) + " -2 " + (q - 6) + " 2 " + (q + 24) + " -4 L" + (q + 22) + " -26 Z", SNK, false, 2) + limb3(P, c, 42); };
+  if (o.kneel) {   // قاعدة على ركبها على الأرض
+    g += kn([[-10, -72], [94, -32], [-24, -20]], TRD, -52) + kn([[-2, -66], [104, -28], [-14, -18]], TR, -40) + line(30, -52, 92, -32, "#2e3850", 1.4, ' opacity=".5"');
+  } else if (sit) {
     g += R(-90, -170, 130, 18, WOOD, 2.2, 3) + R(-90, -440, 18, 290, WOOD, 2.2, 3) + R(-84, -152, 12, 152, WOOD, 2) + R(22, -152, 12, 152, WOOD, 2);
     g += limb3([[-30, -186], [86, -176], [90, -14]], TRD, 38) + shape("M70 -14 C68 -2 104 0 110 -8 L100 -14 Z", SNK, false, 2);
     g += limb3([[-20, -180], [96, -170], [102, -14]], TR, 40) + shape("M82 -14 C80 -2 118 0 122 -8 L112 -14 Z", SNK, false, 2);
@@ -19,7 +21,7 @@ function mama4(x, y, s, t, o) {
   var back = "", front = "", bb = "";
   if (o.hold) {
     back = limb3([[-8, -392], [6, -300], [62, -276]], SWTD, 22) + circle(66, -276, 11, SKINB, false, 1.8);
-    bb = '<g transform="translate(58 -398) scale(0.92) rotate(6)">' + babyF({ burp: o.bburp, cry: o.bcry, sleep: o.bsleep, stain: o.bstain }, t) + '</g>';
+    bb = o.babyG || '<g transform="translate(58 -398) scale(0.92) rotate(6)">' + babyF({ burp: o.bburp, cry: o.bcry, sleep: o.bsleep, stain: o.bstain }, t) + '</g>';
     front = limb3([[14, -392], [48, -318 + pat * 0.4], [86, -346 + pat]], SWT, 22) + '<path d="M84 ' + f(-358 + pat) + ' q16 -2 18 12 q-6 10 -18 6 Z" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2"/>' + (o.pat ? patMarks(112, -354, t, 1) : "");
   } else if (o.lap) {
     bb = baby(60, -196, 0.62, SIT, t, { smile: !o.bcry, cry: o.bcry, sleep: o.bburp });
@@ -30,7 +32,7 @@ function mama4(x, y, s, t, o) {
     back = limb3([[-8, -392], [-20, -300], [0, -250]], SWTD, 22) + circle(2, -246, 10, SKINB, false, 1.8);
     front = limb3([[14, -392], [40, -300], [30, -262 + pat]], SWT, 22) + '<path d="M18 ' + f(-268 + pat) + ' q14 -8 26 0 q-4 10 -26 6 Z" fill="' + SKINB + '" stroke="' + INK + '" stroke-width="2"/>' + (o.pat ? patMarks(34, -300, t, 1) : "");
   } else {
-    back = limb3([[-8, -392], [-22, -310], [-14, -236]], SWTD, 22) + circle(-14, -230, 10, SKINB, false, 1.8);
+    back = o.kneel ? "" : limb3([[-8, -392], [-22, -310], [-14, -236]], SWTD, 22) + circle(-14, -230, 10, SKINB, false, 1.8);
     if (o.hand) {
       var hx = o.hand[0], hy = o.hand[1], ax = hx - 14, ay = hy + 392, dd = Math.max(1, Math.hypot(ax, ay)), L1 = Math.max(82, dd / 2 + 1), of = Math.sqrt(L1 * L1 - dd * dd / 4), e1 = [14 + ax / 2 - ay / dd * of, -392 + ay / 2 + ax / dd * of], e2 = [14 + ax / 2 + ay / dd * of, -392 + ay / 2 - ax / dd * of];
       front = limb3([[14, -392], e1[1] > e2[1] ? e1 : e2, [hx, hy]], SWT, 22) + circle(hx, hy, 11, SKINB, false, 2);
@@ -47,7 +49,7 @@ function mama4(x, y, s, t, o) {
   h += circle(-2, -466, 8, SKINB, false, 1.8) + '<circle cx="-2" cy="-452" r="7" fill="none" stroke="#d8b04a" stroke-width="2.6"/>';
   h += '<path d="M-24 -404 C0 -390 30 -392 40 -404 L40 -394 C30 -380 -6 -380 -26 -394 Z" fill="' + SWTD + '" stroke="' + INK + '" stroke-width="2"/>';
   var bl = Math.abs(Math.sin(t * 0.8)) > 0.97 ? 0.25 : 1;
-  h += E(30, -484, 3.6, 4.4 * bl, INK, 0) + line(22, -498, 40, -500, HR4D, 2.6) + line(32, -489, 38, -492, INK, 1.6);
+  h += E(30, -484, 3.6, 4.4 * bl, INK, 0) + (o.smile ? P_("M22 -499 q9 -7 18 -1", HR4D, 2.6) : line(22, -498, 40, -500, HR4D, 2.6) + line(32, -489, 38, -492, INK, 1.6));
   if (o.worry) h += line(20, -500, 36, -494, "#3a2418", 2.6);
   if (o.smile) h += '<path d="M26 -458 q8 7 15 -1" stroke="#b8434f" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="20" cy="-466" r="7" fill="#f0a58e" opacity=".7"/>';
   else h += line(27, -456, 37, -457, "#b8434f", 3);

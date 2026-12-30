@@ -135,16 +135,9 @@ function rattle(x, y, s, t) { return GG(x, y, s, R(-7, 10, 14, 86, "#e2b23c", 2.
 function doorS(x, y, s, k) { return GG(x, y, s, R(-60, -110, 120, 220, "#a8794a", 3.4, 4) + R(-44, -92, 88, 80, "#c49460", 2.4, 3) + R(-44, 6, 88, 84, "#c49460", 2.4, 3) + circle(40, 0, 7, "#e2b23c", false, 2.2)); }
 // كروت صح وغلط صغيرة
 function okC(x, y, r, k) { return pbub(x, y, k, circle(0, 0, r, "#4a9a55", false, 3.6) + P_("M" + -r * .45 + " " + r * .04 + " L" + -r * .12 + " " + r * .38 + " L" + r * .48 + " " + -r * .34, "#fff", r * .22)); }
-// الأم من قدام (استايل ٢) لحد الوسط، شايلة البيبي على صدرها
-function momCarry(x, y, s, t) {
-  var b = 6 * Math.sin(t * 2.4), sv = armF; armF = function () { return ""; }; var bd = bodyF(t, { sm: 1, gy: 4 }); armF = sv;
-  return BDEFS + GG(x, y, s, bd + GG(-24, 660 + b, 1.62, topBackHold(t), 4) + armF(-1, [-400, 900], [-70, 1000 + b]) + armF(1, [390, 830], [40, 800 + b]));
+// البيبي مشيول على الكتف: من الجنب ووشه للأم (شمال). الصفر عند الرقبة
+function upS(x, y, s, t) {
+  var D = "M-40 2 C-66 40 -70 130 -52 186 C-24 206 40 206 62 180 C76 120 64 40 36 2 C10 -12 -18 -12 -40 2 Z", w = 5 * Math.sin(t * 3);
+  return GG(x, y, s, GG(0, 0, 1, lmb([[-14, 170], [-62, 208], [-30, 274 + w]], 44, RMD) + footB(-26, 292 + w, 1, 96) + R(-22, -26, 44, 44, SKINB, 2.4) + PF(D, RM, 3) + clipD(D, dotRow()) + hat(D, .3) + lmb([[14, 168], [-40, 214], [-2, 280 - w]], 48, RM) + footB(2, 298 - w, 1.05, 96), 0) + GG(4, -6, 1.12, headS(t, 0, "calm"), 4, -1) + lmb([[-6, 34], [-62, 54], [-104, 22]], 34, RM) + fist(-114, 14, 16), 4);
 }
-function topBackHold(t) {
-  var D = "M-62 8 C-92 60 -90 140 -72 190 C-40 216 40 216 72 190 C90 140 92 60 62 8 C30 -8 -30 -8 -62 8 Z", H = "M0 -196 C62 -196 100 -154 98 -98 C98 -44 58 -12 0 -12 C-58 -12 -98 -44 -98 -98 C-100 -154 -62 -196 0 -196 Z", g = "";
-  g += [-1, 1].map(function (z) { return lmb([[z * 40, 178], [z * 84, 214], [z * 62, 262]], 50, z < 0 ? RM : RMD) + GG(z * 60, 282 + Math.sin(t * 4 + z) * 4, .9, PF("M-19 -16 C-22 8 -16 30 0 32 C16 30 22 8 19 -16 Z", SKINB, 2.6), z * 8); }).join("") + lmb([[-50, 30], [-104, 22], [-112, -30]], 38, RM) + fist(-112, -50, 18) + lmb([[50, 30], [104, 22], [112, -30]], 38, RM) + fist(112, -50, 18);
-  g += PF(D, RM, 3) + clipD(D, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23].map(function (i) { return '<circle cx="' + (-88 + (i % 6) * 36 + (Math.floor(i / 6) % 2) * 16) + '" cy="' + (24 + Math.floor(i / 6) * 42) + '" r="5.4" fill="#f4f8ee"/>'; }).join("")) + hat(D, .3) + R(-24, -26, 48, 34, SKINB, 0);
-  g += E(-101, -92, 16, 24, SKINB, 2.8) + E(101, -92, 16, 24, SKINB, 2.8) + PF(H, HRF, 3) + clipD(H, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17].map(function (i) { var a = i / 18 * 6.283; return P_("M" + f(Math.cos(a) * 16) + " " + f(-110 + Math.sin(a) * 16) + " Q" + f(Math.cos(a + .3) * 46) + " " + f(-110 + Math.sin(a + .3) * 46) + " " + f(Math.cos(a + .6) * 82) + " " + f(-110 + Math.sin(a + .6) * 82), HRFL, 3); }).join(""));
-  return g;
-}
-var mama_ = mama; mama = function (x, y, s, t, o) { return mama_(x, y, s, t, o).replace(line(24, -388, 34, -392, INK, 2), P_("M17 -394 q8 -7 17 -1", HAIRS, 2.6)); };
+function dotRow() { var g = ""; for (var i = 0; i < 25; i++) g += '<circle cx="' + (-70 + (i % 5) * 34 + (Math.floor(i / 5) % 2) * 16) + '" cy="' + (22 + Math.floor(i / 5) * 40) + '" r="5" fill="#f4f8ee"/>'; return g; }
