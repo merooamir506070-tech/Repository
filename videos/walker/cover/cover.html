@@ -1,0 +1,38 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- استايل ٢ «قبل وبعد»: فوق كريمي (الطفل في المشاية على صوابعه)، تحت كحلي (بيزحف على الأرض وعضمه منوّر أخضر)، وبوكس برتقالي في النص. -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#24304a}
+svg{position:absolute;inset:0}
+.lab{position:absolute;font:900 22px "Noto Sans Arabic";padding:0 12px 4px;border-radius:20px;border:2px solid #2a2622}
+.l1{top:16px;right:14px;background:#f8f2e4;color:#2a2622;box-shadow:3px 3px 0 #2a2622}
+.l2{bottom:16px;left:14px;background:#24304a;color:#fff;border-color:#fff}
+.q{position:absolute;left:0;right:0;top:293px;text-align:center}
+.q span{display:inline-block;background:#c4532c;color:#fff;font:900 24px/1.5 "Noto Sans Arabic";padding:2px 14px 5px;border-radius:6px;border:3px solid #fff;white-space:nowrap;box-shadow:0 3px 0 #2a2622}
+</style></head><body><div class="c" id="c">
+<svg id="s" viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+</defs><g id="g"></g></svg>
+<div class="lab l1">في المشاية ✗</div>
+<div class="lab l2">على الأرض ✓</div>
+<div class="q"><span>المشاية بتأخّر مشي طفلك؟</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:24},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 2.4, w = glowDefs();
+function clipR(x, y, ww, h, inner) { return clipD("M" + x + " " + y + " h" + ww + " v" + h + " h" + (-ww) + " Z", inner); }
+// فوق: الطفل الشفاف في المشاية، رجليه حمرا وعلى صوابعه
+var up = '<rect width="360" height="320" fill="#f6e7c8"/><rect width="360" height="320" fill="url(#hatch)" opacity=".5"/>' + R(-10, 274, 380, 60, "#dcc7a0", 2);
+up += glowC(112, 230, 95, "gR", 0.45) + babyW(112, 276, 0.68, t, { x: 1, lg: [SPR, 1], ft: [SPR, 1], mood: "worry" });
+up += G(284, 170, 1.15, circle(3, 4, 50, INK, false, 0) + circle(0, 0, 50, "#f8f2e4", false, 3) + clipD("M-48 0 A48 48 0 1 0 48 0 A48 48 0 1 0 -48 0 Z", '<rect x="-50" y="30" width="100" height="30" fill="#dcc7a0"/>' + line(-50, 30, 50, 30, INK, 2) + footBig(-14, 27, 0.42, 1, RED, 0.3))) + crossMark(330, 118, 0.6, 1);
+w += clipR(0, 0, 360, 320, up) + '<line x1="0" y1="320" x2="360" y2="320" stroke="#2a2622" stroke-width="3"/>';
+// تحت: بيزحف وعضلاته منوّرة أخضر
+var dn = ""; for (var i = 0; i < 26; i++) dn += '<circle cx="' + ((i * 97) % 360) + '" cy="' + (350 + (i * 53) % 190) + '" r="' + (1 + (i % 3) * 0.6) + '" fill="#fff" opacity=".6"/>';
+dn += R(-10, 540, 380, 110, "#3a4a6b", 2) + E(180, 552, 160, 20, "#8fb573", 2.4) + E(180, 552, 132, 14, "#b9d29b", 1.6) + '<circle cx="180" cy="470" r="140" fill="url(#glowW)" opacity=".55"/>';
+dn += tod(128, 552 - 0.9 * 74, 0.9, t, { lean: 74, na: 20, ha: -8, a1: [98, 92], a2: [80, 78], l1: [74, 176, 96], l2: [92, 176, 96], mood: "smile", x: 1, sp: [SPG, 1], lg: [SPG, 1], mus: { belly: 0.7, back: 1, leg: 1 } });
+dn += ball(316, 540, 18, 20) + G(318, 384, 0.6, check(0, 0, 1)) + star(52, 400, 12, "#f2cf5a", 10) + star(92, 372, 7, "#f2cf5a", 30);
+document.getElementById("g").innerHTML = w + dn;
+</script></body></html>

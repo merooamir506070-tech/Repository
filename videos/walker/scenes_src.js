@@ -57,7 +57,7 @@ shot(7, camPush(320, 580, 1.0, 1.04), function (u, d, t) {
 shot(8, camMove([320, 580, 1.0], [320, 590, 1.06]), function (u, d, t) {
   var a = ease(nk(u, 8, "كل")), m = cue(8, "فمش"), k = ease((u - m) / 0.4), w = 11 * Math.sin(t * 2.6), y = 5 * Math.sin(t * 6), s = big(t, { lean: 3 + w, na: -w * 0.3, w: 4, h1: [420, 610], h2: [400, 614], mood: k > 0.5 ? "worry" : "smile", sp: [SPR, k] }, "#f3e0c0");
   s += op(a, arrow(80 + y, 655, 150 + y, 655, BLUE, 13) + arrow(545 - y, 655, 478 - y, 655, BLUE, 13)) + tag("سنداه", 540, 560, nk(u, 8, "ساندَاه"), BLUE, 34);
-  return s + pbub(120, 400, (u - m) / 0.35, card(-90, -90, 180, 176) + G(0, 34, 1, line(0, 26, 0, -52, INK, 7) + line(-34, 28, 34, 28, INK, 7) + G(0, -52, 1, line(-56, 0, 56, 0, INK, 6) + P_("M-72 26 L-56 0 L-40 26 Z M40 26 L56 0 L72 26 Z", INK, 3) + E(-56, 28, 20, 7, ORANGE, 2.4) + E(56, 28, 20, 7, BLUE, 2.4), 12 * Math.sin(t * 3))) + crossMark(50, -54, 0.8, nk(u, 8, "نفسه.")));
+  return s + pbub(138, 400, (u - m) / 0.35, card(-90, -90, 180, 176) + G(0, 34, 1, line(0, 26, 0, -52, INK, 7) + line(-34, 28, 34, 28, INK, 7) + G(0, -52, 1, line(-56, 0, 56, 0, INK, 6) + P_("M-72 26 L-56 0 L-40 26 Z M40 26 L56 0 L72 26 Z", INK, 3) + E(-56, 28, 20, 7, ORANGE, 2.4) + E(56, 28, 20, 7, BLUE, 2.4), 12 * Math.sin(t * 3))) + crossMark(50, -54, 0.8, nk(u, 8, "نفسه.")));
 });
 // 9: الصينية مخبية رجليه
 shot(9, camMove([320, 580, 1.0], [325, 600, 1.08]), function (u, d, t) {
@@ -83,7 +83,7 @@ shot(12, camPush(320, 600, 1.02, 1.05), function (u, d, t) {
   for (i = 0; i < 5; i++) s += op(Math.sin(k * 3.14), line(x - 170 - i % 2 * 30, 640 + i * 56, x - 290 - i * 14, 640 + i * 56, INK, 6));
   s += babyW(x, WF - 6, 0.95, t, { lean: 5 - 14 * Math.sin(k * 3.14), roll: x * 0.12, mood: k > 0.1 ? "worry" : "smile", w: 17, ph: t / 0.5 });
   s += op(r, R(110, 965, 420 * r, 44, "#f2cf5a", 3, 4)); for (i = 0; i <= 18 * r; i++) s += op(r, line(110 + i * 23.3, 965, 110 + i * 23.3, 965 + (i % 6 ? 12 : 22), INK, 2.6)); s += op(r, T("+٩٠ سم", 320, 1003, 30, INK, 900));
-  return s + pbub(320, 410, nk(u, 12, "ثانية"), card(-170, -80, 340, 152) + pie(-96, -4, 54, clamp((u - cue(12, "ثانية")) / 0.8)) + T("ثانية واحدة", 58, 10, 36, RED, 900));
+  return s + pbub(320, 410, nk(u, 12, "ثانية"), card(-170, -80, 340, 152) + pie(-96, -4, 54, clamp((u - cue(12, "ثانية")) / 0.45)) + T("ثانية واحدة", 58, 10, 36, RED, 900));
 });
 // 13: خبطة قبل ما الإيد توصل
 shot(13, camMove([320, 600, 1.02], [350, 640, 1.14]), function (u, d, t) {
@@ -101,7 +101,7 @@ shot(14, camMove([320, 560, 0.98], [335, 640, 1.08]), function (u, d, t) {
 // 15: كندا
 shot(15, camPush(320, 580, 1.0, 1.05), function (u, d, t) {
   var s = xpaper("#d6e2ea") + R(-700, WF, 2040, 800, FLR, 2.6) + op(ease(nk(u, 15, "كندا", 0.4)), flagCA(330, 370, 1.0, t)) + emptyW(330, WF, 1.25, t * 0.3);
-  return s + banRing(330, 800, 138, nk(u, 15, "منعت")) + tag("٢٠٠٤", 540, 590, nk(u, 15, "ألفين"), RED, 48);
+  return s + banRing(330, 800, 138, nk(u, 15, "منعت")) + tag("٢٠٠٤", 518, 590, nk(u, 15, "ألفين"), RED, 48);
 });
 // 16: الأرض
 shot(16, camMove([320, 600, 1.02], [320, 660, 1.14]), function (u, d, t) {
