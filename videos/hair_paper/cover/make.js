@@ -1,0 +1,6 @@
+// غلاف استايل ٤: node cover/make.js
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:400,height:400}});await p.goto('file://'+__dirname+'/../index.html');await p.evaluate(()=>init());
+const save=(n,u)=>fs.writeFileSync(__dirname+'/'+n,Buffer.from(u.split(',')[1],'base64'));
+save('face.png',await p.evaluate(()=>{ctx.clearRect(0,0,W,H);TT=99.2;DK=0;seed=9;M0=I;{const M=TR(540,1010,2.05);lowerFace(M,1);bigMouth(M,1,{slip:0})}grain2();return document.querySelector('canvas').toDataURL()}));
+save('zoom.png',await p.evaluate(()=>{ctx.setTransform(1,0,0,1,0,0);TT=9.2;DD=10;KK=.9;AN=0;seed=1970;M0=I;tubeB();glowR(790,1000,230,1);for(const q of[0,1,2])l(`M${800+q*24} ${900+q*20} q-18 90 6 170`,14,{w:'#b0162e'});DK=1;at(TR(610,1000,1,12),()=>strand('M110 -330 C230 -160 -60 60 130 360',22));grain2();return document.querySelector('canvas').toDataURL()}));
+const q=await b.newPage({viewport:{width:360,height:640},deviceScaleFactor:3});await q.goto('file://'+__dirname+'/cover.html');await q.evaluate(()=>document.fonts.ready);await q.waitForTimeout(400);await q.screenshot({path:__dirname+'/cover.png'});await b.close()})()
