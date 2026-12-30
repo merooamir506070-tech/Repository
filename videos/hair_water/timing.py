@@ -2,7 +2,7 @@
 import os,json,subprocess,re,wave
 D=os.path.dirname(os.path.abspath(__file__));SR=48000;L=[l.strip() for l in open(D+'/script.txt',encoding='utf8') if l.strip()]
 # لكل جزء: [بداية, نهاية] كل سطر (من السكتات الطويلة)
-B={1:[(.05,4.12),(4.80,8.84),(9.23,12.42)],2:[(.05,3.0),(3.5,6.3),(6.63,9.04),(9.47,12.09)],3:[(.05,3.86),(4.29,8.31),(8.76,10.78),(11.09,13.75)],4:[(.05,1.17),(1.64,6.95),(7.40,10.03),(10.50,13.58),(14.01,18.1)],5:[(.05,3.05),(3.72,8.06),(8.58,12.24),(12.76,16.36)]}
+B={1:[(.05,2.74),(3.12,6.67),(7.0,9.28),(9.87,12.75),(12.96,17.2)],2:[(.05,3.31),(3.75,7.58),(7.98,10.22),(10.53,14.09),(14.4,16.65)],3:[(.05,4.03),(4.4,6.89),(7.26,9.62)],4:[(.05,3.08),(3.5,6.91),(7.44,10.15),(10.56,12.93),(13.47,15.93),(16.37,20.4)],5:[(.05,3.55),(3.92,7.95),(8.43,12.41),(12.74,17.45)]}
 fr=b'';t=0;T=[];n=0
 for p in sorted(B):
     f=f'{D}/parts/p{p}.wav';x=subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(SR),'-f','s16le','-'],capture_output=True,check=True).stdout
@@ -15,7 +15,7 @@ for p in sorted(B):
         an=[(0,a,a)];last=0  # كل سكتة بتتثبّت على أقرب حد كلمة، والفاصلة ليها الأولوية
         off=0
         for y,z in S:
-            v=y-a-off;off+=z-y;best=min(range(last+1,len(w)),key=lambda k:abs(cum[k]/cum[-1]*tot-v)-(.45 if w[k-1][-1] in '،:' else 0),default=None)
+            v=y-a-off;off+=z-y;best=min(range(last+1,len(w)),key=lambda k:abs(cum[k]/cum[-1]*tot-v)-(.45 if w[k-1][-1] in '،:؟…' else 0),default=None)
             if best is None:break
             an.append((best,y,z));last=best
         an.append((len(w),b,b));W=[]
