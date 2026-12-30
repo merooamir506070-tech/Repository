@@ -1,8 +1,8 @@
 # صور المراجعة لكل جزء: python3 sheets.py -> build/rev/partN.png (بعد run.sh)
 from PIL import Image, ImageDraw, ImageFont
 import os, subprocess
-os.chdir(os.path.dirname(os.path.abspath(__file__))); S = [5, 5, 5, 4, 4]; os.makedirs('build/rev', exist_ok=True)
-AT = {0: [.2, .95], 1: [.6, .95], 12: [.4, .95], 19: [.2, .95], 21: [.4, .95], 22: [.5, .95]}
+os.chdir(os.path.dirname(os.path.abspath(__file__))); S = [5, 5, 6, 5, 3]; os.makedirs('build/rev', exist_ok=True)
+AT = {0: [.2, .95], 1: [.6, .95], 13: [.4, .95], 20: [.2, .95], 22: [.4, .95], 23: [.5, .95]}
 jobs = [(i, p) for i in range(sum(S)) for p in AT.get(i, [.94])]
 subprocess.run(['node', 'grab.js'] + [f'{i}:{p}' for i, p in jobs], check=True)
 F = [(j, Image.open(f'build/stills/s{j[0]:02d}_v{round(j[1]*100)}.png').convert('RGB')) for j in jobs]

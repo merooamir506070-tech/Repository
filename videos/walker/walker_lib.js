@@ -11,7 +11,7 @@ function walkerP(t, roll, o) {
   var pole = function (x1, y1, x2, y2) { return '<path d="' + taperPath([x1, y1], [x2, y2], 11, 11) + '" fill="' + POLE + '" stroke="' + INK + '" stroke-width="2.2"/>'; };
   b += wh(-66, -24) + wh(66, -24) + '<path d="M' + -BR + ' ' + BY_ + ' A' + BR + ' 20 0 0 1 ' + BR + ' ' + BY_ + '" stroke="' + INK + '" stroke-width="16" fill="none"/><path d="M' + -BR + ' ' + BY_ + ' A' + BR + ' 20 0 0 1 ' + BR + ' ' + BY_ + '" stroke="' + WKD + '" stroke-width="11.5" fill="none"/>';
   b += pole(-58, TY, -70, -38) + pole(58, TY, 70, -38) + E(0, TY, TR, 17, WKC, 2.6) + E(0, TY - 1, 54, 10, "#6d5a45", 2);
-  fr += '<path d="M-52 ' + (TY + 4) + ' C-46 -128 -30 -104 -6 -100 C20 -100 42 -126 52 ' + (TY + 4) + ' Z" fill="#e2705e" opacity="' + (o.seat == null ? 0.55 : o.seat) + '" stroke="' + INK + '" stroke-width="2.4"/>';
+  fr += '<path d="M-52 ' + (TY + 4) + ' C-46 -128 -30 -104 -6 -100 C20 -100 42 -126 52 ' + (TY + 4) + ' Z" fill="#e2b23c" opacity="' + (o.seat == null ? 0.55 : o.seat) + '" stroke="' + INK + '" stroke-width="2.4"/>';
   fr += '<path d="M' + -TR + ' ' + TY + ' A' + TR + ' 17 0 0 0 ' + TR + ' ' + TY + ' L54 ' + TY + ' A54 10 0 0 1 -54 ' + TY + ' Z" fill="' + WKC + '" stroke="' + INK + '" stroke-width="2.2"/><path d="M' + -TR + ' ' + TY + ' A' + TR + ' 17 0 0 0 ' + TR + ' ' + TY + ' V' + (TY + 13) + ' A' + TR + ' 17 0 0 1 ' + -TR + ' ' + (TY + 13) + ' Z" fill="' + WKD + '" stroke="' + INK + '" stroke-width="2.4"/>';
   fr += R(60, TY - 15, 26, 15, "#e2705e", 2, 4) + circle(67, TY - 18, 4.5, "#f2cf5a", false, 1.6) + circle(79, TY - 18, 4.5, "#7fb0c9", false, 1.6);
   fr += pole(-88, TY + 14, -112, -18) + pole(88, TY + 14, 112, -18);
