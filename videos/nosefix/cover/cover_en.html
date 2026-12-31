@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- غلاف استايل ٣ (ليلي) بالإنجليزي -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:linear-gradient(#0e1220,#2a2f45)}svg{position:absolute;inset:0}
+.t{position:absolute;left:8px;right:8px;top:34px;text-align:center;font:900 37px/1.18 "Noto Sans Arabic",sans-serif;color:#fff;text-shadow:3px 3px 0 #000}.t .o{color:#ff8a3a;font-size:43px}
+.s{position:absolute;left:4px;right:4px;top:138px;text-align:center;font:700 17px/1.35 "Noto Sans Arabic",sans-serif;color:#c9ccd6}</style></head><body><div class="c"><svg viewBox="0 0 360 640" id="g"></svg>
+<div class="t">Big nose?<br><span class="o">DON'T SHAVE!</span></div><div class="s">7 easy fixes, no surgery</div></div>
+<script src="../face_lib.js"></script><script>
+let w = DEFS + `<defs><radialGradient id="go"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient><radialGradient id="gw"><stop offset="0" stop-color="#fff3c8" stop-opacity=".8"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient><linearGradient id="nv" x1="0" x2="1"><stop offset="0" stop-color="#0e1430" stop-opacity=".62"/><stop offset=".6" stop-color="#0e1430" stop-opacity=".08"/></linearGradient><clipPath id="bdg"><circle cx="282" cy="548" r="66"/></clipPath></defs>`;
+seed(77); for (let i = 0; i < 70; i++) { const x = R(0, 360), y = R(0, 400), r = R(.5, 2), a = R(.3, 1); if (y > 34 && y < 164) continue; w += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="#fff" opacity="${f1(a)}"/>`; }
+w += '<ellipse cx="230" cy="350" rx="230" ry="210" fill="url(#gw)" opacity=".55"/>';
+const man = side({ nose: 1.05 }) + shirtS('#7fa6cf');
+w += `<g transform="translate(-34 74) scale(1 1)">${man}</g><rect width="360" height="640" y="0" fill="url(#nv)" style="mix-blend-mode:multiply"/>`;
+w += grp(196, 446, .95, 32, razor()) + `<g transform="translate(152 520) scale(1.1)">${cross(0, 0)}</g>`;
+w += `<circle cx="282" cy="548" r="92" fill="url(#go)"/><g clip-path="url(#bdg)"><rect x="200" y="470" width="160" height="170" fill="#c9b79c"/><g transform="translate(198 432) scale(.43)">${side({ nose: .22, beard: 1, style: 'volume' })}${shirtS('#7fa6cf')}</g></g><circle cx="282" cy="548" r="66" fill="none" stroke="#ff8a3a" stroke-width="4"/><circle cx="334" cy="592" r="18" fill="#2fd07c" stroke="#111" stroke-width="3"/><path d="M325 592l6 7l12 -14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+document.getElementById('g').innerHTML = w;
+</script></body></html>

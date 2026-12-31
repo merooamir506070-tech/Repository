@@ -66,6 +66,6 @@ window.renderAt = t => { _id = 0;
   const isA = t >= aT, pu = pop(t - (isA ? aT : t0) + .08), end = S[si + 1] ? L[S[si + 1].from].start - .12 : VIDEO_END + 1.5;
   document.getElementById('art').innerHTML = DEFS + '<rect width="360" height="640" fill="#c9b79c"/>' + zoomC(1 + .035 * cl((t - t0) / (end - t0)), 300, s.draw(t));
   const p = document.getElementById('pill'); p.textContent = isA ? s.a : s.q; p.className = isA ? 'ok' : ''; p.style.transform = `scale(${(.6 + .4 * pu).toFixed(3)})`;
-  let c = CAPS[0]; CAPS.forEach(x => { if (t >= x[0][1] - .04) c = x; }); let cur = -1; c.forEach((w, k) => { if (t >= w[1] - .03) cur = k; });
+  let c = CAPS[0]; CAPS.forEach(x => { if (t >= x[0][1] - (S.some(q => L[q.from].start === x[0][1]) ? .12 : .04)) c = x; }); let cur = -1; c.forEach((w, k) => { if (t >= w[1] - .03) cur = k; });
   document.getElementById('cap').innerHTML = c.map((w, k) => `<span class="${k > cur ? 'd' : k === cur ? 'y' : ''}">${w[0]}</span>`).join(' ');
 };
