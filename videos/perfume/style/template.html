@@ -51,10 +51,10 @@
     // كل جملة بتتقسم لقطع كل قطعة سطر واحد
     var CH = CAPS.map(function (c) {
       var out = [], cur = [], n = 0;
-      c.w.forEach(function (w, k) { if (cur.length && n + w.length + 1 > MAXC) { out.push(cur); cur = []; n = 0; } cur.push(k); n += w.length + 1; });
+      c.w.forEach(function (w, k) { if (cur.length && (n + w.length + 1 > MAXC || /[.?!:]$/.test(c.w[k - 1]))) { out.push(cur); cur = []; n = 0; } cur.push(k); n += w.length + 1; });
       if (cur.length) out.push(cur);
       // ماتسيبش كلمة واحدة لوحدها في آخر قطعة
-      if (out.length > 1 && out[out.length - 1].length === 1 && out[out.length - 2].length > 2) out[out.length - 1].unshift(out[out.length - 2].pop());
+      if (out.length > 1 && out[out.length - 1].length === 1 && out[out.length - 2].length > 2 && !/[.?!:]$/.test(c.w[out[out.length - 1][0] - 1])) out[out.length - 1].unshift(out[out.length - 2].pop());
       return out;
     });
     window.VIDEO_END = TIMING.duration;

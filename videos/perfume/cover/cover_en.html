@@ -1,0 +1,35 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- غلاف استايل ٣ (ليلي) بالإنجليزي -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:linear-gradient(#0e1220,#2a2f45)}
+svg{position:absolute;inset:0}
+.t{position:absolute;left:8px;right:8px;top:36px;text-align:center;font:900 35px/1.18 "Noto Sans Arabic",sans-serif;color:#fff;text-shadow:3px 3px 0 #000}
+.t .o{color:#ff8a3a}
+.s{position:absolute;left:4px;right:4px;top:132px;text-align:center;font:700 15.5px/1.35 "Noto Sans Arabic",sans-serif;color:#c9ccd6}
+</style></head><body><div class="c">
+<svg viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchD" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V8" stroke="#2a2622" stroke-width="1.2" opacity=".28"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+<linearGradient id="nightV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0e1430" stop-opacity=".62"/><stop offset=".55" stop-color="#0e1430" stop-opacity=".12"/><stop offset="1" stop-color="#0e1430" stop-opacity=".3"/></linearGradient>
+</defs><g id="g"></g></svg>
+<div class="t">Why your perfume<br><span class="o">VANISHES so fast</span></div>
+<div class="s">You're spraying it in the wrong place</div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:23},(_, i)=>({start:i*4,end:i*4+3,w:Array.from({length:30},(_, k)=>i*4+k*.1)}))};function shot(){}function camMove(){}function camPush(){}function camPan(){}</script>
+<script src="../style/helpers.js"></script><script src="../build/cover_lib.js"></script>
+<script>
+var CLIPN = 0, t = 2.2, w = "", i;
+for (i = 0; i < 46; i++) { var x = hash(i) * 360, y = hash(i + 50) * 330, r = 0.5 + hash(i + 9) * 1.6; if (y > 34 && y < 160) continue; w += '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" fill="#fff" opacity="' + f(0.3 + hash(i + 3) * 0.7) + '"/>'; }
+w += defsN() + defsS() + '<ellipse cx="180" cy="430" rx="260" ry="230" fill="url(#glowW)" opacity=".4"/>';
+var S = 0.6, X = 140, Y = 338, ny = Y + 214 * S;
+w += scent(t, [[X, ny], [X + 110, ny - 60], [X + 150, ny - 190]], { n: 34, w0: 20, w1: 50, r: 6 }) + scent(t, [[X, ny], [X - 90, ny - 50], [X - 120, ny - 190]], { n: 34, w0: 20, w1: 40, r: 6, seed: 40 });
+w += bustM(X, Y, S, 1.2, { mood: "calm", look: [12, 6] });
+w += '<rect x="0" y="0" width="360" height="640" fill="url(#nightV)" style="mix-blend-mode:multiply"/>';
+w += haze(X, ny + 4, 95, 80, 1) + G(0, 0, 1, mist(268, ny + 4, 0, 122, 34, t, 1)) + handBot(274, ny + 4, 0.44, 0, 1);
+var bx = 84, by = 556, br = 68, bs = 0.24;
+w += '<path d="M' + (X - 6) + ' ' + (ny + 22) + ' L' + (bx + 24) + ' ' + (by - br - 4) + '" stroke="#ff8a3a" stroke-width="4" stroke-dasharray="7 6" stroke-linecap="round"/>';
+w += '<circle cx="' + bx + '" cy="' + by + '" r="' + (br + 24) + '" fill="url(#glowO)"/><clipPath id="bc"><circle cx="' + bx + '" cy="' + by + '" r="' + br + '"/></clipPath><g clip-path="url(#bc)"><g transform="translate(' + f(bx - 320 * bs) + ' ' + f(by - 370 * bs) + ') scale(' + bs + ')">' + skinP(t, { warm: 1, oil: 1, rise: 1 }) + '</g></g><circle cx="' + bx + '" cy="' + by + '" r="' + br + '" fill="none" stroke="#ff8a3a" stroke-width="4"/>';
+document.getElementById("g").innerHTML = w;
+</script></body></html>

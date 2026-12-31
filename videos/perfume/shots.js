@@ -1609,9 +1609,9 @@ shot(2, camMove([320, 560, 1.0], [320, 520, 1.12]), function (u, d, t) {
   return S + bodyP(320, 300, 1.05, t, { mood: "oh", look: [10 * Math.sin(t * 2.4), 8], over: N.map(function (n, i) { return spot(SPT[n][0], SPT[n][1], 20, t, (u - 0.35 - i * 0.22) / 0.3, "?"); }).join("") }) + lab("SPREAD", 150, 110, nk(u, 2, "spread"), ORANGE, 40) + lab("LAST LONGER", 440, 110, nk(u, 2, "last"), BLUE, 30);
 });
 // 3: رشة على الرقبة، وبعدين الجلد من جوه: الكحول يطير والزيت يفضل
-shot(3, function (u, d) { var c = cue(3, "alcohol") - 0.35; if (u < c) return [340, lerp(520, 540, u / c), lerp(1.0, 1.14, u / c)]; var v = ease((u - c) / 1); return [320, lerp(430, 400, v), lerp(1.3, 1.02, v)]; }, function (u, d, t) {
-  var c = cue(3, "alcohol") - 0.35;
-  if (u < c) { var k = ease(u / 0.5), pr = clamp((u - 0.55) / 0.12), x = lerp(780, 500, k); return wall() + disc(280, 420, 360) + bustM(250, 330, 0.95, t, { mood: "calm", look: [12, 6] }) + mist(x - 8, 540, 4, x - 262, 60, t, pr) + haze(250, 535, 90, 60, pr) + handBot(x, 540, 0.8, 0, pr, "#a8434f"); }
+shot(3, function (u, d) { var c = cue(3, "alcohol") - 0.12; if (u < c) return [340, lerp(520, 540, u / c), lerp(1.0, 1.14, u / c)]; var v = ease((u - c) / 1); return [320, lerp(430, 400, v), lerp(1.3, 1.02, v)]; }, function (u, d, t) {
+  var c = cue(3, "alcohol") - 0.12;
+  if (u < c) { var k = ease((u + 0.15) / 0.45), pr = clamp((u - 0.32) / 0.12), x = lerp(780, 500, k); return wall() + disc(280, 420, 360) + bustM(250, 330, 0.95, t, { mood: "calm", look: [12, 6] }) + mist(x - 8, 540, 4, x - 262, 60, t, pr) + haze(250, 535, 90, 60, pr) + handBot(x, 540, 0.8, 0, pr, "#a8434f"); }
   var v = u - c, a = 1 - ease((u - cue(3, "leaves") + 0.3) / 0.8);
   return skinP(t, { alc: a, oil: 1 }) + lab("ALCOHOL", 180, 130, nk(u, 3, "alcohol") * (a > 0.02 ? 1 : 0), "#2f6f93", 42) + lab("SCENTED OILS", 320, 200, nk(u, 3, "scented"), GOLDD, 44);
 });
@@ -1661,7 +1661,7 @@ shot(10, function (u, d) { var k = ease((u - cue(10, "chest,") + 0.4) / 0.8); re
 // 11: المعصم وجوه الكوع
 shot(11, camMove([320, 500, 1.0], [320, 540, 1.1]), function (u, d, t) {
   var a = clamp(nk(u, 11, "wrists")), b = clamp(nk(u, 11, "inner")), m = clamp(nk(u, 11, "movement.", 0.4)), rt = 24 + 7 * m * Math.sin(t * 5);
-  return wall("#dbe6ea") + disc(330, 480, 340, "#ecf3f3") + armO(420, 330, 0.66, t, rt, { over: spot(12, 314, 40, t, a) + spot(12, 620, 40, t, b) + scent(t, [[12, 300], [-120, 200], [-330, 160]], { n: 30, w0: 20, w1: 130, r: 15, k: m }) + scent(t, [[12, 610], [-160, 560], [-360, 480]], { n: 30, w0: 20, w1: 120, r: 15, k: m, seed: 20 }) }) + lab("WRIST", 480, 580, a, ORANGE, 40) + lab("INNER ELBOW", 455, 790, b, BLUE, 34);
+  return wall("#dbe6ea") + disc(330, 480, 340, "#ecf3f3") + armO(420, 330, 0.66, t, rt, { over: spot(12, 314, 40, t, a) + spot(12, 620, 40, t, b) + scent(t, [[12, 300], [-120, 200], [-330, 160]], { n: 30, w0: 20, w1: 130, r: 15, k: m }) + scent(t, [[12, 610], [-160, 560], [-360, 480]], { n: 30, w0: 20, w1: 120, r: 15, k: m, seed: 20 }) }) + lab("WRIST", 480, 580, a, ORANGE, 40) + lab("INNER ELBOW", 440, 800, b, BLUE, 31);
 });
 // 12: الدراع بيتمرجح وهو ماشي
 shot(12, camMove([300, 560, 1.0], [330, 540, 1.08]), function (u, d, t) {
@@ -1722,7 +1722,7 @@ shot(18, function (u, d) { var k = ease((u - cue(18, "but") + 0.1) / 0.8); retur
 // 19: المناخير اتعودت
 shot(19, function (u, d) { var k = ease((u - cue(19, "Your") + 0.2) / 0.8), q = ease((u - cue(19, "but") + 0.1) / 0.8); return [lerp(lerp(290, 430, k), 330, q), lerp(lerp(500, 540, k), 520, q), lerp(lerp(1.08, 1.4, k), 1, q)]; }, function (u, d, t) {
   var c = cue(19, "Your") - 0.2, e = cue(19, "but") - 0.1;
-  if (u < c) return wall() + disc(320, 430, 350) + cloudM(t, 320, 400, 380, 330, 70, 10, 1) + bustM(270, 330, 0.95, t, { mood: "worry", look: [0, 14] }) + qMark(490, 130, nk(u, 19, "smelling"), t, 1).replace("؟", "?") + op(clamp(nk(u, 19, "don't")), handBot(520, 640, 0.6, 0, 0)) + noX(540, 730, 100, nk(u, 19, "add"));
+  if (u < c) return wall() + disc(320, 430, 350) + cloudM(t, 320, 400, 380, 330, 70, 10, 1) + bustM(270, 330, 0.95, t, { mood: "worry", look: [0, 14] }) + qMark(490, 130, nk(u, 19, "smelling"), t, 1).replace("؟", "?") + op(clamp(nk(u, 19, "don't")), handBot(430, 650, 0.6, 0, 0)) + noX(445, 735, 105, nk(u, 19, "add"));
   if (u < e) { var q = 1 - ease((u - cue(19, "got")) / 0.8), pr = prof(330, 520, 1, t, { hair: 0.3 }); return wall("#dbe6ea") + pr + op(q, "") + scent(t, [[620, 760], [560, 640], [490, 560]], { n: 34, w0: 110, w1: 14, r: 11, sp: 0.35 }) + lab("USED TO IT", 440, 850, nk(u, 19, "used"), BLUE, 44); }
   var P = POSE.STAND, s = 4.6, S = roomP(t, 940);
   S += haze(200, 480, 260, 230, 0.7) + cloudM(t, 200, 500, 200, 220, 60, 10, 1) + person2(150, 940 - 92 * s, s, P, {}) + person(540, 940 - 92 * s, s, P, { who: "fikri", flip: 1 }) + scent(t, [[200, 330], [330, 260], [470, 262]], { n: 40, w0: 40, w1: 20, r: 10, sp: 0.3 }) + G(540, 90, 0.9, heart(0, 0, 1.6 + 0.12 * Math.sin(t * 6), RED_));
