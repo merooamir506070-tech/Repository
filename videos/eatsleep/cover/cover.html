@@ -1,0 +1,37 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- غلاف استايل ٢: فوق كريمي «على ضهرك ✗» والحمض طالع، تحت كحلي «على جنبك الشمال ✓» والحمض تحت، وبوكس برتقالي في النص -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#24304a}
+svg{position:absolute;inset:0}
+.lt{position:absolute;top:16px;right:16px;font:900 26px/1.3 "Noto Sans Arabic";color:#2a2622;background:#f8f2e4;border:2.4px solid #2a2622;border-radius:24px;padding:0 14px 4px}
+.lb{position:absolute;bottom:18px;left:16px;font:900 26px/1.3 "Noto Sans Arabic";color:#fff;background:#24304a;border:2.4px solid #fff;border-radius:24px;padding:0 14px 4px}
+.mid{position:absolute;top:289px;left:0;right:0;text-align:center}.mid span{display:inline-block;background:#c4532c;color:#fff;font:900 28px/1.4 "Noto Sans Arabic";white-space:nowrap;padding:2px 12px 6px;border-radius:6px;border:3px solid #fff;box-shadow:3px 4px 0 #2a2622}
+</style></head><body><div class="c">
+<svg viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+<clipPath id="ct"><rect x="0" y="0" width="360" height="320"/></clipPath><clipPath id="cb"><rect x="0" y="320" width="360" height="320"/></clipPath>
+</defs><g id="g"></g></svg>
+<div class="lt">على ضهرك ✗</div>
+<div class="lb">على جنبك الشمال ✓</div>
+<div class="mid"><span>كلت ونمت على طول؟</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:23},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 1.3, up = "", dn = "", K = 360 / 640, w = "", b = "", i;
+up += '<rect width="360" height="320" fill="#f6e7c8"/><rect width="360" height="320" fill="url(#hatch)" opacity=".5"/>';
+// فوق: نايم على ضهره والحمض طالع للزور
+w += zDefs() + R(-20, 470, 700, 200, "#e9e4d6", 3) + PILL(92, 470, 180, 62) + BODY(455, 366, 0.76, t, { rot: -90, lv: -44, food: 1, acid: 0.65, sq: 1, eyes: 1, mouth: 1, gate: 0.6, reflux: 0.95, burn: 1 });
+for (i = 0; i < 4; i++) w += '<g transform="translate(' + (212 + i * 56) + ' 262) scale(.8)">' + shape("M0 0 C-36 -6 -40 -44 -16 -70 C-12 -54 -4 -52 0 -60 C4 -80 -6 -96 4 -114 C14 -88 42 -66 36 -30 C34 -10 18 0 0 0 Z", ORANGE, false, 3) + shape("M0 -2 C-16 -6 -16 -28 -2 -44 C4 -34 18 -28 14 -12 C12 -4 6 -2 0 -2 Z", "#f2c14e", false, 0.1) + '</g>';
+up += G(0, 0, K, w);
+// تحت: نايم على جنبه الشمال والحمض راكد تحت البوابة
+for (i = 0; i < 26; i++) b += circle(hash(i) * 640, 60 + hash(i + 30) * 200, 2 + 2 * hash(i + 60), "#fff8d8", false, 0);
+b += '<path d="M112 84 A36 36 0 1 0 145 138 A29 29 0 0 1 112 84 Z" fill="#f6e7a8" stroke="' + INK + '" stroke-width="2.6"/>';
+b += R(-20, 412, 700, 200, "#e9e4d6", 3) + PILL(560, 412, 220, 40) + FRONT(236, 290, 0.68, t, { rot: 90, lv: 8, food: 0.9, acid: 0.6, smile: 1.4 });
+b += T("z", 500, 164, 34, "#cfe0ff", 900) + T("z", 530, 134, 44, "#cfe0ff", 900) + T("z", 566, 100, 56, "#cfe0ff", 900);
+dn += '<rect y="320" width="360" height="320" fill="#24304a"/><rect y="320" width="360" height="320" fill="url(#hatchW)" opacity=".25"/>' + G(0, 320, K, b);
+document.getElementById("g").innerHTML = '<g clip-path="url(#ct)">' + up + '</g><g clip-path="url(#cb)">' + dn + '</g><path d="M0 320 H360" stroke="#fff" stroke-width="3"/>';
+</script></body></html>
