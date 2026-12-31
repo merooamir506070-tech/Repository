@@ -1596,13 +1596,25 @@ function potP(t, lid) {   // lid 0 مرفوع .. 1 مقفول
   return s + (o_arrow(t, lid));
 }
 function o_arrow(t, lid) { return lid < 1 ? "" : [230, 320, 410].map(function (x, i) { return arrow(x, 700, x, 640 + 8 * Math.sin(t * 6 + i), BLUE, 9, 1); }).join(""); }
+
+// إيد كاملة بتمسك القشرة (الأصل عند طرف الصباعين) ودراع بكم السويتر نازل يمين تحت
+function handPull(x, y, s, rot) {
+  var g = shape("M128 168 C190 150 226 166 250 196 L470 760 H250 Z", KNIT, true, 4) + shape("M108 176 C130 140 214 122 246 150 C262 168 262 196 244 210 C210 206 160 222 134 240 C112 232 100 200 108 176 Z", KNITD, false, 4);
+  g += shape("M84 10 C130 -34 206 -14 226 50 C240 100 232 140 214 164 C186 172 150 180 128 186 C96 160 72 80 84 10 Z", SK1, false, 4);
+  [[128, 142, 0.78], [116, 108, 0.9], [106, 72, 1]].forEach(function (k) { g += G(k[0], k[1], k[2], shape("M-34 -18 C-30 -34 0 -40 40 -34 C64 -28 66 14 42 20 C4 26 -26 24 -36 8 C-40 0 -38 -10 -34 -18 Z", SK1, false, 4) + P_("M22 -26 q12 18 4 38", SK3, 3.6), 14); });
+  g += shape("M-6 10 C4 -4 30 2 54 26 C82 54 104 84 122 128 C116 156 92 160 76 146 C60 104 40 74 10 46 C-6 32 -14 22 -6 10 Z", "#e8b48f", false, 4) + shape("M-3 14 C6 4 24 10 36 24 C32 32 26 36 18 38 C6 32 -4 24 -3 14 Z", "#f7d3c8", false, 3);
+  g += shape("M-6 -8 C-2 -32 34 -58 86 -64 C150 -68 204 -36 224 40 C206 62 176 60 160 48 C144 14 116 -10 84 -12 C52 -10 26 6 6 6 C-4 4 -8 -2 -6 -8 Z", SK1, false, 4) + shape("M0 -12 C6 -28 24 -42 46 -48 C52 -40 50 -30 42 -24 C28 -20 14 -12 4 -6 Z", "#f7d3c8", false, 3) + P_("M112 -60 q12 18 4 38 M126 -58 q12 18 4 40", SK3, 3.6);
+  return G(x, y, s, g, rot || 0);
+}
 // ══ المشاهد (نفس ترتيب script.txt، العد من 0) ══
 function manL(x, y, s, t, o, l) { l = l || {}; l.w = 7; return manK(x, y, s, t, Object.assign({ over: lipsP(0, 112, 0.2, t, l) + (o.ov || "") }, o)); }
 var ROOM = "#e8dcc6";
-// 0: شد القشرة
-shot(0, camMove([320, 560, 1.02], [320, 610, 1.3]), function (u, d, t) {
-  var a = cue(0, "تشد"), k = ease((u - a) / 2.1), z = tearP(t, k), b = u - cue(0, "تجرحها");
-  return faceP(t, { fl: 1, raw: k > 0.03 ? z.raw : null, blood: b > 0 ? clamp(b / 1.2) : 0, bx: 34, top: z.top + ouch(330, 652, 175, t, clamp(b / 0.12) * clamp((1.0 - b) / 0.3)) });
+// 0: لقطة من بعيد: الراجل ماسك القشرة وبيشدها من شفته
+shot(0, camMove([320, 560, 1.0], [320, 565, 1.05]), function (u, d, t) {
+  var a = cue(0, "تشد"), k = ease((u - a) / 2.1), b = u - cue(0, "تجرحها"), X = 285, Y = 500, S_ = 1.28, L = 0.31, r0 = lerp(50, -96, k), tx = lerp(120, 215, k), ty = lerp(40, 14, k) + (k > 0 && k < 1 ? 4 * Math.sin(t * 40) : 0);
+  var lp = lipsP(0, 112, L, t, { fl: 1, w: 9, raw: k > 0.03 ? [r0, 86] : null, blood: b > 0 ? clamp(b / 1.2) : 0, bx: 34, ex: stripP(r0, 62, tx, ty, 74, 54, 0.35 * k, t).replace(/stroke-width="4"/g, 'stroke-width="9"') });
+  var S = plainW(ROOM) + R(60, -120, 520, 460, "#cfe6ee", 5, 12) + P_("M320 -120 V340 M60 120 H580", INK, 5) + manK(X, Y, S_, t, { mood: b > 0.35 ? "oh" : "calm", look: [6, 14], over: lp });
+  return S + handPull(X + S_ * L * tx, Y + S_ * (112 + L * ty), 0.92, 4 - 5 * k) + ouch(X + 6, Y + S_ * 130, 130, t, clamp(b / 0.12) * clamp((1.0 - b) / 0.3));
 });
 // 1: القشرة واقفة، وبعدين الصوابع بتمسكها
 shot(1, function (u, d) { var c = cue(1, "فتمسكها") - 0.15; return u < c ? [320, 540, lerp(1.0, 1.12, ease(u / c))] : [320, 600, lerp(1.12, 1.32, ease((u - c) / 1.1))]; }, function (u, d, t) {

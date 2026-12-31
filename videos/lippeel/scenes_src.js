@@ -1,10 +1,12 @@
 // ══ المشاهد (نفس ترتيب script.txt، العد من 0) ══
 function manL(x, y, s, t, o, l) { l = l || {}; l.w = 7; return manK(x, y, s, t, Object.assign({ over: lipsP(0, 112, 0.2, t, l) + (o.ov || "") }, o)); }
 var ROOM = "#e8dcc6";
-// 0: شد القشرة
-shot(0, camMove([320, 560, 1.02], [320, 610, 1.3]), function (u, d, t) {
-  var a = cue(0, "تشد"), k = ease((u - a) / 2.1), z = tearP(t, k), b = u - cue(0, "تجرحها");
-  return faceP(t, { fl: 1, raw: k > 0.03 ? z.raw : null, blood: b > 0 ? clamp(b / 1.2) : 0, bx: 34, top: z.top + ouch(330, 652, 175, t, clamp(b / 0.12) * clamp((1.0 - b) / 0.3)) });
+// 0: لقطة من بعيد: الراجل ماسك القشرة وبيشدها من شفته
+shot(0, camMove([320, 560, 1.0], [320, 565, 1.05]), function (u, d, t) {
+  var a = cue(0, "تشد"), k = ease((u - a) / 2.1), b = u - cue(0, "تجرحها"), X = 285, Y = 500, S_ = 1.28, L = 0.31, r0 = lerp(50, -96, k), tx = lerp(120, 215, k), ty = lerp(40, 14, k) + (k > 0 && k < 1 ? 4 * Math.sin(t * 40) : 0);
+  var lp = lipsP(0, 112, L, t, { fl: 1, w: 9, raw: k > 0.03 ? [r0, 86] : null, blood: b > 0 ? clamp(b / 1.2) : 0, bx: 34, ex: stripP(r0, 62, tx, ty, 74, 54, 0.35 * k, t).replace(/stroke-width="4"/g, 'stroke-width="9"') });
+  var S = plainW(ROOM) + R(60, -120, 520, 460, "#cfe6ee", 5, 12) + P_("M320 -120 V340 M60 120 H580", INK, 5) + manK(X, Y, S_, t, { mood: b > 0.35 ? "oh" : "calm", look: [6, 14], over: lp });
+  return S + handPull(X + S_ * L * tx, Y + S_ * (112 + L * ty), 0.92, 4 - 5 * k) + ouch(X + 6, Y + S_ * 130, 130, t, clamp(b / 0.12) * clamp((1.0 - b) / 0.3));
 });
 // 1: القشرة واقفة، وبعدين الصوابع بتمسكها
 shot(1, function (u, d) { var c = cue(1, "فتمسكها") - 0.15; return u < c ? [320, 540, lerp(1.0, 1.12, ease(u / c))] : [320, 600, lerp(1.12, 1.32, ease((u - c) / 1.1))]; }, function (u, d, t) {
