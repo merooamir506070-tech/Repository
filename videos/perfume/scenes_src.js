@@ -1,10 +1,16 @@
 // ══ المشاهد (نفس ترتيب script.txt) ══
-// 0: اتنين ماشيين: واحد ريحته سابقاه، والتاني ريحته بتختفي
-shot(0, function (u, d) { var k = ease((u - cue(0, "while") + 0.2) / 0.7); return [320, lerp(330, 520, k), lerp(1.25, 1.0, k)]; }, function (u, d, t) {
-  var S = roomP(t, 470, 70), x = lerp(120, 300, clamp(u / 3.4)), k2 = clamp((u - cue(0, "while") + 0.3) / 0.4), x2 = lerp(130, 330, clamp((u - cue(0, "while") + 0.5) / 2.6)), fd = 1 - ease((u - cue(0, "disappears") + 0.2) / 0.9);
-  S += haze(x + 110, 300, 260, 190, 0.8) + scent(t, [[x - 130, 330], [x + 40, 260], [x + 330, 290]], { n: 80, w0: 60, w1: 130, r: 10, sp: 0.16 }) + person2(x, 470 - 92 * 2.35, 2.35, gait(t), {}) + scent(t, [[x + 20, 230], [x + 330, 260]], { n: 26, w0: 30, w1: 120, r: 11, sp: 0.2, seed: 50 });
-  S += '<g transform="translate(0 500)">' + clipD("M-600 24 H1240 V1300 H-600 Z", roomP(t, 470, 70) + scent(t, [[x2 + 10, 240], [x2 - 60, 170]], { n: 16, w0: 10, w1: 40, r: 8, k: fd }) + person(x2, 470 - 92 * 2.35, 2.35, gait(t + 0.4), { who: "fikri" })) + R(-600, 14, 1840, 12, INK, 0) + '</g>';
-  return S + op(k2, "") + lab("?", x2 + 170, 640, nk(u, 0, "fast?"), RED_, 66);
+// 0: اتنين قصاد بعض في أوضة واحدة: ريحة الأول داخلة قبله وواصلة للتاني، والتاني ريحته بتطير ويشم إيده
+shot(0, function (u, d) { var k = ease((u - cue(0, "while") + 0.2) / 0.8); return [lerp(320, 345, k), lerp(522, 480, k), lerp(1.0, 1.08, k)]; }, function (u, d, t) {
+  var s = 3.9, FY = 930, Y = FY - 96 * s, wk = clamp((u - 0.7) / 0.2) * (1 - clamp((u - 2.5) / 0.35)), x = lerp(80, 165, ease((u - 0.7) / 2)), B = 490;
+  var pA = lerpPose(POSE.STAND, gait(t), wk), sn = ease((u - cue(0, "yours") + 0.1) / 0.5), pB = lerpPose(POSE.STAND, { tr: -88, th1: 92, sh1: 90, th2: 86, sh2: 90, ua1: 62, fa1: -78, ua2: 84, fa2: 92, hd: 10 }, sn);
+  var own = clamp((u - cue(0, "do,") + 0.1) / 0.3), fd = 1 - ease((u - cue(0, "disappears") + 0.1) / 0.8);
+  var S = wall("#efe3c8") + R(-600, FY, 1840, 900, "#c9a274", 0) + R(-600, FY - 30, 1840, 28, "#f8f2e4", 3) + line(-600, FY, 1240, FY, INK, 4.4) + line(-600, FY + 60, 1240, FY + 60, "#a57f55", 3);
+  S += R(-70, 90, 250, FY - 90, "#7a5434", 4.4, 4) + R(-50, 112, 210, FY - 112, "#39424d", 3.4, 2);
+  S += haze(x + 150, 480, 260, 260, 0.75) + person(x, Y, s, pA, { who: "am", smile: 1 });
+  S += person(B, Y, s, pB, { who: "bm", flip: 1, sad: sn > 0.3, up: 1 });
+  S += scent(t + 5, [[x + 5, 390], [x + 90, 370], [B - 110, 350]], { n: 60, w0: 30, w1: 135, r: 11, sp: 0.24 });
+  if (own > 0) S += scent(t, [[B + 20, 400], [B + 75, 300], [B + 60, 90]], { n: 24, w0: 12, w1: 50, r: 9.5, k: own * fd, sp: 0.35, seed: 90 });
+  return S + lab("?", 575, 130, nk(u, 0, "fast?"), RED_, 66);
 });
 // 1: نفس الإزازة، والفرق في المكان
 shot(1, function (u, d) { var k = ease((u - cue(1, "The") + 0.2) / 0.7); return [320, lerp(440, 560, k), lerp(1.12, 1, k)]; }, function (u, d, t) {
