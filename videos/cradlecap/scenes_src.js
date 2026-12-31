@@ -21,17 +21,17 @@ shot(1, camMove([320, 540, .98], [320, 560, 1.14]), function (u, d, t) {
 // 2: الأم قلقانة: وساخة؟
 shot(2, camMove([320, 540, 1.04], [320, 540, 1.0]), function (u, d, t) {
   head0(1); var a = nk(u, 2, "وساخة"), b = nk(u, 2, "مقصرة"), sw = 5 * Math.sin(t * 1.6), s = rom(t);
-  s += mama4(185 + sw, 1030, 1.66, t, { stand: 1, worry: 1, hold: 1, pat: 1, babyG: upS(72, -392, .46, t) });
-  s += trailDots(250, 215, 370, 200, u / .5) + cloud(490, 205, 1.0, a > 0 ? GG(-22, 6, 1, PF("M-60 18 C-70 -10 -40 -34 -16 -26 C4 -48 44 -34 44 -8 C70 4 58 34 30 34 C10 46 -44 44 -60 18 Z", "#9b7347", 3) + circle(-22, 0, 7, "#7a5733", false, 0) + circle(12, 12, 9, "#7a5733", false, 0) + circle(16, -14, 5, "#7a5733", false, 0)) + G(52, 6, 1, T("؟", 0, 16, 60, RED, 900)) : T("؟", 0, 22, 76, INK, 900), u / .4);
-  return s + tag("وساخة؟", 475, 640, a, "#7a5733", 40) + tag("أنا مقصرة؟", 475, 745, b, RED, 38);
+  s += momF(205 + sw, 300, .46, t, { worry: 1, gx: .3, gy: .7, hold: babyIn(t) });
+  s += trailDots(300, 200, 390, 200, u / .5) + cloud(505, 205, .95, a > 0 ? GG(-22, 6, 1, PF("M-60 18 C-70 -10 -40 -34 -16 -26 C4 -48 44 -34 44 -8 C70 4 58 34 30 34 C10 46 -44 44 -60 18 Z", "#9b7347", 3) + circle(-22, 0, 7, "#7a5733", false, 0) + circle(12, 12, 9, "#7a5733", false, 0) + circle(16, -14, 5, "#7a5733", false, 0)) + G(52, 6, 1, T("؟", 0, 16, 60, RED, 900)) : T("؟", 0, 22, 76, INK, 900), u / .4);
+  return s + tag("وساخة؟", 500, 345, a, "#7a5733", 40) + tag("أنا مقصرة؟", 500, 440, b, RED, 38);
 });
 // 3: مش وساخة، مش عدوى، مش غلطتك
 shot(3, camMove([320, 540, 1.0], [320, 540, 1.04]), function (u, d, t) {
   head0(1); var a = nk(u, 3, "وساخة"), b = nk(u, 3, "عدوى"), c = nk(u, 3, "وإنتي"), s = rom(t);
-  s += mama4(195, 1030, 1.6, t, { stand: 1, smile: 1, hold: 1, babyG: upS(72, -392, .46, t) });
-  s += pbub(475, 262, a, disc(98, "#f8f2e4", GG(0, 0, 1.05, PF("M-60 18 C-70 -10 -40 -34 -16 -26 C4 -48 44 -34 44 -8 C70 4 58 34 30 34 C10 46 -44 44 -60 18 Z", "#9b7347", 3)))) + noX(475, 262, 98, a - .6);
-  s += pbub(475, 520, b, disc(98, "#f8f2e4", germ(-22, -10, 1.0, t, 0) + germ(36, 30, .62, t, 2))) + noX(475, 520, 98, b - .6);
-  return s + pbub(475, 770, c, heart(0, 0, 3.4 + .2 * Math.sin(t * 5), "#e0605a")) + tag("مش غلطتك", 475, 890, c - .3, "#3c8247", 40);
+  s += momF(200, 300, .46, t, { sm: 1, hold: babyIn(t, "happy") });
+  s += pbub(505, 262, a, disc(98, "#f8f2e4", GG(0, 0, 1.05, PF("M-60 18 C-70 -10 -40 -34 -16 -26 C4 -48 44 -34 44 -8 C70 4 58 34 30 34 C10 46 -44 44 -60 18 Z", "#9b7347", 3)))) + noX(505, 262, 98, a - .6);
+  s += pbub(505, 520, b, disc(98, "#f8f2e4", germ(-22, -10, 1.0, t, 0) + germ(36, 30, .62, t, 2))) + noX(505, 520, 98, b - .6);
+  return s + pbub(505, 770, c, heart(0, 0, 3.4 + .2 * Math.sin(t * 5), "#e0605a")) + tag("مش غلطتك", 485, 890, c - .3, "#3c8247", 36);
 });
 // 4: قشرة المهد: السرير من فوق
 shot(4, camMove([320, 522, 1.0], [320, 500, 1.08]), function (u, d, t) {
@@ -55,9 +55,9 @@ shot(6, camMove([320, 540, 1.0], [320, 520, 1.12]), function (u, d, t) {
 // 7: من البيبي للأم
 shot(7, camMove([310, 545, 1.04], [325, 540, 1.0]), function (u, d, t) {
   head0(1); var a = nk(u, 7, "مش"), p = ease((u - cue(7, "التفسير")) / 1.0), e = nk(u, 7, "عندك"), s = rom(t) + matC(960);
-  s += op(ease(e), '<circle cx="470" cy="620" r="' + f(330 + 10 * Math.sin(t * 5)) + '" fill="url(#glowO)" opacity=".6"/>') + flip(480, mama4(480, 1000, 1.5, t, { stand: 1, smile: 1, hand: [88, -290] })) + sitS(150, 965, 1.02, t, { m: "calm" });
-  if (p > 0) { var P = [], i; for (i = 0; i <= 24 * p; i++) P.push(along([[165, 560], [190, 400], [290, 290], [385, 262]], i / 24)); if (P.length > 1) s += '<path d="' + smooth(P) + '" stroke="' + HORM + '" stroke-width="10" fill="none" stroke-dasharray="4 20" stroke-linecap="round"/>'; if (p > .95) s += arrow(368, 268, 398, 258, HORM, 11, 1); }
-  return s + tag("السبب لسه مش مؤكد", 290, 160, p > .2 ? 0 : a, INK, 38) + tag("بيبدأ من عندك", 300, 160, e, HORM, 44);
+  s += op(ease(e), '<circle cx="470" cy="620" r="' + f(330 + 10 * Math.sin(t * 5)) + '" fill="url(#glowO)" opacity=".6"/>') + momF(465, 245, .285, t, { sm: 1, gx: -.6, gy: .5, l: [[-350, 730], [-150, 560]] }) + sitS(150, 965, 1.02, t, { m: "calm" });
+  if (p > 0) { var P = [], i; for (i = 0; i <= 24 * p; i++) P.push(along([[165, 560], [190, 400], [290, 290], [378, 250]], i / 24)); if (P.length > 1) s += '<path d="' + smooth(P) + '" stroke="' + HORM + '" stroke-width="10" fill="none" stroke-dasharray="4 20" stroke-linecap="round"/>'; if (p > .95) s += arrow(362, 256, 394, 246, HORM, 11, 1); }
+  return s + tag("السبب لسه مش مؤكد", 205, 160, p > .2 ? 0 : a, INK, 31) + tag("بيبدأ من عندك", 208, 160, e, HORM, 35);
 });
 // 8: قطاع الأم الحامل
 shot(8, camMove([320, 500, 1.0], [370, 640, 1.42]), function (u, d, t) {
@@ -188,9 +188,9 @@ shot(26, camMove([320, 540, 1.0], [320, 540, 1.05]), function (u, d, t) {
 // 27: ذكرى
 shot(27, camMove([320, 540, 1.0], [320, 530, 1.05]), function (u, d, t) {
   var m = nk(u, 27, "ذكرى"), k = 1 - ease((u - cue(27, "بكرة")) / .6), i, s = rom(t); head0(k, 0, 1.8);
-  s += mama4(185 + 5 * Math.sin(t * 1.4), 1030, 1.68, t, { stand: 1, smile: 1, hold: 1, pat: 1, babyG: upS(72, -392, .46, t) });
-  for (i = 0; i < 4; i++) { var q = wrap(t * .4 + i / 4, 0, 1); s += op((1 - q) * (1 - k), heart(425 + 26 * Math.sin(i * 2 + t), 300 - q * 150, .7, "#e0605a")); }
-  head0(1); return s + pbub(478, 770, m, GG(0, 0, 1, R(-118, -142, 236, 284, INK, 0, 6, ' opacity=".3" transform="translate(8 9)"') + R(-118, -142, 236, 284, WOOD, 4, 6) + R(-98, -122, 196, 200, "#cfe0e8", 3) + clipD("M-98 -122 H98 V78 H-98 Z", facB(0, 0, .66, t, { m: "happy" })) + T("أول شهوري", 0, 118, 31, INK, 900), 4 + 2 * Math.sin(t * 2)));
+  s += momF(210 + 4 * Math.sin(t * 1.4), 300, .47, t, { sm: 1, gx: .1, gy: .6, hold: babyIn(t, "happy") });
+  for (i = 0; i < 4; i++) { var q = wrap(t * .4 + i / 4, 0, 1); s += op((1 - q) * (1 - k), heart(420 + 26 * Math.sin(i * 2 + t), 300 - q * 150, .7, "#e0605a")); }
+  head0(1); return s + pbub(500, 610, m, GG(0, 0, 1, R(-118, -142, 236, 284, INK, 0, 6, ' opacity=".3" transform="translate(8 9)"') + R(-118, -142, 236, 284, WOOD, 4, 6) + R(-98, -122, 196, 200, "#cfe0e8", 3) + clipD("M-98 -122 H98 V78 H-98 Z", facB(0, 0, .66, t, { m: "happy" })) + T("أول شهوري", 0, 118, 31, INK, 900), 4 + 2 * Math.sin(t * 2)));
 });
 // 28: المتابعة
 shot(28, camMove([320, 540, 1.0], [320, 530, 1.05]), function (u, d, t) {

@@ -2,14 +2,15 @@
 import json, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 L = json.loads(open('build/timing.js').read().split('=', 1)[1].strip().rstrip(';'))['lines']
-C = """0 راس pop .4|0 مسطّحة wipe .45|1 فوق، whoosh .4|1 مدوّرة pop .4|1 مفرودة. drop .45|2 إيه pop .45|2 فردها creak .35|3 عضمة tick .45|3 ناشفة tick .45|3 زينا. pop .35|4 كذا pop .4|4 طرية، pop .4|4 فواصل wipe .4
-5 تعدّي creak .35|5 الولادة، pop .45|5 وتكبر wipe .35|6 بيكبر creak .35|6 وبيزق whoosh .4|6 ناحية. chime .35|7 ساندة thud .4|7 ساعات tick .45|7 كل tick .45|7 الحتة beep .35|8 تكبر wipe .35|8 مفرودة. drop .45
-9 منتشر pop .4|9 كندية pop .4|9 نص pop .5|10 الشكل pop .4|10 بيضغط wipe .3|10 المخ. chime .45|11 الرقبة، pop .4|11 مشدودة creak .45|11 ناحية beep .35|12 أوعي zap .4|12 بطنه thud .4|13 الضهر whoosh .35|13 بيحميه chime .45|14 مخدة drop .4|14 تسد zap .4|14 نايم. thud .35
-15 صاحي، pop .4|15 حطّيه wipe .35|15 بطنه pop .4|15 جنبه. chime .4|16 قليلة tick .45|16 كذا pop .4|16 وزوّدي wipe .35|16 نص chime .4|17 ليلة pop .35|17 اتجاه whoosh .45|17 يلف wipe .4|18 وشيليه pop .4|18 أكتر، chime .35|18 وقلّلي drop .4|19 يقعد pop .4|19 بيقل wipe .35|19 بيتحسن. chime .45
-20 للدكتور pop .45|20 بتلف creak .35|20 واحدة، beep .4|20 بيزيد. drop .4|21 غريب pop .45|21 اتولد، tick .4|21 بارز zap .35|22 فواصل pop .35|22 قفلت thud .4|22 تتكشف pop .4|22 بسرعة. beep .4"""
+C = """0 بتظهر pop .4|0 صفرا ping .35|0 تشيليها tick .45|0 تأذيه chime .35|1 سميكة thud .4|1 ومتقشرة creak .35|1 ولازقة thud .45|2 وساخة pop .45|2 مقصرة drop .4|3 وساخة beep .35|3 عدوى beep .35|3 غلط chime .45|4 قشرة ping .35|4 شهور tick .5
+5 يخوّفك thud .4|5 بتوجعوش pop .4|5 بتهرشه pop .4|6 منين pop .45|7 معروف ping .35|7 عندك whoosh .4|8 حامل pop .4|8 بيعدّي wipe .35|8 المشيمة chime .3|9 يتولد pop .45|9 بيفضل tick .45|10 فبتنشّط charge .25|10 جذور ping .3
+11 تطلّع drip .5|11 أكتر splash .3|12 بتقع drop .4|12 بالك wipe .3|13 بتمسك thud .4|13 تقع creak .3|14 يلزق wipe .35|14 مبلول splash .3|15 تلزق thud .35|15 فوق thud .4|15 سميكة thud .5|16 إزاي chime .45
+17 ادهني drip .45|17 زيت drip .45|17 فازلين pop .4|18 شوية tick .5|18 تطرى wipe .3|18 تستعجليش beep .3|19 سرّحيها wipe .4|19 ناعمة chime .3|19 تفك wipe .35|20 واغسلي splash .4|20 بشامبو fizz .35|20 واشطفيه splash .4
+21 الصابون beep .35|21 الكبار beep .35|22 شعر drop .35|22 هيطلعوا chime .45|23 أوعي beep .45|23 بضوافرك creak .35|23 تجرحي zap .35|24 طبيعي chime .4|24 كرري whoosh .35|25 بيقل wipe .35|25 لوحدها chime .35|25 أسابيع tick .5|25 شهور tick .5
+26 ورم pop .45|26 نزف drip .45|26 وصلت pop .45|26 للدكتور chime .4|27 راسه pop .35|27 بكرة whoosh .4|27 ذكرى chime .45|28 لايك pop .5|28 وتابعنا chime .4"""
 out = []
 for c in C.replace('\n', '|').split('|'):
-    n, w, f, g = c.split(); l = L[int(n)]; W = l['text'].split(); i = next((i for i, x in enumerate(W) if x == w), None)
+    n, w, f, g = c.split(); l = L[int(n)]; W = l['text'].split(); i = next((i for i, x in enumerate(W) if x.strip('،.؟') == w), None)
     if i is None: print('مش موجودة', n, w, '<-', l['text']); continue
     out.append({"line": int(n), "at": round(l['w'][i] - l['start'], 2), "fx": f, "gain": float(g)})
 json.dump(out, open('sfx.json', 'w'), ensure_ascii=False); print(len(out))
