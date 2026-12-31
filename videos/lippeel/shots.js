@@ -1720,9 +1720,9 @@ shot(20, function (u, d) { var c = cue(20, "من") - 0.15; return u < c ? [300, 
   var v = u - c, e = ease(v / 0.9); return faceP(t, { fl: 0.7, fall: 0.15 + 0.95 * clamp(v / 1.0), dry: 1 - e, gloss: e, top: sparkle(320, 590, t, e, 8, 270) + check(500, 850, nk(u, 20, "دم.")) });
 });
 // 21: دكتور جلدية
-shot(21, function (u, d) { var c = cue(21, "روح") - 0.15; return u < c ? [320, 560, lerp(1.0, 1.05, u / c)] : [320, 540, lerp(1.02, 1.12, u - c)]; }, function (u, d, t) {
+shot(21, function (u, d) { var c = cue(21, "روح") - 0.15; return u < c ? [320, 560, lerp(1.0, 1.05, u / c)] : [320, 560, lerp(1.0, 1.05, clamp((u - c) / 2.2))]; }, function (u, d, t) {
   var c = cue(21, "روح") - 0.15, i, n = Math.floor(clamp((u - cue(21, "تلات") + 0.4) / 0.9) * 3.01);
-  if (u < c) { var S = defsN() + plainW("#ead6cc"); for (i = 0; i < 3; i++) S += calW(520 - i * 200, 290, 0.86, "أسبوع", "١٢٣"[i], (u - 0.2 - i * 0.22) / 0.3, 0);
-    var a = cue(21, "بتقشر"), b = cue(21, "بتنزف،"); return S + pbub(320, 690, (u - 0.9) / 0.35, lens(0, 0, 210, lipsP(0, -14, 0.72, t, { fl: 1, crack: 1, raw: u > b - 0.2 ? [-70, 70] : null, blood: clamp((u - b + 0.2) / 0.6) }), SK1)) + tag("لسه بتقشر", 180, 930, (u - a + 0.1) / 0.3, "#a8741a", 34) + tag("أو بتنزف", 460, 930, (u - b + 0.1) / 0.3, RED_, 34); }
+  if (u < c) { var S = defsN() + plainW("#ead6cc"); for (i = 0; i < 3; i++) S += calW(520 - i * 200, 290, 0.86, "أسبوع", "١٢٣"[i], (u + 0.1 - i * 0.2) / 0.3, 0);
+    var a = cue(21, "بتقشر"), b = cue(21, "بتنزف،"); return S + pbub(320, 690, (u + 0.25) / 0.35, lens(0, 0, 210, lipsP(0, -14, 0.72, t, { fl: 1, crack: 1, raw: u > b - 0.2 ? [-70, 70] : null, blood: clamp((u - b + 0.2) / 0.6) }), SK1)) + tag("لسه بتقشر", 180, 930, (u - a + 0.1) / 0.3, "#a8741a", 34) + tag("أو بتنزف", 460, 930, (u - b + 0.1) / 0.3, RED_, 34); }
   return plainW("#d5e6e4") + R(500, 190, 100, 100, "#fbf6ea", 4, 8) + R(538, 204, 24, 72, RED_, 0, 3) + R(514, 228, 72, 24, RED_, 0, 3) + manK(320, 450, 1.05, t, { doc: 1, mood: "calm", look: [6, 12] }) + magn(430, 800, 92, t) + clipD("M345 800 a85 85 0 1 0 170 0 a85 85 0 1 0 -170 0 Z", R(300, 700, 300, 260, SK1, 0) + lipsP(430, 794, 0.3, t, { fl: 1, crack: 1, w: 6 })) + check(150, 770, (u - c - 0.2) / 0.3) + tag("دكتور جلدية", 320, 965, nk(u, 21, "لدكتور"), OLIVE, 36);
 });
