@@ -1,0 +1,32 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- غلاف استايل ٢: فوق «ثانية» وتحت «١٠ ثواني»، والسؤال في النص -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:#24304a}
+svg{position:absolute;inset:0}
+.lt{position:absolute;top:16px;right:16px;font:900 26px/1.3 "Noto Sans Arabic";color:#2a2622;background:#f8f2e4;border:2.4px solid #2a2622;border-radius:24px;padding:0 14px 4px}
+.lb{position:absolute;bottom:18px;left:16px;font:900 26px/1.3 "Noto Sans Arabic";color:#fff;background:#24304a;border:2.4px solid #fff;border-radius:24px;padding:0 14px 4px}
+.mid{position:absolute;top:296px;left:0;right:0;text-align:center}.mid span{display:inline-block;background:#c4532c;color:#fff;font:900 24px/1.4 "Noto Sans Arabic";white-space:nowrap;padding:2px 12px 6px;border-radius:6px;border:3px solid #fff;box-shadow:3px 4px 0 #2a2622}
+</style></head><body><div class="c">
+<svg viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<pattern id="hatchW" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#fff" stroke-width="1" opacity=".25"/></pattern>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0 H0 V34" stroke="#ddd2ba" stroke-width="1.1" fill="none"/></pattern>
+<radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+<clipPath id="ct"><rect x="0" y="0" width="360" height="320"/></clipPath><clipPath id="cb"><rect x="0" y="320" width="360" height="320"/></clipPath>
+</defs><g id="g"></g></svg>
+<div class="lt">ثانية؟</div>
+<div class="lb">ولا ١٠ ثواني؟</div>
+<div class="mid"><span>مدة البوسة… بتفرق؟</span></div>
+</div>
+<script>window.TIMING={duration:120,lines:Array.from({length:25},(_, i)=>({start:i*4,end:i*4+3}))};function shot(){}function camMove(){}function camPush(){}</script>
+<script src="../style/helpers.js"></script><script src="../shots.js"></script>
+<script>
+var t = 1.0, up, dn = "", i;
+up = plainW("#f6e7c8") + GB(0, 0, 0.5625, '<circle cx="320" cy="330" r="330" fill="#fbf1da"/>' + pair(320, 350, 0.74, 120, t, { smile: 0 }) + sw(320, 150, 0.5, t, { n: 1, f: 0.1 }) + qMark(560, 430, 1, t, 0.8));
+dn = '<rect y="320" width="360" height="320" fill="#24304a"/><circle cx="180" cy="490" r="150" fill="#34446a"/>';
+for (i = 0; i < 18; i++) dn += circle(8 + hash(i + 9) * 344, 330 + hash(i + 30) * 300, 1.7, "#fff8d8", false, 0);
+dn += pair(180, 520, 0.42, 0, t, { shut: 1, rot: 2 }) + hrt(180, 512, 0.42) + sw(180, 404, 0.28, t, { n: 10, f: 10 / 12 });
+[[50, 385, 0], [312, 380, 3], [40, 455, 2], [322, 455, 4], [105, 372, 1], [255, 372, 0]].forEach(function (p) { dn += bug(p[0], p[1], 0.34, t, p[2], { flip: p[0] > 180 }); });
+dn += GB(312, 575, 1, lens(0, 0, 36, brainK(0, 2, 0.16, t, {}), "#fbe9d8").replace('stroke-width="15"', 'stroke-width="8"').replace('stroke-width="8"/>', 'stroke-width="4"/>'));
+document.getElementById("g").innerHTML = '<g clip-path="url(#ct)">' + up + '</g><g clip-path="url(#cb)">' + dn + '</g><path d="M0 320 H360" stroke="#fff" stroke-width="3"/>';
+</script></body></html>
