@@ -1,0 +1,23 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><link href="../../../.claude/skills/eh-elhekaya-animation/engine/fonts/fonts.css" rel="stylesheet">
+<!-- غلاف استايل ٣ (ليلي) بالإنجليزي -->
+<style>html,body{margin:0}.c{position:relative;width:360px;height:640px;overflow:hidden;background:linear-gradient(#0e1220,#2a2f45)}
+svg{position:absolute;inset:0}
+.t{position:absolute;left:6px;right:6px;top:30px;text-align:center;font:900 36px/1.18 "Noto Sans Arabic",sans-serif;color:#fff;text-shadow:3px 3px 0 #000}
+.t .o{color:#ff8a3a;font-size:41px}
+.s{position:absolute;left:4px;right:4px;top:130px;text-align:center;font:700 17px/1.35 "Noto Sans Arabic",sans-serif;color:#c9ccd6}
+</style></head><body><div class="c"><svg viewBox="0 0 360 640"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V7" stroke="#2b2b2b" stroke-width="1" opacity=".16"/></pattern>
+<radialGradient id="glowO"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+</defs><g id="g"></g></svg>
+<div class="t">Sleeping<br><span class="o">BACK TO BACK?</span></div><div class="s">It's not what you think</div></div>
+<script>window.TIMING={duration:120,lines:Array.from({length:21},(_, i)=>({start:i*4,end:i*4+3,w:[]}))};function shot(){}</script>
+<script src="../style/helpers.js"></script><script src="../lib.js"></script><script src="../sleep_lib.js"></script>
+<script>
+var t = 2.2, w = defsC(), i;
+for (i = 0; i < 50; i++) { var x = hash(i) * 360, y = hash(i + 50) * 250; if (y > 26 && y < 158 && x > 20 && x < 340) continue; w += '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(.5 + hash(i + 9) * 1.6) + '" fill="#fff" opacity="' + f(.3 + hash(i + 3) * .7) + '"/>'; }
+var s = .565, oy = 128, bed = R(0, 46, 640, 64, "#6b4630", 4, 18) + R(8, 84, 624, 1000, "url(#cS)", 4, 30) + pil(166, 246, 268, 170) + pil(474, 246, 268, 170);
+w += '<g transform="translate(-1 ' + oy + ') scale(' + s + ')">' + bed + couple(LAY.back, t, { m: { open: 1, mood: "sad" }, w: { open: 1, mood: "sad" } }) + quilt(880, t) + '<rect x="-10" y="40" width="660" height="900" fill="#1d2760" opacity=".2"/>' + '<rect x="-10" y="40" width="660" height="900" fill="url(#cB)" opacity=".8"/>' + P_("M322 130 V250 L300 290 L340 340 L306 400 L336 460 L312 530 L330 600 V700", "#ff8a3a", 26, ' opacity=".25"') + P_("M322 130 V250 L300 290 L340 340 L306 400 L336 460 L312 530 L330 600 V700", "#ff8a3a", 8, ' stroke-dasharray="20 15"') + '</g>';
+var bx = 292, by = 566;
+w += '<circle cx="' + bx + '" cy="' + by + '" r="82" fill="url(#glowO)"/>' + GG(bx, by, .5, ht(0, 4, 1.9, "#ff8a3a") + '<text x="0" y="28" text-anchor="middle" style="font:900 84px Noto Sans Arabic;fill:#fff;stroke:#2a2622;stroke-width:11px;paint-order:stroke">?</text>');
+document.getElementById("g").innerHTML = w;
+</script></body></html>
