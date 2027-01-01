@@ -1570,8 +1570,9 @@ function hugB(x, y, s, t, o) {
   C.forEach(function (c) { g += circle(c[0], c[1], c[2] + 2.4, INK, false, 0); }); C.forEach(function (c) { g += circle(c[0], c[1], c[2] - 2, HM, false, 0); }); C.forEach(function (c) { g += P_("M" + f(c[0] - c[2] * 0.45) + " " + (c[1] + 4) + " a" + f(c[2] * 0.45) + " " + f(c[2] * 0.45) + " 0 1 1 " + f(c[2] * 0.7) + " " + f(c[2] * 0.3), HML, 5); });
   // دراعات الست حوالين ضهره
   var k = o.loose ? 30 * o.loose : 0;
-  g += sleeve([[236, 300], [200 + k, 420], [20 + k, 400 + b]], 92, ROS) + GB(6 + k, 398 + b, 1, GB(0, 0, 1.0, palmK()), 186);
-  g += sleeve([[262, 200], [220 + k, 290], [60 + k, 246 - b]], 88, ROS) + GB(46 + k, 242 - b, 1, palmK(), 190);
+  // إيد من ناحية الشمال (من تحت باطه) وإيد من ناحية اليمين (فوق كتفه)
+  g += sleeve([[-372, 440], [-320, 470], [-196 - k, 424 + b]], 90, ROS) + GB(-190 - k, 424 + b, 1, '<g transform="scale(1 1)">' + palmK() + '</g>', -10);
+  g += sleeve([[262, 200], [220 + k, 290], [84 + k, 256 - b]], 90, ROS) + GB(76 + k, 254 - b, 1, '<g transform="scale(-1 1)">' + palmK() + '</g>', 10);
   return GB(x, y, s, g);
 }
 // ── إيدين ماسكين بعض ──
@@ -1758,10 +1759,10 @@ shot(16, camMove([320, 560, 1.06], [320, 545, 1.0]), function (u, d, t) {
   var h = cue(16, "الحضن"), k = ease((u - h + 0.9) / 1.0), S = bgK("#f3d3cf", "#f9e6e0"), s = lerp(0.9, 9, k);
   var P = HRT_; if (k < 0.99) S += '<g transform="translate(320 580) scale(' + f(s * 10) / 10 + ')">' + P_(HRT_, INK, 14 / s).replace('stroke-width="' + 14 / s + '"', 'stroke-width="' + (14 / s).toFixed(2) + '"') + '<path d="' + P + '" fill="#d8392e"/></g>' + '<defs><clipPath id="hc16"><path d="' + P + '" transform="translate(320 580) scale(' + f(s * 10) / 10 + ')"/></clipPath></defs><g clip-path="url(#hc16)">' + op(clamp(k * 4), bgK("#f6dcc0", "#fbecd8") + hugB(320, 560, 0.98, t)) + '</g>';
   else S = bgK("#f6dcc0", "#fbecd8") + hugB(320, 560, 0.98, t);
-  return S + hearts(330, 300, t, 6, 460, 170, clamp((u - h) / 0.3)) + tag("الحضن", 320, 965, nk(u, 16, "الحضن،"), OLIVE, 58);
+  return S + hearts(330, 340, t, 6, 480, 110, clamp((u - h) / 0.3)) + tag("الحضن", 320, 165, nk(u, 16, "الحضن،"), OLIVE, 58);
 });
 // 17 و18: تلات أحضان: ثانية، خمسة، عشرة
-function rows(t, F) { var S = bgK("#d3e2dc", "#e8f1ec"), i; for (i = 0; i < 3; i++) { var r = F(i), y = 128 + i * 300; if (r.k <= 0) continue; S += pbub(320, y + 135, r.k, '<g transform="translate(-320 -135)">' + card(28, 0, 584, 274, r.bg || "#fbecd8") + clipD("M32 4 H330 V270 H32 Z", hugB(170, 158, 0.5, t + i * 2, { loose: i ? 0 : 1, lid: i ? 0.95 : 0.1, c: i ? -66 : 0 })) + P_("M330 4 V270", INK, 4.4) + r.g + '</g>'); } return S; }
+function rows(t, F) { var S = bgK("#d3e2dc", "#e8f1ec"), i; for (i = 0; i < 3; i++) { var r = F(i), y = 128 + i * 300; if (r.k <= 0) continue; S += pbub(320, y + 135, r.k, '<g transform="translate(-320 -135)">' + card(28, 0, 584, 274, r.bg || "#fbecd8") + clipD("M32 4 H330 V270 H32 Z", hugB(176, 122, 0.345, t + i * 2, { loose: i ? 0 : 1, lid: i ? 0.95 : 0.1, c: i ? -66 : 0 })) + P_("M330 4 V270", INK, 4.4) + r.g + '</g>'); } return S; }
 shot(17, camMove([320, 540, 1], [320, 540, 1.04]), function (u, d, t) {
   var C = [cue(17, "ثانية"), cue(17, "خمس"), cue(17, "وعشر")], N = [1, 5, 10];
   return rows(t, function (i) { var v = u - C[i], n = Math.max(0, Math.min(N[i], Math.ceil(clamp(v / [0.3, 0.6, 0.7][i]) * N[i]))); return { k: (u - 0.1 - i * 0.14) / 0.3, g: GB(470, 158, 0.66 * (1 + 0.14 * clamp(1 - Math.abs(v - 0.2) * 4)), sw(0, 0, 1, t, { n: n, f: N[i] * clamp(v / 0.6) / 12 })), bg: v > 0 ? "#fbe3b8" : "#fbecd8" }; });

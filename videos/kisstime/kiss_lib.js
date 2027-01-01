@@ -54,8 +54,9 @@ function hugB(x, y, s, t, o) {
   C.forEach(function (c) { g += circle(c[0], c[1], c[2] + 2.4, INK, false, 0); }); C.forEach(function (c) { g += circle(c[0], c[1], c[2] - 2, HM, false, 0); }); C.forEach(function (c) { g += P_("M" + f(c[0] - c[2] * 0.45) + " " + (c[1] + 4) + " a" + f(c[2] * 0.45) + " " + f(c[2] * 0.45) + " 0 1 1 " + f(c[2] * 0.7) + " " + f(c[2] * 0.3), HML, 5); });
   // دراعات الست حوالين ضهره
   var k = o.loose ? 30 * o.loose : 0;
-  g += sleeve([[236, 300], [200 + k, 420], [20 + k, 400 + b]], 92, ROS) + GB(6 + k, 398 + b, 1, GB(0, 0, 1.0, palmK()), 186);
-  g += sleeve([[262, 200], [220 + k, 290], [60 + k, 246 - b]], 88, ROS) + GB(46 + k, 242 - b, 1, palmK(), 190);
+  // إيد من ناحية الشمال (من تحت باطه) وإيد من ناحية اليمين (فوق كتفه)
+  g += sleeve([[-372, 440], [-320, 470], [-196 - k, 424 + b]], 90, ROS) + GB(-190 - k, 424 + b, 1, '<g transform="scale(1 1)">' + palmK() + '</g>', -10);
+  g += sleeve([[262, 200], [220 + k, 290], [84 + k, 256 - b]], 90, ROS) + GB(76 + k, 254 - b, 1, '<g transform="scale(-1 1)">' + palmK() + '</g>', 10);
   return GB(x, y, s, g);
 }
 // ── إيدين ماسكين بعض ──
