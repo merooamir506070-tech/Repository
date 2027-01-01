@@ -1672,7 +1672,7 @@ shot(13, camMove([320, 560, 1.0], [320, 560, 1.06]), function (u, d, t) {
 });
 // 14: دوا السيولة: اضغط أطول
 shot(14, camMove([320, 550, 1.0], [320, 550, 1.06]), function (u, d, t) {
-  var b = ease((u - 0.1) / 0.4), w = cue(14, "اضغط"), q = clamp((u - w) / 1.1), S = plainW("#f0e3cf") + '<circle cx="320" cy="480" r="330" fill="#f8efdf"/>', i;
+  var b = ease((u + 0.25) / 0.45), w = cue(14, "اضغط"), q = clamp((u - w) / 1.1), S = plainW("#f0e3cf") + '<circle cx="320" cy="480" r="330" fill="#f8efdf"/>', i;
   S += G(lerp(-240, 200, b), 440, 1.25, shape("M-90 -60 L60 -60 L60 120 L-90 120 Z", "#fffdf6", true, 4.4) + shape("M60 -60 L96 -88 L96 92 L60 120 Z", "#d9d2c0", false, 4.4) + shape("M-90 -60 L-54 -88 L96 -88 L60 -60 Z", "#efe8d6", false, 4.4) + R(-90, 20, 150, 44, RED_, 3) + T("سيولة", -15, 6, 46, INK, 900) + G(-15, 92, 0.5, dropS(0, -10, 1, "#d8342f")), -4);
   for (i = 0; i < 4; i++) S += G(lerp(-290, 150, b) + i * 64, 640 + 10 * Math.sin(i * 2), 1, circle(0, 0, 25, i % 2 ? "#f4b8a8" : "#fffdf6", false, 4) + P_("M-15 0 H15", INK, 3), i * 30);
   S += pbub(455, 430, (u - w + 0.25) / 0.3, clockC(0, 0, 118, wrap(0.1 + 0.85 * q, 0, 1), t));
