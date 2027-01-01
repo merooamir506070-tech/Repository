@@ -117,16 +117,16 @@ shot(13, camMove([320, 560, 1.0], [320, 560, 1.06]), function (u, d, t) {
 shot(14, camMove([320, 550, 1.0], [320, 550, 1.06]), function (u, d, t) {
   var b = ease((u - 0.1) / 0.4), w = cue(14, "اضغط"), q = clamp((u - w) / 1.1), S = plainW("#f0e3cf") + '<circle cx="320" cy="480" r="330" fill="#f8efdf"/>', i;
   S += G(lerp(-240, 200, b), 440, 1.25, shape("M-90 -60 L60 -60 L60 120 L-90 120 Z", "#fffdf6", true, 4.4) + shape("M60 -60 L96 -88 L96 92 L60 120 Z", "#d9d2c0", false, 4.4) + shape("M-90 -60 L-54 -88 L96 -88 L60 -60 Z", "#efe8d6", false, 4.4) + R(-90, 20, 150, 44, RED_, 3) + T("سيولة", -15, 6, 46, INK, 900) + G(-15, 92, 0.5, dropS(0, -10, 1, "#d8342f")), -4);
-  for (i = 0; i < 4; i++) S += G(150 + i * 64, 640 + 10 * Math.sin(i * 2), 1, circle(0, 0, 25, i % 2 ? "#f4b8a8" : "#fffdf6", false, 4) + P_("M-15 0 H15", INK, 3), i * 30);
+  for (i = 0; i < 4; i++) S += G(lerp(-290, 150, b) + i * 64, 640 + 10 * Math.sin(i * 2), 1, circle(0, 0, 25, i % 2 ? "#f4b8a8" : "#fffdf6", false, 4) + P_("M-15 0 H15", INK, 3), i * 30);
   S += pbub(455, 430, (u - w + 0.25) / 0.3, clockC(0, 0, 118, wrap(0.1 + 0.85 * q, 0, 1), t));
-  S += R(90, 800, 460, 54, "#fffdf6", 4.4, 27) + R(96, 806, lerp(150, 448, ease(q)), 42, mix("#d98c3a", OLIVE, q), 0, 21) + tag("أطول", 320, 920, nk(u, 14, "أطول."), OLIVE, 46);
+  S += op(clamp((u - w + 0.25) / 0.2), R(90, 800, 460, 54, "#fffdf6", 4.4, 27) + R(96, 806, lerp(44, 448, ease(q)), 42, mix("#d98c3a", OLIVE, q), 0, 21)) + tag("أطول", 320, 920, nk(u, 14, "أطول."), OLIVE, 46);
   return S;
 });
 // 15: والدم اللي اتسرب؟
 shot(15, camMove([330, 600, 1.02], [330, 615, 1.22]), function (u, d, t) { return secB(t, { leak: 1, c: 1, eyes: 1, sp: 90, over: qMark(330, 300, nk(u, 15, "بيروح"), t, 1.2) }); });
 // 16: خلايا التنضيف بتبلع وتكسر
 shot(16, function (u, d) { var k = ease((u - cue(16, "تبلع") + 0.3) / 1.2); return [330, lerp(600, 622, k), lerp(1.0, 1.24, k)]; }, function (u, d, t) {
-  var a = cue(16, "خلايا") - 0.4, e = cue(16, "تبلع") - 0.1, br = cue(16, "وتكسره"), S = "", i, M = [[110, 596, -260], [225, 652, -300], [335, 590, 900], [445, 650, 860], [560, 600, 940]];
+  var a = cue(16, "خلايا") - 0.95, e = cue(16, "تبلع") - 0.1, br = cue(16, "وتكسره"), S = "", i, M = [[110, 596, -260], [225, 652, -300], [335, 590, 900], [445, 650, 860], [560, 600, 940]];
   M.forEach(function (m, k) { var q = ease((u - a - k * 0.16) / 0.9); if (q <= 0) return; var x = lerp(m[2], m[0], q) + 16 * Math.sin(t * 1.4 + k), y = m[1] + 9 * Math.cos(t * 1.7 + k); S += wbcF(x, y, 1.22, t, k, u > e ? "bite" : "calm", 3); if (u > br) for (i = 0; i < 4; i++) { var w = wrap(t * 0.9 + i / 4 + k * 0.17, 0, 1), an = i * 1.7 + k; S += op(1 - w, rb(x + Math.cos(an) * (40 + 70 * w), y + Math.sin(an) * (36 + 50 * w), 8, i * 80, 1)); } });
   return secB(t, { leak: 1, c: 1, sp: 90, eat: 0.5 * clamp((u - e) / 2.4), mid: S, over: tag("خلايا تنضيف", 330, 300, nk(u, 16, "خلايا"), BLUE, 42) });
 });

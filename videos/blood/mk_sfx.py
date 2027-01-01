@@ -2,9 +2,12 @@
 import json, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 L = json.loads(open('build/timing.js').read().split('=', 1)[1].strip().rstrip(';'))['lines']
-C = """0 خشب wipe .35|0 دخلت zap .5|0 واتكسرت creak .35|0 جوه snip .7|0 إيه chime .3|1 بتمسك thud .35|1 بشكّة zap .5|2 تلاقي pop .4|2 خط ping .35|3 الملقاط clink .35|3 تمسك tick .5|3 وتشد creak .4|3 تتكسر snip .8|4 طلع pop .4|4 مدفون thud .45|5 إيه pop .4|5 مش pop .4|6 فوق chime .3|6 بسيط chime .4|7 ميت wipe .35|7 بيتجدد wipe .3|7 كل tick .5|7 كام tick .5|7 أسبوع tick .5|8 بيطلع wipe .35|8 يزق creak .3|8 السطح chime .45
-9 غرزت thud .6|9 ضمان beep .35|10 أوعية pop .4|10 وأعصاب zap .35|10 مناعة pop .45|11 الخشب pop .5|11 بتعتبره bell .4|11 غريب bell .3|12 بتوسع fill .3|12 ويورم fill .35|12 ويوجعك zap .45|13 بتتجمع pop .4|13 تاكله creak .35|14 أكبر thud .5|14 فمش beep .35|15 تبني tick .5|15 حواليه tick .5|15 سور tick .5|15 الخلايا tick .5|15 بكتلة pop .45
-16 مسام pop .4|16 بكتيريا fizz .45|17 اتكاترت fizz .4|17 يتجمع slosh .4|17 خراج thud .5|18 إيدك splash .4|18 وصابون fizz .4|18 وعقّم clink .4|19 أقرب ping .35|19 وشدها wipe .35|19 دخولها chime .4|20 بلاش beep .45|20 للدكتور chime .4|21 خشب pop .45|21 لأن charge .25|21 مش beep .3|22 احمرار pop .45|22 صديد pop .45|22 سخونية pop .45|22 متستناش beep .45|23 لايك pop .5|23 وتابعنا chime .4"""
+C = """0 بيزرق thud .4|0 وإيه wipe .35|0 تحت slosh .4|1 سحبت drip .5|1 ورجعت wipe .35|2 بصيت wipe .3|2 لقيت thud .55|2 بنفسجي pop .5|3 جه pop .4|3 والإبرة wipe .35|4 الإبرة clink .35|4 بتعدي wipe .35|4 وتدخل zap .4|4 وريد pop .4
+5 بيتسحب fill .45|5 الأنبوبة drip .4|5 تخرج wipe .4|6 خرم pop .5|7 بيحطولك wipe .3|7 قطنة thud .3|7 اضغط thud .5|8 بيقفل creak .25|8 الصفايح tick .5|8 الدموية tick .5|8 تتجمع pop .4|8 وتسده chime .45
+9 ثواني tick .5|9 وشلت wipe .35|9 بيتسرب slosh .5|9 الخرم fill .35|10 المحبوس fizz .3|10 الكدمة pop .5|11 تتني creak .35|11 القطنة beep .5|12 مش pop .4|12 يتسرب slosh .5
+13 تفرد wipe .4|13 وتضغط thud .45|13 غير beep .35|13 دقيقتين chime .4|14 دوا pop .45|14 اضغط tick .5|14 وقت tick .5|14 أطول chime .4|15 بيروح pop .45|16 خلايا pop .45|16 تبلع creak .35|16 وتكسره snip .6|16 حتة snip .5
+17 بنفسجي pop .45|17 لأخضر chime .35|17 لأصفر chime .45|18 بتخف chime .45|19 خلال tick .4|19 أسبوعين tick .4|19 تقريباً tick .4|19 بتختفي chime .45|20 الورم pop .5|20 الوجع zap .4|20 إيدك zap .4|20 روح bell .45
+21 جسمك pop .4|21 مش beep .4|22 الحديد ping .5|22 ويصنع wipe .35|22 دم pop .5|22 جديد chime .5|23 لايك pop .5|23 وتابعنا chime .4"""
 out = []
 for c in C.replace('\n', '|').split('|'):
     n, w, f, g = c.split(); l = L[int(n)]; i = next(i for i, x in enumerate(l['text'].split()) if x.startswith(w)); out.append({"line": int(n), "at": round(l['w'][i] - l['start'], 2), "fx": f, "gain": float(g)})

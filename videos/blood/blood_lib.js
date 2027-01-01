@@ -46,7 +46,7 @@ function secB(t, o) {
   // الدم المتسرب
   var lk = o.leak || 0, c = o.c || 0, rest = "", eat = o.eat || 0;
   if (lk > 0) { var tk = clamp(lk * 1.3); g += '<ellipse cx="330" cy="' + f(lerp(690, 618, tk)) + '" rx="' + f(330 * tk) + '" ry="' + f(92 * tk) + '" fill="' + cmix(BCOD, clamp(c / 3) * 3) + '" opacity="' + f(0.62 * (1 - eat * 0.8)) + '"/>';
-    LK.forEach(function (q, k) { var p = clamp(lk * 1.5 - q[2] * 0.8), e = eat > 0 ? clamp(1 - clamp(eat * 1.5 - hash(q[3] + 77) * 0.6)) : 1; if (p <= 0 || e <= 0) return; p = ease(p); rest += rb(lerp(HOX, q[0], p) + 2.5 * Math.sin(t * 2.2 + k), lerp(VT + 10, q[1], p) + 2.5 * Math.cos(t * 1.9 + k), 20 * e, q[3] * 53, clamp((c - Math.floor(c)) * 1.6 - hash(q[3] + 5) * 0.6) + Math.floor(c), o.eyes && k % 7 === 3 ? 2.5 * Math.sin(t * 2.4) : 0); }); }
+    LK.forEach(function (q, k) { var p = clamp((lk * 1.5 - q[2] * 1.2) * 3.5), e = eat > 0 ? clamp(1 - clamp(eat * 1.5 - hash(q[3] + 77) * 0.6)) : 1; if (p <= 0 || e <= 0) return; p = ease(p); rest += rb(lerp(HOX, q[0], p) + 2.5 * Math.sin(t * 2.2 + k), lerp(VT + 10, q[1], p) + 2.5 * Math.cos(t * 1.9 + k), 20 * e, q[3] * 53, clamp((c - Math.floor(c)) * 1.6 - hash(q[3] + 5) * 0.6) + Math.floor(c), o.eyes && k % 7 === 3 ? 2.5 * Math.sin(t * 2.4) : 0); }); }
   g += rest + (o.mid || "");
   // الوريد
   g += '<rect x="-260" y="' + VT + '" width="1160" height="' + (VB + 32 - VT) + '" fill="#b5272d"/><rect x="-260" y="' + VL + '" width="1160" height="70" fill="#8c171f" opacity=".7"/><rect x="-260" y="850" width="1160" height="40" fill="#e0574f" opacity=".45"/>';
