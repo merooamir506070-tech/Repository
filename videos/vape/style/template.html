@@ -75,7 +75,7 @@
 <script>
   (function () {
     var LN = TIMING.lines, cap = document.getElementById("cap"), panel = document.getElementById("panel"), curKey = "";
-    var CS = +((location.hash.match(/cs=(\d)/) || [])[1] || window.CAPSTYLE || 1); document.getElementById("cv").className = "canvas cs" + CS;
+    var CS = +((location.hash.match(/cs=(\d)/) || [])[1] || window.CAPSTYLE || 0); document.getElementById("cv").className = "canvas" + (CS ? " cs" + CS : "");
     var MAXC = [25, 25, 18, 25, 24, 18, 28][CS];   // أقصى عدد حروف في السطر الواحد
     // كل جملة بتتقسم لقطع كل قطعة سطر واحد
     var CH = CAPS.map(function (c) {
