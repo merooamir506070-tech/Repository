@@ -1,0 +1,8 @@
+// شيت اختيارات استايل الترجمة: node caps.js  (نفس اللحظة بـ6 استايلات)
+const { chromium } = require('playwright');
+(async () => { const b = await chromium.launch(), T = ['', 'شريط غامق وبلوك أصفر', 'كلام كبير من غير برواز', 'ورقة وهايلايتر', 'فقاعة كلام', 'مكعبات', 'الكلمة الكبيرة'], I = [];
+  const at = [0, [4, .62], [7, .55], [1, .55], [11, .5], [20, .9], [14, .5]];
+  await Promise.all([1, 2, 3, 4, 5, 6].map(async n => { const p = await b.newPage({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 2 }); await p.goto('file://' + __dirname + '/build/index.html#cs=' + n); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(400); await p.evaluate(a => { const l = TIMING.lines[a[0]]; renderAt(l.start + (l.end - l.start) * a[1]); }, process.argv[2] ? process.argv[2].split(':').map(Number) : at[n]); await p.waitForTimeout(150); I[n] = (await p.screenshot()).toString('base64'); await p.close(); }));
+  const g = await b.newPage({ viewport: { width: 1140, height: 1400 }, deviceScaleFactor: 2 });
+  await g.setContent('<body style="margin:0;background:#2a2622;display:grid;grid-template-columns:repeat(3,360px);gap:14px 15px;padding:15px;direction:rtl;font:800 22px Noto Sans Arabic,sans-serif;color:#fff">' + [1, 2, 3, 4, 5, 6].map(n => `<div><div style="display:flex;align-items:center;gap:10px;height:44px"><b style="background:#d9512c;border-radius:50%;width:36px;height:36px;display:grid;place-items:center">${n}</b>${T[n]}</div><img width=360 src="data:image/png;base64,${I[n]}"></div>`).join('') + '</body>');
+  await g.screenshot({ path: 'stills/captions.png', fullPage: true }); await b.close(); })();
