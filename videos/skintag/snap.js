@@ -1,0 +1,6 @@
+// لقطات مراجعة سريعة: node snap.js out.png [كبر] "سطر:نسبة" ...
+const { chromium } = require('playwright'), { execFileSync } = require('child_process'), fs = require('fs');
+(async () => { const [out, sc, ...J] = process.argv.slice(2), b = await chromium.launch(), W = 4, F = []; fs.mkdirSync(__dirname + '/build/snap', { recursive: true });
+  await Promise.all(Array.from({ length: W }, async (_, w) => { const p = await b.newPage({ viewport: { width: 360, height: 640 }, deviceScaleFactor: +sc }); p.on('pageerror', e => console.log('ERR', e.message)); await p.goto('file://' + __dirname + '/build/index.html'); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(600);
+    for (let i = w; i < J.length; i += W) { const [n, q] = J[i].split(':').map(Number); try { await p.evaluate(([n, q]) => { const L = TIMING.lines, l = L[n]; renderAt(l.start + (l.end - l.start) * q); }, [n, q]); } catch (e) { console.log(J[i], e.message.split('\n')[0]); } F[i] = `${__dirname}/build/snap/${process.pid}_${String(i).padStart(3, '0')}.png`; await p.screenshot({ path: F[i] }); } }));
+  await b.close(); execFileSync('montage', [...F, '-tile', process.env.COLS || '6x', '-geometry', '+6+6', '-background', '#222', out]); })();
