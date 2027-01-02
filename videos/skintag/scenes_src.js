@@ -129,11 +129,11 @@ shot(17, function (u, d) { var c = cue(17, "واضغط") - 0.15; return u < c ? 
 });
 // 18: ممنوع: مقص، خيط، مادة كاوية
 shot(18, camMove([320, 550, 1.0], [320, 550, 1.05]), function (u, d, t) {
-  var S = plainW("#f1d5c8") + '<circle cx="320" cy="550" r="430" fill="#f8e6dc"/>', a = nk(u, 18, "تقصها"), b = nk(u, 18, "تربطها"), c = nk(u, 18, "تحط"), x = function (X, Y, w) { return noX(X, Y, 122, (u - cue(18, w) - 0.05) / 0.3); };
+  var S = plainW("#f1d5c8") + '<circle cx="320" cy="550" r="430" fill="#f8e6dc"/>', a = (u + 0.1) / 0.3, b = nk(u, 18, "تربطها"), c = nk(u, 18, "تحط"), x = function (X, Y, w) { return noX(X, Y, 122, (u - cue(18, w) - 0.05) / 0.3); };
   S += rnd(190, 260, 142, a, mskin() + stg(-32, 0, 0.42, t, { w: 3 }) + scis(30, 56, 0.52, 0 + 62, 0.5 + 0.5 * Math.sin(t * 9)), "#cfe2ea") + x(190, 260, "بمقص،");
   S += rnd(450, 520, 142, b, mskin() + stg(-32, -6, 0.5, t, { w: 3, red: 0.5, top: P_("M26 -26 C34 -10 34 14 24 30", INK, 17) + P_("M26 -26 C34 -10 34 14 24 30", RED_, 10) + P_("M26 -26 C10 -70 40 -96 70 -130 M26 -26 C0 -60 0 -90 -4 -130", INK, 10) + P_("M26 -26 C10 -70 40 -96 70 -130 M26 -26 C0 -60 0 -90 -4 -130", RED_, 5) }), "#cfe2ea") + x(450, 520, "بخيط،");
   S += rnd(190, 790, 142, c, mskin() + stg(-32, 20, 0.42, t, { w: 3, red: 0.7 }) + bottle(66, -40, 0.62, t).replace(/^<g transform="translate\(66 -40\)/, '<g transform="translate(74 -52) rotate(-118)') + [0, 1, 2].map(function (i) { var q = wrap(t * 1.2 + i / 3, 0, 1); return dropS(14 - 4 * i, -56 + 74 * q, 0.5, "#e2a52a"); }).join(""), "#cfe2ea") + x(190, 790, "كاوية.");
-  return S + tag("مقص", 420, 250, a - 0.3, RED_, 44) + tag("خيط", 205, 530, b - 0.3, RED_, 44) + tag("مادة كاوية", 455, 800, c - 0.3, RED_, 40);
+  return S + tag("مقص", 420, 250, nk(u, 18, "بمقص،"), RED_, 44) + tag("خيط", 205, 530, b - 0.3, RED_, 44) + tag("مادة كاوية", 455, 800, c - 0.3, RED_, 40);
 });
 // 19: نزيف، التهاب، علامة
 shot(19, function (u, d) { var c = cue(19, "تسيب") - 0.25; return u < c ? [lerp(340, 330, u / c), 560, lerp(1.0, 1.1, u / c)] : [lerp(360, 400, ease((u - c) / 1)), 590, lerp(1.15, 1.4, ease((u - c) / 1))]; }, function (u, d, t) {
